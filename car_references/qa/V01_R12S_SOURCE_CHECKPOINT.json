@@ -1,0 +1,453 @@
+{
+  "schema": "V01_R12S_SOURCE_CHECKPOINT_01",
+  "parent_commit": "c9ec556bcdb9094cf91738dd6452dce680336788",
+  "environment_production_change": "Rigid physical20cm S07 phone plus actual native surface-bound anchors; other environment branches preserved",
+  "S23": "Explicit static optics diagnostics only; prior production movement unchanged; motion path rejected on acceleration/slip",
+  "request_frames": [
+    36,
+    125,
+    129,
+    135,
+    141,
+    147,
+    356,
+    383,
+    387,
+    390,
+    500,
+    508,
+    515,
+    522,
+    530
+  ],
+  "diagnostic_only_frames": [
+    500,
+    508,
+    515,
+    522,
+    530
+  ],
+  "native_build_only_frames": [
+    125,
+    129,
+    135,
+    141,
+    147
+  ],
+  "retained_Q_actual_native_pass_frames": [
+    36,
+    181,
+    290,
+    383,
+    387
+  ],
+  "H_received_verified_frames": 448,
+  "actual_H_motion_reviewed_scopes": [
+    [
+      0,
+      63
+    ],
+    [
+      80,
+      319
+    ]
+  ],
+  "J_actual_stills_reviewed": [
+    226,
+    232,
+    242
+  ],
+  "V01_environment_pass": false,
+  "V02_production_started": false,
+  "actors_integrated": false,
+  "full_current_video_QA_rounds": 0,
+  "new_final_claim": false,
+  "reference_pixels_in_repo": false,
+  "files": [
+    {
+      "path": "car_references/infra/assemble_motion.py",
+      "sha256": "9ce2d53aa30cc0a362d062c0a8016fe609665d1d41b99031b9bc5504cfbdcc1c",
+      "bytes": 9073
+    },
+    {
+      "path": "car_references/infra/assemble_video.py",
+      "sha256": "b7ec58f3cdaefb9f9824dbe382701782c3c15d9bf4dc1040987fa4f545b1dd8d",
+      "bytes": 23055
+    },
+    {
+      "path": "car_references/infra/native_structure_audit.py",
+      "sha256": "0c8d8aad8b0cfe43e29eb83c81347b74630515b4ffbe90ba9066067a21495502",
+      "bytes": 15679
+    },
+    {
+      "path": "car_references/infra/plan.py",
+      "sha256": "f7911e9b13a8f3f0198df669fb0a70a22f530ddc34706caf584d1546992f17e7",
+      "bytes": 11903
+    },
+    {
+      "path": "car_references/infra/render_job.py",
+      "sha256": "71e5498f4304d4f3579459f13bb9975c582dc8c69568fd3f840d57cdf36bfd39",
+      "bytes": 86033
+    },
+    {
+      "path": "car_references/native_audit_request.json",
+      "sha256": "343e2f051afa29ad141b12a5e551f700ee6468f052f164c4739b12df46494783",
+      "bytes": 803
+    },
+    {
+      "path": "car_references/qa/V01_R12H_F0000_F0063_MOTION_REVIEW.json",
+      "sha256": "32ad50a6a757f23bb7fdb6eeb4efeef92cb7ac6564ef6fa725c6f4f86a02fbb5",
+      "bytes": 9075
+    },
+    {
+      "path": "car_references/qa/V01_R12H_F0000_F0063_MOTION_REVIEW.md",
+      "sha256": "45de48f7fa9fe3761de87f65b1571e9231669a77db302e01d2d0bd69ca1ea44b",
+      "bytes": 4066
+    },
+    {
+      "path": "car_references/qa/V01_R12H_F0208_F0319_MOTION_REVIEW.json",
+      "sha256": "5f0a425c812fa2fd546b565de98e77c8d8d623cfa3868ac164f392c9537c38cd",
+      "bytes": 68246
+    },
+    {
+      "path": "car_references/qa/V01_R12H_F0208_F0319_MOTION_REVIEW.md",
+      "sha256": "c9de43beeabda10d0437a7695b96f586e654a5234d8985a707d84a3d2db56961",
+      "bytes": 15586
+    },
+    {
+      "path": "car_references/qa/V01_R12J_DIRECT_NATIVE_GARAGE_REVIEW.json",
+      "sha256": "ef5042e25044bd0f3ebfefc5f30aed2261e1245b32a03d1e4f76d7bd96f9be85",
+      "bytes": 3843
+    },
+    {
+      "path": "car_references/qa/V01_R12S_ROOT_INTEGRATION.json",
+      "sha256": "16a95fa347dd85ace81fedf9fdc62066cffbf904224c71f52b60f34f7d8eae74",
+      "bytes": 1175
+    },
+    {
+      "path": "car_references/qa/V01_R12_S07_RIGID_PHONE_CANDIDATE.md",
+      "sha256": "945fed677830e41c1d040bd5d483fb08ac4aba13db65c93892379e9e8d1f6900",
+      "bytes": 11563
+    },
+    {
+      "path": "car_references/qa/V01_R12_S07_RIGID_PHONE_FIT_INPUT.json",
+      "sha256": "0152805b9ac6a613c31cc32c9a158b8ceddbc094eacde7c4b2b12edd6b24a3ef",
+      "bytes": 119176
+    },
+    {
+      "path": "car_references/qa/V01_R12_S07_RIGID_PHONE_NUMERIC.json",
+      "sha256": "34c7530b180e373489f6a3a003132d2e637f9974c36f7bfb57c08b1b7301044d",
+      "bytes": 93010
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_ACCELERATION_LOWER_BOUND.json",
+      "sha256": "a310780d876dbf6cf24da8767d480c43dc63726daf601100eed46a9d56c8700b",
+      "bytes": 2126
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_CONTEXT_REGISTRATION_PROPOSAL.json",
+      "sha256": "edc38fd244a33fe2ea1c17807cdd9aecafc7bab075ef9d03c102df15600c902a",
+      "bytes": 15669
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_FIXED42_DIAGNOSTIC_HANDOFF.md",
+      "sha256": "9ec455694fa2d23f8f33dd2a0d58193157e9c8d10986555dc8fe4ca18cef22ab",
+      "bytes": 10556
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_METRIC_CAMERA_PROFILE.json",
+      "sha256": "0c6f4049552a7e1db53ca142d4ea34b2657fdb5e68792e8c5999573b4c75ce3e",
+      "bytes": 331947
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_METRIC_CANDIDATE_AUDIT.json",
+      "sha256": "d4d27eb99c4a996e85a23f8cf504ed442d06588d589f81b33afc4328b99b7914",
+      "bytes": 116350
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_METRIC_SOURCE_SUPPLEMENT.json",
+      "sha256": "536b01507d7272873f74c5ebb101110954fa9f6dd0a678d950cb04a08934be6e",
+      "bytes": 3274
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_OPTICS_CANARY_POSES.json",
+      "sha256": "ef687c74a80e65c10fea39c150f1e56f484f15e0ad9d0b6ef142bbcff8ff808d",
+      "bytes": 2620
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_OPTICS_DIAGNOSTIC_FROZEN_FILES.json",
+      "sha256": "3d8ac9968435ef7ce180c47986b2a5966b0a61debea8aaf7f561f32fe4bb8000",
+      "bytes": 2558
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_OPTICS_DIAGNOSTIC_STATIC_AUDIT.json",
+      "sha256": "d08db86fd75d5ed32f0aff37e41b1e3387fb663198dae437901b8247f0a0aec6",
+      "bytes": 1052
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_REPRODUCTION_DEPENDENCIES.json",
+      "sha256": "7cfc1d153c81cdf9e5877b4c79bc1a0c72a528295c6d88c0668fef5e901317dc",
+      "bytes": 3459
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_VERIFIED_DATA_AND_METHOD_CHANGE.md",
+      "sha256": "628cac4712021f49d62ae350cc9131b35d45ae7ee7efb80deda51b0a36fcba59",
+      "bytes": 8855
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_VERIFIED_LANDMARK_DATASET.json",
+      "sha256": "cfb4acacb89a890ff149e2c6c6e12c40577e260cc606fe2f6a66e324923b4ba0",
+      "bytes": 71335
+    },
+    {
+      "path": "car_references/qa/audit_v01_s23_metric_camera_bundle.py",
+      "sha256": "ccc904c54af4f9625202fc6a614534aa735a6f933cc8993dec575182d8cc8e41",
+      "bytes": 8088
+    },
+    {
+      "path": "car_references/qa/audit_v01_s23_metric_candidate.py",
+      "sha256": "bc1d82f97997a9ca8d92e4731fd35b20d06c5b41e35dc5d8f3fdd9bff3fce402",
+      "bytes": 11710
+    },
+    {
+      "path": "car_references/qa/audit_v01_s23_optics_diagnostic_static.py",
+      "sha256": "d133162d025a85e31a815a085a1b6ea059f0a6fb427c0aade1e59c238cb5ed4b",
+      "bytes": 2816
+    },
+    {
+      "path": "car_references/qa/audit_v01_s23_reproduction_dependencies.py",
+      "sha256": "ed1a24097ee737bf750bb6d1b57d3eff1a3db14fdf83bff189b19f78273bf11d",
+      "bytes": 3900
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/OFFLINE_ANALYSIS_FROZEN_FILES.json",
+      "sha256": "208694ff0afc1e256e11c38b376a51aba67e44558389c9b98054e6c79a505075",
+      "bytes": 3951
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/OFFLINE_COMPONENT_PROCESSOR.md",
+      "sha256": "60aada7912d5ca852e64df18bb20e4b5899c815bea57e0261ed3e8bf177da4dc",
+      "bytes": 7682
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_fixtures/HDR_DECODER_AND_RECONSTRUCTION_PROOF.json",
+      "sha256": "b78085713b7cc89aea8ed0d4ddea63cbe436bac5235ff512b2d6073f711a162d",
+      "bytes": 71033
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_fixtures/HDR_LINEAR_RGBA_FLOAT32_ZIP16_FIXTURE.exr",
+      "sha256": "ef13f32ca47b78ce21bcd83c6dadeef134f6760cbd10e58f5f498b67ce642234",
+      "bytes": 653
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/FFmpeg-LGPL-2.1.txt",
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+      "bytes": 26517
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/README.md",
+      "sha256": "b3160a0f4cbef89f96a6fe51ffb57c0f94423cdcbd172d053fa2e87a92ad9b4e",
+      "bytes": 4441
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/SOURCE_INDEX.json",
+      "sha256": "1d32f8caa6b48c0b07cdff437772cd57c5a943e84931dd3cc4807bc2c4647bcd",
+      "bytes": 2518
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/blender_rna_light.cc",
+      "sha256": "d7c5b281eb97755d0944628628a4f8dc2b657ef764d30afd1b457bc207721160",
+      "bytes": 19800
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/cycles_blender_light.cpp",
+      "sha256": "a8f94c11354a3c8b64d1af13082d75d137b6b0d6ea5cac7dc258789f3e3cd3c2",
+      "bytes": 7090
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/cycles_film_data_passes.h",
+      "sha256": "2b87a7668b22668cb00629206bd4ccf4b6aeafbf37256186c5cd6908ad77ff3b",
+      "bytes": 8012
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/cycles_film_light_passes.h",
+      "sha256": "6333cd7cef5031c7e33df66fad30749b87651c3a352f3af8154529245d2c33e2",
+      "bytes": 26664
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/cycles_film_read.h",
+      "sha256": "8e72568da9190aff0a7aa606e4e8d0c376c0f09c169343566b8670d5dd1810c6",
+      "bytes": 20711
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/cycles_pass.cpp",
+      "sha256": "7e7127d5ce88ebee8290abf8e55d1b0363b8c5892f55ee2eb993e86552d010f7",
+      "bytes": 13533
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/cycles_pass_accessor.cpp",
+      "sha256": "959a31524a144165551647f7e1f04aef6b59773883286646ce9c270c4e5c6e4c",
+      "bytes": 11727
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analysis_primary/ffmpeg_exr_n7.1.6.c",
+      "sha256": "7f353c1e5958eb8f2d834383f2f8604fd0d32ffb67100e23c8a021205abc8cfd",
+      "bytes": 81539
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/analyze_native_components.py",
+      "sha256": "43c0c4ae6a5988be4a24ebc54cf49ec485fc2b9c6f07f3b7e0c0a932af5053cf",
+      "bytes": 41120
+    },
+    {
+      "path": "car_references/qa/native_r12q/ACTUAL_CONSTRUCTION_REVIEW.json",
+      "sha256": "1c6a3d0e83a2fc7004a75c081b3c12e0574b6271b8070a673723fe00a7e4f887",
+      "bytes": 10779
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/assets/retained_asset_evidence.json.gz",
+      "sha256": "86b2474fa8866630c77586b48ce5ae5363bc0ec717b86d4267f57f889396e865",
+      "bytes": 717
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/component_api/receipts/paint_components/F000181/native_clean_paint_graph.json.gz",
+      "sha256": "c7cb24143d5a834e0db4f8f7b6dec2c41b03dcb7db12257bf5f4f3d84cca8a49",
+      "bytes": 1174
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/component_api/receipts/paint_components/F000181/native_hood_normals_and_contact.json.gz",
+      "sha256": "c38abb5d866bc13aa59f8206692886d3595317ab821cb5aecd277f6ae894612a",
+      "bytes": 134400
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/component_api/receipts/paint_components/F000181/preparation.json.gz",
+      "sha256": "877a52e656d7369dc666ffa2b4638103ca11f93b5d43d89fc77529ad8f6e114b",
+      "bytes": 4547
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/component_api/receipts/paint_components/F000181/production_scene_fingerprint_payload.json.gz",
+      "sha256": "25a47608abd8b5ac1b5110e0be5d5e9970c7e1cb30b3678156a94dc1d3284477",
+      "bytes": 58072
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/component_api/receipts/paint_components/F000290/native_clean_paint_graph.json.gz",
+      "sha256": "c7cb24143d5a834e0db4f8f7b6dec2c41b03dcb7db12257bf5f4f3d84cca8a49",
+      "bytes": 1174
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/component_api/receipts/paint_components/F000290/native_hood_normals_and_contact.json.gz",
+      "sha256": "3d3402307b0d1b48cac89fb397b107b2f5ca1bd5d46da475656aba9a177b8b80",
+      "bytes": 116882
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/component_api/receipts/paint_components/F000290/preparation.json.gz",
+      "sha256": "6db6a43450479b52deab2e8ef2757dd26149061d3ccb752da1dbde360b74b684",
+      "bytes": 5269
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/component_api/receipts/paint_components/F000290/production_scene_fingerprint_payload.json.gz",
+      "sha256": "2dc8a5c1d14cbefe53edd1615da1c606d6de17a4282ee58703b1244fa439fe70",
+      "bytes": 51084
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/receipts/native_F000036.json.gz",
+      "sha256": "15bcb63426e7ff496274c8541ed518ac3e2a0dc242dea2b5e79931b3dc0c3a6c",
+      "bytes": 82371
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/receipts/native_F000181.json.gz",
+      "sha256": "8304803b6a4453d6402b8faff7bc22053988c99c1aee76ce1a5c3b9505d75b9e",
+      "bytes": 88294
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/receipts/native_F000290.json.gz",
+      "sha256": "bac01f20b80662dbb6c3b1442718dc1de920d3e33ab038be657263ffb8b71325",
+      "bytes": 83770
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/receipts/native_F000383.json.gz",
+      "sha256": "e5fd30f6b2ea5460dcc9ad9358f25d49dc85857bb5da1ecd03488fdddfa96fae",
+      "bytes": 100092
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/receipts/native_F000387.json.gz",
+      "sha256": "35d271619b4c6068bedd67d1d3ff6f9bfa4f313234eeeb9e230ceedcc1c54c40",
+      "bytes": 100537
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_native_audit/receipts/native_audit_summary.json.gz",
+      "sha256": "0f979b7c709163846210a672e88acef27ef89e9d7fa05f68a2123e7bb6844353",
+      "bytes": 995
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_output/receipts/asset_preparation.json.gz",
+      "sha256": "fce91d1dba7494cab5f2c89b369c03d91db024717d1d49b8f996f98cdf413e84",
+      "bytes": 5093
+    },
+    {
+      "path": "car_references/qa/native_r12q/car_render_plan.json.gz",
+      "sha256": "da884040b82f9764d7d0061e34802ae92c2e43aadfa032975dbc7985b82bf161",
+      "bytes": 29018
+    },
+    {
+      "path": "car_references/qa/native_s23_rigid_projection.py",
+      "sha256": "f2e20ca900d3b44f6818166f7480a2d8cd35220c6f166044f17484c58533afa2",
+      "bytes": 3833
+    },
+    {
+      "path": "car_references/qa/preserve_native_r12q.py",
+      "sha256": "4d6bef2d7e2869546644428a9864765f0b1b8f38a8873c43c2b9d15f103945b6",
+      "bytes": 5504
+    },
+    {
+      "path": "car_references/qa/probes/audit_s07_listing_phone_numeric.py",
+      "sha256": "d14dbc0f8f815523117b8b3fba609129147971dcb4f2ceacd0020ddcfa11e619",
+      "bytes": 16790
+    },
+    {
+      "path": "car_references/qa/rejected_s23_metric_pchip.py",
+      "sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+      "bytes": 10013
+    },
+    {
+      "path": "car_references/qa/rejected_s23_window_motion.py",
+      "sha256": "8a76f89cfb97179d46e7b0f277d98029d57fe0c1c429b7a0a8152abc52ac6723",
+      "bytes": 6101
+    },
+    {
+      "path": "car_references/render_request.json",
+      "sha256": "60ac75cea108cf651a20a011dda7a247c4c5cc71ef85f2261b79c315ed69fa8e",
+      "bytes": 2672
+    },
+    {
+      "path": "car_references/video01/departure_metric_camera.py",
+      "sha256": "d49ca4e4476f7b57c9dd7cf73062fb210793d4c64442664fa0e0a82366028ac4",
+      "bytes": 2373
+    },
+    {
+      "path": "car_references/video01/departure_pose_diagnostic.py",
+      "sha256": "0474187b05d7c7d9caa1b50f4fafda7cf5143d174856e2a07a4c2e20b6ed3f20",
+      "bytes": 16561
+    },
+    {
+      "path": "car_references/video01/environment.py",
+      "sha256": "1c541f64afe9793545a4cb33d3b80840f620688aa74a35b52fad26a7ed606d43",
+      "bytes": 67761
+    },
+    {
+      "path": "car_references/video01/interaction_registry.py",
+      "sha256": "79f2ff42f3e5d1900a4d96a8561672cb1706fceb8851e62c1eaeaa64ed899e93",
+      "bytes": 44453
+    },
+    {
+      "path": "car_references/video01/listing_phone_motion_refinement.py",
+      "sha256": "ff8626c99bdc38b8ad05e8133cfb00a5e200b972fc2b5c1db6ea0a94dc606a95",
+      "bytes": 22985
+    },
+    {
+      "path": "car_references/video01/physical_phone.py",
+      "sha256": "f688deaefe71fcc2bc16bbbe114f492a0826a94b9bb93cd97734c638ce87f20d",
+      "bytes": 23037
+    }
+  ]
+}

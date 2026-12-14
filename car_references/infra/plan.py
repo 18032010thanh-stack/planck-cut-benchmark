@@ -61,6 +61,15 @@ def validate_request(request: dict) -> dict:
                 or not set(probes).issubset(frames)
                 or request["stage"] != "env_canary"):
             raise ValueError("Component probes require explicit F181/F290 canary frames in this request")
+    if "s23_pose_diagnostic_frames" in request:
+        diagnostic = request["s23_pose_diagnostic_frames"]
+        if (not isinstance(diagnostic, list) or not diagnostic
+                or any(isinstance(v, bool) or not isinstance(v, int) for v in diagnostic)
+                or diagnostic != sorted(set(diagnostic))
+                or not set(diagnostic).issubset({500, 508, 515, 522, 530})
+                or not set(diagnostic).issubset(frames)
+                or request["stage"] != "env_canary"):
+            raise ValueError("Static S23 optics diagnostics require explicit supported canary frames; they are not production motion")
     integer(request.get("width"), "width", 16, 7680)
     integer(request.get("height"), "height", 16, 7680)
     integer(request.get("samples"), "samples", 1, 4096)

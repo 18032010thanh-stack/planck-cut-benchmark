@@ -1,33 +1,32 @@
 {
+  "request_id": "v01_r12s_native_rigid_s07_contacts",
   "stage": "env_canary",
   "audit_mode": "BUILD_NATIVE_GEOMETRY_ONLY_NO_RENDER",
   "asset_probe": "retain_verified_R12N_cloud_layers_4k",
+  "frames": [
+    125,
+    129,
+    135,
+    141,
+    147
+  ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
   "max_parallel": 1,
   "threads": 4,
+  "chunk_size": 5,
   "save_blend": false,
   "render_timeout_minutes": 20,
-  "asset_manifest": "car_references/assets/manifest.json",
-  "request_id": "v01_r12q_native_api_corner_basis_recovery",
-  "frames": [
-    36,
-    181,
-    290,
-    383,
-    387
-  ],
-  "chunk_size": 5,
   "chunks": [
     {
       "frames": [
-        36,
-        181,
-        290,
-        383,
-        387
+        125,
+        129,
+        135,
+        141,
+        147
       ],
       "timeout_minutes": 20,
       "frame_reservation_seconds": [
@@ -39,24 +38,8 @@
       ]
     }
   ],
-  "component_probe_frames": [
-    181,
-    290
-  ],
-  "recovery_of": {
-    "run_id": 49181784361,
-    "git_sha": "0f3496150b9dc6b2373583ce7a4549d316720b63",
-    "retained_verified_frames": [
-      300,
-      356,
-      390
-    ],
-    "failed_frames": [
-      181,
-      290,
-      383,
-      387
-    ],
-    "cause": "Exact source corner normal identity instead of rounded transformed coordinates; correct RNA file slot API; optical matrix_basis invariance instead of world-coordinate cancellation. New independent caliper winding probe36."
+  "asset_manifest": "car_references/assets/manifest.json",
+  "native_shot_overrides": {
+    "147": 7
   }
 }

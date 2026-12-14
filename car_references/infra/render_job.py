@@ -743,6 +743,11 @@ def crossfade_recipe(result, frame):
 def render_native_scene(scene, result, frame, png, transition=None, shot_override=None):
     """Render one complete, title-free scene, including its current phone view."""
     start = time.monotonic()
+    if frame in request.get('s23_pose_diagnostic_frames', []):
+        if request['stage'] != 'env_canary' or transition or shot_override is not None:
+            raise RuntimeError('Static S23 optics diagnostics cannot replace production or transition frames')
+        from car_references.video01.departure_pose_diagnostic import apply_s23_pose_diagnostic
+        apply_s23_pose_diagnostic(scene, result, frame)
     metadata = record_json({k: v for k, v in result.items() if k != 'scene'})
     expected_native_images = (('Yaris licensed atlas DRL region R02',)
         if metadata.get('approaching_compact_car', {}).get('schema') == 'V01_APPROACH_YARIS_MATERIAL_R02'

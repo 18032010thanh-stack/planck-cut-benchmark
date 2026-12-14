@@ -1,0 +1,76 @@
+{
+  "schema": "V01_R12_S23_MINIMAL_TREE_REPRODUCTION_DEPENDENCIES_01",
+  "status": "PASS_PURE_PYTHON_NO_BLENDER",
+  "native_visual_pass": false,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ordinary_python_packages": [
+    "numpy",
+    "scipy"
+  ],
+  "new_source_and_json_files_covered_by_frozen_manifest": [
+    "car_references/video01/departure_metric_camera.py",
+    "car_references/video01/departure_pose_diagnostic.py",
+    "car_references/qa/V01_R12_S23_OPTICS_CANARY_POSES.json",
+    "car_references/qa/V01_R12_S23_FIXED42_DIAGNOSTIC_HANDOFF.md",
+    "car_references/qa/audit_v01_s23_optics_diagnostic_static.py",
+    "car_references/qa/V01_R12_S23_OPTICS_DIAGNOSTIC_STATIC_AUDIT.json",
+    "car_references/qa/audit_v01_s23_metric_camera_bundle.py",
+    "car_references/qa/V01_R12_S23_METRIC_CAMERA_PROFILE.json",
+    "car_references/qa/V01_R12_S23_METRIC_SOURCE_SUPPLEMENT.json",
+    "car_references/qa/rejected_s23_metric_pchip.py",
+    "car_references/qa/audit_v01_s23_metric_candidate.py",
+    "car_references/qa/V01_R12_S23_METRIC_CANDIDATE_AUDIT.json",
+    "car_references/qa/V01_R12_S23_ACCELERATION_LOWER_BOUND.json",
+    "car_references/qa/V01_R12_S23_CONTEXT_REGISTRATION_PROPOSAL.json",
+    "car_references/qa/V01_R12_S23_VERIFIED_LANDMARK_DATASET.json",
+    "car_references/qa/native_s23_rigid_projection.py",
+    "car_references/qa/rejected_s23_window_motion.py",
+    "car_references/qa/V01_R12_S23_VERIFIED_DATA_AND_METHOD_CHANGE.md"
+  ],
+  "additional_already_tracked_source_dependencies": {
+    "car_references/qa/audit_v01_s02_physical_numeric.py": "65a2a2892d32ad93c48aaa212e3efd0362397cc95a4bad3e5a79e99316e6464b",
+    "car_references/video01/location_rear_lookout.py": "b40b1b446bcf5bfc1a639c4944bd6f9f9faa22fa65fd75986d80f96091c4626d",
+    "car_references/video01/location_city.py": "9c91d86d9d7724f19fb56ecd60c36971c9ec97e0aaf595ba314c18378019d9c1",
+    "car_references/video01/environment.py": "1c541f64afe9793545a4cb33d3b80840f620688aa74a35b52fad26a7ed606d43",
+    "car_references/video01/departure_contact_history.py": "d03992d66a264385b0e4fcfc4ad6a96995f1f13ea855aa11395344068dfe086f"
+  },
+  "prepared_asset_required": {
+    "path": "car_references/assets/road-bmw-m3-e46.glb",
+    "sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "not_tracked_binary": "Use existing assets/manifest.json + asset-preparation workflow; do not add duplicate GLB to git."
+  },
+  "no_private_analysis_files_or_reference_frame_pixels_required": true,
+  "commands": [
+    {
+      "arguments": [
+        "car_references/qa/audit_v01_s23_optics_diagnostic_static.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d08db86fd75d5ed32f0aff37e41b1e3387fb663198dae437901b8247f0a0aec6"
+    },
+    {
+      "arguments": [
+        "car_references/qa/audit_v01_s23_metric_camera_bundle.py",
+        "--lens",
+        "42",
+        "--camera-travel",
+        "0",
+        "--output",
+        "fixed42.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "8ef7f39e74cf5141b3c95f4b37ed1aa33a10b48657646c96533cc4420b08f572"
+    },
+    {
+      "arguments": [
+        "car_references/qa/audit_v01_s23_metric_candidate.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4b5016c6973070ae947e51a65d64a19f8c6705e52037f012cd816563806132f6"
+    }
+  ],
+  "fixed42_camera_vector_exactly_reproduced": true,
+  "rejected_motion_status_preserved": true
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "V01_R12_S23_FIXED_SNAPSHOT_ACCELERATION_LOWER_BOUND",
+  "poses_have_uncertainty": true,
+  "maximum_position_conditioned_lower_bound_m_per_s2": 70.76254948088295,
+  "interpretation": "If all inferred rigid positions were exact, every twice differentiable trajectory through them must reach at least this acceleration norm somewhere. This is a positive-kernel average acceleration bound, independent of spline choice. It is not a claim that uncertain near-horizon depths are exact.",
+  "formula": "2 * ((P2-P1)/dt2 - (P1-P0)/dt1) / (dt1+dt2)",
+  "rows": [
+    {
+      "frames": [
+        500,
+        508,
+        512
+      ],
+      "second_divided_difference_m_per_s2": [
+        -23.972083591962168,
+        -34.735370535119834
+      ],
+      "necessary_acceleration_norm_m_per_s2": 42.20434524965519
+    },
+    {
+      "frames": [
+        508,
+        512,
+        515
+      ],
+      "second_divided_difference_m_per_s2": [
+        -38.431536690967924,
+        -18.527286784282744
+      ],
+      "necessary_acceleration_norm_m_per_s2": 42.66431023720261
+    },
+    {
+      "frames": [
+        512,
+        515,
+        518
+      ],
+      "second_divided_difference_m_per_s2": [
+        -22.27472170304935,
+        18.55834970732502
+      ],
+      "necessary_acceleration_norm_m_per_s2": 28.992681331806285
+    },
+    {
+      "frames": [
+        515,
+        518,
+        522
+      ],
+      "second_divided_difference_m_per_s2": [
+        24.393780126454345,
+        -37.972352353341
+      ],
+      "necessary_acceleration_norm_m_per_s2": 45.132649513451796
+    },
+    {
+      "frames": [
+        518,
+        522,
+        526
+      ],
+      "second_divided_difference_m_per_s2": [
+        61.87718741062281,
+        -34.33004641979194
+      ],
+      "necessary_acceleration_norm_m_per_s2": 70.76254948088295
+    },
+    {
+      "frames": [
+        522,
+        526,
+        533
+      ],
+      "second_divided_difference_m_per_s2": [
+        41.42931736546799,
+        6.897700657983565
+      ],
+      "necessary_acceleration_norm_m_per_s2": 41.999602518783604
+    }
+  ],
+  "production_motion_approved": false
+}

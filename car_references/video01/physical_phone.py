@@ -1,4 +1,4 @@
-"""One world-space20cm phone for S03–S06 and S17/S18 correction candidates.
+"""One world-space20cm phone for S03–S07 and S17/S18 correction candidates.
 
 This module is not an environment hook. ``build_physical_phone_case`` is the
 sole owner of the metric; callers provide a proper3x3 world rotation and a
@@ -30,7 +30,7 @@ PHONE_SOURCE_URL = 'https://tevy.dev/models/smartphone'
 PHONE_SOURCE_BOUNDS = ((-.0362949, -.00389542, 0.),
                        (.0362949, .00639542, .150000006))
 PHONE_INTERVALS = {3: (63, 69), 4: (70, 94), 5: (95, 107), 6: (108, 124),
-                   17: (335, 357), 18: (358, 392)}
+                   7: (125, 151), 17: (335, 357), 18: (358, 392)}
 SCREEN_PLANE_Y = -.0038499999791383743
 FRONT_TOUCH_Y = -.00389542
 UI_PLANE_Y = -.00388
@@ -102,11 +102,13 @@ def build_physical_phone_case(frame, shot, position, rotation, interval=None):
     from .remaining_hand_props import _verify, _empty, _adapt_phone_body, _phone_identity, _anchor
 
     if shot not in PHONE_INTERVALS:
-        raise ValueError('The shared physical phone is scoped to S03–S06 and S17/S18')
+        raise ValueError('The shared physical phone is scoped to S03–S07 and S17/S18')
     if int(frame) != frame:
         raise ValueError('Physical-phone frame is zero-based and integral')
     frame = int(frame)
     interval = tuple(interval or PHONE_INTERVALS[shot])
+    if shot == 7 and (interval != PHONE_INTERVALS[7] or not 125 <= frame <= 151):
+        raise ValueError('S07 physical phone requires the explicit absolute interval125..151')
     if len(interval) != 2 or not interval[0] <= frame <= interval[1]:
         raise ValueError('Physical phone requested outside its declared interval')
     position, quaternion = _validate_pose(position, rotation)

@@ -206,6 +206,12 @@ def _record(raw,receipt,scene,shot,start,end):
     if name=='phone_camera' and matrix:
         row['optical_axis_world']=_transform_direction(matrix,[0.,0.,-1.])
         row['camera_up_world']=_transform_direction(matrix,[0.,1.,0.])
+        if shot==7 and receipt.get('handheld_phone',{}).get('S07_rigid_listing_phone'):
+            capture=receipt['handheld_phone']['S07_rigid_listing_phone']['capture']
+            row['capture_mode']=capture['mode']
+            row['role']='Independent same-frame reconstructed scene photograph camera; not the moving phone rear-lens optical frame.'
+            row['handheld_optical_axis_claimed']=False
+            row['physical_optics_anchor_id']='handheld_phone_lens_center'
         if shot in (17,18):
             capture=receipt.get('handheld_phone',{}).get('S17_S18_rigid_photo_phone',{}).get('retained_photo',{})
             row['capture_mode']=capture.get('mode','RETAINED_LISTING_PHOTO')
@@ -274,6 +280,15 @@ def _record(raw,receipt,scene,shot,start,end):
         row['position_provenance']='Native rigid phone polygon ray hit; anatomical wrap and temporal contact remain unapproved.'
         row['native_contact_world_m']=deepcopy(photo_contact['world_m'])
         row['anchor_to_native_surface_distance_m']=math.sqrt(sum((a-b)**2 for a,b in zip(row['world_xyz_m'],photo_contact['world_m'])))
+    listing_contact=receipt.get('handheld_phone',{}).get('S07_rigid_listing_phone',{}).get('native_surface_contacts',{}).get(name)
+    if shot==7 and listing_contact:
+        for key in ('surface_normal_world','surface_tangent_world','surface_normal_basis','contact_binding_kind'):
+            row[key]=deepcopy(listing_contact[key])
+        row['surface_object_id']=listing_contact['native_surface_object']
+        row['surface_polygon_index']=listing_contact['native_surface_polygon_index']
+        row['native_contact_world_m']=deepcopy(listing_contact['world_m'])
+        row['position_provenance']='Native rigid S07 phone polygon ray hit; final drawn grasp, press and temporal contact remain unapproved.'
+        row['anchor_to_native_surface_distance_m']=math.sqrt(sum((a-b)**2 for a,b in zip(row['world_xyz_m'],listing_contact['world_m'])))
     if name.startswith('crash_'):
         piece=receipt.get('crash_debris',{}).get('pieces',{}).get(name[6:],{})
         row['piece_state']=deepcopy(piece)
@@ -335,7 +350,7 @@ def _native_surfaces(scene):
                 selected.append('detached_wheel' if 'detached' in obj.name.lower() else 'vehicle_wheels')
             if any(x in obj.name for x in ('S12','repair hub')):selected.append('repair_hub')
         if obj.name.startswith('V01 HANDHELD PHONE') or obj.name.startswith('V01 PHONE REAR'):selected.append('handheld_phone')
-        if obj.name.startswith(('Phone','V01 HANDHELD PHONE','V01 PHONE REAR','V01 PHOTO PHONE UI')):selected.append('phone_front')
+        if obj.name.startswith(('Phone','V01 HANDHELD PHONE','V01 PHONE REAR','V01 PHOTO PHONE UI','V01 S07 LISTING PHONE UI ')):selected.append('phone_front')
         if obj.name.startswith('V01_S11') and obj.type=='MESH':selected.append('repair_drill')
         if obj.name.startswith('V01 USD100'):selected.append('seller_cash')
         if obj.pass_index==1901:selected.append('money_notes')
@@ -376,7 +391,11 @@ def _known_gaps(shot,frame,receipt=None):
     if shot in (1,2,8,13,14,19,20,21,22,23):
         gap('CABIN_CONTACT_ENVELOPE','The native surface candidates, when exported, are separate from actor locators. Hip/torso/head clearance, anatomical assignment, hand wrap and temporal contact remain unvalidated. Never substitute locator rotation for a surface normal.','CHARACTER_CONTACT_APPROVAL')
     if shot==7:
-        gap('FRONT_PHONE_HAND_WRAP','Generic phone_hold remains an approximate camera-space guide. Shutter can be bound to real geometry, but near/far finger edge contacts still require physical phone pose fitting.','CHARACTER_CONTACT_APPROVAL')
+        if receipt.get('handheld_phone',{}).get('S07_rigid_listing_phone'):
+            gap('S07_RIGID_PHONE_NATIVE_MOTION_PENDING','One20cm native handset, fixed UI and independent same-frame capture replace the legacy fixed rectangle. Actual bevel/capture edges, Photo readability and125–151 continuous motion require native review.','ENVIRONMENT_PASS')
+            gap('S07_RIGID_PHONE_ANATOMICAL_WRAP','Hold, shutter and lower support bind actual case/glass polygons. Final drawn fingers, palm, thumb press, weight and occlusion remain unapproved.','CHARACTER_CONTACT_APPROVAL')
+        else:
+            gap('FRONT_PHONE_HAND_WRAP','Generic phone_hold remains an approximate camera-space guide. Shutter can be bound to real geometry, but near/far finger edge contacts still require physical phone pose fitting.','CHARACTER_CONTACT_APPROVAL')
     if shot in (17,18) and 356<=frame<=387:
         gap('RIGID_PHOTO_PHONE_ANATOMICAL_WRAP','Hold and shutter candidates bind actual native case/glass polygons. Near thumb articulation, far finger wrap, weight and temporal contact still require A/A+B character integration and native motion QA.','CHARACTER_CONTACT_APPROVAL')
     return gaps
@@ -412,7 +431,8 @@ def build_interaction_registry(receipt,scene=None):
     if shot==10 and 'owner_s10_right_foot_bottom' in records:
         row=deepcopy(records['owner_s10_right_foot_bottom']);row['interaction_id']='admire_stand'
         row['role']=ROLE['admire_stand'];records['admire_stand']=row
-    shutter=_native_phone_shutter(scene,receipt,shot,start,end) if shot==7 else None
+    shutter=(_native_phone_shutter(scene,receipt,shot,start,end)
+             if shot==7 and not receipt.get('handheld_phone',{}).get('S07_rigid_listing_phone') else None)
     if shutter:
         shutter['supersedes_export_object_id']=records.get('phone_shutter',{}).get('object_id')
         records['phone_shutter']=shutter

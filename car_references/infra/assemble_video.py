@@ -52,6 +52,8 @@ def load_plan(path: Path) -> dict:
     if actual != expected:
         raise ValueError("Immutable plan identity does not match its contents")
     request = plan["request"]
+    if request.get("s23_pose_diagnostic_frames"):
+        raise ValueError("Static S23 optics diagnostics cannot enter whole-video assembly")
     if request["frames"] != list(range(FRAME_COUNT)):
         raise ValueError("Video 1 assembly requires the explicit complete frame list 0..622")
     if request["width"] % 2 or request["height"] % 2:
@@ -102,6 +104,8 @@ def verify_inputs(plan: dict, receipts: list[Path], directory: Path) -> tuple[li
         job_sources.append(source)
         for entry in receipt["frames"]:
             frame = entry["frame_zero_based"]
+            if entry.get("pose_diagnostic_only") or entry.get("builder_metadata", {}).get("pose_diagnostic_only"):
+                raise ValueError("Diagnostic-only native snapshots cannot enter whole-video assembly")
             if frame in records:
                 raise ValueError(f"Ambiguous multiple receipts for frame {frame}; select one verified attempt")
             if frame not in expected:

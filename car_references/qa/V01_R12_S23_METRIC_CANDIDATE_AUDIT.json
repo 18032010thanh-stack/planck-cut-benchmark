@@ -1,0 +1,3789 @@
+{
+  "schema": "V01_R12_S23_METRIC_CANDIDATE_PURE_AUDIT_01",
+  "status": "REJECTED_ACCELERATION_MODEL_DO_NOT_INTEGRATE",
+  "quality_pass": false,
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "locked_dataset_sha256": "cfb4acacb89a890ff149e2c6c6e12c40577e260cc606fe2f6a66e324923b4ba0",
+  "rejected_reconstruction_module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+  "source_supplement_sha256": "536b01507d7272873f74c5ebb101110954fa9f6dd0a678d950cb04a08934be6e",
+  "camera_model": {
+    "location": [
+      2.922841637,
+      4.816365241,
+      2.295037526
+    ],
+    "target": [
+      -0.723948460994071,
+      -4.473632891846208,
+      1.6650719135366159
+    ],
+    "lens": 42.0,
+    "roll": 0.0,
+    "shift_y": 0.0,
+    "focus": null,
+    "sensor_fit": "VERTICAL",
+    "sensor_height_mm": 36.0,
+    "diagnostics": {
+      "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+      "frame_zero_based": 515.0,
+      "fixed_world_position": true,
+      "fixed_focal_length": true,
+      "camera_translation_m": 0.0,
+      "angular_drift_radians": [
+        0.056310371599,
+        0.03416875278
+      ],
+      "status": "REJECTED_MOTION_DO_NOT_INTEGRATE",
+      "quality_pass": false
+    }
+  },
+  "rows": [
+    {
+      "frame": 500,
+      "pose": {
+        "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+        "frame_zero_based": 500.0,
+        "module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+        "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+        "position_world_m": [
+          0.0,
+          -0.72,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "travel_m": 0.72,
+        "translation_velocity_world_m_per_s": [
+          0.0,
+          0.0
+        ],
+        "yaw_rate_radians_per_s": 0.0,
+        "legacy_common_spin_radians": 2.2443890274314215,
+        "steer_radians": 0.0,
+        "native_vehicle_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ground_z_m": 0.0,
+        "reference_frame_range": [
+          500,
+          533
+        ],
+        "same_callback_required_for": [
+          "main_car",
+          "smoke_births",
+          "rear_emitters",
+          "persistent_tire_deposits"
+        ],
+        "late_yaw_prior": {
+          "frame": 533,
+          "radians": 1.1074,
+          "measured": false
+        },
+        "start_velocity_zero_prior": true,
+        "open_holdouts": [
+          "roof_F508",
+          "roof_F512",
+          "late_F530_position_and_shape",
+          "front_wheel_spin_vs_longitudinal_velocity",
+          "full_speed_acceleration"
+        ],
+        "context_world_registration_required": true,
+        "quality_pass": false,
+        "status": "REJECTED_MOTION_DO_NOT_INTEGRATE"
+      },
+      "features": {},
+      "roof": {
+        "predicted_top_y_px": 1116.2743319587382,
+        "legacy_top_y_px": 1110.0695842383282,
+        "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw",
+        "source_y_px": 1120,
+        "manual_bound_px": 6,
+        "role": "training",
+        "error_px": -3.7256680412617698,
+        "legacy_error_px": -9.930415761671838
+      },
+      "panel_diagnostic_only": {
+        "predicted_corners": [
+          [
+            1140.0631197600296,
+            1569.076339418466
+          ],
+          [
+            1353.848891753552,
+            1533.496811678056
+          ],
+          [
+            1352.2739641322555,
+            1587.4443914053534
+          ],
+          [
+            1138.8469153787564,
+            1625.5063505553671
+          ]
+        ],
+        "centre_error_px": null,
+        "not_used_for_pose_or_depth": true
+      }
+    },
+    {
+      "frame": 504,
+      "pose": {
+        "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+        "frame_zero_based": 504.0,
+        "module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+        "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+        "position_world_m": [
+          -0.30757279297097245,
+          -1.7724597850088895,
+          0.0
+        ],
+        "yaw_radians": -0.2757456077483864,
+        "travel_m": 1.8165053683138206,
+        "translation_velocity_world_m_per_s": [
+          -3.3720985524688354,
+          -11.097501853710838
+        ],
+        "yaw_rate_radians_per_s": -2.686529544612819,
+        "legacy_common_spin_radians": 5.66242321793585,
+        "steer_radians": -0.019249658320966923,
+        "native_vehicle_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ground_z_m": 0.0,
+        "reference_frame_range": [
+          500,
+          533
+        ],
+        "same_callback_required_for": [
+          "main_car",
+          "smoke_births",
+          "rear_emitters",
+          "persistent_tire_deposits"
+        ],
+        "late_yaw_prior": {
+          "frame": 533,
+          "radians": 1.1074,
+          "measured": false
+        },
+        "start_velocity_zero_prior": true,
+        "open_holdouts": [
+          "roof_F508",
+          "roof_F512",
+          "late_F530_position_and_shape",
+          "front_wheel_spin_vs_longitudinal_velocity",
+          "full_speed_acceleration"
+        ],
+        "context_world_registration_required": true,
+        "quality_pass": false,
+        "status": "REJECTED_MOTION_DO_NOT_INTEGRATE"
+      },
+      "features": {
+        "window_top_plus": {
+          "source_pixel": [
+            538.0,
+            1156.0
+          ],
+          "manual_bound_px": 15.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            568.5113466337984,
+            1159.673802712212
+          ],
+          "error_vector_px": [
+            30.51134663379844,
+            3.6738027122119092
+          ],
+          "legacy_error_vector_px": [
+            -46.792416665073915,
+            43.45631196724412
+          ]
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            882.0,
+            1146.0
+          ],
+          "manual_bound_px": 15.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            920.9908291964169,
+            1152.8948661173351
+          ],
+          "error_vector_px": [
+            38.99082919641694,
+            6.894866117335141
+          ],
+          "legacy_error_vector_px": [
+            -32.49054170042484,
+            43.789942103186604
+          ]
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            479.0,
+            1293.0
+          ],
+          "manual_bound_px": 14.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            558.4175226046013,
+            1296.344671042225
+          ],
+          "error_vector_px": [
+            79.41752260460134,
+            3.3446710422249453
+          ],
+          "legacy_error_vector_px": [
+            -6.531515449111964,
+            63.32674993941555
+          ]
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            954.0,
+            1285.0
+          ],
+          "manual_bound_px": 14.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            1018.6925390974391,
+            1284.1998199572013
+          ],
+          "error_vector_px": [
+            64.69253909743907,
+            -0.8001800427987291
+          ],
+          "legacy_error_vector_px": [
+            0.8008049596887759,
+            52.90817870154092
+          ]
+        }
+      },
+      "roof": {
+        "predicted_top_y_px": 1079.4647810483748,
+        "legacy_top_y_px": 1102.487768557335,
+        "identity": "Minimum projection over actual native painted roof, not one fixed corner vertex"
+      },
+      "panel_diagnostic_only": {
+        "predicted_corners": [
+          [
+            734.7665578210648,
+            1429.3545979912703
+          ],
+          [
+            950.572580762311,
+            1422.0885129436067
+          ],
+          [
+            949.940610151956,
+            1467.617084348729
+          ],
+          [
+            734.4633078094649,
+            1475.3968780192774
+          ]
+        ],
+        "centre_error_px": [
+          100.43576413619917,
+          -12.635731674279214
+        ],
+        "not_used_for_pose_or_depth": true
+      }
+    },
+    {
+      "frame": 508,
+      "pose": {
+        "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+        "frame_zero_based": 508.0,
+        "module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+        "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+        "position_world_m": [
+          -1.017774529762,
+          -3.908495429105,
+          0.0
+        ],
+        "yaw_radians": -0.688037265415,
+        "travel_m": 4.0678422913842684,
+        "translation_velocity_world_m_per_s": [
+          -4.831547325840662,
+          -13.002910309046644
+        ],
+        "yaw_rate_radians_per_s": -1.6385525990187253,
+        "legacy_common_spin_radians": 12.680306394589367,
+        "steer_radians": 0.3322733238583342,
+        "native_vehicle_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ground_z_m": 0.0,
+        "reference_frame_range": [
+          500,
+          533
+        ],
+        "same_callback_required_for": [
+          "main_car",
+          "smoke_births",
+          "rear_emitters",
+          "persistent_tire_deposits"
+        ],
+        "late_yaw_prior": {
+          "frame": 533,
+          "radians": 1.1074,
+          "measured": false
+        },
+        "start_velocity_zero_prior": true,
+        "open_holdouts": [
+          "roof_F508",
+          "roof_F512",
+          "late_F530_position_and_shape",
+          "front_wheel_spin_vs_longitudinal_velocity",
+          "full_speed_acceleration"
+        ],
+        "context_world_registration_required": true,
+        "quality_pass": false,
+        "status": "REJECTED_MOTION_DO_NOT_INTEGRATE"
+      },
+      "features": {
+        "window_top_plus": {
+          "source_pixel": [
+            382.0,
+            1068.0
+          ],
+          "manual_bound_px": 12.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            429.9908682018908,
+            1064.9940583642544
+          ],
+          "error_vector_px": [
+            47.990868201890805,
+            -3.0059416357455575
+          ],
+          "legacy_error_vector_px": [
+            49.57148852258683,
+            18.412365484068005
+          ]
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            613.0,
+            1066.0
+          ],
+          "manual_bound_px": 12.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            682.6503593460549,
+            1074.3455789838197
+          ],
+          "error_vector_px": [
+            69.65035934605487,
+            8.345578983819678
+          ],
+          "legacy_error_vector_px": [
+            59.39869275125898,
+            33.259794753217875
+          ]
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            303.0,
+            1161.0
+          ],
+          "manual_bound_px": 10.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            351.8785411532646,
+            1150.6424095771413
+          ],
+          "error_vector_px": [
+            48.87854115326462,
+            -10.35759042285872
+          ],
+          "legacy_error_vector_px": [
+            46.06277403775391,
+            12.184485273033715
+          ]
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            630.0,
+            1159.0
+          ],
+          "manual_bound_px": 10.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            671.7894234664972,
+            1166.5182797934076
+          ],
+          "error_vector_px": [
+            41.78942346649717,
+            7.518279793407601
+          ],
+          "legacy_error_vector_px": [
+            27.751863550594294,
+            36.693173923193626
+          ]
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            770.0,
+            1332.0
+          ],
+          "manual_bound_px": 12.0,
+          "source_visibility": "Visible rim centre",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            757.2678637292303,
+            1340.3393889364886
+          ],
+          "error_vector_px": [
+            -12.732136270769729,
+            8.339388936488604
+          ],
+          "legacy_error_vector_px": [
+            -26.44720505723285,
+            30.384041784216834
+          ]
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            850.0,
+            1273.0
+          ],
+          "manual_bound_px": 12.0,
+          "source_visibility": "Soft tire/floor contact witness",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            848.2240168143701,
+            1275.03830297498
+          ],
+          "error_vector_px": [
+            -1.7759831856299115,
+            2.03830297498007
+          ],
+          "legacy_error_vector_px": [
+            -14.952596932310144,
+            -4.0267654657159255
+          ]
+        }
+      },
+      "roof": {
+        "predicted_top_y_px": 1021.5858325692573,
+        "legacy_top_y_px": 1040.26029502605,
+        "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw",
+        "source_y_px": 1008,
+        "manual_bound_px": 6,
+        "role": "independent_holdout",
+        "error_px": 13.585832569257263,
+        "legacy_error_px": 32.26029502605002
+      },
+      "panel_diagnostic_only": {
+        "predicted_corners": [
+          [
+            386.73787617437216,
+            1237.4681412348275
+          ],
+          [
+            531.5931900268936,
+            1246.4041181417128
+          ],
+          [
+            531.601824273836,
+            1278.7879360622758
+          ],
+          [
+            386.8921205582884,
+            1269.2100032002397
+          ]
+        ],
+        "centre_error_px": [
+          38.706252758347546,
+          -13.532450340235982
+        ],
+        "not_used_for_pose_or_depth": true
+      }
+    },
+    {
+      "frame": 512,
+      "pose": {
+        "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+        "frame_zero_based": 512.0,
+        "module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+        "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+        "position_world_m": [
+          -2.525498610974,
+          -6.950050249288,
+          0.0
+        ],
+        "yaw_radians": -0.922463864482,
+        "travel_m": 7.465661501350232,
+        "translation_velocity_world_m_per_s": [
+          -11.31329120828402,
+          -19.57139897594133
+        ],
+        "yaw_rate_radians_per_s": -1.2526823135543745,
+        "legacy_common_spin_radians": 23.272012161316187,
+        "steer_radians": 0.39833876351699526,
+        "native_vehicle_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ground_z_m": 0.0,
+        "reference_frame_range": [
+          500,
+          533
+        ],
+        "same_callback_required_for": [
+          "main_car",
+          "smoke_births",
+          "rear_emitters",
+          "persistent_tire_deposits"
+        ],
+        "late_yaw_prior": {
+          "frame": 533,
+          "radians": 1.1074,
+          "measured": false
+        },
+        "start_velocity_zero_prior": true,
+        "open_holdouts": [
+          "roof_F508",
+          "roof_F512",
+          "late_F530_position_and_shape",
+          "front_wheel_spin_vs_longitudinal_velocity",
+          "full_speed_acceleration"
+        ],
+        "context_world_registration_required": true,
+        "quality_pass": false,
+        "status": "REJECTED_MOTION_DO_NOT_INTEGRATE"
+      },
+      "features": {
+        "window_top_plus": {
+          "source_pixel": [
+            447.0,
+            998.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            490.99281687893244,
+            998.0098706068386
+          ],
+          "error_vector_px": [
+            43.992816878932445,
+            0.009870606838603635
+          ],
+          "legacy_error_vector_px": [
+            25.436215054190143,
+            17.58105380857694
+          ]
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            625.0,
+            1002.0
+          ],
+          "manual_bound_px": 10.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            653.4637528389112,
+            1006.2649891986102
+          ],
+          "error_vector_px": [
+            28.463752838911205,
+            4.2649891986102375
+          ],
+          "legacy_error_vector_px": [
+            -23.487032393253912,
+            25.91070943185332
+          ]
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            382.0,
+            1058.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            418.1393628482357,
+            1053.017599083856
+          ],
+          "error_vector_px": [
+            36.13936284823569,
+            -4.982400916143888
+          ],
+          "legacy_error_vector_px": [
+            9.405191538082818,
+            7.927383181955975
+          ]
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            601.0,
+            1060.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            617.4662191974968,
+            1066.400052897264
+          ],
+          "error_vector_px": [
+            16.466219197496798,
+            6.400052897264004
+          ],
+          "legacy_error_vector_px": [
+            -54.470588993366164,
+            25.977729846890952
+          ]
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            700.0,
+            1191.0
+          ],
+          "manual_bound_px": 10.0,
+          "source_visibility": "Visible rim centre",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            691.6868321018833,
+            1195.5144333796627
+          ],
+          "error_vector_px": [
+            -8.313167898116717,
+            4.514433379662705
+          ],
+          "legacy_error_vector_px": [
+            -75.89389536988267,
+            18.71363754621234
+          ]
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            879.0,
+            1184.0
+          ],
+          "manual_bound_px": 12.0,
+          "source_visibility": "Soft tire/floor contact witness",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            875.9252597659362,
+            1180.5913993563547
+          ],
+          "error_vector_px": [
+            -3.0747402340638246,
+            -3.4086006436452863
+          ],
+          "legacy_error_vector_px": [
+            -6.425562690370612,
+            5.800952694411308
+          ]
+        }
+      },
+      "roof": {
+        "predicted_top_y_px": 973.293357167727,
+        "legacy_top_y_px": 993.3569168954522,
+        "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw",
+        "source_y_px": 964,
+        "manual_bound_px": 7,
+        "role": "independent_holdout",
+        "error_px": 9.293357167726981,
+        "legacy_error_px": 29.356916895452173
+      },
+      "panel_diagnostic_only": {
+        "predicted_corners": [
+          [
+            414.6328744796384,
+            1106.6520363487832
+          ],
+          [
+            501.91052267373414,
+            1113.8206118388314
+          ],
+          [
+            501.93559278712945,
+            1135.9766032935313
+          ],
+          [
+            414.71343376048816,
+            1128.2874046498537
+          ]
+        ],
+        "centre_error_px": [
+          23.29810592524757,
+          -7.815835967250223
+        ],
+        "not_used_for_pose_or_depth": true
+      }
+    },
+    {
+      "frame": 515,
+      "pose": {
+        "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+        "frame_zero_based": 515.0,
+        "module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+        "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+        "position_world_m": [
+          -4.356866559479,
+          -9.568953363097,
+          0.0
+        ],
+        "yaw_radians": -1.064884777676,
+        "travel_m": 10.66423079247074,
+        "translation_velocity_world_m_per_s": [
+          -15.922305624293568,
+          -19.72335077025143
+        ],
+        "yaw_rate_radians_per_s": 0.0,
+        "legacy_common_spin_radians": 33.242614689746695,
+        "steer_radians": 0.38571935047296035,
+        "native_vehicle_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ground_z_m": 0.0,
+        "reference_frame_range": [
+          500,
+          533
+        ],
+        "same_callback_required_for": [
+          "main_car",
+          "smoke_births",
+          "rear_emitters",
+          "persistent_tire_deposits"
+        ],
+        "late_yaw_prior": {
+          "frame": 533,
+          "radians": 1.1074,
+          "measured": false
+        },
+        "start_velocity_zero_prior": true,
+        "open_holdouts": [
+          "roof_F508",
+          "roof_F512",
+          "late_F530_position_and_shape",
+          "front_wheel_spin_vs_longitudinal_velocity",
+          "full_speed_acceleration"
+        ],
+        "context_world_registration_required": true,
+        "quality_pass": false,
+        "status": "REJECTED_MOTION_DO_NOT_INTEGRATE"
+      },
+      "features": {
+        "window_top_plus": {
+          "source_pixel": [
+            589.0,
+            962.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            606.2159017162843,
+            966.1809682037975
+          ],
+          "error_vector_px": [
+            17.215901716284293,
+            4.1809682037975335
+          ],
+          "legacy_error_vector_px": [
+            -4.916607808587514,
+            14.750811254116229
+          ]
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            710.0,
+            970.0
+          ],
+          "manual_bound_px": 10.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            726.3424468847757,
+            972.5551744812733
+          ],
+          "error_vector_px": [
+            16.342446884775654,
+            2.5551744812732977
+          ],
+          "legacy_error_vector_px": [
+            -66.90216262725721,
+            15.612256681882513
+          ]
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            523.0,
+            1005.0
+          ],
+          "manual_bound_px": 6.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            543.2704034778004,
+            1007.6154101966087
+          ],
+          "error_vector_px": [
+            20.270403477800414,
+            2.61541019660865
+          ],
+          "legacy_error_vector_px": [
+            -7.116247546752561,
+            4.782210394785807
+          ]
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            681.0,
+            1014.0
+          ],
+          "manual_bound_px": 6.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            688.4764211231402,
+            1017.7122471257512
+          ],
+          "error_vector_px": [
+            7.476421123140199,
+            3.712247125751219
+          ],
+          "legacy_error_vector_px": [
+            -98.64086632800877,
+            9.495294072787715
+          ]
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            754.0,
+            1117.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Visible rim centre",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            750.1267129666433,
+            1121.2270647179253
+          ],
+          "error_vector_px": [
+            -3.873287033356746,
+            4.227064717925259
+          ],
+          "legacy_error_vector_px": [
+            -113.84970583318398,
+            -0.5606299157705052
+          ]
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            945.0,
+            1132.0
+          ],
+          "manual_bound_px": 14.0,
+          "source_visibility": "Soft tire/floor contact witness",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            942.2467812880544,
+            1124.4404431347648
+          ],
+          "error_vector_px": [
+            -2.7532187119455784,
+            -7.5595568652352085
+          ],
+          "legacy_error_vector_px": [
+            -18.319137042250077,
+            -0.6761706221666373
+          ]
+        }
+      },
+      "roof": {
+        "predicted_top_y_px": 948.7498832794897,
+        "legacy_top_y_px": 964.4840561732251,
+        "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw",
+        "source_y_px": 946,
+        "manual_bound_px": 8,
+        "role": "independent_holdout",
+        "error_px": 2.7498832794897226,
+        "legacy_error_px": 18.4840561732251
+      },
+      "panel_diagnostic_only": {
+        "predicted_corners": [
+          [
+            531.389077490282,
+            1046.7901406325047
+          ],
+          [
+            594.0290581894523,
+            1052.071639467616
+          ],
+          [
+            594.0028639121622,
+            1069.2316862453185
+          ],
+          [
+            531.3931578261719,
+            1063.5646751448703
+          ]
+        ],
+        "centre_error_px": [
+          13.953539354517147,
+          -1.835464627422425
+        ],
+        "not_used_for_pose_or_depth": true
+      }
+    },
+    {
+      "frame": 518,
+      "pose": {
+        "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+        "frame_zero_based": 518.0,
+        "module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+        "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+        "position_world_m": [
+          -6.536277034595,
+          -11.897882262729,
+          0.0
+        ],
+        "yaw_radians": -0.90276978061,
+        "travel_m": 13.856879864479378,
+        "translation_velocity_world_m_per_s": [
+          -15.53855664004527,
+          -20.91316459604048
+        ],
+        "yaw_rate_radians_per_s": 1.8537148906161431,
+        "legacy_common_spin_radians": 43.194762669823504,
+        "steer_radians": 0.2637614237980719,
+        "native_vehicle_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ground_z_m": 0.0,
+        "reference_frame_range": [
+          500,
+          533
+        ],
+        "same_callback_required_for": [
+          "main_car",
+          "smoke_births",
+          "rear_emitters",
+          "persistent_tire_deposits"
+        ],
+        "late_yaw_prior": {
+          "frame": 533,
+          "radians": 1.1074,
+          "measured": false
+        },
+        "start_velocity_zero_prior": true,
+        "open_holdouts": [
+          "roof_F508",
+          "roof_F512",
+          "late_F530_position_and_shape",
+          "front_wheel_spin_vs_longitudinal_velocity",
+          "full_speed_acceleration"
+        ],
+        "context_world_registration_required": true,
+        "quality_pass": false,
+        "status": "REJECTED_MOTION_DO_NOT_INTEGRATE"
+      },
+      "features": {
+        "window_top_plus": {
+          "source_pixel": [
+            754.0,
+            950.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            762.3140439779704,
+            950.7849078794478
+          ],
+          "error_vector_px": [
+            8.314043977970414,
+            0.7849078794478146
+          ],
+          "legacy_error_vector_px": [
+            1.0166826344621995,
+            12.051912164656414
+          ]
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            861.0,
+            959.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            878.3457007460713,
+            954.3994174958018
+          ],
+          "error_vector_px": [
+            17.345700746071316,
+            -4.600582504198201
+          ],
+          "legacy_error_vector_px": [
+            -24.06571482367474,
+            7.859347406838992
+          ]
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            719.0,
+            980.0
+          ],
+          "manual_bound_px": 7.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            720.7725853060879,
+            985.9447007583534
+          ],
+          "error_vector_px": [
+            1.7725853060878762,
+            5.944700758353406
+          ],
+          "legacy_error_vector_px": [
+            -10.114291040986359,
+            10.331501432760433
+          ]
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            854.0,
+            989.0
+          ],
+          "manual_bound_px": 7.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            862.3415847161783,
+            991.6522472630918
+          ],
+          "error_vector_px": [
+            8.341584716178318,
+            2.6522472630917946
+          ],
+          "legacy_error_vector_px": [
+            -46.97212583430428,
+            8.85473933340495
+          ]
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            911.0,
+            1077.0
+          ],
+          "manual_bound_px": 10.0,
+          "source_visibility": "Visible rim centre",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            907.565522708504,
+            1077.6117270743161
+          ],
+          "error_vector_px": [
+            -3.434477291496023,
+            0.6117270743161498
+          ],
+          "legacy_error_vector_px": [
+            -59.757078904606374,
+            -5.758940389096097
+          ]
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            1008.0,
+            1087.0
+          ],
+          "manual_bound_px": 14.0,
+          "source_visibility": "Soft tire/floor contact witness",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            1007.3120326496266,
+            1082.9649195640905
+          ],
+          "error_vector_px": [
+            -0.6879673503733557,
+            -4.035080435909549
+          ],
+          "legacy_error_vector_px": [
+            -4.692436104456306,
+            -8.245642360036072
+          ]
+        }
+      },
+      "roof": {
+        "predicted_top_y_px": 935.8734703146432,
+        "legacy_top_y_px": 950.6537689967805,
+        "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw",
+        "source_y_px": 931,
+        "manual_bound_px": 6,
+        "role": "independent_holdout",
+        "error_px": 4.873470314643214,
+        "legacy_error_px": 19.653768996780514
+      },
+      "panel_diagnostic_only": {
+        "predicted_corners": [
+          [
+            730.2971608658709,
+            1017.9881414051094
+          ],
+          [
+            791.9903511357961,
+            1020.965283093388
+          ],
+          [
+            791.8931174444042,
+            1035.3463625331092
+          ],
+          [
+            730.224850770559,
+            1032.1512941431413
+          ]
+        ],
+        "centre_error_px": [
+          6.851370054157542,
+          1.8627702936869355
+        ],
+        "not_used_for_pose_or_depth": true
+      }
+    },
+    {
+      "frame": 522,
+      "pose": {
+        "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+        "frame_zero_based": 522.0,
+        "module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+        "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+        "position_world_m": [
+          -8.849253290008,
+          -15.92605991527,
+          0.0
+        ],
+        "yaw_radians": -0.317351944096,
+        "travel_m": 18.53937469159099,
+        "translation_velocity_world_m_per_s": [
+          -5.672749929169906,
+          -26.72711292712415
+        ],
+        "yaw_rate_radians_per_s": 2.9090887734197572,
+        "legacy_common_spin_radians": 57.7910682406203,
+        "steer_radians": 0.10820861863426323,
+        "native_vehicle_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ground_z_m": 0.0,
+        "reference_frame_range": [
+          500,
+          533
+        ],
+        "same_callback_required_for": [
+          "main_car",
+          "smoke_births",
+          "rear_emitters",
+          "persistent_tire_deposits"
+        ],
+        "late_yaw_prior": {
+          "frame": 533,
+          "radians": 1.1074,
+          "measured": false
+        },
+        "start_velocity_zero_prior": true,
+        "open_holdouts": [
+          "roof_F508",
+          "roof_F512",
+          "late_F530_position_and_shape",
+          "front_wheel_spin_vs_longitudinal_velocity",
+          "full_speed_acceleration"
+        ],
+        "context_world_registration_required": true,
+        "quality_pass": false,
+        "status": "REJECTED_MOTION_DO_NOT_INTEGRATE"
+      },
+      "features": {
+        "window_top_plus": {
+          "source_pixel": [
+            865.0,
+            934.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            858.2708585419157,
+            937.084016266565
+          ],
+          "error_vector_px": [
+            -6.729141458084314,
+            3.0840162665649586
+          ],
+          "legacy_error_vector_px": [
+            11.741812794147563,
+            20.544244785574165
+          ]
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            965.0,
+            942.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            958.3610719927517,
+            936.8784705966157
+          ],
+          "error_vector_px": [
+            -6.638928007248296,
+            -5.121529403384329
+          ],
+          "legacy_error_vector_px": [
+            -6.902448281996158,
+            11.938450819560899
+          ]
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            863.0,
+            958.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            858.7494249665483,
+            966.0192812594062
+          ],
+          "error_vector_px": [
+            -4.250575033451696,
+            8.01928125940617
+          ],
+          "legacy_error_vector_px": [
+            21.697754592902356,
+            21.269213477457015
+          ]
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            983.0,
+            966.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Visible native source contour",
+          "dataset_fit_eligible": true,
+          "predicted_pixel": [
+            981.5081384255811,
+            965.695794473373
+          ],
+          "error_vector_px": [
+            -1.4918615744188628,
+            -0.3042055266270154
+          ],
+          "legacy_error_vector_px": [
+            1.5909233501115523,
+            12.312205570020296
+          ]
+        },
+        "rear_left_cap": {
+          "source_pixel": [
+            827.0,
+            1027.0
+          ],
+          "manual_bound_px": 10.0,
+          "source_visibility": "Visible rim centre",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            828.2274061632131,
+            1033.0544810123197
+          ],
+          "error_vector_px": [
+            1.227406163213118,
+            6.054481012319684
+          ],
+          "legacy_error_vector_px": [
+            27.569608507623343,
+            8.82750198646545
+          ]
+        },
+        "front_left_cap": {
+          "source_pixel": [
+            786.0,
+            1012.0
+          ],
+          "manual_bound_px": 10.0,
+          "source_visibility": "Visible rim centre",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            786.3733121598959,
+            1011.758567157892
+          ],
+          "error_vector_px": [
+            0.3733121598959315,
+            -0.2414328421079972
+          ],
+          "legacy_error_vector_px": [
+            3.1340918983387382,
+            4.191059371796882
+          ]
+        }
+      },
+      "roof": {
+        "predicted_top_y_px": 923.9279896483424,
+        "legacy_top_y_px": 943.0035920428412,
+        "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw",
+        "source_y_px": 926,
+        "manual_bound_px": 4,
+        "role": "training",
+        "error_px": -2.072010351657582,
+        "legacy_error_px": 17.003592042841206
+      },
+      "panel_diagnostic_only": {
+        "predicted_corners": [
+          [
+            905.2421815955879,
+            990.336261514402
+          ],
+          [
+            959.0401186371598,
+            990.1680477780916
+          ],
+          [
+            958.9204481229865,
+            1001.6137516129698
+          ],
+          [
+            905.1377618584488,
+            1001.7943136956671
+          ]
+        ],
+        "centre_error_px": [
+          -0.9148724464542966,
+          2.9780936502827444
+        ],
+        "not_used_for_pose_or_depth": true
+      }
+    },
+    {
+      "frame": 526,
+      "pose": {
+        "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+        "frame_zero_based": 526.0,
+        "module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+        "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+        "position_world_m": [
+          -9.443418784016,
+          -20.907849968362,
+          0.0
+        ],
+        "yaw_radians": 0.096414668857,
+        "travel_m": 23.564869690694962,
+        "translation_velocity_world_m_per_s": [
+          0.0,
+          -29.150888455425086
+        ],
+        "yaw_rate_radians_per_s": 2.850251524253415,
+        "legacy_common_spin_radians": 73.45657634256536,
+        "steer_radians": -0.09641466885699979,
+        "native_vehicle_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ground_z_m": 0.0,
+        "reference_frame_range": [
+          500,
+          533
+        ],
+        "same_callback_required_for": [
+          "main_car",
+          "smoke_births",
+          "rear_emitters",
+          "persistent_tire_deposits"
+        ],
+        "late_yaw_prior": {
+          "frame": 533,
+          "radians": 1.1074,
+          "measured": false
+        },
+        "start_velocity_zero_prior": true,
+        "open_holdouts": [
+          "roof_F508",
+          "roof_F512",
+          "late_F530_position_and_shape",
+          "front_wheel_spin_vs_longitudinal_velocity",
+          "full_speed_acceleration"
+        ],
+        "context_world_registration_required": true,
+        "quality_pass": false,
+        "status": "REJECTED_MOTION_DO_NOT_INTEGRATE"
+      },
+      "features": {
+        "window_top_plus": {
+          "source_pixel": [
+            772.0,
+            931.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            757.2775773174941,
+            928.5673323999731
+          ],
+          "error_vector_px": [
+            -14.722422682505908,
+            -2.432667600026889
+          ],
+          "legacy_error_vector_px": [
+            11.870476540041068,
+            15.417705265617428
+          ]
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            825.0,
+            936.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            827.6713860095155,
+            927.2194249384058
+          ],
+          "error_vector_px": [
+            2.6713860095154587,
+            -8.780575061594163
+          ],
+          "legacy_error_vector_px": [
+            -15.366148601170948,
+            8.17536781228091
+          ]
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            796.0,
+            949.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            774.9144344506299,
+            951.9158057729761
+          ],
+          "error_vector_px": [
+            -21.08556554937013,
+            2.915805772976114
+          ],
+          "legacy_error_vector_px": [
+            20.68962528890438,
+            15.813599403944863
+          ]
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            855.0,
+            952.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            860.214921198216,
+            949.8220377009421
+          ],
+          "error_vector_px": [
+            5.214921198215961,
+            -2.1779622990578673
+          ],
+          "legacy_error_vector_px": [
+            -8.544290492175605,
+            9.384869306450582
+          ]
+        },
+        "rear_left_cap": {
+          "source_pixel": [
+            742.0,
+            1008.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Visible rim centre",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            742.0094720034268,
+            1008.2824976865392
+          ],
+          "error_vector_px": [
+            0.009472003426822084,
+            0.2824976865391591
+          ],
+          "legacy_error_vector_px": [
+            45.24880271427605,
+            3.3180894091385653
+          ]
+        },
+        "front_left_cap": {
+          "source_pixel": [
+            635.0,
+            995.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Visible rim centre",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            634.9889218725898,
+            994.6566458467489
+          ],
+          "error_vector_px": [
+            -0.011078127410200977,
+            -0.3433541532510844
+          ],
+          "legacy_error_vector_px": [
+            -10.780058301974918,
+            9.167952394135455
+          ]
+        }
+      },
+      "roof": {
+        "predicted_top_y_px": 917.9205450165997,
+        "legacy_top_y_px": 937.6900496740511,
+        "identity": "Minimum projection over actual native painted roof, not one fixed corner vertex"
+      },
+      "panel_diagnostic_only": {
+        "predicted_corners": [
+          [
+            824.5049981328099,
+            970.4362903799051
+          ],
+          [
+            861.4339227252901,
+            969.3618392549926
+          ],
+          [
+            861.3653960924844,
+            978.5976684248272
+          ],
+          [
+            824.4438238070268,
+            979.7511588587474
+          ]
+        ],
+        "centre_error_px": [
+          0.6870351894028772,
+          -0.7132607703820213
+        ],
+        "not_used_for_pose_or_depth": true
+      }
+    },
+    {
+      "frame": 530,
+      "pose": {
+        "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+        "frame_zero_based": 530.0,
+        "module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+        "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+        "position_world_m": [
+          -8.63672142362463,
+          -25.6519271321121,
+          0.0
+        ],
+        "yaw_radians": 0.6552639224649908,
+        "travel_m": 28.392251307682894,
+        "translation_velocity_world_m_per_s": [
+          7.744294659757152,
+          -28.05260769874589
+        ],
+        "yaw_rate_radians_per_s": 3.6548019200846626,
+        "legacy_common_spin_radians": 88.50452402644295,
+        "steer_radians": -0.38590946533433534,
+        "native_vehicle_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ground_z_m": 0.0,
+        "reference_frame_range": [
+          500,
+          533
+        ],
+        "same_callback_required_for": [
+          "main_car",
+          "smoke_births",
+          "rear_emitters",
+          "persistent_tire_deposits"
+        ],
+        "late_yaw_prior": {
+          "frame": 533,
+          "radians": 1.1074,
+          "measured": false
+        },
+        "start_velocity_zero_prior": true,
+        "open_holdouts": [
+          "roof_F508",
+          "roof_F512",
+          "late_F530_position_and_shape",
+          "front_wheel_spin_vs_longitudinal_velocity",
+          "full_speed_acceleration"
+        ],
+        "context_world_registration_required": true,
+        "quality_pass": false,
+        "status": "REJECTED_MOTION_DO_NOT_INTEGRATE"
+      },
+      "features": {
+        "window_top_plus": {
+          "source_pixel": [
+            604.0,
+            933.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            615.936430948251,
+            926.2838425671594
+          ],
+          "error_vector_px": [
+            11.936430948250973,
+            -6.716157432840646
+          ],
+          "legacy_error_vector_px": [
+            18.701053679060465,
+            9.93543354345968
+          ]
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            631.0,
+            935.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            651.5856233461232,
+            924.3650479856118
+          ],
+          "error_vector_px": [
+            20.585623346123157,
+            -10.634952014388205
+          ],
+          "legacy_error_vector_px": [
+            -4.185609889117359,
+            6.24461480319394
+          ]
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            633.0,
+            947.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            647.3665371755138,
+            945.6831317684675
+          ],
+          "error_vector_px": [
+            14.366537175513827,
+            -1.3168682315324531
+          ],
+          "legacy_error_vector_px": [
+            19.756437906153224,
+            10.103679847276567
+          ]
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            658.0,
+            949.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            689.3063144352489,
+            942.7560120405944
+          ],
+          "error_vector_px": [
+            31.30631443524885,
+            -6.243987959405558
+          ],
+          "legacy_error_vector_px": [
+            -1.426631481941854,
+            5.564116872329237
+          ]
+        }
+      },
+      "roof": {
+        "predicted_top_y_px": 917.4307741406959,
+        "legacy_top_y_px": 936.5934711739754,
+        "identity": "Minimum projection over actual native painted roof, not one fixed corner vertex"
+      },
+      "panel_diagnostic_only": {
+        "predicted_corners": [
+          [
+            693.6165660748595,
+            960.1759688157206
+          ],
+          [
+            711.2428381779994,
+            958.7006921614484
+          ],
+          [
+            711.2146048599012,
+            966.4689658879246
+          ],
+          [
+            693.5908837234754,
+            968.0529199018638
+          ]
+        ],
+        "centre_error_px": [
+          38.6662232090589,
+          -3.900363308260694
+        ],
+        "not_used_for_pose_or_depth": true
+      }
+    },
+    {
+      "frame": 533,
+      "pose": {
+        "schema": "REJECTED_S23_PCHIP_ACCELERATION_178_M_PER_S2",
+        "frame_zero_based": 533.0,
+        "module_sha256": "b97e9221f120c5b53db8243c1c34a2b17255eeb6d8c07652715f007030601720",
+        "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+        "position_world_m": [
+          -7.714061317677,
+          -29.164938333264,
+          0.0
+        ],
+        "yaw_radians": 1.1074,
+        "travel_m": 32.02512823094956,
+        "translation_velocity_world_m_per_s": [
+          5.92922559887657,
+          -28.310017251092574
+        ],
+        "yaw_rate_radians_per_s": 3.4662354210617146,
+        "legacy_common_spin_radians": 99.82895333837146,
+        "steer_radians": -0.48,
+        "native_vehicle_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ground_z_m": 0.0,
+        "reference_frame_range": [
+          500,
+          533
+        ],
+        "same_callback_required_for": [
+          "main_car",
+          "smoke_births",
+          "rear_emitters",
+          "persistent_tire_deposits"
+        ],
+        "late_yaw_prior": {
+          "frame": 533,
+          "radians": 1.1074,
+          "measured": false
+        },
+        "start_velocity_zero_prior": true,
+        "open_holdouts": [
+          "roof_F508",
+          "roof_F512",
+          "late_F530_position_and_shape",
+          "front_wheel_spin_vs_longitudinal_velocity",
+          "full_speed_acceleration"
+        ],
+        "context_world_registration_required": true,
+        "quality_pass": false,
+        "status": "REJECTED_MOTION_DO_NOT_INTEGRATE"
+      },
+      "features": {
+        "window_top_plus": {
+          "source_pixel": [
+            480.0,
+            931.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            511.49839959043084,
+            926.2651939312025
+          ],
+          "error_vector_px": [
+            31.498399590430836,
+            -4.734806068797525
+          ],
+          "legacy_error_vector_px": [
+            4.995180796387672,
+            18.577574495732733
+          ]
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            501.0,
+            934.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            519.8727610507581,
+            924.4223809157687
+          ],
+          "error_vector_px": [
+            18.872761050758072,
+            -9.577619084231287
+          ],
+          "legacy_error_vector_px": [
+            -7.8762230180672645,
+            13.930132464349413
+          ]
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            514.0,
+            944.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            546.8935221866868,
+            943.1759620774103
+          ],
+          "error_vector_px": [
+            32.89352218668682,
+            -0.8240379225896959
+          ],
+          "legacy_error_vector_px": [
+            -0.016159518292283792,
+            19.551855256787235
+          ]
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            529.0,
+            946.0
+          ],
+          "manual_bound_px": 9.0,
+          "source_visibility": "Small low-contrast contour; glass, seat and reflection boundary are not safely separable",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            555.7183735627361,
+            940.407022757643
+          ],
+          "error_vector_px": [
+            26.718373562736133,
+            -5.592977242357051
+          ],
+          "legacy_error_vector_px": [
+            -6.347304966370075,
+            15.07755579353011
+          ]
+        },
+        "front_left_cap": {
+          "source_pixel": [
+            347.0,
+            987.0
+          ],
+          "manual_bound_px": 8.0,
+          "source_visibility": "Visible front rim; far-depth sensitivity and partial vehicle occlusion remain",
+          "dataset_fit_eligible": false,
+          "predicted_pixel": [
+            346.99999872308615,
+            987.0000067373712
+          ],
+          "error_vector_px": [
+            -1.2769138493240462e-06,
+            6.73737122269813e-06
+          ],
+          "legacy_error_vector_px": [
+            4.454228621052266,
+            12.668372320725439
+          ]
+        }
+      },
+      "roof": {
+        "predicted_top_y_px": 918.8160460733943,
+        "legacy_top_y_px": 943.3372863145564,
+        "identity": "Minimum projection over actual native painted roof, not one fixed corner vertex"
+      },
+      "panel_diagnostic_only": {
+        "predicted_corners": [
+          [
+            583.9588360534414,
+            955.4235062053352
+          ],
+          [
+            587.2394288263927,
+            954.0483371844132
+          ],
+          [
+            587.2329525756647,
+            960.9609456698907
+          ],
+          [
+            583.9527209970753,
+            962.43750002971
+          ]
+        ],
+        "centre_error_px": null,
+        "not_used_for_pose_or_depth": true
+      }
+    }
+  ],
+  "source_static_tracks": [
+    {
+      "name": "teal_front_lower_left",
+      "seed_frame": 515,
+      "ray_distance_m": "Unobservable with fixed camera;100m used only for numerical projection",
+      "errors_px": [
+        [
+          0.19445099722429404,
+          -0.10206872775745524
+        ],
+        [
+          0.19490580718661477,
+          0.005799915979650905
+        ],
+        [
+          0.1023774799378998,
+          -0.03940380004689814
+        ],
+        [
+          0.10010797973848184,
+          -0.018300287960073547
+        ],
+        [
+          0.16090564848025224,
+          0.09824425907663681
+        ],
+        [
+          0.31820600154628664,
+          -0.18296468126618493
+        ],
+        [
+          0.18873567057846685,
+          -0.04739066981619544
+        ],
+        [
+          0.09787223326236472,
+          -0.12177704930707023
+        ],
+        [
+          0.1633735382214354,
+          -0.05922895780554427
+        ],
+        [
+          0.08929174972809051,
+          0.02417700088926722
+        ],
+        [
+          0.020033914544569598,
+          0.1392786704006994
+        ],
+        [
+          0.10088155910636942,
+          0.01196657517755284
+        ],
+        [
+          0.1848014151573807,
+          -0.05634117357476498
+        ],
+        [
+          0.11316176279854062,
+          0.04648855434311372
+        ],
+        [
+          0.14963879167271443,
+          -0.0769086790522806
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.005483085961145662,
+          0.12782978555537738
+        ],
+        [
+          -0.06891818490532842,
+          0.16369572682515354
+        ],
+        [
+          -0.03582450787178004,
+          0.10234970915189479
+        ],
+        [
+          0.13149895477806695,
+          -0.13136462182092146
+        ],
+        [
+          0.08742606002056164,
+          -0.08766770106115018
+        ],
+        [
+          -0.042910783309821454,
+          -0.02904337525774281
+        ],
+        [
+          -0.02152196434144571,
+          0.13714467025590693
+        ],
+        [
+          -0.15203356578138028,
+          0.0019224765072749506
+        ],
+        [
+          -0.07521179408104217,
+          0.04130959315648397
+        ],
+        [
+          -0.2269059569611045,
+          0.1740288661866316
+        ],
+        [
+          -0.03148474266458834,
+          0.02496433267572229
+        ],
+        [
+          -0.12736733053782245,
+          0.12987590500335955
+        ],
+        [
+          -0.12801831152376053,
+          0.03064298188542125
+        ],
+        [
+          -0.1262283972049545,
+          0.03206785523900635
+        ],
+        [
+          -0.1263509927874793,
+          0.06071547888768691
+        ],
+        [
+          -0.27284368079915566,
+          0.24716034788127672
+        ],
+        [
+          -0.07830474572131152,
+          0.15411687208370495
+        ],
+        [
+          -0.10363164482009779,
+          0.2365713129465803
+        ]
+      ],
+      "component_rms_px": 0.12456963854851476
+    },
+    {
+      "name": "far_wall_cap_junction",
+      "seed_frame": 515,
+      "ray_distance_m": "Unobservable with fixed camera;100m used only for numerical projection",
+      "errors_px": [
+        [
+          -1.670366056539308,
+          0.7802487883254798
+        ],
+        [
+          -1.5318912996252152,
+          0.5392637242557612
+        ],
+        [
+          -1.505679274101965,
+          0.5370809042257179
+        ],
+        [
+          -1.2285132367046856,
+          0.5382222221833217
+        ],
+        [
+          -1.1191687498924239,
+          0.42885378331016
+        ],
+        [
+          -1.0880991652942384,
+          0.4615116894951825
+        ],
+        [
+          -1.1141903526983583,
+          0.2748772312153278
+        ],
+        [
+          -0.8470194341761044,
+          0.33202268721424844
+        ],
+        [
+          -0.6917524675918116,
+          0.3451570025508772
+        ],
+        [
+          -0.6616267185056017,
+          0.17181017012114808
+        ],
+        [
+          -0.5228553268722749,
+          0.22275415894387152
+        ],
+        [
+          -0.5873378933627578,
+          0.14129000911157164
+        ],
+        [
+          -0.3911502109702951,
+          0.0801241480759245
+        ],
+        [
+          -0.25089454292498203,
+          0.049280730561463315
+        ],
+        [
+          -0.1489379867024354,
+          -0.02396168046607272
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.003993841000919929,
+          -0.17807120943973587
+        ],
+        [
+          0.13912866505989996,
+          -0.1351621088454067
+        ],
+        [
+          0.27018520886895203,
+          -0.20944570655672123
+        ],
+        [
+          0.3538952786055347,
+          -0.22318494306421144
+        ],
+        [
+          0.435062181960177,
+          -0.35658577683159365
+        ],
+        [
+          0.5268648134847354,
+          -0.25196750649229216
+        ],
+        [
+          0.6673508825732029,
+          -0.47963690557367045
+        ],
+        [
+          0.7828289268545063,
+          -0.38463450945869226
+        ],
+        [
+          0.889585309764982,
+          -0.4915123657270897
+        ],
+        [
+          0.9233941720016787,
+          -0.6676439153505953
+        ],
+        [
+          1.0131130986740118,
+          -0.5347787765277872
+        ],
+        [
+          1.222305300647406,
+          -0.4993355158189843
+        ],
+        [
+          1.2845309685899338,
+          -0.670416393669143
+        ],
+        [
+          1.2726997770042772,
+          -0.6892188572660416
+        ],
+        [
+          1.3055440725414087,
+          -0.8452531974911608
+        ],
+        [
+          1.4916780630767335,
+          -0.8270891244507084
+        ],
+        [
+          1.6257573488456956,
+          -0.9027518792368028
+        ],
+        [
+          1.6821353473904992,
+          -1.0888372680539078
+        ]
+      ],
+      "component_rms_px": 0.7878388305554006
+    },
+    {
+      "name": "far_window_vertical_corner",
+      "seed_frame": 515,
+      "ray_distance_m": "Unobservable with fixed camera;100m used only for numerical projection",
+      "errors_px": [
+        [
+          -1.3214927737922721,
+          0.7506903314740612
+        ],
+        [
+          -1.306683081979088,
+          0.8343544811557422
+        ],
+        [
+          -0.948446945765852,
+          0.36141150515948084
+        ],
+        [
+          -1.0978330538181922,
+          0.39087042494611524
+        ],
+        [
+          -0.7613415551831508,
+          0.48979625607967137
+        ],
+        [
+          -0.7912941838235952,
+          0.4797299299111728
+        ],
+        [
+          -0.8934167851834331,
+          0.6152326975957294
+        ],
+        [
+          -0.5394764528620613,
+          0.1356365678543625
+        ],
+        [
+          -0.5493544273570592,
+          0.18941334636440388
+        ],
+        [
+          -0.3125844437986416,
+          0.22632276589854428
+        ],
+        [
+          -0.3941941975739951,
+          0.26051468351681706
+        ],
+        [
+          -0.46222759030325733,
+          0.26142380683575084
+        ],
+        [
+          -0.0819853204918104,
+          -0.14823428932209026
+        ],
+        [
+          -0.12811656114985226,
+          -0.09989559287510019
+        ],
+        [
+          0.10339482011329437,
+          -0.10521368443130541
+        ],
+        [
+          -1.1368683772161603e-13,
+          0.0
+        ],
+        [
+          -0.09792864138620416,
+          0.10409408201758197
+        ],
+        [
+          0.15826757061478247,
+          0.09322401549206916
+        ],
+        [
+          0.19117120676423838,
+          -0.2180267594843599
+        ],
+        [
+          0.49929276975575476,
+          -0.2410288873668378
+        ],
+        [
+          0.43533133105188426,
+          -0.2236444245822895
+        ],
+        [
+          0.3061726321278684,
+          -0.15354943371710306
+        ],
+        [
+          0.5704263190754091,
+          -0.27172535322438307
+        ],
+        [
+          0.5163821006228773,
+          -0.1542029935330902
+        ],
+        [
+          0.8692401075327894,
+          -0.5408738457282425
+        ],
+        [
+          0.7965456114069411,
+          -0.4764236365833767
+        ],
+        [
+          0.7167971887927251,
+          -0.3926286914299908
+        ],
+        [
+          1.088552529065339,
+          -0.8246596522557184
+        ],
+        [
+          1.0623788324688803,
+          -0.6692941671185508
+        ],
+        [
+          1.2924290990329155,
+          -0.6847783106766201
+        ],
+        [
+          1.1423495858662136,
+          -0.6921557061755266
+        ],
+        [
+          1.0732726861284618,
+          -0.5814477606585342
+        ],
+        [
+          1.4331303149509154,
+          -1.1083482347357858
+        ],
+        [
+          1.34089073723419,
+          -1.0958893021419271
+        ]
+      ],
+      "component_rms_px": 0.670142469742663
+    },
+    {
+      "name": "teal_window_corner",
+      "seed_frame": 515,
+      "ray_distance_m": "Unobservable with fixed camera;100m used only for numerical projection",
+      "errors_px": [
+        [
+          2.4573035953746967,
+          -1.33989310625725
+        ],
+        [
+          2.290528486138669,
+          -1.209596386474118
+        ],
+        [
+          2.1331678492247192,
+          -1.0442567678286423
+        ],
+        [
+          2.0369797526864204,
+          -0.8844262562486165
+        ],
+        [
+          1.843791654901679,
+          -0.8992858138344673
+        ],
+        [
+          1.6603019448309624,
+          -0.7806892437836268
+        ],
+        [
+          1.524220148236168,
+          -0.7419269880803085
+        ],
+        [
+          1.2766199463953853,
+          -0.6650598110775263
+        ],
+        [
+          1.1047432700037234,
+          -0.5303074689651339
+        ],
+        [
+          0.9226812658649806,
+          -0.5771116862066492
+        ],
+        [
+          0.8200935951216479,
+          -0.5721882945787229
+        ],
+        [
+          0.6440026838363337,
+          -0.4545529762468732
+        ],
+        [
+          0.4511741766776822,
+          -0.3007639354132152
+        ],
+        [
+          0.3503634466984522,
+          -0.21150257228725877
+        ],
+        [
+          0.17489364605216906,
+          -0.09198511125066489
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.18343941985040146,
+          0.07676227855699835
+        ],
+        [
+          -0.34894289637770726,
+          0.21490134356838553
+        ],
+        [
+          -0.4563961640130856,
+          0.29739498604988057
+        ],
+        [
+          -0.6544074557386921,
+          0.29923641046275407
+        ],
+        [
+          -0.8455324663838155,
+          0.4671006901601231
+        ],
+        [
+          -1.0326624477581845,
+          0.6088823969876103
+        ],
+        [
+          -1.1440202072317334,
+          0.6344866906241577
+        ],
+        [
+          -1.3193976357763404,
+          0.651724548833613
+        ],
+        [
+          -1.4933527248699647,
+          0.7514531639694724
+        ],
+        [
+          -1.6013205999604452,
+          0.8618284867633292
+        ],
+        [
+          -1.7669456091770144,
+          0.9484119367028825
+        ],
+        [
+          -2.0288595491967953,
+          1.059275231687593
+        ],
+        [
+          -2.300767136800573,
+          1.1739606988439846
+        ],
+        [
+          -2.3971079041217536,
+          1.1696564395564337
+        ],
+        [
+          -2.5731148586485233,
+          1.3059523488738023
+        ],
+        [
+          -2.7683533029041882,
+          1.3543515540827684
+        ],
+        [
+          -2.9237072956544807,
+          1.5058593459691565
+        ],
+        [
+          -3.093193112346171,
+          1.740884848894325
+        ]
+      ],
+      "component_rms_px": 1.328971331659845
+    }
+  ],
+  "static_component_rms_px": 0.8443138261194038,
+  "independent_front_y_holdout_error_px": {
+    "512": -3.4086006436452863,
+    "518": -4.035080435909549
+  },
+  "F500_tire_contour_distances_px": [
+    2.8719293899319545,
+    1.5737842650518135,
+    0.982277219932344,
+    0.41915230602180137,
+    0.8645105890064543,
+    2.9295235194740723,
+    3.308694379343771,
+    2.5425531640690946
+  ],
+  "pure_invariants": {
+    "history_maximum_vertex_delta_m": 0.0,
+    "history_maximum_uv_delta_m": 0.0,
+    "camera_orthonormal_error": 2.220446049250313e-16,
+    "camera_position_and_lens_fixed": true,
+    "canonical_car_scale_preserved": true,
+    "all_pose_root_z_zero": true,
+    "exact_start_pose_and_phase_preserved": true,
+    "zero_start_velocity_prior": true,
+    "C1_continuity_epsilon_checks": [
+      {
+        "frame": 508.0,
+        "position_jump_upper_m_rad": 1.083576104399242e-07,
+        "velocity_jump_upper_per_frame": 1.6303020267116608e-08
+      },
+      {
+        "frame": 512.0,
+        "position_jump_upper_m_rad": 1.6309498374056375e-07,
+        "velocity_jump_upper_per_frame": 1.5675730824504797e-08
+      },
+      {
+        "frame": 515.0,
+        "position_jump_upper_m_rad": 1.6436119842921926e-07,
+        "velocity_jump_upper_per_frame": 2.3058732256941994e-08
+      },
+      {
+        "frame": 518.0,
+        "position_jump_upper_m_rad": 1.742763107159817e-07,
+        "velocity_jump_upper_per_frame": 2.3946388760798243e-08
+      },
+      {
+        "frame": 522.0,
+        "position_jump_upper_m_rad": 2.227258644182939e-07,
+        "velocity_jump_upper_per_frame": 3.208339915961034e-08
+      },
+      {
+        "frame": 526.0,
+        "position_jump_upper_m_rad": 2.4292398848047014e-07,
+        "velocity_jump_upper_per_frame": 2.458017210854411e-08
+      }
+    ],
+    "curved_arc_8_vs128_samples_per_frame_error_m": -0.00011924681765407286
+  },
+  "kinematic_summary": {
+    "peak_speed_m_per_s": 31.177018553704013,
+    "peak_acceleration_m_per_s2": 178.39627253897476,
+    "peak_absolute_yaw_rate_deg_per_s": 236.00638008030037,
+    "wheel_ranges": {
+      "front_left": {
+        "longitudinal_m_per_s": [
+          0.0,
+          29.39050110995739
+        ],
+        "lateral_m_per_s": [
+          -8.531277524550724,
+          6.134257749340271
+        ],
+        "slip_angle_deg": [
+          -21.37726186424043,
+          13.254544487700676
+        ],
+        "common_tread_speed_minus_longitudinal_m_per_s": [
+          -2.154568333230321,
+          7.12954893936945
+        ]
+      },
+      "front_right": {
+        "longitudinal_m_per_s": [
+          0.0,
+          32.73999175462087
+        ],
+        "lateral_m_per_s": [
+          -6.0960495284293605,
+          6.0629123825599365
+        ],
+        "slip_angle_deg": [
+          -26.35172328507049,
+          11.809050480334328
+        ],
+        "common_tread_speed_minus_longitudinal_m_per_s": [
+          -3.3823444254107784,
+          2.66798067366323
+        ]
+      },
+      "rear_left": {
+        "longitudinal_m_per_s": [
+          0.0,
+          29.473462582344798
+        ],
+        "lateral_m_per_s": [
+          -27.004306325202197,
+          12.053847434349105
+        ],
+        "slip_angle_deg": [
+          -60.303908441020795,
+          25.44880961504257
+        ],
+        "common_tread_speed_minus_longitudinal_m_per_s": [
+          -2.030417457588374,
+          13.523716533206
+        ]
+      },
+      "rear_right": {
+        "longitudinal_m_per_s": [
+          0.0,
+          32.86092363486936
+        ],
+        "lateral_m_per_s": [
+          -27.004305911994734,
+          12.053847271217535
+        ],
+        "slip_angle_deg": [
+          -52.76115061936265,
+          29.28032999745444
+        ],
+        "common_tread_speed_minus_longitudinal_m_per_s": [
+          -3.024477127972947,
+          8.398001310013147
+        ]
+      }
+    },
+    "ordinary_road_dynamics_validated": false,
+    "limits": "Reference action is compressed; pure world support does not prove realistic acceleration. Preserve drift, inspect full-speed native clip and decide physics tradeoff with visual evidence."
+  },
+  "kinematic_frame_samples": [
+    {
+      "frame": 500.0,
+      "speed_m_per_s": 0.0,
+      "acceleration_m_per_s2": 97.6771097254674,
+      "yaw_rate_deg_per_s": 0.0,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 0.0,
+          "lateral_m_per_s": 0.0,
+          "slip_angle_deg": 0.0,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.0
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 0.0,
+          "lateral_m_per_s": 0.0,
+          "slip_angle_deg": 0.0,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.0
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 0.0,
+          "lateral_m_per_s": 0.0,
+          "slip_angle_deg": 0.0,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.0
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 0.0,
+          "lateral_m_per_s": 0.0,
+          "slip_angle_deg": 0.0,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.0
+        }
+      }
+    },
+    {
+      "frame": 501.0,
+      "speed_m_per_s": 3.7771208677022092,
+      "acceleration_m_per_s2": 83.62730288544142,
+      "yaw_rate_deg_per_s": -58.541525528354704,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 4.880204776178569,
+          "lateral_m_per_s": -1.2508774806256502,
+          "slip_angle_deg": -14.376359233822756,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.1030839084763602
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 3.4368467737529573,
+          "lateral_m_per_s": -1.652854240706977,
+          "slip_angle_deg": -25.683911644940643,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.3402740939492519
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 4.4117521602563485,
+          "lateral_m_per_s": 0.3346598125127242,
+          "slip_angle_deg": 4.337946114000441,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.6346312925541393
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 2.90084485538336,
+          "lateral_m_per_s": 0.33465969071154217,
+          "slip_angle_deg": 6.580908127821569,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.8762760123188493
+        }
+      }
+    },
+    {
+      "frame": 502.0,
+      "speed_m_per_s": 6.968941907120118,
+      "acceleration_m_per_s2": 69.59110185551314,
+      "yaw_rate_deg_per_s": -103.70983477839252,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 8.80065147492344,
+          "lateral_m_per_s": -2.318261104193198,
+          "slip_angle_deg": -14.757567201591028,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.8317095678033217
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 6.208943213733814,
+          "lateral_m_per_s": -2.89132128251903,
+          "slip_angle_deg": -24.970003395785916,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.7599986933863034
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 8.168418474532569,
+          "lateral_m_per_s": 0.8905089776510764,
+          "slip_angle_deg": 6.22173081022516,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.199476567412451
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 5.491755276236719,
+          "lateral_m_per_s": 0.8905087618729542,
+          "slip_angle_deg": 9.210557414240117,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.4771866308833985
+        }
+      }
+    },
+    {
+      "frame": 503.0,
+      "speed_m_per_s": 9.57587925705866,
+      "acceleration_m_per_s2": 55.57881586570672,
+      "yaw_rate_deg_per_s": -135.50492775011344,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 11.716454314148232,
+          "lateral_m_per_s": -3.2125452947148045,
+          "slip_angle_deg": -15.333144305693866,
+          "common_tread_speed_minus_longitudinal_m_per_s": -2.1405750570895723
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 8.280741183631745,
+          "lateral_m_per_s": -3.6850974258136358,
+          "slip_angle_deg": -23.99003196629937,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.295138073426914
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 11.255430300192945,
+          "lateral_m_per_s": 1.8361463981806885,
+          "slip_angle_deg": 9.265288700606568,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.6795510431342855
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 7.758162619924363,
+          "lateral_m_per_s": 1.8361461162498676,
+          "slip_angle_deg": 13.315345997286531,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.8177166371342963
+        }
+      }
+    },
+    {
+      "frame": 504.0,
+      "speed_m_per_s": 11.598516975918857,
+      "acceleration_m_per_s2": 41.61460962934227,
+      "yaw_rate_deg_per_s": -153.92680444351754,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 13.662139580084856,
+          "lateral_m_per_s": -3.869288353057367,
+          "slip_angle_deg": -15.812783615756933,
+          "common_tread_speed_minus_longitudinal_m_per_s": -2.0636226041659995
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 9.725576237384809,
+          "lateral_m_per_s": -4.02242127025214,
+          "slip_angle_deg": -22.469599547452944,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.872940738534048
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 13.578688515501335,
+          "lateral_m_per_s": 3.1328774662136767,
+          "slip_angle_deg": 12.991948491225132,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.9801715395824786
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 9.60596776471015,
+          "lateral_m_per_s": 3.1328771459543985,
+          "slip_angle_deg": 18.063147897901487,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.9925492112087078
+        }
+      }
+    },
+    {
+      "frame": 505.0,
+      "speed_m_per_s": 13.03770100699193,
+      "acceleration_m_per_s2": 27.771106246774576,
+      "yaw_rate_deg_per_s": -158.97546485860465,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 14.740586840545038,
+          "lateral_m_per_s": -4.196694701291279,
+          "slip_angle_deg": -15.891831648269,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.7028858335531076
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 10.680586456622805,
+          "lateral_m_per_s": -3.9299431905086757,
+          "slip_angle_deg": -20.201193155445136,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.3571145503691255
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 15.037704532903357,
+          "lateral_m_per_s": 4.576183673041475,
+          "slip_angle_deg": 16.92573805709235,
+          "common_tread_speed_minus_longitudinal_m_per_s": -2.000003525911426
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 10.934682123039696,
+          "lateral_m_per_s": 4.576183342277983,
+          "slip_angle_deg": 22.709394278742433,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.1030188839522346
+        }
+      }
+    },
+    {
+      "frame": 506.0,
+      "speed_m_per_s": 13.894703966426682,
+      "acceleration_m_per_s2": 14.400715111945713,
+      "yaw_rate_deg_per_s": -150.65090899537498,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 15.100230207064836,
+          "lateral_m_per_s": -4.119082161673083,
+          "slip_angle_deg": -15.258076652615262,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.2055262406381537
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 11.297762983664661,
+          "lateral_m_per_s": -3.480603037542735,
+          "slip_angle_deg": -17.12296418020362,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.596940982762021
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 15.595201449316619,
+          "lateral_m_per_s": 5.8541188546195775,
+          "slip_angle_deg": 20.575105634564025,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.7004974828899364
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 11.70702879183061,
+          "lateral_m_per_s": 5.85411854117611,
+          "slip_angle_deg": 26.56741654302971,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.187675174596073
+        }
+      }
+    },
+    {
+      "frame": 507.0,
+      "speed_m_per_s": 14.171531677230385,
+      "acceleration_m_per_s2": 6.341489990521538,
+      "yaw_rate_deg_per_s": -128.95313685382837,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 14.89606871936098,
+          "lateral_m_per_s": -3.6015682039245136,
+          "slip_angle_deg": -13.592114298121752,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.7245370421305939
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 11.700390828265725,
+          "lateral_m_per_s": -2.7768768822881227,
+          "slip_angle_deg": -13.351105099252518,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.4711408489646605
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 15.310518206547437,
+          "lateral_m_per_s": 6.621449957494227,
+          "slip_angle_deg": 23.387381655303834,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.1389865293170516
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 11.98234671288921,
+          "lateral_m_per_s": 6.621449689195027,
+          "slip_angle_deg": 28.925057708823402,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.189184964341175
+        }
+      }
+    },
+    {
+      "frame": 508.0,
+      "speed_m_per_s": 13.871536543114088,
+      "acceleration_m_per_s2": 16.42364274036158,
+      "yaw_rate_deg_per_s": -93.88214843396487,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 14.240611681586063,
+          "lateral_m_per_s": -2.6490052207672634,
+          "slip_angle_deg": -10.537585787748748,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.3690751384719757
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 11.954306668106199,
+          "lateral_m_per_s": -1.9099718670900676,
+          "slip_angle_deg": -9.077578281276693,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.917229875007889
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 14.321853916507468,
+          "lateral_m_per_s": 6.571748193600636,
+          "slip_angle_deg": 24.648570752828896,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.4503173733933803
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 11.898834998127152,
+          "lateral_m_per_s": 6.571747998269946,
+          "slip_angle_deg": 28.91194942712944,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.9727015449869363
+        }
+      }
+    },
+    {
+      "frame": 509.0,
+      "speed_m_per_s": 18.465455339506946,
+      "acceleration_m_per_s2": 93.63720247776524,
+      "yaw_rate_deg_per_s": -85.8373817616727,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 18.803068213871875,
+          "lateral_m_per_s": -2.4219889837738977,
+          "slip_angle_deg": -7.33975049528889,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.3376128743649289
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 16.712631113057466,
+          "lateral_m_per_s": -1.7464248201428938,
+          "slip_angle_deg": -5.965602937465827,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.75282422644948
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 18.561304420894327,
+          "lateral_m_per_s": 7.89366764270055,
+          "slip_angle_deg": 23.038859727013236,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.09584908138738157
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 16.34591413230224,
+          "lateral_m_per_s": 7.893667464107757,
+          "slip_angle_deg": 25.77653769913198,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.119541207204705
+        }
+      }
+    },
+    {
+      "frame": 510.0,
+      "speed_m_per_s": 21.46375656936562,
+      "acceleration_m_per_s2": 55.36867071268526,
+      "yaw_rate_deg_per_s": -79.47100307147267,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 21.72951361219972,
+          "lateral_m_per_s": -2.248384205014722,
+          "slip_angle_deg": -5.907454633218069,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.2657570428340996
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 19.80757983719017,
+          "lateral_m_per_s": -1.5827127218824428,
+          "slip_angle_deg": -4.568478401174715,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.656176732175453
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 21.163343691598833,
+          "lateral_m_per_s": 9.154174060514146,
+          "slip_angle_deg": 23.390826744720073,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.3004128777667887
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 19.112264257255873,
+          "lateral_m_per_s": 9.154173895167204,
+          "slip_angle_deg": 25.59295615140175,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.351492312109748
+        }
+      }
+    },
+    {
+      "frame": 511.0,
+      "speed_m_per_s": 22.844688568670254,
+      "acceleration_m_per_s2": 21.748200864975686,
+      "yaw_rate_deg_per_s": -74.78301236336489,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 23.04313034897855,
+          "lateral_m_per_s": -2.121218506855302,
+          "slip_angle_deg": -5.259498182103501,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.19844178030829696
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 21.250374924116706,
+          "lateral_m_per_s": -1.45092377411647,
+          "slip_angle_deg": -3.905953993406322,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.594313644553548
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 22.1998523355388,
+          "lateral_m_per_s": 10.04951094993266,
+          "slip_angle_deg": 24.355486915223942,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.6448362331314534
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 20.269765979905856,
+          "lateral_m_per_s": 10.049510794339529,
+          "slip_angle_deg": 26.37167143883554,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.574922588764398
+        }
+      }
+    },
+    {
+      "frame": 512.0,
+      "speed_m_per_s": 22.605977436043634,
+      "acceleration_m_per_s2": 31.461235210695023,
+      "yaw_rate_deg_per_s": -71.7734096373493,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 22.753824811769427,
+          "lateral_m_per_s": -2.0393882811757456,
+          "slip_angle_deg": -5.1216422436052635,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.14784737572579232
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 21.047044849325058,
+          "lateral_m_per_s": -1.36023453643725,
+          "slip_angle_deg": -3.6977857021992224,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.5589325867185764
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 21.760401226219773,
+          "lateral_m_per_s": 10.333486701026992,
+          "slip_angle_deg": 25.401909038029558,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.8455762098238608
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 19.90799017375774,
+          "lateral_m_per_s": 10.333486551695623,
+          "slip_angle_deg": 27.432123182651754,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.6979872622858956
+        }
+      }
+    },
+    {
+      "frame": 513.0,
+      "speed_m_per_s": 25.66483257203606,
+      "acceleration_m_per_s2": 57.78601744825226,
+      "yaw_rate_deg_per_s": -87.04125056442946,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 25.852360769397208,
+          "lateral_m_per_s": -2.472602240118029,
+          "slip_angle_deg": -5.46333271100988,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.18752819736114645
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 23.77978007562643,
+          "lateral_m_per_s": -1.6558704127833586,
+          "slip_angle_deg": -3.9832785279682774,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.8850524964096316
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 24.809393924873667,
+          "lateral_m_per_s": 11.774085379586799,
+          "slip_angle_deg": 25.388162111649915,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.8554386471623943
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 22.562932799780867,
+          "lateral_m_per_s": 11.774085198489242,
+          "slip_angle_deg": 27.557043521235737,
+          "common_tread_speed_minus_longitudinal_m_per_s": 3.1018997722551944
+        }
+      }
+    },
+    {
+      "frame": 514.0,
+      "speed_m_per_s": 26.588076700705507,
+      "acceleration_m_per_s2": 28.279909845171026,
+      "yaw_rate_deg_per_s": -63.11678068531308,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 26.70626617327901,
+          "lateral_m_per_s": -1.7942347366667009,
+          "slip_angle_deg": -3.843585709268435,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.11818947257350132
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 25.209311781069058,
+          "lateral_m_per_s": -1.1871121957141846,
+          "slip_angle_deg": -2.696079555647935,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.378764919636449
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 25.250723215993116,
+          "lateral_m_per_s": 11.850684673254287,
+          "slip_angle_deg": 25.14163272485321,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.3373534847123913
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 23.621732441720987,
+          "lateral_m_per_s": 11.850684541933854,
+          "slip_angle_deg": 26.642264247606917,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.9663442589845204
+        }
+      }
+    },
+    {
+      "frame": 515.0,
+      "speed_m_per_s": 25.34818301180162,
+      "acceleration_m_per_s2": 62.67333074353775,
+      "yaw_rate_deg_per_s": 0.0,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 25.34818301180162,
+          "lateral_m_per_s": -3.30878931065529e-15,
+          "slip_angle_deg": -7.479023751338885e-15,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.0
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 25.34818301180162,
+          "lateral_m_per_s": -3.30878931065529e-15,
+          "slip_angle_deg": -7.479023751338885e-15,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.0
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 23.485802178010793,
+          "lateral_m_per_s": 9.536638718916201,
+          "slip_angle_deg": 22.100090858628057,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.8623808337908265
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 23.485802178010793,
+          "lateral_m_per_s": 9.536638718916201,
+          "slip_angle_deg": 22.100090858628057,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.8623808337908265
+        }
+      }
+    },
+    {
+      "frame": 516.0,
+      "speed_m_per_s": 25.41265243340842,
+      "acceleration_m_per_s2": 29.853578968502667,
+      "yaw_rate_deg_per_s": 63.67404147739358,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 25.014023483696803,
+          "lateral_m_per_s": 1.7696573105397628,
+          "slip_angle_deg": 4.046739611156198,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.3986289497116182
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 26.600935844627447,
+          "lateral_m_per_s": 1.3988999022578055,
+          "slip_angle_deg": 3.010318745380403,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.1882834112190253
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 23.80796456876632,
+          "lateral_m_per_s": 4.877907421008399,
+          "slip_angle_deg": 11.57883190504442,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.6046878646421021
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 25.45133777318311,
+          "lateral_m_per_s": 4.877907553488266,
+          "slip_angle_deg": 10.8495280739427,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.03868533977468758
+        }
+      }
+    },
+    {
+      "frame": 517.0,
+      "speed_m_per_s": 25.6033127528977,
+      "acceleration_m_per_s2": 47.47413605405693,
+      "yaw_rate_deg_per_s": 99.07738802834693,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 24.85608581618174,
+          "lateral_m_per_s": 2.7218956522256645,
+          "slip_angle_deg": 6.24934292012031,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.7472269367159612
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 27.34942044409517,
+          "lateral_m_per_s": 2.2600578294589067,
+          "slip_angle_deg": 4.723983838052171,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.7461076911974693
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 23.80274113524079,
+          "lateral_m_per_s": 2.996207028247383,
+          "slip_angle_deg": 7.174461184089478,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.8005716176569102
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 26.359844797448208,
+          "lateral_m_per_s": 2.9962072343872603,
+          "slip_angle_deg": 6.484726721780572,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.7565320445505073
+        }
+      }
+    },
+    {
+      "frame": 518.0,
+      "speed_m_per_s": 26.053928607351637,
+      "acceleration_m_per_s2": 124.08164627377371,
+      "yaw_rate_deg_per_s": 106.21003965286005,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 25.432209408470616,
+          "lateral_m_per_s": 2.961237763173755,
+          "slip_angle_deg": 6.64141490455499,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.6217191988810207
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 28.06990306244664,
+          "lateral_m_per_s": 2.3041907740933736,
+          "slip_angle_deg": 4.692750992649876,
+          "common_tread_speed_minus_longitudinal_m_per_s": -2.015974455095005
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 23.785075503219506,
+          "lateral_m_per_s": 4.476874450232481,
+          "slip_angle_deg": 10.659612588774309,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.2688531041321305
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 26.526266876591393,
+          "lateral_m_per_s": 4.476874671212518,
+          "slip_angle_deg": 9.579613990399219,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.4723382692397564
+        }
+      }
+    },
+    {
+      "frame": 519.0,
+      "speed_m_per_s": 28.260487779886727,
+      "acceleration_m_per_s2": 41.165436955605855,
+      "yaw_rate_deg_per_s": 194.2356545558756,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 26.547772145882753,
+          "lateral_m_per_s": 5.261819200075915,
+          "slip_angle_deg": 11.21083787405553,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.712715634003974
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 31.472792435110044,
+          "lateral_m_per_s": 4.5858778767546395,
+          "slip_angle_deg": 8.290185042419472,
+          "common_tread_speed_minus_longitudinal_m_per_s": -3.212304655223317
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 25.415769407008515,
+          "lateral_m_per_s": 0.15647659664890115,
+          "slip_angle_deg": 0.3527469565143362,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.844718372878212
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 30.428827517240286,
+          "lateral_m_per_s": 0.15647700077455665,
+          "slip_angle_deg": 0.29463483938546925,
+          "common_tread_speed_minus_longitudinal_m_per_s": -2.168339737353559
+        }
+      }
+    },
+    {
+      "frame": 520.0,
+      "speed_m_per_s": 28.86676934387498,
+      "acceleration_m_per_s2": 68.70881268878907,
+      "yaw_rate_deg_per_s": 233.655604405711,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 26.23752740773424,
+          "lateral_m_per_s": 6.115314633767014,
+          "slip_angle_deg": 13.119990415398155,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.6292419361407404
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 32.21155392197076,
+          "lateral_m_per_s": 5.846142976527102,
+          "slip_angle_deg": 10.286760886699456,
+          "common_tread_speed_minus_longitudinal_m_per_s": -3.34478457809578
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 25.797356113670162,
+          "lateral_m_per_s": -3.2293410164969076,
+          "slip_angle_deg": -7.135231879596642,
+          "common_tread_speed_minus_longitudinal_m_per_s": 3.0694132302048196
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 31.827809818709163,
+          "lateral_m_per_s": -3.229340530354318,
+          "slip_angle_deg": -5.793566762306599,
+          "common_tread_speed_minus_longitudinal_m_per_s": -2.9610404748341814
+        }
+      }
+    },
+    {
+      "frame": 521.0,
+      "speed_m_per_s": 28.257296823108693,
+      "acceleration_m_per_s2": 121.50903900446175,
+      "yaw_rate_deg_per_s": 224.4698892023663,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 25.53477289290788,
+          "lateral_m_per_s": 5.786398688904636,
+          "slip_angle_deg": 12.768077174514993,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.7225239302008113
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 31.279397851683918,
+          "lateral_m_per_s": 5.7214611913796185,
+          "slip_angle_deg": 10.365649292126406,
+          "common_tread_speed_minus_longitudinal_m_per_s": -3.022101028575225
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 25.352980024143335,
+          "lateral_m_per_s": -4.020227200731025,
+          "slip_angle_deg": -9.01038268189612,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.9043167989653575
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 31.14635818193692,
+          "lateral_m_per_s": -4.020226733700187,
+          "slip_angle_deg": -7.354807265848804,
+          "common_tread_speed_minus_longitudinal_m_per_s": -2.8890613588282292
+        }
+      }
+    },
+    {
+      "frame": 522.0,
+      "speed_m_per_s": 27.322493612006646,
+      "acceleration_m_per_s2": 178.39627253897476,
+      "yaw_rate_deg_per_s": 166.67850894584151,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 25.638625338125117,
+          "lateral_m_per_s": 4.439888318631335,
+          "slip_angle_deg": 9.824581577225052,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.6838682738815294
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 29.887803766839554,
+          "lateral_m_per_s": 4.062518283046558,
+          "slip_angle_deg": 7.740526285196787,
+          "common_tread_speed_minus_longitudinal_m_per_s": -2.5653101548329076
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 25.016147599161087,
+          "lateral_m_per_s": -0.6833990191651742,
+          "slip_angle_deg": -1.564835000017617,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.306346012845559
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 29.317979067656598,
+          "lateral_m_per_s": -0.6833986723747676,
+          "slip_angle_deg": -1.3353161241179332,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.995485455649952
+        }
+      }
+    },
+    {
+      "frame": 523.0,
+      "speed_m_per_s": 29.96157519278403,
+      "acceleration_m_per_s2": 53.89997124585492,
+      "yaw_rate_deg_per_s": 140.24145749708177,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 28.281167886160173,
+          "lateral_m_per_s": 3.6247445342998437,
+          "slip_angle_deg": 7.303674225352519,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.6804073066238558
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 31.869934067555477,
+          "lateral_m_per_s": 3.5638130443726004,
+          "slip_angle_deg": 6.3805174132766265,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.908358874771448
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 28.135425422871965,
+          "lateral_m_per_s": -1.9611657167005956,
+          "slip_angle_deg": -3.9873241578644247,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.826149769912064
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 31.754938933426885,
+          "lateral_m_per_s": -1.9611654249149753,
+          "slip_angle_deg": -3.5340632995652497,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.7933637406428566
+        }
+      }
+    },
+    {
+      "frame": 524.0,
+      "speed_m_per_s": 31.11570399292323,
+      "acceleration_m_per_s2": 37.013133676271664,
+      "yaw_rate_deg_per_s": 130.86725267159665,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 29.367397930412213,
+          "lateral_m_per_s": 3.292918169272862,
+          "slip_angle_deg": 6.397758589571163,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.7483060625110163
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 32.71446853410672,
+          "lateral_m_per_s": 3.416837899096865,
+          "slip_angle_deg": 5.962595835787989,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.5987645411834919
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 29.425655209369655,
+          "lateral_m_per_s": -3.3939791400940216,
+          "slip_angle_deg": -6.579468204096409,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.690048783553575
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 32.80322841481003,
+          "lateral_m_per_s": -3.3939788678123217,
+          "slip_angle_deg": -5.90707681500399,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.687524421886799
+        }
+      }
+    },
+    {
+      "frame": 525.0,
+      "speed_m_per_s": 30.822001609818145,
+      "acceleration_m_per_s2": 51.45064169118426,
+      "yaw_rate_deg_per_s": 138.5558944693862,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 28.822880024135408,
+          "lateral_m_per_s": 3.403623457648137,
+          "slip_angle_deg": 6.734729605697293,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.9991215856827367
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 32.35768513744824,
+          "lateral_m_per_s": 3.6869757714866833,
+          "slip_angle_deg": 6.500495091901914,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.5356835276300984
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 28.981504943966243,
+          "lateral_m_per_s": -4.880240237079818,
+          "slip_angle_deg": -9.558452142578728,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.8404966658519015
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 32.557515497118125,
+          "lateral_m_per_s": -4.880239948801171,
+          "slip_angle_deg": -8.524935482304636,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.7355138872999802
+        }
+      }
+    },
+    {
+      "frame": 526.0,
+      "speed_m_per_s": 29.150888455425086,
+      "acceleration_m_per_s2": 82.07798912007556,
+      "yaw_rate_deg_per_s": 163.30738289045047,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 26.651564963706207,
+          "lateral_m_per_s": 3.9240979180664994,
+          "slip_angle_deg": 8.37588156910809,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.4993234917188794
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 30.803077343767598,
+          "lateral_m_per_s": 4.408036782470808,
+          "slip_angle_deg": 8.143950479352824,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.6521888883425113
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 26.91237655358866,
+          "lateral_m_per_s": -6.3668807478441805,
+          "slip_angle_deg": -13.310211163374047,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.238511901836425
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 31.127202107278098,
+          "lateral_m_per_s": -6.366880408067721,
+          "slip_angle_deg": -11.560047233198071,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.9763136518530118
+        }
+      }
+    },
+    {
+      "frame": 527.0,
+      "speed_m_per_s": 28.88074242960422,
+      "acceleration_m_per_s2": 64.52972615054267,
+      "yaw_rate_deg_per_s": 181.31415714307167,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 26.01654250712015,
+          "lateral_m_per_s": 4.298605150573438,
+          "slip_angle_deg": 9.381981502775218,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.864199922484069
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 30.613747456273156,
+          "lateral_m_per_s": 4.93088325840736,
+          "slip_angle_deg": 9.149909884857106,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.7330050266689376
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 26.348111488621008,
+          "lateral_m_per_s": -7.325958635035178,
+          "slip_angle_deg": -15.538319882029437,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.5326309409832106
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 31.02767666960811,
+          "lateral_m_per_s": -7.325958257793922,
+          "slip_angle_deg": -13.28482983114087,
+          "common_tread_speed_minus_longitudinal_m_per_s": -2.1469342400038904
+        }
+      }
+    },
+    {
+      "frame": 528.0,
+      "speed_m_per_s": 28.89065162446798,
+      "acceleration_m_per_s2": 46.93070992766741,
+      "yaw_rate_deg_per_s": 194.99930557506377,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 25.553306155806478,
+          "lateral_m_per_s": 4.441115294985847,
+          "slip_angle_deg": 9.859412724801881,
+          "common_tread_speed_minus_longitudinal_m_per_s": 3.3373454686615034
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 30.451032012048056,
+          "lateral_m_per_s": 5.400127560302815,
+          "slip_angle_deg": 10.05617515267159,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.560380387580075
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 25.944489265432736,
+          "lateral_m_per_s": -9.245624913677421,
+          "slip_angle_deg": -19.614125364259802,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.9461623590352453
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 30.977256563166062,
+          "lateral_m_per_s": -9.24562450796292,
+          "slip_angle_deg": -16.618518980085916,
+          "common_tread_speed_minus_longitudinal_m_per_s": -2.0866049386980805
+        }
+      }
+    },
+    {
+      "frame": 529.0,
+      "speed_m_per_s": 29.004742133126797,
+      "acceleration_m_per_s2": 29.331693704792134,
+      "yaw_rate_deg_per_s": 204.36282818642675,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 25.099845078297882,
+          "lateral_m_per_s": 4.318348701606342,
+          "slip_angle_deg": 9.761987138790964,
+          "common_tread_speed_minus_longitudinal_m_per_s": 3.904897054828915
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 30.12058381841972,
+          "lateral_m_per_s": 5.784314911901522,
+          "slip_angle_deg": 10.870658612879,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.1158416852929243
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 25.36455076012216,
+          "lateral_m_per_s": -12.03713399360327,
+          "slip_angle_deg": -25.387390200143326,
+          "common_tread_speed_minus_longitudinal_m_per_s": 3.6401913730046367
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 30.638982664050264,
+          "lateral_m_per_s": -12.037133568407075,
+          "slip_angle_deg": -21.44836873938357,
+          "common_tread_speed_minus_longitudinal_m_per_s": -1.634240530923467
+        }
+      }
+    },
+    {
+      "frame": 530.0,
+      "speed_m_per_s": 29.101939771721067,
+      "acceleration_m_per_s2": 11.732677481916857,
+      "yaw_rate_deg_per_s": 209.40472497716075,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 24.594072903431037,
+          "lateral_m_per_s": 3.90751315097527,
+          "slip_angle_deg": 9.027712078088653,
+          "common_tread_speed_minus_longitudinal_m_per_s": 4.50786686829003
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 29.518787085130633,
+          "lateral_m_per_s": 6.021886675086449,
+          "slip_angle_deg": 11.530231219229771,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.4168473134095656
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 24.26489758873618,
+          "lateral_m_per_s": -15.519764332410155,
+          "slip_angle_deg": -32.602873859651915,
+          "common_tread_speed_minus_longitudinal_m_per_s": 4.837042182984888
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 29.66945658830764,
+          "lateral_m_per_s": -15.519763896723818,
+          "slip_angle_deg": -27.61356736285831,
+          "common_tread_speed_minus_longitudinal_m_per_s": -0.567516816586572
+        }
+      }
+    },
+    {
+      "frame": 531.0,
+      "speed_m_per_s": 29.11785061558042,
+      "acceleration_m_per_s2": 5.866338740958422,
+      "yaw_rate_deg_per_s": 210.12499594726552,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 24.202787319135165,
+          "lateral_m_per_s": 1.8909242593880342,
+          "slip_angle_deg": 4.46735082778515,
+          "common_tread_speed_minus_longitudinal_m_per_s": 4.915063296445254
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 28.923250039354702,
+          "lateral_m_per_s": 4.467462885791012,
+          "slip_angle_deg": 8.780473509830824,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.19460057622571725
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 22.349732889603224,
+          "lateral_m_per_s": -19.415745603666373,
+          "slip_angle_deg": -40.98162450636599,
+          "common_tread_speed_minus_longitudinal_m_per_s": 6.768117725977195
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 27.772881474266583,
+          "lateral_m_per_s": -19.415745166481443,
+          "slip_angle_deg": -34.95701453068141,
+          "common_tread_speed_minus_longitudinal_m_per_s": 1.344969141313836
+        }
+      }
+    },
+    {
+      "frame": 532.0,
+      "speed_m_per_s": 29.043352536037656,
+      "acceleration_m_per_s2": 23.46535496383372,
+      "yaw_rate_deg_per_s": 206.52364109674133,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 23.508910754218594,
+          "lateral_m_per_s": -3.1221796757332867,
+          "slip_angle_deg": -7.565087479777809,
+          "common_tread_speed_minus_longitudinal_m_per_s": 5.534441781819062
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 28.148468957402716,
+          "lateral_m_per_s": -0.5898006212933128,
+          "slip_angle_deg": -1.2003545286458048,
+          "common_tread_speed_minus_longitudinal_m_per_s": 0.8948835786349392
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 19.41917017654306,
+          "lateral_m_per_s": -23.371963191092654,
+          "slip_angle_deg": -50.27766944086892,
+          "common_tread_speed_minus_longitudinal_m_per_s": 9.624182359494597
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 24.749370835746884,
+          "lateral_m_per_s": -23.37196276140068,
+          "slip_angle_deg": -43.36043349777906,
+          "common_tread_speed_minus_longitudinal_m_per_s": 4.293981700290772
+        }
+      }
+    },
+    {
+      "frame": 533.0,
+      "speed_m_per_s": 28.92425959224423,
+      "acceleration_m_per_s2": 41.06437118670902,
+      "yaw_rate_deg_per_s": 198.60066042558807,
+      "wheels": {
+        "front_left": {
+          "longitudinal_m_per_s": 21.79471065287478,
+          "lateral_m_per_s": -8.531277524550724,
+          "slip_angle_deg": -21.37726186424043,
+          "common_tread_speed_minus_longitudinal_m_per_s": 7.12954893936945
+        },
+        "front_right": {
+          "longitudinal_m_per_s": 26.256278918581,
+          "lateral_m_per_s": -6.0960495284293605,
+          "slip_angle_deg": -13.07106115965805,
+          "common_tread_speed_minus_longitudinal_m_per_s": 2.66798067366323
+        },
+        "rear_left": {
+          "longitudinal_m_per_s": 15.40054305903823,
+          "lateral_m_per_s": -27.004306325202197,
+          "slip_angle_deg": -60.303908441020795,
+          "common_tread_speed_minus_longitudinal_m_per_s": 13.523716533206
+        },
+        "rear_right": {
+          "longitudinal_m_per_s": 20.526258282231083,
+          "lateral_m_per_s": -27.004305911994734,
+          "slip_angle_deg": -52.76115061936265,
+          "common_tread_speed_minus_longitudinal_m_per_s": 8.398001310013147
+        }
+      }
+    }
+  ],
+  "pending": [
+    "Native Blender actual camera/root/scale/tire vertices/floor polygon witness",
+    "Context fixed-world registration and full background image inspection",
+    "Early roof and F530 holdouts",
+    "Native F500/508/515/522/530 plus full34-frame24FPS clip",
+    "Three independent environment QA rounds; no still-only pass"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "V01_R12_S23_METRIC_SOURCE_SUPPLEMENT_01",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "method": "Exact full-resolution reference contours. Private source pixels remain outside repository; only measured coordinates, semantic identities and manual bounds are public.",
+  "uncertainty": "Identification tolerances, not statistical confidence intervals. No model mismatch is hidden in these bounds.",
+  "roof_upper_envelope": {
+    "500": {
+      "source_y_px": 1120,
+      "manual_bound_px": 6,
+      "role": "training",
+      "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw"
+    },
+    "508": {
+      "source_y_px": 1008,
+      "manual_bound_px": 6,
+      "role": "independent_holdout",
+      "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw"
+    },
+    "512": {
+      "source_y_px": 964,
+      "manual_bound_px": 7,
+      "role": "independent_holdout",
+      "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw"
+    },
+    "515": {
+      "source_y_px": 946,
+      "manual_bound_px": 8,
+      "role": "independent_holdout",
+      "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw"
+    },
+    "518": {
+      "source_y_px": 931,
+      "manual_bound_px": 6,
+      "role": "independent_holdout",
+      "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw"
+    },
+    "522": {
+      "source_y_px": 926,
+      "manual_bound_px": 4,
+      "role": "training",
+      "identity": "Upper painted-roof silhouette; its native winning vertex may change with yaw"
+    }
+  },
+  "F500_rear_tire_visible_lower_contour": {
+    "points_px": [
+      [
+        596,
+        1720
+      ],
+      [
+        602,
+        1740
+      ],
+      [
+        609,
+        1760
+      ],
+      [
+        618,
+        1780
+      ],
+      [
+        628,
+        1800
+      ],
+      [
+        643,
+        1820
+      ],
+      [
+        669,
+        1840
+      ],
+      [
+        692,
+        1845
+      ]
+    ],
+    "manual_bound_px": 7,
+    "native_identity": "rear_left original tire-low mesh, spin .72/.3208 at exact F500 root(0,-.72,0)",
+    "upper_visible_y_constraint": {
+      "source_visible_y": 1534,
+      "model_top_y_must_not_exceed": 1542,
+      "one_sided_due_to_body_occlusion": true
+    },
+    "hub_center_not_admitted": true
+  },
+  "start_continuity_prior": {
+    "frame": 500,
+    "position": [
+      0,
+      -0.72,
+      0
+    ],
+    "yaw": 0,
+    "travel_m": 0.72,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "reason": "Preserve exact preceding S22 stationary end; this is a production continuity prior, not independently measured velocity.",
+    "status": "REJECTED_ASSUMPTION",
+    "rejection_reason": "The preceding cabin shot does not independently establish a stationary car; forcing v500=0 adds unsupported acceleration. Retained only as failed-method provenance."
+  },
+  "late_prior": {
+    "frame": 533,
+    "yaw_radians": 1.1074,
+    "inherited_prior_not_source_measurement": true,
+    "profile_plus_minus_radians": 0.2,
+    "only_front_left_hub_visible": true,
+    "F530_remains_independent_holdout": true
+  }
+}

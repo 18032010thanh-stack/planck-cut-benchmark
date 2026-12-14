@@ -1,0 +1,113 @@
+{
+  "schema": "R12J_DIRECT_NATIVE_GARAGE_VISUAL_REVIEW_01",
+  "source_sha": "9bb0480dd2e1a4e7101462a082fc39fa87154d17",
+  "run_id": 49175682740,
+  "run_attempt": 1,
+  "plan_id": "5ef320ed93bf17a45442182528533365d540b71f73e65a6160c99d3f457cddf4",
+  "request_id": "v01_env_r12j_actual_garage_reflection_contribution_probe",
+  "status": "TECHNICAL_FRAMES_PASS_ONLY",
+  "expected_frames": [
+    226,
+    232,
+    242
+  ],
+  "verified_frame_count": 3,
+  "verified_frames": [
+    226,
+    232,
+    242
+  ],
+  "pending_frames": [],
+  "jobs": [
+    {
+      "id": "v01-000-000226-000232",
+      "receipt_sha256": "befcc775ac63cda9b72876439dac95ee70c08817c1c8edc69598d787e9beaefb",
+      "frames": [
+        226,
+        232
+      ],
+      "reported_scene_files": 1
+    },
+    {
+      "id": "v01-001-000242-000242",
+      "receipt_sha256": "7019de0a49277028bbddc1d14f2ba622132becc39659e7c5380ca9e21a45e1d2",
+      "frames": [
+        242
+      ],
+      "reported_scene_files": 1
+    }
+  ],
+  "frames": [
+    {
+      "frame_zero_based": 226,
+      "file": "frame_000226.png",
+      "sha256": "d12cc031efde3fa11fa59b1cd4e4578b29a4db82082ef8395b4895fe8c28303f",
+      "bytes": 1318931,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 62.484
+    },
+    {
+      "frame_zero_based": 232,
+      "file": "frame_000232.png",
+      "sha256": "c0842e704e2650bc3304f065ad6b611e87c8ed52752ebd7a318dfe156efe9c64",
+      "bytes": 1323639,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 60.906
+    },
+    {
+      "frame_zero_based": 242,
+      "file": "frame_000242.png",
+      "sha256": "f0b920c2b29b1b250510dba24fb2e77463fd9b75501310224f9562ed895e926c",
+      "bytes": 1205765,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 55.916
+    }
+  ],
+  "checks": [
+    "Immutable plan hash",
+    "Explicit source/run/attempt identity",
+    "Planned successful job frames",
+    "PNG SHA256 against job receipt and frame record",
+    "PNG full decode/dimensions/quality"
+  ],
+  "limitations": [
+    "Packed-scene save/reopen is receipt evidence; scene ZIP bytes not independently audited here",
+    "No visual/motion/full-film/final acceptance follows from this audit"
+  ],
+  "inspection": {
+    "method": "Direct same-frame native720x1280 and reference full-height pairs, reference left",
+    "frames": [
+      226,
+      232,
+      242
+    ],
+    "continuous_motion_reviewed": false,
+    "audio_reviewed": false
+  },
+  "conclusions": {
+    "proxy_white_reflection": "Large previous windshield reflection reduced; actual overhead diffuser remains visible. Retain emitter transport separation provisionally.",
+    "dirty_body": "Broad pale abrasion is still too sparse, hood/bumper split and headlamp/fog state differ across226/232. Shared dirty-state investigation is assigned.",
+    "garage": "Ceiling seams too dark/sharp, right rear wall too plain, floor mottling too coarse/green. Need context/material review.",
+    "repair242": "Detached wheel broadly aligned, but rim/rotor dark, stripped metal beige/matte and black wheel-well need distinct mechanical/illumination inspection. This frame cannot certify rolling or hand contact.",
+    "actors": "Intentionally absent in current environment phase; source actor silhouette excluded from environment score."
+  },
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false,
+  "full_current_video_QA_rounds": 0,
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "private_review_board": {
+    "file": "R12J_GARAGE_COMPARISON_REVIEW.jpg",
+    "sha256": "b970501a7db43f416774e2f87cc3940a4339d28d9ad4beb89fdb38a7efa29d7b",
+    "public_repository_contains_reference_pixels": false
+  }
+}

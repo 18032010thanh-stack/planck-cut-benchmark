@@ -1,0 +1,79 @@
+{
+  "schema": "V01_R12_S23_OPTICS_CANARY_POSES_01",
+  "diagnostic_only": true,
+  "production_motion_callback_supplied": false,
+  "camera_module": "car_references.video01.departure_metric_camera",
+  "snapshots": [
+    {
+      "frame": 500,
+      "location_m": [
+        0.0,
+        -0.72,
+        0.0
+      ],
+      "yaw_radians": 0.0,
+      "steer_radians": -0.30871318953563875,
+      "static_wheel_phase_radians": 2.2443890274314215,
+      "phase_origin": "Retained legacy snapshot phase; not a new physical wheel-speed model",
+      "status": "MEASURED_RIGID_OPTICS_SNAPSHOT",
+      "motion_approved": false
+    },
+    {
+      "frame": 508,
+      "location_m": [
+        -1.0177745297616079,
+        -3.9084954291052894,
+        0.0
+      ],
+      "yaw_radians": -0.6880372654149717,
+      "steer_radians": 0.33164712173136035,
+      "static_wheel_phase_radians": 11.048332925168696,
+      "phase_origin": "Retained legacy snapshot phase; not a new physical wheel-speed model",
+      "status": "MEASURED_RIGID_OPTICS_SNAPSHOT",
+      "motion_approved": false
+    },
+    {
+      "frame": 515,
+      "location_m": [
+        -4.356866559479359,
+        -9.568953363096727,
+        0.0
+      ],
+      "yaw_radians": -1.0648847776761459,
+      "steer_radians": 0.3846801917619058,
+      "static_wheel_phase_radians": 31.3404234095905,
+      "phase_origin": "Retained legacy snapshot phase; not a new physical wheel-speed model",
+      "status": "MEASURED_RIGID_OPTICS_SNAPSHOT",
+      "motion_approved": false
+    },
+    {
+      "frame": 522,
+      "location_m": [
+        -8.849253290008267,
+        -15.926059915270294,
+        0.0
+      ],
+      "yaw_radians": -0.3173519440961306,
+      "steer_radians": 0.10630048510529688,
+      "static_wheel_phase_radians": 56.961459147292615,
+      "phase_origin": "Retained legacy snapshot phase; not a new physical wheel-speed model",
+      "status": "MEASURED_RIGID_OPTICS_SNAPSHOT",
+      "motion_approved": false
+    },
+    {
+      "frame": 530,
+      "location_m": [
+        -8.636721423624431,
+        -25.651927132112117,
+        0.0
+      ],
+      "yaw_radians": 0.655263922465063,
+      "steer_radians": -0.3859140009679196,
+      "static_wheel_phase_radians": 94.9190118944172,
+      "phase_origin": "Retained legacy snapshot phase; not a new physical wheel-speed model",
+      "status": "LOW_CONFIDENCE_INTERPOLATED_LATE_HOLDOUT",
+      "motion_approved": false
+    }
+  ],
+  "warning": "The former cubic connecting these independently fitted poses was rejected. Do not interpolate these poses into production motion or use their history to approve smoke/deposits."
+}

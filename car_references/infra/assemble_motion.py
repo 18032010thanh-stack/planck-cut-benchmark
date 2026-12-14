@@ -31,6 +31,8 @@ def inputs(plan_path, receipt_inputs, frame_directory, start, end):
     if not 0 <= start <= end < 623:
         raise ValueError('Video1 clip must lie within absolute reference frames0..622')
     needed = set(range(start, end+1))
+    if needed.intersection(plan['request'].get('s23_pose_diagnostic_frames', [])):
+        raise ValueError('Static S23 optics snapshots cannot be assembled as motion evidence')
     if not needed.issubset(plan['request']['frames']):
         raise ValueError('Plan lacks intermediate frames; sampled stills are not motion evidence')
     jobs = {row['id']: row for row in plan['jobs']}
@@ -60,6 +62,8 @@ def inputs(plan_path, receipt_inputs, frame_directory, start, end):
             frame = row['frame_zero_based']
             if frame not in needed:
                 continue
+            if row.get('pose_diagnostic_only') or row.get('builder_metadata', {}).get('pose_diagnostic_only'):
+                raise ValueError('Diagnostic-only native snapshots cannot enter motion assembly')
             if frame in records:
                 raise ValueError('Multiple competing receipts for frame '+str(frame))
             if row['file'] != f'frame_{frame:06d}.png':

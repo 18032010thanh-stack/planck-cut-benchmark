@@ -40,8 +40,14 @@ def main():
     recovery = request.get('recovery_of')
     expected_frames = [52, 226, 300, 356, 383, 387, 390]
     scoped_q_recovery = request.get('request_id') == 'v01_r12q_native_api_corner_basis_recovery'
+    scoped_s07_audit = request.get('request_id') == 'v01_r12s_native_rigid_s07_contacts'
     diagnostic_extension = scoped_q_recovery or request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
-    if scoped_q_recovery:
+    if scoped_s07_audit:
+        if (recovery or request.get('component_probe_frames') or
+                request.get('native_shot_overrides') != {'147': 7}):
+            raise RuntimeError('S07 construction audit requires its exact same-frame outgoing component scope')
+        expected_frames = [125, 129, 135, 141, 147]
+    elif scoped_q_recovery:
         if (not recovery or recovery.get('run_id') != 49181784361 or
                 recovery.get('git_sha') != '0f3496150b9dc6b2373583ce7a4549d316720b63' or
                 request.get('component_probe_frames') != [181, 290] or
@@ -106,12 +112,31 @@ def main():
             continue
         started = time.monotonic()
         try:
-            receipt = build_scene(frame, request['width'], request['height'], request['samples'])
+            arguments = {'shot_override': 7} if scoped_s07_audit and frame == 147 else {}
+            receipt = build_scene(frame, request['width'], request['height'], request['samples'], **arguments)
             scene = bpy.context.scene
             if scene.frame_current != frame or receipt['frame'] != frame:
                 raise RuntimeError('Native construction frame mismatch')
             if receipt.get('characters_included') or scene.get('characters_included'):
                 raise RuntimeError('Construction audit must preserve environment-only phase')
+            if scoped_s07_audit:
+                phone = receipt.get('handheld_phone', {}).get('S07_rigid_listing_phone', {})
+                contacts = phone.get('native_surface_contacts', {})
+                if (receipt.get('shot_id') != 'V01_S07' or
+                        set(contacts) != {'phone_hold', 'phone_shutter', 'phone_bottom_support'} or
+                        not phone.get('main_camera_world_matrix_unchanged') or
+                        not phone.get('all_phone_UI_under_one_root') or
+                        not phone.get('metric_applied_only_by_shared_owner')):
+                    raise RuntimeError('Native S07 rigid-body/contact/camera guards did not execute')
+                registry = receipt['interaction_registry']
+                if registry['missing_required_anchor_ids'] or registry['occlusion']['missing_required_surface_groups']:
+                    raise RuntimeError('S07 registry has missing active native bindings')
+                if any(obj.name.startswith(('Phone body', 'Phone live camera screen')) for obj in scene.objects):
+                    raise RuntimeError('Legacy S07 phone geometry survived replacement')
+                if (not scene.get('auxiliary_camera') or not scene.get('auxiliary_image') or
+                        phone['capture']['capture_parent'] is not None or
+                        phone['capture']['same_absolute_frame_required'] != frame):
+                    raise RuntimeError('S07 independent same-frame capture registration is missing')
             if frame == 52 or (scoped_q_recovery and frame in (181, 290)):
                 front = receipt.get('front_intake_geometry', {})
                 if (not front.get('all_original_source_mesh_data_preserved') or

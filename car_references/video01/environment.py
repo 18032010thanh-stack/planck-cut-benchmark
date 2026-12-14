@@ -1153,9 +1153,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
 
     phone_info=None
     if shot==7:
-        phone_info=_phone(cam,u)
-        extras['phone_hold']=_interaction('phone_hold',(0,-.10,-.55),shot_id,start,end,parent=cam)
-        extras['phone_shutter']=_interaction('phone_shutter',(0,-.14,-.54),shot_id,start,end,parent=cam)
+        from .listing_phone_motion_refinement import build_listing_phone
+        phone_info=build_listing_phone(frame,cam)
+        extras.update(phone_info['anchors'])
+        receipt['handheld_phone']=phone_info['diagnostics']
+        receipt['pending_quality_items'].append('rigid_listing_phone_ui_capture_native_contacts_and_continuous_transition_qa')
     elif shot in (17,18):
         from .photo_phone_refinement import build_photo_phone
         phone_info=build_photo_phone(frame,cam)
