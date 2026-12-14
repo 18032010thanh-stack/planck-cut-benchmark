@@ -1,20 +1,56 @@
 {
-  "id": "dream-house-r6-dialogue-stance-shared-camera-06i",
+  "id": "dream-house-production08-highfive-motion-and-matte",
   "project": "dream-house",
-  "stage": "canary",
+  "stage": "production",
   "authorized": true,
   "parallel": 20,
+  "canary_evidence": {
+    "reviewed": true,
+    "run_id": 49186620729,
+    "review_file": "production/reviews/P08_S23_ACTUAL_NATIVE_GATE.json"
+  },
   "jobs": [
     {
-      "id": "s14-stance-camera-r6i",
-      "scene": "S14",
+      "id": "s23-native-p8-a",
+      "scene": "S23",
       "frames": [
-        367,
-        395,
-        413
+        583,
+        584,
+        585,
+        586,
+        587,
+        590,
+        591
       ],
       "mode": "integrated",
       "export_actor_library": true
+    },
+    {
+      "id": "s23-native-p8-b",
+      "scene": "S23",
+      "frames": [
+        592,
+        593,
+        594,
+        595,
+        597,
+        598
+      ],
+      "mode": "integrated"
+    },
+    {
+      "id": "s23-matte-p8",
+      "scene": "S23",
+      "frames": [
+        590,
+        591,
+        592,
+        593,
+        594,
+        595,
+        597
+      ],
+      "mode": "matte"
     }
   ]
 }

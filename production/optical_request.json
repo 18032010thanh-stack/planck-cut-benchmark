@@ -1,6 +1,6 @@
 {
   "schema": "dream-house.optical-probe/v1",
-  "id": "dream-house-optical-sky-and-workshop-tone-05",
+  "id": "dream-house-optical-floor-actor-contact-06",
   "authorized": true,
   "scope": "SCOPED_CANARY_NOT_FINAL",
   "project": "dream-house",
@@ -10,187 +10,70 @@
     1080,
     1920
   ],
-  "frame_count": 7,
+  "frame_count": 2,
   "sources": [
     {
-      "id": "legacy_native_16686872227",
-      "artifact_id": 16686872227,
-      "artifact_name": "native-07_148-154",
-      "run_id": 49139061968,
+      "id": "native_16708791806",
+      "artifact_id": 16708791806,
+      "artifact_name": "native-master-49186620729-s23-active-arm-r6d-1",
+      "zip_sha256": "70e2bd02565e9c67617575cdbd7f2901ed9e0f225e9bf3e4fbf9972d51c8d749",
+      "run_id": 49186620729,
       "run_attempt": 1,
-      "source_commit": "abb73fcc9a1bf6c9558bfd9f8db3a877369159fe",
-      "zip_sha256": "608f39ae84c8a93327c889d78eaa4a74fed0db6a8e70662ccb9d54a2a1330bff",
-      "receipts": "07_148-154.json",
-      "receipt_format": "legacy-r5-row",
-      "legacy_kind": "nonactor"
-    },
-    {
-      "id": "native_16705247434",
-      "artifact_id": 16705247434,
-      "artifact_name": "native-master-49181739770-s08-foreground-p3-1",
-      "zip_sha256": "7fe9695bece4544d200924181b634532c76406ac39dfe655e55ab2feb11a0295",
-      "run_id": 49181739770,
-      "run_attempt": 1,
-      "source_commit": "17b8897395e197a72b32578e621158d8a34343bc",
+      "source_commit": "730ad0e7375f233f5cb7bbff4524a9239a399354",
       "receipt_format": "native-v1",
       "receipts": "metadata/receipts.json"
     },
     {
-      "id": "native_16706100482",
-      "artifact_id": 16706100482,
-      "artifact_name": "native-master-49181739770-s08-clean-p3-1",
-      "zip_sha256": "b418cf305d25698b5fc0d216f57e1ce5bfc45bb49ad950940d82a70d26580a9b",
-      "run_id": 49181739770,
+      "id": "native_16708672172",
+      "artifact_id": 16708672172,
+      "artifact_name": "native-master-49188861703-s23-floor-matte-r6e-1",
+      "zip_sha256": "9af65a6572b56eb4c3d42a99aadf75688008bd91d9cae9433048795f185227c5",
+      "run_id": 49188861703,
       "run_attempt": 1,
-      "source_commit": "17b8897395e197a72b32578e621158d8a34343bc",
-      "receipt_format": "native-v1",
-      "receipts": "metadata/receipts.json",
-      "state_track": {
-        "path": "metadata/background_state_track.json",
-        "sha256": "f74e7597b772a1ccac5d1cccd4c22600403f4d193412e2db461f58ed5d74f9d4"
-      }
-    },
-    {
-      "id": "native_16707135678",
-      "artifact_id": 16707135678,
-      "artifact_name": "native-master-49183110712-s10-camera-car-r6b-1",
-      "zip_sha256": "9843944f41f6337c86dc295699417e4c47947b335c19bc80491c6b3344dbb614",
-      "run_id": 49183110712,
-      "run_attempt": 1,
-      "source_commit": "b2307acca52bcca708b04a734fb29ce925f613f0",
+      "source_commit": "8359b3aa7022d982f8f634f031d4e182c0ad2ddb",
       "receipt_format": "native-v1",
       "receipts": "metadata/receipts.json"
     }
   ],
   "frames": [
     {
-      "frame": 151,
-      "recipe": "dissolve",
-      "previous": {
-        "source": "legacy_native_16686872227",
-        "scene": "S07",
-        "frame": 151,
-        "pass": "integrated",
-        "png_sha256": "f3a0c3118c8105b537da986809acd77f63a96b078339b3dfbfce8c62c6ccd4b6"
-      },
-      "foreground": {
-        "source": "native_16705247434",
-        "scene": "S08",
-        "frame": 151,
-        "pass": "foreground",
-        "png_sha256": "9c2ba70419b1722738096cf22bad0ff94a3823a05da30b12b9272805e5d303e4",
-        "dependency_sha256": "41e71f5f9be03bdfad639bf5c72e569b97c536c0fe15eb78d6f1a2fd473930e0"
-      },
-      "background": {
-        "source": "native_16706100482",
-        "scene": "S08",
-        "frame": 175,
-        "pass": "background",
-        "png_sha256": "bbc5113d8f6766132a64bc7ab3228101c91458e5a231f164a71ee059bc349882",
-        "dependency_sha256": "53f2c13609d35540f0630bd2606958fe5d322246409e03a32c1e396f264f7847"
-      }
-    },
-    {
-      "frame": 161,
-      "recipe": "dissolve",
-      "previous": {
-        "source": "legacy_native_16686872227",
-        "scene": "S07",
-        "frame": 154,
-        "pass": "integrated",
-        "png_sha256": "9515abf17390996500759a733788d274c36eedfd27dbd0645b83abf4e13a0318"
-      },
-      "foreground": {
-        "source": "native_16705247434",
-        "scene": "S08",
-        "frame": 161,
-        "pass": "foreground",
-        "png_sha256": "334afa43bd551882a6033c3bc49c8f42942b502a83912f37a0a406e5b48525dd",
-        "dependency_sha256": "b418eab5a59b9d650f0e5cc543a4b6c5f2ea1871fce29a2ddf717363d64ca7f9"
-      },
-      "background": {
-        "source": "native_16706100482",
-        "scene": "S08",
-        "frame": 175,
-        "pass": "background",
-        "png_sha256": "bbc5113d8f6766132a64bc7ab3228101c91458e5a231f164a71ee059bc349882",
-        "dependency_sha256": "53f2c13609d35540f0630bd2606958fe5d322246409e03a32c1e396f264f7847"
-      }
-    },
-    {
-      "frame": 175,
-      "recipe": "layers",
-      "foreground": {
-        "source": "native_16705247434",
-        "scene": "S08",
-        "frame": 175,
-        "pass": "foreground",
-        "png_sha256": "c71573ee69a392fd536b8bd9e2d7282c7334ffa48c2f748802e0a1bc0e06f514",
-        "dependency_sha256": "ad0fb7f620fc56a35604f7172fcd96b04cf2f16be8158e6bbeb9f04916791553"
-      },
-      "background": {
-        "source": "native_16706100482",
-        "scene": "S08",
-        "frame": 175,
-        "pass": "background",
-        "png_sha256": "bbc5113d8f6766132a64bc7ab3228101c91458e5a231f164a71ee059bc349882",
-        "dependency_sha256": "53f2c13609d35540f0630bd2606958fe5d322246409e03a32c1e396f264f7847"
-      }
-    },
-    {
-      "frame": 180,
-      "recipe": "layers",
-      "foreground": {
-        "source": "native_16705247434",
-        "scene": "S08",
-        "frame": 180,
-        "pass": "foreground",
-        "png_sha256": "45247d833b4356c2f6d75def7cbe7d86517229800250771fdacb3fbfb19298ac",
-        "dependency_sha256": "1dda28de302066938507227d5f15b53d959250017211b90a0f717ec8a2de7329"
-      },
-      "background": {
-        "source": "native_16706100482",
-        "scene": "S08",
-        "frame": 175,
-        "pass": "background",
-        "png_sha256": "bbc5113d8f6766132a64bc7ab3228101c91458e5a231f164a71ee059bc349882",
-        "dependency_sha256": "53f2c13609d35540f0630bd2606958fe5d322246409e03a32c1e396f264f7847"
-      }
-    },
-    {
-      "frame": 224,
+      "frame": 589,
       "recipe": "integrated",
       "native": {
-        "source": "native_16707135678",
-        "scene": "S10",
-        "frame": 224,
+        "source": "native_16708791806",
+        "scene": "S23",
+        "frame": 589,
         "pass": "integrated",
-        "png_sha256": "67c488836f8980d715d3e203c85dc1d2f39e57544c5dc85399595d9014142e7f",
-        "dependency_sha256": "f07d28e9c4c7a5a6a6dd3092bf904e48c835c4ca9c5a61c41b1eee398d8ad586"
+        "png_sha256": "e96bc0437c3f70b7dd89d0d98967cf4c10da67627ff1981546cd39bc863aa02b",
+        "dependency_sha256": "b398552324fc47dcb5c5d7777e0ad5d1fb10d04adffd68e7b59c76c5d25a35a2"
+      },
+      "matte": {
+        "source": "native_16708672172",
+        "scene": "S23",
+        "frame": 589,
+        "pass": "matte",
+        "png_sha256": "b125feb203d24bc3a77c3959d67b30706487e5e2c2dd18b773754c02ee39dbcf",
+        "dependency_sha256": "8e432f730e26789f8c70ff0eb347de638f3bcb5bc3463e2649e0c2654ff68119"
       }
     },
     {
-      "frame": 236,
+      "frame": 596,
       "recipe": "integrated",
       "native": {
-        "source": "native_16707135678",
-        "scene": "S10",
-        "frame": 236,
+        "source": "native_16708791806",
+        "scene": "S23",
+        "frame": 596,
         "pass": "integrated",
-        "png_sha256": "8e86f5d8df58833c9d5a0a880c5f33b31fc5ecd0dda6a67649114aca85e04057",
-        "dependency_sha256": "735ecb31f44c07dbd7914a330ff575d050ea69422b0ac3ba7eccc9885ef4591f"
-      }
-    },
-    {
-      "frame": 248,
-      "recipe": "integrated",
-      "native": {
-        "source": "native_16707135678",
-        "scene": "S10",
-        "frame": 248,
-        "pass": "integrated",
-        "png_sha256": "932909f249d21be9a556f0f6bd861f3a7914412b10cf7af242c7d19f2056219a",
-        "dependency_sha256": "5fd2265cbc60fe60a674e6247141d42ec2133e73cc155c2c37313e3ec636ab5e"
+        "png_sha256": "5dcce48c3bb196337251e18b3bedc86e1ef71e408630cfd37c43465db93ada0e",
+        "dependency_sha256": "99ac72521c3985e5d1f784f9647a89e596a887e584aa792221e03b04a27edb56"
+      },
+      "matte": {
+        "source": "native_16708672172",
+        "scene": "S23",
+        "frame": 596,
+        "pass": "matte",
+        "png_sha256": "e07a8be54ceff97187cc3b5045f5bb02460d2eb407df0e71912da9da5def8c6d",
+        "dependency_sha256": "5ff9f7a12bb80c9f216a8d9724f256996e8e746564a82b1e362b3ea540f73616"
       }
     }
   ],
