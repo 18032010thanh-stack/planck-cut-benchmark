@@ -1,0 +1,405 @@
+{
+  "schema": "CAR_V01_AU_FULL188_246_ACTUAL_REVIEW",
+  "run_id": 49373314981,
+  "producer_sha": "d314458214c63f7c5387e46c33f3cecd85579251",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actual_frames_reviewed": [
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246
+  ],
+  "earlier_actual_reviews": [
+    {
+      "path": "car_references/qa/stage2_20261214/AU_S09_S10_PARTIAL188_205_ACTUAL_REVIEW.json",
+      "sha256": "5ac038d989aa0d567c9e3550b08677435729debbb7dfcb37beda4eebbd09830d",
+      "actual_frames_reviewed": [
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205
+      ]
+    },
+    {
+      "path": "car_references/qa/stage2_20261214/AU_S10_S11_PARTIAL206_223_ACTUAL_REVIEW.json",
+      "sha256": "bd69b8d964c973fa6fd7aed5fc2e0ac764e326c1973ff44830e7d755b109fe55",
+      "actual_frames_reviewed": [
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ]
+    }
+  ],
+  "last_window_actual_review": {
+    "frames": [
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246
+    ],
+    "comparison_sha256": "f7362c0b6f0a2d9ea034107d2f939061e015ead3394c4603c04ab4c33e8ef16b",
+    "method": "All24 source/native frame pairs inspected in six four-frame24fps windows; exact24-frame1.000000s CFR clip.223 overlaps priorreview.",
+    "discarded_intermediates": "Earlier clip kept correct frame timestamps but missing last packet duration; replaced by exact24fps CFR assembly before final review."
+  },
+  "observations": [
+    "S09fade188–193 and damaged-front shot202–217 remain temporally coherent across all native chunk joins196/197,205/206,214/215.",
+    "Environment blackframe201, cut202, black218 and garage219 dark-to220bright match source event timing.",
+    "Wide garage223–232 holds the car, lights, camera and ground without unintended resets at223/224. Source actor motion is intentionally absent.",
+    "233 is black environment with retained title in source/native;234 begins dark wheel-repair closeup and235 becomes brighter. No missed frame at232/233 chunk join.",
+    "Wheel235–241 shifts from the right toward its mounted position with coherent scale, perspective and ground height. It remains at the hub through246 without a one-frame lateral reset.",
+    "Native car body and repair objects remain continuous through the final wheel frames. Source hands, bent torso and foot positions remain future actor validation scopes."
+  ],
+  "remaining_P2": [
+    "Wear pattern and hood/grille/bumper details differ on the licensed car; front paint is redder and rear quarter darker.",
+    "Garage ceiling/light/support/floor layout differs from source.",
+    "Repair wheel/rim geometry, body panel shape and underbody mechanical details reflect the licensed asset rather than exact source geometry."
+  ],
+  "new_confirmed_environment_motion_P1": [],
+  "scoped_full59_environment_visual_and_motion_pass": true,
+  "source_pixel_equivalence": false,
+  "actor_visual_or_motion_pass": false,
+  "whole_environment_pass": false,
+  "complete_current_video_QA_rounds": 0,
+  "frames": [
+    {
+      "frame": 188,
+      "native_sha256": "862cc23bca608c62066ae3e716afe9182714b04c31aa7498b302f6c1e252ccc4"
+    },
+    {
+      "frame": 189,
+      "native_sha256": "634380e562183074189eb1fd1f629ab374a9b3b5afce65a58cb58aff8eb20264"
+    },
+    {
+      "frame": 190,
+      "native_sha256": "fb93e577fbbb0e646aa90ed5771fd4324c6f49435ea483e6e6c7259294ab817d"
+    },
+    {
+      "frame": 191,
+      "native_sha256": "42161d26b09afd0297d56e701120534f4f21899465a7b1e65de8f7d16f6e5b68"
+    },
+    {
+      "frame": 192,
+      "native_sha256": "29c6900dafd946c5ed42e1230d006c1f2cadb4bbe94971c0534780567d673b05"
+    },
+    {
+      "frame": 193,
+      "native_sha256": "920cc4f3d7ce3c721539de3a7bb681a3efd194dc5569073492d2439d9c3d313a"
+    },
+    {
+      "frame": 194,
+      "native_sha256": "cdf207869fcf39557d49e3b39db00a2001f012e7c1f17ab7c4655335a8917d27"
+    },
+    {
+      "frame": 195,
+      "native_sha256": "52b7163a9f377c4f60122c6e0e5d1a1c4a92143fb0eca69f636133ba2a90ca3d"
+    },
+    {
+      "frame": 196,
+      "native_sha256": "455c36953697eae930fe72284da8a776f6021ea1dc9610aa2038e1a34222d1c7"
+    },
+    {
+      "frame": 197,
+      "native_sha256": "880c31c3d240f0df83347e93030dad2719af184b121cfd8e5d60dedacc7fa318"
+    },
+    {
+      "frame": 198,
+      "native_sha256": "2a7fcbbdf66d5c9bb1f9d58660f3797adaa7388db0c70d9e64e864b46347bf2d"
+    },
+    {
+      "frame": 199,
+      "native_sha256": "c248fb9f3d2909081043bf443299dae68cacef04d7e2af0407b0d0d878cb2a72"
+    },
+    {
+      "frame": 200,
+      "native_sha256": "261feb221944f7f3768f6dac07ba7ed536c0791727696c56ecd5a083f85920ca"
+    },
+    {
+      "frame": 201,
+      "native_sha256": "1f828c8a9912bb07f52e00e66b56ac7608323ab3cf1a308f01cb35577a6a1fea"
+    },
+    {
+      "frame": 202,
+      "native_sha256": "019876c340f4ce78dde648e54a1af61570c02a24e50cbb91ca1e0272d338e0fd"
+    },
+    {
+      "frame": 203,
+      "native_sha256": "fc842a7bd18519961bbda389b16b6c102136e067fb10abd5169ee5804331dc83"
+    },
+    {
+      "frame": 204,
+      "native_sha256": "2ba14906faf5b7cda182e120ea63762ea0436a98f5ad700908f83c17f19bd75d"
+    },
+    {
+      "frame": 205,
+      "native_sha256": "3fe0451319d3a29f51b98bc1e209c37d607b32b05de911b9f361553c57916e9d"
+    },
+    {
+      "frame": 206,
+      "native_sha256": "a0a172d5c090d476fbe534316b1b20939783ca71b156a13f49d2452c2caec14b"
+    },
+    {
+      "frame": 207,
+      "native_sha256": "39167d489a1f90ccd9034dd7a16bc0bb8d1d8d2d2229ea34d418f5b59b8a1c6d"
+    },
+    {
+      "frame": 208,
+      "native_sha256": "3f035ebefb206a70c4ed17b905474690ec9cd3bfa4c075bc4ebd242accb9287f"
+    },
+    {
+      "frame": 209,
+      "native_sha256": "83cbb8402dc17b7b6173f1a739da93151d9e0eff9293d20e9130a813bb9a5ed3"
+    },
+    {
+      "frame": 210,
+      "native_sha256": "f56a43361264558840b837cec93ee3aa9299f02b2c4bb509d2ade83363ce8677"
+    },
+    {
+      "frame": 211,
+      "native_sha256": "8a34d56ab5f7f5c49292cec716049bfaa0d3dde80ca67fd604cc95951c33300e"
+    },
+    {
+      "frame": 212,
+      "native_sha256": "73314e40695aac211f5fa2a07de18ab0303de8d1ac7790558e81e2ab280a9a55"
+    },
+    {
+      "frame": 213,
+      "native_sha256": "9935b13450abcf98993f52d67c93916e62cf5f2545f7be568cf5ef9bebf35943"
+    },
+    {
+      "frame": 214,
+      "native_sha256": "ff5364c2c86816ef3c3b518df59a617cae6f01299586da9f3be0e3d68385e272"
+    },
+    {
+      "frame": 215,
+      "native_sha256": "2e2cf7a7b356af20b6ac607d9b66f4b9394323df73837b21a84a82d1966abdba"
+    },
+    {
+      "frame": 216,
+      "native_sha256": "0ba078ec0fb6b84d791f3a3fc3537fdbfad7a7102eed167da0192f42af108f93"
+    },
+    {
+      "frame": 217,
+      "native_sha256": "0045da1c7940b764e45fd850fcc917ad6df0e15ba25580ccc2884fcdad3aee85"
+    },
+    {
+      "frame": 218,
+      "native_sha256": "1f828c8a9912bb07f52e00e66b56ac7608323ab3cf1a308f01cb35577a6a1fea"
+    },
+    {
+      "frame": 219,
+      "native_sha256": "93b11772933de0bd2ca0235beaeb2e68cb54c81f871ade775ae2b49ea88a07ae"
+    },
+    {
+      "frame": 220,
+      "native_sha256": "3d6f6bb341b01e0c152f0191df1fac14b99b61f5071727b79bac317060a46529"
+    },
+    {
+      "frame": 221,
+      "native_sha256": "ea9b10f22ec2d04f80a24097e0000122cee1026afd4f078e6e18ae6aa9e97fdb"
+    },
+    {
+      "frame": 222,
+      "native_sha256": "2eb3ceac26ea46a0a0b22b64a70f0b91e9ff15a853569cd77e961f25aa874c53"
+    },
+    {
+      "frame": 223,
+      "native_sha256": "2eb3ceac26ea46a0a0b22b64a70f0b91e9ff15a853569cd77e961f25aa874c53"
+    },
+    {
+      "frame": 224,
+      "native_sha256": "f8e4be209de609a17a97c94359e3a15c63e7aba34a9f98f39d8670b90dbadb8a"
+    },
+    {
+      "frame": 225,
+      "native_sha256": "59e052f500b5883f1d2989a969e7f279fa12f56af5bbf2664b151b2f7e045803"
+    },
+    {
+      "frame": 226,
+      "native_sha256": "d8c567eb351ee212896a8e5895c33a9085d9e138a91845796241070f139420fc"
+    },
+    {
+      "frame": 227,
+      "native_sha256": "d8c567eb351ee212896a8e5895c33a9085d9e138a91845796241070f139420fc"
+    },
+    {
+      "frame": 228,
+      "native_sha256": "44a3e795b9e58c77e54f0b233ae005d4691e5fec650d8f785e6a4bd1cd93d791"
+    },
+    {
+      "frame": 229,
+      "native_sha256": "3823f88eeabbbe96adb559a0f51ee19adf8d04c05e9b6e43d7bf445ea212bff5"
+    },
+    {
+      "frame": 230,
+      "native_sha256": "22d205c5502b8f90f70a8c3ef96bd84ea472a8e25d9dcf1a31228bcbed739377"
+    },
+    {
+      "frame": 231,
+      "native_sha256": "ac0064c2b525dc335035e52a87c6617e280043e9a4f155c5d7cbb81514b99a7a"
+    },
+    {
+      "frame": 232,
+      "native_sha256": "ac0064c2b525dc335035e52a87c6617e280043e9a4f155c5d7cbb81514b99a7a"
+    },
+    {
+      "frame": 233,
+      "native_sha256": "1f828c8a9912bb07f52e00e66b56ac7608323ab3cf1a308f01cb35577a6a1fea"
+    },
+    {
+      "frame": 234,
+      "native_sha256": "f68719360c1d5de98069f86e4242bcaec07d2df628723c7b4e1e37ad1c974715"
+    },
+    {
+      "frame": 235,
+      "native_sha256": "a00ca6caaed39f7e7d4f62b4ecbce02ffb5cc5cb8374c9a371371e467b34bb6e"
+    },
+    {
+      "frame": 236,
+      "native_sha256": "62b11c7b5db5d0d772813c3e5c12ef0f81f1bc1ae0fe93ba351f4aea85e4deac"
+    },
+    {
+      "frame": 237,
+      "native_sha256": "62b11c7b5db5d0d772813c3e5c12ef0f81f1bc1ae0fe93ba351f4aea85e4deac"
+    },
+    {
+      "frame": 238,
+      "native_sha256": "2600f8c9c16be35a41c20c73ed62aa40e3a51e3e3ca579a544d6bffc0e652526"
+    },
+    {
+      "frame": 239,
+      "native_sha256": "72c75bc77534c424da43b4c8efadf7d5a66f5a09d5239b8c107f555ab1f31935"
+    },
+    {
+      "frame": 240,
+      "native_sha256": "72c75bc77534c424da43b4c8efadf7d5a66f5a09d5239b8c107f555ab1f31935"
+    },
+    {
+      "frame": 241,
+      "native_sha256": "1b22cb6af1ff0bfcd55f7304e95467f7e25c4a2bab566aaaab437c7716a5a6ff"
+    },
+    {
+      "frame": 242,
+      "native_sha256": "1b22cb6af1ff0bfcd55f7304e95467f7e25c4a2bab566aaaab437c7716a5a6ff"
+    },
+    {
+      "frame": 243,
+      "native_sha256": "1b22cb6af1ff0bfcd55f7304e95467f7e25c4a2bab566aaaab437c7716a5a6ff"
+    },
+    {
+      "frame": 244,
+      "native_sha256": "1b22cb6af1ff0bfcd55f7304e95467f7e25c4a2bab566aaaab437c7716a5a6ff"
+    },
+    {
+      "frame": 245,
+      "native_sha256": "1b22cb6af1ff0bfcd55f7304e95467f7e25c4a2bab566aaaab437c7716a5a6ff"
+    },
+    {
+      "frame": 246,
+      "native_sha256": "1b22cb6af1ff0bfcd55f7304e95467f7e25c4a2bab566aaaab437c7716a5a6ff"
+    }
+  ]
+}

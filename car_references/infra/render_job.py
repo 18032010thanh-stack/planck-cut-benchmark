@@ -283,7 +283,7 @@ def camera_state(scene):
             'ortho_scale': round(camera.data.ortho_scale, 7),
             'clip_start': round(camera.data.clip_start, 7), 'clip_end': round(camera.data.clip_end, 7)}
 
-def state_signature(scene):
+def state_signature(scene, capture=None):
     bpy.context.view_layer.update()
     objects = []
     for ob in sorted(scene.objects, key=lambda x: x.name):
@@ -321,7 +321,45 @@ def state_signature(scene):
              'currency_composite': scene.get(currency_fx.COMPOSITE_PROPERTY),
              'currency_display_white_declaration': scene.get(currency_white.DECLARATION),
              'currency_display_white_branch': scene.get(currency_white.NATIVE_PROPERTY)}
+    if capture is not None:
+        # Failure forensics only. The signed state and strict comparison below
+        # stay unchanged; retain raw transform inputs to identify the cause of
+        # a real reopen mismatch instead of guessing from two opaque hashes.
+        capture['state'] = state
+        capture['raw_transforms'] = {
+            ob.name: {
+                'matrix_world': [float(v) for row in ob.matrix_world for v in row],
+                'matrix_basis': [float(v) for row in ob.matrix_basis for v in row],
+                'matrix_parent_inverse': [float(v) for row in ob.matrix_parent_inverse for v in row],
+                'parent': ob.parent.name if ob.parent else None,
+                'rotation_mode': ob.rotation_mode,
+                'location': [float(v) for v in ob.location],
+                'rotation_euler': [float(v) for v in ob.rotation_euler],
+                'rotation_quaternion': [float(v) for v in ob.rotation_quaternion],
+                'scale': [float(v) for v in ob.scale],
+            } for ob in sorted(scene.objects, key=lambda x: x.name)
+        }
     return hashlib.sha256(json.dumps(state, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+
+def state_field_differences(before, after, path='$'):
+    if type(before) is not type(after):
+        return [{'path': path, 'before': before, 'after': after}]
+    if isinstance(before, dict):
+        rows = []
+        for key in sorted(set(before) | set(after)):
+            if key not in before or key not in after:
+                rows.append({'path': path + '.' + key, 'before': before.get(key), 'after': after.get(key)})
+            else:
+                rows.extend(state_field_differences(before[key], after[key], path + '.' + key))
+        return rows
+    if isinstance(before, list):
+        if len(before) != len(after):
+            return [{'path': path, 'before': before, 'after': after}]
+        rows = []
+        for index, (left, right) in enumerate(zip(before, after)):
+            rows.extend(state_field_differences(left, right, path + '[' + str(index) + ']'))
+        return rows
+    return [] if before == after else [{'path': path, 'before': before, 'after': after}]
 
 def check_resources(expected_native_images=()):
     if list(bpy.data.libraries):
@@ -1096,7 +1134,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
             metadata['s24_single_camera_r18_before_save'] = single_r18_before
         if metric_r17:
             metadata['s24_metric_camera_r17_before_save'] = metric_r17_before
-        before = state_signature(scene)
+        before_capture = {}
+        before = state_signature(scene, before_capture)
         target = output / 'scenes' / ('VIDEO_01_ENV_' + shot + '_F%06d.blend' % frame)
         # Blender 4.3.2 retains packed VDB bytes, but its grid reader still
         # opens a disk file. Bundle that exact file beside the scene and
@@ -1119,8 +1158,21 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         resource_prefix.with_suffix('.after.json').write_text(json.dumps(packed_after, indent=2, allow_nan=False) + '\n')
         generated_image_reopen = generated_image_resources.compare_generated_image_resources(
             packed_before['generated_images'], packed_after['generated_images'])
-        after = state_signature(scene)
+        after_capture = {}
+        after = state_signature(scene, after_capture)
         if before != after:
+            failure_dir = output / 'receipts' / 'state_failures'
+            failure_dir.mkdir(parents=True, exist_ok=True)
+            failure_prefix = failure_dir / ('F%06d_' % frame + shot)
+            failure_prefix.with_suffix('.before.json').write_text(json.dumps(before_capture, indent=2, allow_nan=False) + '\n')
+            failure_prefix.with_suffix('.after.json').write_text(json.dumps(after_capture, indent=2, allow_nan=False) + '\n')
+            differences = state_field_differences(before_capture['state'], after_capture['state'])
+            failure_record = {'schema': 'CAR_NATIVE_REOPEN_STATE_FAILURE_R01',
+                              'frame': frame, 'shot': shot, 'before_sha256': before, 'after_sha256': after,
+                              'strict_comparison_preserved': True, 'state_differences': differences,
+                              'native_success': False, 'native_visual_or_motion_pass': False}
+            failure_prefix.with_suffix('.diff.json').write_text(json.dumps(failure_record, indent=2, allow_nan=False) + '\n')
+            print('CAR_NATIVE_STATE_FAILURE ' + json.dumps({'frame': frame, 'differences': differences[:20]}, allow_nan=False), flush=True)
             raise RuntimeError('Scene transforms/camera/profile changed after save/reopen')
         if early_s08:
             early_s08_after = verify_early_s08(scene,frame)
