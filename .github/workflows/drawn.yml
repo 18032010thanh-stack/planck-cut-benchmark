@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        packet: ["23_595-599"]
+        packet: ["12_263-267", "12_279-284", "13_352-353", "13_357-358"]
     steps:
       - uses: actions/checkout@v4
         with:

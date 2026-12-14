@@ -90,16 +90,38 @@ def workbody(f,row,cel):
  def uv(name):
   u,v=m.screen(J[name]);return (u-x)*sign/unit,(v-y)/unit
  for name in ['pelvis','chest','head','sole0','sole1','elbow0','elbow1','knee0','knee1','palm0','palm1']:cel.mark(J[name])
- for i in ('0','1'):
-  for key in ['palm','wrist']:
-   pt=J[key+i];cel.zones.append((*m.screen(pt),m.depth(pt)-.033,0))
+ if fronton:
+  # Camera-side shaft in front of the sweatshirt. The knuckles have their own depth.
+  safe=max(m.depth(J['palm0']),m.depth(J['palm1']))+.045
+  cel.zones=[(xx,yy,max(z0,safe),rad) for xx,yy,z0,rad in cel.zones]
+ else:
+  for i in ('0','1'):
+   for key in ['palm','wrist']:
+    pt=J[key+i];cel.zones.append((*m.screen(pt),m.depth(pt)-.033,0))
  push(x,y,0,unit*sign,unit)
  cx,cy=uv('chest');hx,hy=uv('head')
  def limb(i):
   a=uv('shoulder'+i);b=uv('elbow'+i);w=uv('wrist'+i);h=uv('palm'+i)
   if fronton:
-   a=((-75 if i=='0' else 75)+cx,cy)
-   b=((-145 if i=='0' else 144)+cx,min(w[1]+65,cy+190))
+   # Left and right sleeve openings change completely as the stroke reverses.
+   side=-1 if i=='0' else 1
+   push(cx,cy,0,side,1)
+   u=(h[0]-cx)*side;v=h[1]-cy
+   if 281<=f<=284:
+    if i=='0':
+     p(f'M52 6 Q95 -33 132 29 L186 130 Q196 159 177 175 L{u+19} {v+22} {u+1} {v-29} 105 110 54 49',R,8)
+     p(f'M77 18 Q99 12 117 37 L170 132 {u+26} {v-6} 135 130Z',L)
+    else:
+     p(f'M54 6 Q98 -24 124 17 L177 131 Q190 168 152 174 Q119 178 {u-14} {v+24} L{u+14} {v-21} 82 53 56 21',R,8)
+     p('M95 11 L130 69 147 136 95 83 110 84Z',L)
+   elif v<190:
+    p(f'M52 4 Q89 -30 117 18 L167 151 Q183 196 139 199 Q102 198 {u-17} {v+22} L{u-3} {v-30} 90 116 52 49',R,8)
+    p(f'M132 158 L{u} {v-24} {u-9} {v+12} 132 186Z',L)
+    stroke('M90 116 L119 132',4)
+   else:
+    p(f'M57 -2 Q100 -36 126 17 L176 155 Q184 195 {u+21} {v-4} L{u-24} {v-19} 99 160 50 57',R,8)
+    p(f'M75 15 Q99 -6 114 21 L160 160 {u+9} {v-26} 131 164Z',L)
+   pop();return
   if label.startswith('push'):
    a=(cx-17,cy);b=((cx+w[0])*.5-9,(cy+w[1])*.5+30)
   outline(a,b,w,44,R,True)
@@ -154,3 +176,12 @@ def workshop(k,fr,f):
   c.mark(knee);jackpot(f);c.done();return
  c=m.Cel(fr,row['action'],m.depth(V(row['joints']['pelvis'])))
  workbody(fr,row,c);c.done()
+ if row['action']=='broom stroke' and not 268<=fr<=278:
+  for i,co in enumerate(row['contact']):
+   v=V(co);unit=1/(m.depth(v)*m.unit*520)
+   hand=m.Cel(fr,'Fingers around ash '+str(i),m.depth(v)-.042)
+   push(*m.screen(v),0,unit*(1 if i==0 else -1),unit)
+   p('M-31 -19 Q-23 -33 -10 -32 L12 -31 Q24 -27 28 -15 Q34 -10 30 1 L23 15 12 22 -2 26 -15 19 -28 16Z',SK,5)
+   stroke('M-15 -22 Q10 -16 16 -4 M-14 -10 L13 6 M-12 2 L6 15',2.9)
+   p('M-26 -20 Q-22 -40 4 -36 L16 -28 Q22 -22 12 -17 L-4 -21 -13 -12',SK,3)
+   pop();hand.done()
