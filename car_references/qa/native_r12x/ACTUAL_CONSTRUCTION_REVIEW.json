@@ -1,0 +1,215 @@
+{
+  "schema": "R12X_ACTUAL_NATIVE_REVIEW_01",
+  "run_id": 49196065624,
+  "artifact_id": 16711105482,
+  "archive_sha256": "18cbd8cfc7894210c24fa21e40b335f9366f139290c62ddd8cbcbd94d2a49260",
+  "source_sha": "b761819129471fa6d19b6461cc47e81db743ad63",
+  "plan_id": "a4a109f4abd58df5dad45e90ae4c2bb0bdf4035beb1503aafea870889034e3b5",
+  "frames": [
+    {
+      "frame": 36,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000036.json",
+      "receipt_sha256": "3038e90b1685735bfaef8d1f5be0bacc4d46c03bc1b91dc32b4b19c4cde1601d",
+      "wall_seconds": 19.641
+    },
+    {
+      "frame": 52,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000052.json",
+      "receipt_sha256": "7fb50c17aa31037ae797667e13931aa5a15a3fc32d7b37afe2990692159c4f63",
+      "wall_seconds": 11.622
+    },
+    {
+      "frame": 147,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000147.json",
+      "receipt_sha256": "400e5a7d0bb8126ac5dbf01de6d9b0c4bca38a3fcf99990503ce777185dd3315",
+      "wall_seconds": 8.989
+    },
+    {
+      "frame": 181,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000181.json",
+      "receipt_sha256": "3b34835ee28826f926d727e3c980e47532d864b92c273fcca115026270cfacc9",
+      "wall_seconds": 5.98
+    },
+    {
+      "frame": 195,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "X reflection field leaked into another actual component shot",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 217, in main\n    raise RuntimeError('X reflection field leaked into another actual component shot')\nRuntimeError: X reflection field leaked into another actual component shot\n",
+      "wall_seconds": 8.657
+    },
+    {
+      "frame": 290,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "Missing actual vehicle root for native normal metadata",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 423, in main\n    probe = prepare_clean_paint_component_probe(frame, root/'car_native_audit/component_api')\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/clean_paint_r12/native_component_probe.py\", line 479, in prepare_clean_paint_component_probe\n    hood=_hood_readback(scene,body)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/clean_paint_r12/native_component_probe.py\", line 237, in _hood_readback\n    if root is None:raise RuntimeError('Missing actual vehicle root for native normal metadata')\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Missing actual vehicle root for native normal metadata\n",
+      "wall_seconds": 9.636
+    },
+    {
+      "frame": 300,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000300.json",
+      "receipt_sha256": "7ab290296bad33ddedaa85eea4aad2bd051b284b265ee057cd5f4facc9cd5d67",
+      "wall_seconds": 49.563
+    },
+    {
+      "frame": 309,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000309.json",
+      "receipt_sha256": "eb3a5c9f5f260e8c2a2ffa8fd0058c92b0d99f7ba2ec395949c2faf9b0d5c881",
+      "wall_seconds": 25.696
+    },
+    {
+      "frame": 316,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000316.json",
+      "receipt_sha256": "e30e1915a982c60b5e5075914259df4aa9f386fb109ca6cf27a426a68e2cfc1f",
+      "wall_seconds": 27.316
+    },
+    {
+      "frame": 329,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000329.json",
+      "receipt_sha256": "95140a53308a29c7f9e51f727934551cace57c6d79f1d6ad1a2f20a546ee6501",
+      "wall_seconds": 25.831
+    },
+    {
+      "frame": 343,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "X reflection field leaked into another actual component shot",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 217, in main\n    raise RuntimeError('X reflection field leaked into another actual component shot')\nRuntimeError: X reflection field leaked into another actual component shot\n",
+      "wall_seconds": 14.936
+    }
+  ],
+  "preserved_success_frames": [
+    36,
+    52,
+    147,
+    181,
+    300,
+    309,
+    316,
+    329
+  ],
+  "failed_frames": [
+    195,
+    290,
+    343
+  ],
+  "root_cause": {
+    "195_and_343": "Car reference World is reused; setup_lighting clears its nodes but left the prior frame reflection diagnostic ID property.",
+    "290": "Actual component body exists, but hood-readback looked up a fixed global object display name instead of its source-tagged ancestor. Exact ID-suffix cause remains unproven until native recovery."
+  },
+  "recovery_frames": [
+    181,
+    195,
+    290,
+    343
+  ],
+  "recovery_scope": "F181 recreates previous-state precondition, F195/290/343 recover failures; original eight receipts retained.",
+  "raw_receipts": [
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/assets/retained_asset_evidence.json.gz",
+      "raw_sha256": "2dcba5b3d08ec7c2d7a8251597e00ed14ae07f9ade6a8aaed82285b57efc2e70",
+      "raw_bytes": 1208,
+      "gzip_sha256": "612caae009b45e4edd4df4b99da2f322397e6f1e020cda34d29b0bfaf15ace49"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/component_api/receipts/paint_components/F000181/native_hood_normals_and_contact.json.gz",
+      "raw_sha256": "35c361b3e362e750a975ad9a59dba2b834b6342051dadab525965d4cad3499de",
+      "raw_bytes": 965999,
+      "gzip_sha256": "c38abb5d866bc13aa59f8206692886d3595317ab821cb5aecd277f6ae894612a"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/component_api/receipts/paint_components/F000181/native_clean_paint_graph.json.gz",
+      "raw_sha256": "fdc2291403d23c5792536f89ec4c553417530c8d809aa59a160e0b7dde699d9d",
+      "raw_bytes": 6639,
+      "gzip_sha256": "c7cb24143d5a834e0db4f8f7b6dec2c41b03dcb7db12257bf5f4f3d84cca8a49"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/component_api/receipts/paint_components/F000181/preparation.json.gz",
+      "raw_sha256": "d77c32e2b43e38504c2634496da6ea61094957089ac2e226a463fe2a581fb740",
+      "raw_bytes": 26455,
+      "gzip_sha256": "3a42c2f527fb98261bc08bce9b3c1a7dc5cdf30c137f01a370517e5b94809967"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/component_api/receipts/paint_components/F000181/production_scene_fingerprint_payload.json.gz",
+      "raw_sha256": "73565ae649515753693a33edee0ea5db45a1e12c6089ac27ee392c92b675ddef",
+      "raw_bytes": 1753136,
+      "gzip_sha256": "c42a54afdad2970fb3f4c6173f7b34db459f029210e75fd71ba1cb33a02f4b20"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/receipts/native_F000036.json.gz",
+      "raw_sha256": "3038e90b1685735bfaef8d1f5be0bacc4d46c03bc1b91dc32b4b19c4cde1601d",
+      "raw_bytes": 660115,
+      "gzip_sha256": "baec6c7f77f9859048a8b17dc4e498d25059c4d0cf47b9faef2f6acac8ed4777"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/receipts/native_F000052.json.gz",
+      "raw_sha256": "7fb50c17aa31037ae797667e13931aa5a15a3fc32d7b37afe2990692159c4f63",
+      "raw_bytes": 660148,
+      "gzip_sha256": "cd14000b1dca18bd2a08b2fa50d67247e38fedf2e2568d1048d18e0b819b55c5"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/receipts/native_F000147.json.gz",
+      "raw_sha256": "400e5a7d0bb8126ac5dbf01de6d9b0c4bca38a3fcf99990503ce777185dd3315",
+      "raw_bytes": 719145,
+      "gzip_sha256": "4ee4112049369664b20b080486b45ebcc06a2626bd76ec56e88b7172b092b112"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/receipts/native_F000181.json.gz",
+      "raw_sha256": "3b34835ee28826f926d727e3c980e47532d864b92c273fcca115026270cfacc9",
+      "raw_bytes": 640623,
+      "gzip_sha256": "dc26110022db4ead81fad866965843840f49d4c97d3a22e07d41d5977cb24ee5"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/receipts/native_F000300.json.gz",
+      "raw_sha256": "7ab290296bad33ddedaa85eea4aad2bd051b284b265ee057cd5f4facc9cd5d67",
+      "raw_bytes": 732872,
+      "gzip_sha256": "5b685179f84c0bac6acb9a0467c64d51e8d96bb1bacb38d2f0186a3b217e6b23"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/receipts/native_F000309.json.gz",
+      "raw_sha256": "eb3a5c9f5f260e8c2a2ffa8fd0058c92b0d99f7ba2ec395949c2faf9b0d5c881",
+      "raw_bytes": 697057,
+      "gzip_sha256": "22b79dbe0c6bbe59bc872b7d936bf772e8f217356e003095f89fd4a9d1028e7a"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/receipts/native_F000316.json.gz",
+      "raw_sha256": "e30e1915a982c60b5e5075914259df4aa9f386fb109ca6cf27a426a68e2cfc1f",
+      "raw_bytes": 697105,
+      "gzip_sha256": "afe87abb10add106894e29577ff305785de41b1843771e199d179fec0c09ab34"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/receipts/native_F000329.json.gz",
+      "raw_sha256": "95140a53308a29c7f9e51f727934551cace57c6d79f1d6ad1a2f20a546ee6501",
+      "raw_bytes": 696409,
+      "gzip_sha256": "f0dcffac84eeb4b991d835c434a0c491ca65580a3aaeb7b3ea2291eef2061e03"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_native_audit/receipts/native_audit_summary.json.gz",
+      "raw_sha256": "59d522030bb3ee402b2f1f3adf3eb5f404317f0bffcb2526555a35e0bfd77fc4",
+      "raw_bytes": 5074,
+      "gzip_sha256": "c554a41ff961e037d98081846514e48cba8498486f209d6e7b5d2ef32894ab67"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_render_plan.json.gz",
+      "raw_sha256": "e4bb88e3e4775922e166c66b0d520f94d8e9cdb2b6de218816473696cdcee831",
+      "raw_bytes": 105425,
+      "gzip_sha256": "94297baf1e1fe5a7d936586ab4095f7979021be7cc547b75fdec80730b6ab0db"
+    },
+    {
+      "path": "car_references/qa/native_r12x/car_output/receipts/asset_preparation.json.gz",
+      "raw_sha256": "e5d4340bcc04f356ebb52209e195da090b2c58c463ec269aa68a22e488b029a3",
+      "raw_bytes": 24750,
+      "gzip_sha256": "b711559be625af9533ea1b7814bb1134970937b6a3d423961d1de94c39e8cb38"
+    }
+  ],
+  "beauty_render_count": 0,
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false
+}

@@ -1,19 +1,12 @@
 {
-  "request_id": "v01_r12x_native_front_reflection_and_coastal_radiance",
+  "request_id": "v01_r12y_native_world_receipt_and_body_owner_recovery",
   "stage": "env_canary",
   "audit_mode": "BUILD_NATIVE_GEOMETRY_ONLY_NO_RENDER",
   "asset_probe": "retain_verified_R12N_cloud_layers_4k",
   "frames": [
-    36,
-    52,
-    147,
     181,
     195,
     290,
-    300,
-    309,
-    316,
-    329,
     343
   ],
   "frame_count": 623,
@@ -26,33 +19,6 @@
   "save_blend": false,
   "render_timeout_minutes": 30,
   "chunks": [
-    {
-      "frames": [
-        36
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        180
-      ]
-    },
-    {
-      "frames": [
-        52
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        180
-      ]
-    },
-    {
-      "frames": [
-        147
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        180
-      ]
-    },
     {
       "frames": [
         181
@@ -82,42 +48,6 @@
     },
     {
       "frames": [
-        300
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        180
-      ]
-    },
-    {
-      "frames": [
-        309
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        180
-      ]
-    },
-    {
-      "frames": [
-        316
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        180
-      ]
-    },
-    {
-      "frames": [
-        329
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        180
-      ]
-    },
-    {
-      "frames": [
         343
       ],
       "timeout_minutes": 20,
@@ -131,7 +61,18 @@
     181,
     290
   ],
-  "native_shot_overrides": {
-    "147": 7
+  "recovery_of": {
+    "run_id": 49196065624,
+    "git_sha": "b761819129471fa6d19b6461cc47e81db743ad63",
+    "retained_verified_frames": [
+      36,
+      52,
+      147,
+      181,
+      300,
+      309,
+      316,
+      329
+    ]
   }
 }

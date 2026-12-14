@@ -33,3 +33,10 @@ S11 native images and private comparisons are reviewed. S07 physical20cm phone/o
 ## Next gates
 
 Inspect W native currency recovery before any new FX capture. If construction passes, render one integrated risk frame including phone capture/FX/main linear composition, alpha edges, masks and packed-resource reopen. Inspect all new dirty/return/cabin stills and run complete affected24FPS spans after correction. Review agent radiance/optics helpers, then independent native canaries. Complete V01 environment and at least three comprehensive rounds before V02 environment; lock both before final actors. No similarity percentage is certified; no unfinished deliverable is final.
+
+
+## R12Y — actual W review, selective X recovery, first integrated FX canary
+
+V01 environment remains OPEN; current complete-video QA rounds remain 0. W nine construction FX checks and nine beauty canaries are preserved, with actual still review showing material, context, phone and cabin issues. X eight construction successes are preserved exactly. Three failed checks are recovered with one precondition frame: 181 → 195 → 290 → 343. Reset only the stale reflection World receipt when its graph is rebuilt; resolve the actual clean body's source-tagged owner for normal readback. No geometry/normal tolerances are relaxed.
+
+Independent beauty scopes 36/52/181/300/309/316/329 and first integrated FX/phone frame 387 proceed in parallel. F290 component beauty waits for its native recovery. No actor work, V02 production, final approval, 90% assertion, real-time playback or audio QA is implied by these canaries.

@@ -233,8 +233,18 @@ def _paint_materials(scene):
 def _hood_readback(scene, body):
     import bpy
     from mathutils import Vector
-    root=scene.objects.get('V01_E46_ROOT')
-    if root is None:raise RuntimeError('Missing actual vehicle root for native normal metadata')
+    # Blender may suffix an ID name across independent builds. Resolve the
+    # actual audited body's owner, not a display-name lookup in global data.
+    owners=[]; ancestor=body
+    while ancestor is not None:
+        if ancestor.get('asset_source_sha256')==ASSET_SHA256:
+            owners.append(ancestor)
+        ancestor=ancestor.parent
+    if len(owners)!=1:
+        raise RuntimeError('Missing or ambiguous source-tagged vehicle owner for native normal metadata')
+    root=owners[0]
+    if scene.objects.get(root.name)!=root or root.get('vehicle_state')!='clean':
+        raise RuntimeError('Actual clean body owner is not in the audited scene')
     mesh=body.data; to_car=root.matrix_world.inverted()@body.matrix_world
     car=[to_car@v.co for v in mesh.vertices]; adjacency=[set() for _ in mesh.vertices]
     for edge in mesh.edges:
@@ -284,7 +294,9 @@ def _hood_readback(scene, body):
                 'geometric_normal_world':list((normal_matrix@poly.normal).normalized()),
                 'corner_shading_normals_world':[list((normal_matrix@n).normalized()) for n in normals]})
         if max_error>.001:raise RuntimeError('Evaluated hood/contact normals exceed existing K tolerance')
-        return {'source_body':body.name,'source_counts':[5889,8117,24351],
+        return {'source_body':body.name,'vehicle_root':root.name,
+            'vehicle_root_resolution':'UNIQUE_SOURCE_TAGGED_ANCESTOR_OF_ACTUAL_BODY',
+            'source_counts':[5889,8117,24351],
             'evaluated_counts':[len(result.vertices),len(result.polygons),len(result.loops)],
             'hood_vertices':531,'hood_faces':693,'protected_contact_face':5479,
             'object_to_world':_matrix(body.matrix_world),'root_to_world':_matrix(root.matrix_world),

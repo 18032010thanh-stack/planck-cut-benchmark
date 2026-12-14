@@ -297,6 +297,11 @@ def setup_lighting(mode='golden', progress=0):
     scene=bpy.context.scene
     old=bpy.data.worlds.get('Car reference world')
     world=old or bpy.data.worlds.new('Car reference world');world.use_nodes=True;scene.world=world
+    # The World ID is reused while its entire node tree is rebuilt. This
+    # receipt describes the previous frame's graph and must not survive that
+    # rebuild; preserve unrelated caller properties on the same World ID.
+    if 'clean_reflection_environment_diagnostics_json' in world:
+        del world['clean_reflection_environment_diagnostics_json']
     n=world.node_tree.nodes;l=world.node_tree.links;n.clear()
     out=n.new('ShaderNodeOutputWorld');bg=n.new('ShaderNodeBackground');l.new(bg.outputs[0],out.inputs[0])
     if mode in ['night','neon','night_bridge']:

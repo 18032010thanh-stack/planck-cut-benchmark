@@ -1,0 +1,352 @@
+{
+  "schema": "V01_R12U_STATIC_OPTICS_INDEPENDENT_REVIEW_01",
+  "review_date": "2026-12-14",
+  "reviewer": "/root/audit_handoff",
+  "source_commit": "d72aa1185fa60848e5827e0f866268893887559b",
+  "run_id": 49193019428,
+  "run_attempt": 1,
+  "plan_id": "9ecf0830444c0fc21a87fd702966c1becc5280a23b588d7304ac03033b981b63",
+  "plan_file_sha256": "3cd7d2fb7c5e85b128860c2e977aa7eba04d00ea5418d1ac0c1e1abf671aeefe",
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "reference_video_tool_ref": "sediment://file_00000000db708206a40e5162d00c23dd",
+  "source_view_method": "Five VideoTool single-frame windows at frame/24; all one-frame responses emitted, no pagination pending; then inspected all five native PNGs and private same-scale pairs. No audio requested.",
+  "native_render": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "fps": 24,
+    "engine": "CYCLES",
+    "device": "CPU",
+    "camera_lens_mm": 42
+  },
+  "status": "STATIC_REVIEW_COMPLETE_NOT_APPROVED_FOR_PRODUCTION",
+  "technical_status": "PROVENANCE_AND_DECODE_PASS_ONLY",
+  "visual_pass": false,
+  "motion_status": "OPEN",
+  "motion_pass": false,
+  "smoke_status": "EXCLUDED_FROM_STATIC_DIAGNOSTIC_NO_APPROVAL",
+  "audio_status": "NOT_REVIEWED",
+  "environment_pass": false,
+  "final_pass": false,
+  "whole_video_qa_round_increment": 0,
+  "declared_exclusions": [
+    "characters",
+    "legacy_s23_puff_streams",
+    "refine_departure_smoke",
+    "build_departure_tire_deposits",
+    "motion_blur",
+    "production_motion_callback"
+  ],
+  "not_excluded": [
+    "road",
+    "city_geometry",
+    "traffic_objects",
+    "car_static_optics",
+    "car_material_appearance",
+    "ground_support"
+  ],
+  "provenance_checks": {
+    "archive_sha_bytes_crc_rechecked": 10,
+    "png_full_decodes": 5,
+    "per_frame_job_plan_identity": true,
+    "curated_png_and_job_receipt_identical": true,
+    "local_blender_used": false,
+    "scene_snapshot_locally_reopened": false,
+    "private_provenance_file": "evidence/r12u/preview/STATIC_PROVENANCE.json",
+    "private_provenance_sha256": "327ee2e635a5566364ca3cc7bcbcaa027e9c55f7473131d73d971f7827e56d1c"
+  },
+  "source_files_read_matching_plan": {
+    "video01/departure_pose_diagnostic.py": "bbb20d608cd2199f17d8610650be062d037aa5866632bdbcace38a87c6d7e0f1",
+    "video01/departure_metric_camera.py": "d49ca4e4476f7b57c9dd7cf73062fb210793d4c64442664fa0e0a82366028ac4",
+    "video01/location_city.py": "9c91d86d9d7724f19fb56ecd60c36971c9ec97e0aaf595ba314c18378019d9c1"
+  },
+  "frames": [
+    {
+      "frame_zero_based": 500,
+      "timestamp_seconds": 20.833333333333332,
+      "job_id": "v01-004-000500-000500",
+      "native_png_sha256": "5d67e6cb210d2cdb6434942ab959730fada1cbf13fc789a64b2cc326d49cfe4d",
+      "native_png_bytes": 1404715,
+      "job_receipt_sha256": "c1bb2923c06d2a41b6a3a64d7fe1d067c808c32abab2e15ce0724ad3e0c751c2",
+      "frame_records_sha256": "eff718dc3c72dcba4bba9fd6619d230b0b529795b9e6de49396067eba6ce4225",
+      "technical_provenance_rechecked": true,
+      "tire_ground_gap_mm_min_max": [
+        0.029727816581726074,
+        1.7461329698562622
+      ],
+      "native_vs_pure_projection_max_error_px": 0.0005203707751523231,
+      "native_constructed_scale": [
+        1,
+        1,
+        1
+      ],
+      "private_pair": "evidence/r12u/preview/STATIC_F000500.jpg",
+      "private_pair_sha256": "6fd12d999609e77b517ee1ab4d05fba09cfc6d5960d86a603bfe9b53bee88cac",
+      "observation": "Near rear body retained, front/mirror differential residual remains.",
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    {
+      "frame_zero_based": 508,
+      "timestamp_seconds": 21.166666666666668,
+      "job_id": "v01-005-000508-000508",
+      "native_png_sha256": "f25aaccd73a2e88fc2a916af65b8e65ff59f037f230e1d0f2f390bc9a55e110d",
+      "native_png_bytes": 1274217,
+      "job_receipt_sha256": "4aba4804613cace6cd9be0657b202488c4e8edb992aff1fef51803a5e6982ded",
+      "frame_records_sha256": "117111a6b31ab1cb3a75e366042b203fdc9f9e56af0f7e9527e37503c917120b",
+      "technical_provenance_rechecked": true,
+      "tire_ground_gap_mm_min_max": [
+        0.33018167596310377,
+        2.04664608463645
+      ],
+      "native_vs_pure_projection_max_error_px": 0.0003481856889545139,
+      "native_constructed_scale": [
+        1,
+        1,
+        1
+      ],
+      "private_pair": "evidence/r12u/preview/STATIC_F000508.jpg",
+      "private_pair_sha256": "aba650c57a8ceeb82d7c87d4401e05326d6760f48619070cb9f1cc09b2209d4f",
+      "observation": "Broad rear three-quarter pose retained; trunk/plate/lamps/glass remain mismatched.",
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    {
+      "frame_zero_based": 515,
+      "timestamp_seconds": 21.458333333333332,
+      "job_id": "v01-006-000515-000515",
+      "native_png_sha256": "6093d70edf86ed3e37a276a7cc8152dc66111ee02af1fae22673db5110168ed5",
+      "native_png_bytes": 1183612,
+      "job_receipt_sha256": "8bdcaa6e9898889b7ad5ca974b6096ef5cb2cf2bba3006772db221409a148813",
+      "frame_records_sha256": "07687efc99453908960564863f52ce35539b7419d7d6444e586bbbd4a2826727",
+      "technical_provenance_rechecked": true,
+      "tire_ground_gap_mm_min_max": [
+        0.08231610991060734,
+        1.7986588645726442
+      ],
+      "native_vs_pure_projection_max_error_px": 0.0005295520150621407,
+      "native_constructed_scale": [
+        1,
+        1,
+        1
+      ],
+      "private_pair": "evidence/r12u/preview/STATIC_F000515.jpg",
+      "private_pair_sha256": "15be8aaf76ea3f82779190c11baf20a0654da68280a3341cccb82ca8930654d4",
+      "observation": "Better static silhouette holdout; world and traffic still fail.",
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    {
+      "frame_zero_based": 522,
+      "timestamp_seconds": 21.75,
+      "job_id": "v01-007-000522-000522",
+      "native_png_sha256": "03ad283537597662f2edbeb4b02a005adf5ea8e48eb3edc99b59a583e2eba409",
+      "native_png_bytes": 1163606,
+      "job_receipt_sha256": "84398f8c78d40b6901cf34e0ef1ed8d05bfc4e3e9a5a6229b4333f76b0b4dca4",
+      "frame_records_sha256": "603635bbc93026bbaf553f7439462da3d213dde46ad8651a5234e9a378848ef9",
+      "technical_provenance_rechecked": true,
+      "tire_ground_gap_mm_min_max": [
+        0.06464868783950806,
+        1.7809085547924042
+      ],
+      "native_vs_pure_projection_max_error_px": 0.00023534826629818811,
+      "native_constructed_scale": [
+        1,
+        1,
+        1
+      ],
+      "private_pair": "evidence/r12u/preview/STATIC_F000522.jpg",
+      "private_pair_sha256": "9814b451fde0ab40c309c06a1ccb86dcfd64832aa4b89f9406e3a7a7b9d80e4e",
+      "observation": "Better small rear-view silhouette holdout; traffic scale/position and missing truck fail.",
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    {
+      "frame_zero_based": 530,
+      "timestamp_seconds": 22.083333333333332,
+      "job_id": "v01-008-000530-000530",
+      "native_png_sha256": "80d954a270b6e92f421c6b0ecd0d08db6c37c6c36fb0706d94a2350db1136b45",
+      "native_png_bytes": 1194790,
+      "job_receipt_sha256": "11a63a1b78f33bd29f01158d317bdeaa6fa9922d470760eadfc8813b275b75d9",
+      "frame_records_sha256": "b02ce93a29548518a0131c1ea1d5c958390311f0d9b97969b6ace7e02d32aa5b",
+      "technical_provenance_rechecked": true,
+      "tire_ground_gap_mm_min_max": [
+        0.040918588638305664,
+        1.757308840751648
+      ],
+      "native_vs_pure_projection_max_error_px": 0.0002852502864447484,
+      "native_constructed_scale": [
+        1,
+        1,
+        1
+      ],
+      "private_pair": "evidence/r12u/preview/STATIC_F000530.jpg",
+      "private_pair_sha256": "a3cbd3541335a190386365ca34eff2b863fb6237dc45f474f95f73df8cc5402a",
+      "observation": "Late low-confidence snapshot: wrong traffic occlusion and missing truck; no pose approval.",
+      "visual_pass": false,
+      "motion_pass": false
+    }
+  ],
+  "image_measurements": [
+    {
+      "frame": 500,
+      "feature": "unoccluded_driver_mirror_image_center",
+      "measurement_space": [
+        720,
+        1280
+      ],
+      "source_xy": [
+        328,
+        826
+      ],
+      "native_xy": [
+        254,
+        830
+      ],
+      "manual_read_uncertainty_px_each_image": 4,
+      "delta_native_minus_source_px1080": [
+        -111,
+        6
+      ],
+      "not_geometry_solved": true
+    },
+    {
+      "frame": 530,
+      "feature": "opposing_hatchback_horizontal_envelope",
+      "measurement_space": [
+        720,
+        1280
+      ],
+      "source_x_range": [
+        220,
+        420
+      ],
+      "native_x_range": [
+        161,
+        393
+      ],
+      "manual_read_uncertainty_px_each_edge": 5,
+      "approx_width_ratio": 1.16,
+      "approx_center_delta_px720": -43,
+      "occlusion": "Native exposes more BMW side, not less.",
+      "not_motion_evidence": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "S23-U-STATIC-01",
+      "severity": "P1",
+      "frames": [
+        500
+      ],
+      "topic": "differential_camera_pose_model_residual",
+      "observed": "Unoccluded driver mirror is about111px left of source at1080 width; nearer rear wheel is much closer and shifts in the opposite horizontal direction. A whole-car translation is not a solution.",
+      "root_cause_status": "Joint camera/rigid pose/model/landmark attribution OPEN. Do not fit a precise front-wheel pin through source smoke.",
+      "code_scope": [
+        "video01/departure_metric_camera.py",
+        "video01/departure_pose_diagnostic.py"
+      ],
+      "visual_pass": false
+    },
+    {
+      "id": "S23-U-STATIC-02",
+      "severity": "P1",
+      "frames": [
+        500,
+        508,
+        515,
+        522,
+        530
+      ],
+      "topic": "world_registration_road_city",
+      "observed": "Wide sharp black curb-side strip, wrong foreground curb angle, broad smooth road, mismatched tree-shadow field, oversized/high palm crowns and teal fascia, different facade window rhythm and wall weathering.",
+      "root_cause_status": "World was explicitly preserved with context_registration_applied=false. Some residuals require asset/detail correction as well as rigid registration. Road/curb source extents meet: visible black band is not proof of a mesh hole.",
+      "code_scope": [
+        "video01/location_city.py::_road_and_walk",
+        "video01/location_city.py::_tower_exteriors",
+        "video01/location_city.py::_palms_and_garden"
+      ],
+      "visual_pass": false
+    },
+    {
+      "id": "S23-U-STATIC-03",
+      "severity": "P1",
+      "frames": [
+        500,
+        515,
+        522,
+        530
+      ],
+      "topic": "traffic_registration_occlusion",
+      "observed": "Hatchback is too large and left at530, exposing more BMW side than source. Van is too large early and too small/left late.",
+      "root_cause_status": "Legacy traffic keys were fit in the previous moving camera and preserved by static diagnostic. Refit a coherent grounded trajectory only after joint camera/world assessment.",
+      "code_scope": [
+        "video01/location_city.py::SUV_APPROACH_KEYS",
+        "video01/location_city.py::VAN_Y_KEYS",
+        "video01/location_city.py::_traffic"
+      ],
+      "visual_pass": false
+    },
+    {
+      "id": "S23-U-STATIC-04",
+      "severity": "P1",
+      "frames": [
+        522,
+        530
+      ],
+      "topic": "missing_red_truck",
+      "observed": "A red truck enters at the left edge of the source; no corresponding truck is in U.",
+      "root_cause_status": "_traffic constructs only van and SUV. Truck is not in the declared actor/FX exclusions. Truck type/detail still requires targeted adjacent-source research.",
+      "code_scope": [
+        "video01/location_city.py::_traffic"
+      ],
+      "visual_pass": false
+    },
+    {
+      "id": "S23-U-STATIC-05",
+      "severity": "P1",
+      "frames": [
+        500,
+        508
+      ],
+      "topic": "clean_car_surface_lamps_glass",
+      "observed": "Native broad pale/wavy body reflections, grey rear glass and brown/amber rear lamps differ from the darker red body/glass and lighter upper rear-lamp band in source.",
+      "root_cause_status": "Observed appearance only. No S23 AOV exists here; coat/world/normal contribution not separated. No exposure or paint correction approved by these stills.",
+      "visual_pass": false
+    },
+    {
+      "id": "S23-U-STATIC-06",
+      "severity": "P2",
+      "frames": [
+        500,
+        508
+      ],
+      "topic": "body_detail_plate",
+      "observed": "Overfender/rivet and trunk/plate details differ; approximate508 plate white-panel width is25% larger in native.",
+      "root_cause_status": "Model/detail residual, not sufficient evidence to change optics or physical plate size.",
+      "visual_pass": false
+    }
+  ],
+  "retained_evidence": [
+    "Canonical root scale and source mesh/UV/material assignment were preserved according to native receipt.",
+    "All20 native tire low-point/floor gaps are0.0297..2.0467mm; construction support only.",
+    "No obvious visually unsupported tire in the visible native portions, but reference smoke limits direct contact comparison.",
+    "515/522 broad silhouette/pose are useful static holdouts, not scene passes."
+  ],
+  "next_gates": [
+    "Resolve500 differential residual using joint camera/pose/model/landmark reasoning; do not globally shift or warp the car.",
+    "Register coherent world and traffic and preserve the red-truck event before judging context.",
+    "Derive one physically reasonable S22-to-S23 trajectory with wheel and smoke history, then inspect continuous24FPS footage.",
+    "Retain515/522 as static holdouts and530 as low-confidence late holdout; full-character/audio/final stages remain pending."
+  ],
+  "publication": {
+    "public_files": [
+      "car_references/qa/native_r12u/STATIC_OPTICS_REVIEW.md",
+      "car_references/qa/native_r12u/STATIC_OPTICS_REVIEW.json"
+    ],
+    "reference_pixels_in_public_files": false,
+    "private_reference_media_directory": "evidence/r12u/preview",
+    "production_files_changed": false,
+    "git_write_performed": false
+  }
+}

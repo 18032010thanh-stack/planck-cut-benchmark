@@ -1,22 +1,21 @@
 {
-  "request_id": "v01_r12w_verified_dirty_return_and_cabin_canaries",
+  "request_id": "v01_r12y_optics_coastal_and_first_integrated_fx_canaries",
   "stage": "env_canary",
   "frames": [
-    195,
-    210,
-    226,
-    343,
-    356,
-    382,
-    410,
-    456,
-    466
+    36,
+    52,
+    181,
+    300,
+    309,
+    316,
+    329,
+    387
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 9,
+  "max_parallel": 8,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -24,7 +23,7 @@
   "chunks": [
     {
       "frames": [
-        195
+        36
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -33,7 +32,7 @@
     },
     {
       "frames": [
-        210
+        52
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -42,7 +41,7 @@
     },
     {
       "frames": [
-        226
+        181
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -51,7 +50,7 @@
     },
     {
       "frames": [
-        343
+        300
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -60,16 +59,7 @@
     },
     {
       "frames": [
-        356
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        382
+        309
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -78,7 +68,7 @@
     },
     {
       "frames": [
-        410
+        316
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -87,7 +77,7 @@
     },
     {
       "frames": [
-        456
+        329
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -96,37 +86,51 @@
     },
     {
       "frames": [
-        466
+        387
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        550
+        1200
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
   "native_construction_gate": {
-    "dirty": {
-      "run_id": 49194462374,
-      "git_sha": "064b400bfd6acd8dbd4e21e1794c3c0df54df8a5",
-      "verified_frame": 195,
-      "actual_save_reopen": true,
-      "shared_source_other_views": [
-        210,
-        226
+    "optical_and_coastal": {
+      "run_id": 49196065624,
+      "git_sha": "b761819129471fa6d19b6461cc47e81db743ad63",
+      "verified_frames": [
+        36,
+        52,
+        181,
+        300,
+        309,
+        316,
+        329
       ]
     },
-    "return_and_cabin": {
-      "run_id": 49193019438,
-      "git_sha": "d72aa1185fa60848e5827e0f866268893887559b",
+    "currency": {
+      "run_id": 49195323640,
+      "git_sha": "04d4b51599271cf09eeb7bd2e16c6c85f419ca27",
       "verified_frames": [
-        343,
-        356,
-        382,
-        410,
-        456,
-        466
-      ]
+        383,
+        387,
+        390,
+        392,
+        393,
+        394,
+        400,
+        401,
+        402
+      ],
+      "first_actual_integrated_capture_only": 387
+    },
+    "deferred_until_recovery": {
+      "frame": 290,
+      "reason": "Recover component owner lookup before same-render component canary."
     }
-  }
+  },
+  "component_probe_frames": [
+    181
+  ]
 }

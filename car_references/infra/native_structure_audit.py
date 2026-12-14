@@ -45,10 +45,37 @@ def main():
     scoped_v_normal = request.get('request_id') == 'v01_r12v_native_dirty_fan_entry_and_actual_reopen'
     scoped_t_audit = scoped_v_normal or scoped_t_recovery or request.get('request_id') == 'v01_r12t_native_dirty_material_winding_and_lookout_sky'
     scoped_w_fx_recovery = request.get('request_id') == 'v01_r12w_native_currency_gate_and_json_recovery'
-    scoped_x_radiance = request.get('request_id') == 'v01_r12x_native_front_reflection_and_coastal_radiance'
+    scoped_y_state_recovery = request.get('request_id') == 'v01_r12y_native_world_receipt_and_body_owner_recovery'
+    scoped_x_radiance = scoped_y_state_recovery or request.get('request_id') == 'v01_r12x_native_front_reflection_and_coastal_radiance'
     scoped_u_audit = scoped_w_fx_recovery or request.get('request_id') == 'v01_r12u_native_return_camera_currency_and_cabin'
     diagnostic_extension = scoped_x_radiance or scoped_q_recovery or request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
-    if scoped_x_radiance:
+    if scoped_y_state_recovery:
+        retained_hashes = {
+            36:'3038e90b1685735bfaef8d1f5be0bacc4d46c03bc1b91dc32b4b19c4cde1601d',
+            52:'7fb50c17aa31037ae797667e13931aa5a15a3fc32d7b37afe2990692159c4f63',
+            147:'400e5a7d0bb8126ac5dbf01de6d9b0c4bca38a3fcf99990503ce777185dd3315',
+            181:'3b34835ee28826f926d727e3c980e47532d864b92c273fcca115026270cfacc9',
+            300:'7ab290296bad33ddedaa85eea4aad2bd051b284b265ee057cd5f4facc9cd5d67',
+            309:'eb3a5c9f5f260e8c2a2ffa8fd0058c92b0d99f7ba2ec395949c2faf9b0d5c881',
+            316:'e30e1915a982c60b5e5075914259df4aa9f386fb109ca6cf27a426a68e2cfc1f',
+            329:'95140a53308a29c7f9e51f727934551cace57c6d79f1d6ad1a2f20a546ee6501',
+        }
+        if (not recovery or recovery.get('run_id') != 49196065624
+                or recovery.get('git_sha') != 'b761819129471fa6d19b6461cc47e81db743ad63'
+                or recovery.get('retained_verified_frames') != list(retained_hashes)
+                or request.get('component_probe_frames') != [181,290]
+                or request.get('native_shot_overrides') or request.get('s23_pose_diagnostic_frames')
+                or request.get('save_blend')):
+            raise RuntimeError('Y must preserve all eight X successes and recover only state/owner failures')
+        import gzip
+        for retained_frame, digest in retained_hashes.items():
+            retained = root/f'car_references/qa/native_r12x/car_native_audit/receipts/native_F{retained_frame:06d}.json.gz'
+            if hashlib.sha256(gzip.decompress(retained.read_bytes())).hexdigest() != digest:
+                raise RuntimeError('Retained X native receipt changed')
+        # F181 establishes the world receipt that must clear before F195;
+        # F290 repeats the component API after dirty state, then F343 clears it.
+        expected_frames = [181,195,290,343]
+    elif scoped_x_radiance:
         if (recovery or request.get('component_probe_frames') != [181,290]
                 or request.get('native_shot_overrides') != {'147':7}
                 or request.get('s23_pose_diagnostic_frames') or request.get('save_blend')):
