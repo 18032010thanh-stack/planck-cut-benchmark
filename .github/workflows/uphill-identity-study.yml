@@ -29,7 +29,7 @@ jobs:
           import hashlib,json
           root=Path('production/pending_uphill_actor')
           raw=(root/'identity_preview_request.json').read_bytes()
-          assert hashlib.sha256(raw).hexdigest() == '5df3536d335ae06d08b345edca0ef16c41b2059599b0a8a0698d234f32614e49'
+          assert hashlib.sha256(raw).hexdigest() == 'ae3f41b03ab3d393cc0680a06fa17733c6c3c763483458605b0f7914daa313cb'
           request=json.loads(raw)
           assert request['authorized'] is True
           for name,digest in request['source_sha256'].items():

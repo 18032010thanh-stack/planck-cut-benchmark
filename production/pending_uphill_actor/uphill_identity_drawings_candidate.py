@@ -8,8 +8,9 @@ functions. `ink.push(screen_x, screen_y, roll, head_reference_width)` supplies
 placement. No automatic expression, blink, speech, breathing, or frame dispatch.
 
 Observed source: Uphill F214/231/428/454 (pickup), F246/265 (girl), 24 FPS.
-These are authored paths, not sampled/traced pixels. Colors are opaque six-digit
-hex values because the current meshink recorder ignores alpha-filled paths.
+These are authored paths, not sampled/traced pixels. Clean colors remain opaque
+six-digit hex values. Soot-only sentinel fills receive native procedural materials
+in the independent preview; they require no raster masks or recorder changes.
 """
 
 STATUS = 'CANDIDATE_UNRENDERED'
@@ -28,6 +29,8 @@ LANDMARKS = {
 K = '100c0b'
 P_SKIN, P_SHADE = 'c68b54', 'a7683f'
 G_SKIN, G_SHADE = 'f2c9ba', 'eeb09b'
+# Six-digit native mask tags; independent preview assigns procedural soot only.
+SOOT_FACE, SOOT_CAP, SOOT_CLOTH, SOOT_LENS, SOOT_HELD = ('010b01','010b02','010b03','010b04','010b05')
 
 
 def pickup_head(ink, state='window_214', *, soot=False, uncovered=False):
@@ -51,10 +54,9 @@ def pickup_head(ink, state='window_214', *, soot=False, uncovered=False):
         p('M80 -96 Q87 -102 85 -78', None, 1.7, P_SHADE)
         p('M49 -123 L73 -132 76 -76 61 -35 Q42 -20 7 -19 L32 -38 43 -78Z', P_SHADE)
         if soot:
-            p('M-74 -132 L-54 -139 -36 -124 -13 -133 10 -117 35 -124 65 -111 67 -87 47 -84 28 -99 9 -88 -16 -98 -35 -91 -60 -102 -76 -99Z', '251812')
-            p('M-72 -81 L-52 -83 -36 -70 -19 -79 4 -67 23 -75 54 -60 45 -40 27 -43 9 -30 -18 -35 -36 -29 -59 -42 -72 -53Z', '211710')
-            p('M-69 -65 L-56 -50 -64 -35 -53 -31 -46 -46 -37 -41 -39 -56 -25 -54 -28 -64 -46 -62 -57 -76Z', '4a2d1b')
-            p('M35 -114 L48 -108 43 -97 59 -91 62 -78 50 -75 34 -86 22 -83 20 -100Z', '613b23')
+            # Smooth authored coverage masks; native pores/grain reveal the skin below.
+            p('M-75 -133 Q-64 -143 -51 -134 Q-41 -124 -29 -132 Q-17 -139 -6 -127 Q4 -116 17 -123 Q32 -131 43 -119 Q54 -119 65 -110 Q73 -95 64 -84 Q54 -78 40 -89 Q29 -101 17 -94 Q4 -85 -9 -95 Q-21 -105 -34 -95 Q-44 -88 -57 -99 Q-71 -102 -76 -109Z', SOOT_FACE)
+            p('M-72 -81 Q-57 -88 -45 -78 Q-30 -65 -19 -77 Q-6 -84 8 -70 Q23 -79 36 -66 Q50 -70 56 -58 Q56 -43 42 -38 Q30 -45 18 -34 Q6 -25 -10 -33 Q-24 -26 -37 -34 Q-55 -31 -67 -45 Q-78 -55 -72 -81Z', SOOT_FACE)
         if uncovered:
             # F454: bold lowered brow/lid masses, surrounded by a visible skin
             # band. Do not turn the hidden eyes into a clean generic male face.
@@ -79,8 +81,7 @@ def pickup_head(ink, state='window_214', *, soot=False, uncovered=False):
         p('M-88 -132 Q-87 -181 -64 -202 Q-48 -217 -20 -218 L-28 -189 -49 -162Z', 'dededc')
         p('M-72 -159 Q-64 -182 -43 -179 Q-8 -173 23 -154 Q42 -141 36 -126 L-72 -159Z', '211610', 4.5, K)
         if soot:
-            p('M-91 -136 L-80 -143 -72 -132 -64 -139 -49 -127 -39 -132 -28 -119 -13 -122 -3 -112 14 -112 27 -102 12 -105 -9 -108 -30 -115 -50 -119 -70 -128 -94 -128Z', '64645d')
-            p('M-83 -135 L-76 -130 -66 -134 -57 -123 -43 -125 -33 -116 -24 -119 -14 -112 -32 -113 -52 -120 -69 -123Z', '373831')
+            p('M-91 -143 Q-79 -148 -67 -137 Q-56 -140 -44 -130 Q-29 -133 -15 -121 Q1 -125 17 -115 Q36 -116 52 -110 L63 -109 Q38 -109 16 -113 Q-7 -114 -29 -119 Q-52 -122 -73 -128 L-92 -130Z', SOOT_CAP)
     finally:
         ink.pop()
 
@@ -105,17 +106,13 @@ def pickup_glasses(ink, *, soot=False, view='worn'):
             p('M-90 45 Q-74 52 -49 50 L-34 57 Q-19 54 -2 41 L1 59 Q-8 77 -29 78 L-38 65 Q-62 77 -92 60Z', None, 5.3, 'f2f0e9')
             p('M-89 57 Q-67 70 -41 62 M-30 72 Q-13 73 -3 60', None, 2.0, 'a8aaa4')
             if soot:
-                p('M-86 56 L-74 60 -64 62 -71 65 -86 61Z', '8a8880')
-                p('M-27 65 L-17 61 -8 58 -13 67 -26 70Z', '74756c')
+                p('M-86 56 Q-76 58 -65 62 Q-73 67 -86 61Z', SOOT_HELD)
+                p('M-27 65 Q-17 60 -8 58 Q-10 67 -26 70Z', SOOT_HELD)
             return
-        lens = '77756d' if soot else '84604a'
+        lens = SOOT_LENS if soot else '84604a'
         p('M64 -99 L86 -105 89 -98 69 -88Z', 'efefe9')
         p('M-85 -112 Q-73 -114 -37 -100 L-29 -85 Q-37 -66 -52 -70 Q-76 -77 -85 -100Z', lens, 6, 'f1f1eb')
         p('M-24 -95 Q8 -94 63 -76 L66 -61 Q53 -47 31 -52 L-8 -64 Q-23 -71 -24 -95Z', lens, 6.5, 'f1f1eb')
-        if soot:
-            p('M-78 -104 L-64 -107 -54 -95 -39 -94 -37 -85 -49 -78 -68 -84Z', '41433c')
-            p('M-17 -86 L4 -88 18 -75 37 -78 54 -67 50 -59 29 -61 11 -70 -2 -68Z', '46463e')
-            p('M-75 -99 L-71 -87 -65 -83 -64 -92Z M30 -72 L39 -65 43 -70 35 -77Z', 'b3b4aa')
         p('M-32 -93 Q-28 -99 -19 -90 M64 -78 L86 -91', None, 6.3, 'f1f1eb')
     finally:
         ink.pop()
@@ -132,7 +129,7 @@ def pickup_outfit(ink, *, part='torso', soot=False):
             p('M-38 -8 Q0 -20 37 -4 L35 73 Q6 89 -33 75Z', 'f2f600', 4.8, K)
             p('M-34 62 Q4 74 36 62 L35 77 Q3 91 -33 78Z', '078b29', 2.0, K)
             if soot:
-                p('M-32 10 L-17 4 -10 20 8 17 18 34 32 31 31 61 12 66 -3 57 -22 61 -31 42Z', '243010')
+                p('M-32 11 Q-20 1 -12 16 Q-5 25 8 20 Q21 22 22 35 Q35 32 32 48 L30 61 Q15 69 3 61 Q-9 54 -21 62 Q-33 56 -31 40Z', SOOT_CLOTH)
             return
         p('M-27 3 L-80 18 -96 61 -79 150 Q-17 178 70 153 L88 62 82 20 31 4Z', 'f1f900', 5.0, K)
         p('M-69 30 L-83 58 -71 141 -49 146 -54 87Z', 'e0e812')
@@ -145,10 +142,8 @@ def pickup_outfit(ink, *, part='torso', soot=False):
         p('M-5 51 L13 54 14 67 4 78 -5 69Z', '496b94')
         p('M0 51 L5 52 5 59 12 60 11 64 5 64 4 73 0 70 0 64 -5 64 -5 60 0 59Z', 'f6f3d9')
         if soot:
-            p('M-36 18 L-19 36 -9 32 3 51 20 43 30 61 48 56 64 77 73 99 61 119 65 147 41 155 27 135 10 147 -6 130 -24 141 -37 115 -52 104 -44 82 -57 62 -46 49Z', '20260d')
-            p('M-68 49 L-55 38 -46 58 -37 54 -29 78 -37 104 -25 118 -35 135 -53 126 -66 137 -73 119 -62 98 -73 77Z', '6e7314')
-            p('M20 101 L34 94 42 110 55 106 58 121 47 126 33 117 22 124Z', 'b9bf18')
-            p('M-4 57 L8 59 12 66 4 73 -4 68Z', '75796a')
+            p('M-35 19 Q-26 25 -19 36 Q-11 29 0 48 Q13 39 25 57 Q38 54 46 65 Q61 70 68 91 Q77 103 64 117 Q60 130 65 146 Q54 157 42 149 Q28 130 17 142 Q5 151 -5 136 Q-14 128 -25 138 Q-39 127 -38 115 Q-54 111 -48 95 Q-40 83 -52 72 Q-59 59 -46 49 Q-39 40 -35 19Z', SOOT_CLOTH)
+            p('M-68 50 Q-58 37 -50 49 Q-42 61 -38 57 Q-25 67 -33 87 Q-42 100 -31 111 Q-24 123 -36 133 Q-49 126 -58 134 Q-70 140 -72 125 Q-76 115 -65 99 Q-76 86 -71 72Z', SOOT_CLOTH)
     finally:
         ink.pop()
 

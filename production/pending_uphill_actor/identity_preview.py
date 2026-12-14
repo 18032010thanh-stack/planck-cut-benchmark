@@ -53,6 +53,7 @@ def main():
     candidates = repo / 'production/pending_uphill_actor'
     sources = {
         'identity': candidates / 'uphill_identity_drawings_candidate.py',
+        'soot': candidates / 'uphill_soot_material.py',
         'passenger': candidates / 'uphill_passenger_candidate.py',
         'ink': repo / 'ink.py', 'meshink': repo / 'stage/meshink.py',
         'preview': Path(__file__).resolve(),
@@ -70,6 +71,7 @@ def main():
     import ink
     import meshink as m
     identity = load_module('preview_identity', sources['identity'])
+    soot_material = load_module('preview_soot', sources['soot'])
     passenger = load_module('preview_passenger', sources['passenger'])
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -160,6 +162,8 @@ def main():
         finally:
             ink.pop()
         obj = finish_cel(cel)
+        if kwargs.get('soot'):
+            soot_material.apply(obj)
         obj['source_frames'] = ','.join(map(str, frames))
         obj['drawing_function'] = function.__name__
         obj['normalized_unit_output_px'] = 2 * REFERENCE_WIDTH
