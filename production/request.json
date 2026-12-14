@@ -1,33 +1,29 @@
 {
-  "id": "dream-house-r6-s09-fists-standard-runner-recovery",
+  "id": "dream-house-production09-rear-folded-hold",
   "project": "dream-house",
-  "stage": "canary",
+  "stage": "production",
   "authorized": true,
   "parallel": 20,
+  "canary_evidence": {
+    "reviewed": true,
+    "run_id": 49189870723,
+    "review_file": "production/reviews/P09_S03_ACTUAL_NATIVE_GATE.json"
+  },
   "jobs": [
     {
-      "id": "s09-fists-recovery-r6f2",
-      "scene": "S09",
+      "id": "s03-remaining-p9",
+      "scene": "S03",
       "frames": [
-        185,
-        186,
-        187,
-        188,
-        189,
-        190,
-        191
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51
       ],
-      "mode": "foreground",
-      "export_actor_library": true
+      "mode": "integrated"
     }
-  ],
-  "recovery": {
-    "failed_run": 49189870723,
-    "failed_job": 151328141630,
-    "reason": "ubuntu-slim missinglibXfixes.so.3 before bpyimport;0nativeframes",
-    "retained_success": [
-      "S03fourpositions",
-      "S05seventeenpositions"
-    ]
-  }
+  ]
 }
