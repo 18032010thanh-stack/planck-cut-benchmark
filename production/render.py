@@ -169,6 +169,8 @@ def render_job():
     if scene_id == 'S13':
         from production.environment_s13_daylight import prepare_s13_daylight
         prepare_s13_daylight(scene, scene_id)
+        from production.environment_s13_sunlight import prepare_s13_sunlight
+        prepare_s13_sunlight(scene, scene_id)
     if scene_id in ('S10', 'S12'):
         from production.environment_workshop import prepare_workshop_roof
         prepare_workshop_roof(scene, scene_id)
@@ -248,6 +250,7 @@ def render_job():
         deps['production/environment_workshop.py'] = file_hash(ROOT / 'production/environment_workshop.py')
     if scene_id == 'S13':
         deps['production/environment_s13_daylight.py'] = file_hash(ROOT / 'production/environment_s13_daylight.py')
+        deps['production/environment_s13_sunlight.py'] = file_hash(ROOT / 'production/environment_s13_sunlight.py')
     if scene_id == 'S12':
         deps['production/environment_s12_car.py'] = file_hash(ROOT / 'production/environment_s12_car.py')
         deps['production/environment_s12_aperture.py'] = file_hash(ROOT / 'production/environment_s12_aperture.py')

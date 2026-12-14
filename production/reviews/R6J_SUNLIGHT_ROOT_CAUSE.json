@@ -1,0 +1,159 @@
+{
+  "status": "ROOT_CAUSE_FIXED_PHYSICS_CANDIDATE_NATIVE_GATE_PENDING",
+  "file": "production/environment_s13_sunlight.py",
+  "sha256": "9bd3bff62979fc1a04ae3bca94abd3c210a18dedb348d5f1ae66cf56d96ce966",
+  "frames": [
+    336,
+    366
+  ],
+  "source_scene_sha256": "f5d46bd4621ed832f9bce151e6248a5c7354ab0304699e181feaa773b7addf41",
+  "baseline_actual_source_commit": "8359b3aa7022d982f8f634f031d4e182c0ad2ddb",
+  "baseline_run": 49188861703,
+  "baseline_artifact": 16708767431,
+  "dependencies": {
+    "production/environment_s13_daylight.py": "eca14ce072b6bcf356fb4b9219fc8cb8505c7fbb4c4a6ee5a2a1e22a8ea7d7c1",
+    "production/environment.py": "8321b6f0f33b3d1c7b705c4429aef6ca01c636fb52c91aef917eb9505300d2a5"
+  },
+  "integration": "prepare_s13_sunlight(scene,scene_id) after prepare_environment, before actor stage. Existing transport helper is validated/prepared internally; do not call old transport helper again after energy rebalance. Root owns render.py.",
+  "changes": {
+    "V2 directional afternoon sunlight": 37.439998626708984,
+    "V2 window daylight": 980.0,
+    "V2 doorway daylight": 475.0,
+    "V2 broad window aperture fill": 43.125,
+    "V2 broad window aperture fill.001": 43.125,
+    "V2 broad window aperture fill.002": 43.125,
+    "V2 front indirect daylight fill": 70.0,
+    "V4 rear soft reflected daylight": 36.0
+  },
+  "sun_diameter_radians": 0.00918,
+  "retained_sun_direction": [
+    0.8559210300445557,
+    -0.4707565903663635,
+    0.21398025751113892
+  ],
+  "all31_state_invariance": true,
+  "actual_gate": [
+    352,
+    357
+  ],
+  "material_risks": [
+    "left-wall grid clipping; numerical sampled direct estimate at25,540 rises2.507\u219222.215, not a radiance prediction",
+    "source-white420850/270800/400600/500900 remain occluded by real native wall strip/sill; indirect fill unknown until native",
+    "actual10sample denoise/noise, actor shadow and overall diagonal pattern require native review"
+  ],
+  "no_new_visual_result": true,
+  "proofs": [
+    "ACTUAL_R6E_TRANSPORT_INSPECTION.json",
+    "ACTUAL_THREE_REVISION_PHOTOMETRY.json",
+    "FINITE_DIRECT_IRRADIANCE_ESTIMATE.json",
+    "FINITE_DIRECT_IRRADIANCE_ESTIMATE_AFTER.json",
+    "BOUNDED_SUN_DIRECTION_FIT.json",
+    "SUNLIGHT_CANDIDATE_INVARIANCE.json"
+  ],
+  "quantitative_rows": [
+    {
+      "pixel": [
+        300,
+        730
+      ],
+      "source352_luma": 253.8516,
+      "R6B_luma": 177.6676,
+      "R6E_luma": 225.1662,
+      "old_sun": 0.4589216807091381,
+      "old_area": 4.856978229809436,
+      "candidate_sun": 5.50010781684344,
+      "candidate_area": 2.428489114904718
+    },
+    {
+      "pixel": [
+        250,
+        620
+      ],
+      "source352_luma": 235.59419999999997,
+      "R6B_luma": 133.24639999999997,
+      "R6E_luma": 184.5324,
+      "old_sun": 0.1967112458837147,
+      "old_area": 4.019219569501816,
+      "candidate_sun": 3.83692420620968,
+      "candidate_area": 2.009609784750908
+    },
+    {
+      "pixel": [
+        350,
+        930
+      ],
+      "source352_luma": 244.761,
+      "R6B_luma": 178.45499999999998,
+      "R6E_luma": 208.3828,
+      "old_sun": 0.4589216807091381,
+      "old_area": 5.230439176878575,
+      "candidate_sun": 5.50010781684344,
+      "candidate_area": 2.6152195884392877
+    },
+    {
+      "pixel": [
+        100,
+        600
+      ],
+      "source352_luma": 106.7426,
+      "R6B_luma": 98.6848,
+      "R6E_luma": 148.3238,
+      "old_sun": 0.01358760495505036,
+      "old_area": 2.4183395258802727,
+      "candidate_sun": 0.0,
+      "candidate_area": 1.2091697629401363
+    },
+    {
+      "pixel": [
+        30,
+        900
+      ],
+      "source352_luma": 131.3936,
+      "R6B_luma": 173.66759999999996,
+      "R6E_luma": 203.23839999999998,
+      "old_sun": 0.3333067369820635,
+      "old_area": 4.471607619371414,
+      "candidate_sun": 0.0,
+      "candidate_area": 2.235803809685707
+    },
+    {
+      "pixel": [
+        25,
+        540
+      ],
+      "source352_luma": 149.9054,
+      "R6B_luma": 115.7702,
+      "R6E_luma": 188.2728,
+      "old_sun": 0.7246837843193731,
+      "old_area": 1.7825472014686192,
+      "candidate_sun": 21.323786810129747,
+      "candidate_area": 0.8912736007343096
+    },
+    {
+      "pixel": [
+        420,
+        850
+      ],
+      "source352_luma": 253.99999999999997,
+      "R6B_luma": 182.59539999999998,
+      "R6E_luma": 210.23839999999998,
+      "old_sun": 0.0,
+      "old_area": 5.164263269375904,
+      "candidate_sun": 0.0,
+      "candidate_area": 2.582131634687952
+    },
+    {
+      "pixel": [
+        400,
+        600
+      ],
+      "source352_luma": 246.404,
+      "R6B_luma": 121.0378,
+      "R6E_luma": 170.2516,
+      "old_sun": 0.0,
+      "old_area": 5.313609166159577,
+      "candidate_sun": 0.0,
+      "candidate_area": 2.6568045830797886
+    }
+  ]
+}
