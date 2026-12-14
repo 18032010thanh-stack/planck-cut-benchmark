@@ -1,0 +1,96 @@
+{
+  "status": "FROZEN_CANDIDATE_NATIVE_352_357_REQUIRED",
+  "owned_file": "/workspace/scratch/68bf490aa6ef/repo/production/environment_s13_sunlight.py",
+  "helper_sha256": "2c7db6cec334bbcf3861ab9d8ff7cd84b2c00040bd41228cfa57370e2d446491",
+  "version": "s13-soft-daylight-floor-bounce-05-candidate",
+  "api": "prepare_s13_sunlight(scene, scene_id)",
+  "hook_order": "unchanged: general environment, existing S13 daylight transport, this sunlight helper; never repeat old transport after this helper",
+  "affected_frames": [
+    336,
+    366
+  ],
+  "required_native_canaries": [
+    352,
+    357
+  ],
+  "exact_actual_baseline": {
+    "run_id": 49196747247,
+    "artifact_id": 16710771856,
+    "source_commit": "a791d8590be4173c5737d39a062faa960c5c8d17",
+    "helper_sha256": "17831c3d815e2c35b045e213d8a846c798e0a5057e780a0772e7b4397b74e3ea"
+  },
+  "delta": {
+    "Sun": "diameter .00918\u2192.08rad only; v04direction,11.5083strength,color and visibility exact",
+    "existing_front_indirect_fill": {
+      "location": [
+        0.65,
+        5.5,
+        4.45
+      ],
+      "rotation_euler": [
+        0,
+        0,
+        0
+      ],
+      "shape": "RECTANGLE",
+      "size": 2.8,
+      "size_y": 5.0,
+      "spread": 0.6981317007977318,
+      "energy": 70.0,
+      "color": [
+        1.0,
+        0.9900000095367432,
+        0.9750000238418579
+      ]
+    },
+    "all_light_power": "unchanged, including existing70W fill; no new source",
+    "all_remaining_state": "geometry, contacts, camera, materials, images, world, exposure, all813actions and remaining lights exact"
+  },
+  "measured_source": {
+    "native_540px_edge_10_90_widths": "3.27\u201315.08px across the measured native bands",
+    "source_corresponding_shadow_width": null,
+    "source_reason": "Most matching source floor regions are clipped; dip0\u20133.7luma versus native65.7\u201375.7. Texture and clipping prevent a unique solar-diameter measurement."
+  },
+  "inference": "0.08rad effective daylight softness plus bounded ceiling-bounce approximation, using existing emitter and same70W. This is the20%physical-inference portion, not source-measured celestial geometry.",
+  "nominal_unobstructed_two_glass_floor_sun_estimate": {
+    "old": 5.498139027716186,
+    "new": 5.495027629309394,
+    "relative_change": -0.0005659002784591527,
+    "meaning": "Finite uniform angular disk direct estimate; Sun power unchanged. Obstructed pixel irradiance intentionally redistributes."
+  },
+  "direct_wall_coverage": {
+    "solar_disc10targets": 0,
+    "downward_fill10targets": 0,
+    "finite_samples_per_solar_point": 257,
+    "fill_quadrature": "28\u00d728emitter grid",
+    "cone": {
+      "emitter_height": 4.45,
+      "half_spread_degrees": 20.0,
+      "floor_x_extent": [
+        -2.3696675424846005,
+        3.6696675424846004
+      ],
+      "minimum_right_pier_x": 3.72,
+      "minimum_right_pier_clearance_m": 0.05033245751539983,
+      "meaning": "Maximum lateral extent at floor; footprint contracts at all higher points. Existing sidewall/pier interiors remain outside the direct cone."
+    }
+  },
+  "probe_352_357_fill_difference": 0.0,
+  "proof": "/workspace/scratch/68bf490aa6ef/analysis_visual/s13_sunlight_softness/SOFTNESS_FILL_CANDIDATE_INVARIANCE.json",
+  "limits": [
+    "New floor bounce may indirectly brighten walls; geometric zero-direct coverage is not a rendered guarantee.",
+    "One broad piershadow remains a physical aperture feature; fill reduces contrast without hiding/repainting that geometry.",
+    "Left foreground near30,900 receives more indirect fill than before (estimated1.497 versus0.369); native review must preserve a recognizable darker left strip.",
+    "No source/reference image is used as production texture or output. No local render/save occurred."
+  ],
+  "visual_gate": "OPEN until actual native352357",
+  "root_dispatch_scope": {
+    "status": "ACTUAL_NATIVE_PENDING",
+    "frames": [
+      352,
+      357
+    ],
+    "prior_actual": "R6M wallbrightbars fixed, sharp floorgrid stillmismatched",
+    "no_final_or_similarity_claim": true
+  }
+}
