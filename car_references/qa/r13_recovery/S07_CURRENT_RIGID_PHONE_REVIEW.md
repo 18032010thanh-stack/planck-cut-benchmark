@@ -1,0 +1,13 @@
+# S07 current rigid phone — preserve the implemented trajectory
+
+The current S07 phone is not static. `environment.py` already calls `listing_phone_motion_refinement.build_listing_phone(frame, cam)`, including outgoing F144–151. The H/Q static-phone wording in the current shot-status file is stale. No new phone motion helper or production edit is warranted from that history.
+
+The current helper SHA `ff8626c99bdc38b8ad05e8133cfb00a5e200b972fc2b5c1db6ea0a94dc606a95` and physical-owner SHA `f688deaefe71fcc2bc16bbbe114f492a0826a94b9bb93cd97734c638ce87f20d` match R12S. Four rigid keys at125/129/135/141 already control a smooth path;142–151 continues that movement with one20cm metric, no animated part scale and no camera parenting. Between125 and143, camera-forward distance falls0.422730→0.387116m and camera-down position rises0.013672→0.020581m.
+
+Actual beauty run49186658948, source3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf, was selectively recovered at125/141/147. Six PNG/receipt ZIPs passed full archive SHA and CRC. Native125/141/147 phone poses equal current pure poses. The same-frame360×640 scene-linear capture EXR bytes match the recorded packed hashes; native before/after-reopen phone registries retain that exact EXR SHA, float storage andLinearRec709. This is not a claim of an independent decoded-phone SHA or a local Blender reopen. Build-only run49186659065 was not treated as beauty evidence.
+
+The actual125 and141 frames were opened beside the original source at n/24. The handset visibly grows, lowers its center and rotates, with close outer contours at those two endpoints. F143 is not among the recovered actual frames, so current125/143 remain useful canaries. Phone frame, screen/UV, fixed UI, native capture and existing crossfade should be preserved pending current native evidence.
+
+The actual147 board still shows stronger phone/UI ghost and different scene/capture content than the source. Existing weight is0.64 incoming and0.36 outgoing. Root requested a separate bounded diagnosis of outline versus UI contrast before any fade-law edit. The rigid trajectory remains independent of that issue. Backdrop, paint, glass, capture composition and UI appearance also remain open.
+
+No production file, UI, UV, world, camera, crossfade weight or geometry was changed. No new helper or local render was made. Current canaries125/143/147 and then all27frames125–151 are required; endpoints andC1 mathematics do not establish24FPS motion acceptance. Exact bindings and hashes are in `S07_CURRENT_RIGID_PHONE_REVIEW.json`. Private boards remain under `evidence/r12s_phone/PRIVATE_COMPARE_F000125.jpg`, F000141 and F000147.

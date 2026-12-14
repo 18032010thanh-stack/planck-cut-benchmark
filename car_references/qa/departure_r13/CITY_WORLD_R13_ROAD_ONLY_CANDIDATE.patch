@@ -1,0 +1,270 @@
+--- a/car_references/video01/location_city.py
++++ b/car_references/video01/location_city.py
+@@ -18,6 +18,7 @@
+ import bpy
+ 
+ from . import common as C
++from . import city_street_junction_r13 as J
+ 
+ CURB_X = 1.15
+ SIDEWALK_Z = .14
+@@ -116,20 +117,11 @@
+     joints = C.mat('Sale paving expansion joints', (.18,.17,.15), .92)
+     gutter = C.mat('Sale weathered gutter', (.35,.34,.30), .94)
+     stripe = C.mat('Sale faded yellow road paint', (.63,.49,.15), .87)
+-    C.box('Sale road continuous surface', (-8,0,-.10), (18.3,180,.20), road)
+-    C.box('Sale sidewalk slab', (3.25,0,.035), (4.2,180,.21), pavement)
+-    C.box('Sale near curb', (CURB_X,0,.055), (.20,180,.17), curb, .012)
+-    C.box('Sale near concrete gutter', (.92,0,-.002), (.27,180,.018), gutter)
+-    C.box('Sale opposite sidewalk', (-19,0,.035), (3.8,180,.21), pavement)
+-    C.box('Sale opposite curb', (-17.1,0,.055), (.20,180,.17), curb, .012)
+-    for y in range(-60,76,2):
+-        C.box('Sale sidewalk cross joint', (3.24,y,.141), (3.95,.012,.003), joints)
+-    for x in (2.32, 3.65, 4.96):
+-        C.box('Sale sidewalk longitudinal joint', (x,0,.141), (.012,165,.003), joints)
+-    for x in (-7.10, -6.86):
+-        C.box('Sale double yellow lane line', (x,0,.006), (.085,175,.008), stripe)
+-    # A real transverse intersection appears behind the final reaction angle.
+-    C.box('Sale cross street', (-3,28,-.085), (100,11,.17), road)
++    parcel=C.mat('Sale city planted mineral ground',(.20,.19,.15),.93)
++    road_diagnostics['fixed_junction']=J.build_street_surfaces({
++        'road':road,'walk':pavement,'curb':curb,'stripe':stripe,
++        'parcel':parcel,'gutter':gutter,'joints':joints})
++    # The existing crossing now lies on the connected native T-junction top.
+     for x in range(-13,3,2):
+         C.box('Sale distant pedestrian crossing', (x,24.6,.007), (1.0,2.0,.010),
+               C.mat('Sale worn white road paint', (.66,.65,.58), .88))
+@@ -272,9 +264,16 @@
+     C.palm((-18.2,5.8,.14),height=17.5,yaw=-.8,variety='PWA')
+     for i,y in enumerate((-62,-46,-32,-21,18,35,51,67)):
+         C.palm((-17.8,y,.14),height=12.0+(i%3)*2.2,yaw=i*.7,variety='PWA')
++    relocations=[]
+     for i,(x,y,h) in enumerate(((4.5,22,15.1),(4.8,38,15.1),(5.1,57,13.5),
+                                (2.0,-22,14),(2.0,-42,16),(1.7,-62,13))):
+-        C.palm((x,y,.14),height=h,yaw=i*.87,variety='PWA')
++        old=(x,y,.14)
++        point=J.parcel_relocation((x,y),owner_side=True,setback=1.35) if y<0 else old
++        root=C.palm(point,height=h,yaw=i*.87,variety='PWA')
++        if point!=old:
++            relocations.append({'object':root.name,'old_root_m':old,'fixed_root_m':point,
++                'reason':'Original negative-Y tree was inside the measured branch road',
++                'same_world_all_city_shots':True})
+     for i,(x,y,h) in enumerate(((-5.8,43,9.8),(-6.4,61,12),
+                                (-7.0,84,11.2),(-7.6,108,11.7))):
+         C.palm((x,y,.14),height=h,yaw=.31+i*.73,variety='PWA')
+@@ -282,9 +281,11 @@
+                                  name='Sale final broadleaf tree beside hedge')
+     C.foliage_materials(objects)
+     lawn=C.mat('Sale garden dark grass base',(.055,.12,.022),.95)
+-    C.box('Sale reaction grass inset',(8.0,17.0,.12),(8.2,26,.04),lawn)
++    # A real two-millimetre organic layer stops before the cross-street road.
++    # It replaces the old coplanar grass box extending through that road.
++    C.box('Sale reaction grass inset',(8.0,12.75,.141),(8.2,17.5,.002),lawn)
+     for i in range(13):
+-        root,objects=C.import_asset('clipped-hedge-straight',(3.9,5.3+i*1.40,.14),
++        root,objects=C.import_asset('clipped-hedge-straight',(3.9,5.3+i*1.32,.14),
+                                       height=1.15,yaw=math.pi/2,
+                                       name='Sale final clipped hedge segment')
+         C.foliage_materials(objects)
+@@ -297,16 +298,22 @@
+                                       yaw=rng.uniform(-math.pi,math.pi),
+                                       name='Sale close lawn tuft patch')
+         C.foliage_materials(objects)
+-    _signal_mast(1.0,28.0,7.2,-14.5)
++    _signal_mast(2.2,21.6,7.2,-14.5)
+     _signal_mast(-1.2,51.0,6.3,-8.0)
+-    _signal_mast(1.0,-25.0,7.1,-14.5,False)
++    # Two source foot rays F515/F530 agree within8.5cm on this fixed curb.
++    # No frame or camera transform enters the actual street furniture build.
++    _signal_mast(1.6059535165,-12.9282560632,7.1,-14.5,False)
+     # Slim white angled sidewalk light beside the hedge, visible at right.
+     steel=C.mat('Sale ivory street steel',(.73,.72,.63),.66,.12)
+     C.rod('Sale right sidewalk light',(4.1,18.6,.14),(4.1,18.6,3.8),.075,steel)
+     C.rod('Sale right light angled arm',(4.1,18.6,3.8),(4.9,18.6,4.7),.07,steel)
+     C.box('Sale right light head',(4.92,18.6,4.72),(.48,.21,.10),steel,.025)
+     from .city_surface_r13 import add_complete_shadow_palms
+-    return add_complete_shadow_palms()
++    return {'complete_shadow_casters':add_complete_shadow_palms(),
++        'fixed_tree_relocations':relocations,'measured_small_planted_row':J.build_planted_row(),
++        'fixed_signal_roots_m':[(2.2,21.6,.14),(-1.2,51.,.14),(1.6059535165,-12.9282560632,.14)],
++        'garden_grass_layer_top_z_m':.142,'grass_stops_before_cross_street_y_m':21.5,
++        'hedge_root_y_range_m':[5.3,21.14],'all_changes_shared_S19_through_S24':True}
+ 
+ 
+ def _traffic(frame):
+@@ -368,14 +375,15 @@
+     _pink_facade()
+     _near_wall()
+     reaction_tower=_tower_exteriors()
+-    shadow_casters = _palms_and_garden()
++    garden = _palms_and_garden()
+     traffic=_traffic(frame)
+     bpy.context.scene['city_sale_geometry_status']='CANDIDATE_PENDING_GITHUB_CAMERA_QA'
+     bpy.context.scene['city_sale_curb_x']=CURB_X
+     bpy.context.scene['city_sale_sidewalk_top_z']=SIDEWALK_Z
+-    surface_diagnostics = {'road': road_diagnostics, 'complete_native_shadow_casters': shadow_casters,
++    surface_diagnostics = {'road': road_diagnostics, 'complete_native_shadow_casters': garden['complete_shadow_casters'],
++                           'fixed_junction_planting_and_furniture':garden,
+                            'affected_shots': [19,20,21,22,23,24],
+-                           'shared_world_changed': True, 'native_holdouts_required': [401,475,500,515,530]}
++                           'shared_world_changed': True, 'native_holdouts_required': [401,475,500,515,530,606]}
+     bpy.context.scene['city_surface_r13_json'] = json.dumps(surface_diagnostics,sort_keys=True)
+     return {
+         'seller_stand':SELLER_STAND,
+--- a/car_references/video01/city_facade_refinement.py
++++ b/car_references/video01/city_facade_refinement.py
+@@ -1,10 +1,10 @@
+-"""S23 fixed-world exterior frontage and the two observed diagonal palms.
++"""Shared city exterior frontage and the two observed diagonal palms.
+ 
+ The source has fine light window grids, a raised teal base and two conspicuous
+ curved/diagonal trunks. The old office asset's coarse beige/glass facade and
+ out-of-frame near leaning palm cannot supply these silhouettes. A closed
+-native exterior cladding volume replaces that office's visible meshes only
+-in S23. Two licensed PWA instances retain their UVs/materials/crowns while
++native exterior cladding volume replaces that office's visible meshes in the
++same S19--S24 world. Two PWA instances retain their UVs/materials/crowns while
+ cloned trunks follow fixed garden-side curves. No interior or camera plane.
+ All dimensions/depths are scene-construction inferences, pending native QA.
+ """
+@@ -15,7 +15,7 @@
+ from pathlib import Path
+ 
+ 
+-VERSION='V01_S23_R13_FIXED_WORLD_FACADE_REGISTRATION_01'
++VERSION='V01_CITY_R13_SHARED_FIXED_WORLD_FACADE_REGISTRATION_02'
+ OFFICE_SHA256='d097adfb71480ac1d730a8eb02afe7368643e6453c056004b7aaa29ec723a33e'
+ APARTMENT_SHA256='34d3349f42b7f38dba31de58ff65a139bb7ed1ab9180783bff1b825b74a565e2'
+ PALM_SHA256='28175de1f330404e3c1875267f4685839d467badb1ae859f569a5a89947638df'
+@@ -150,7 +150,7 @@
+     return {'layout':layout,'window_cells':cells,'native_window_quads':len(faces),
+             'pane_columns_target_m':PANE_TARGET_M,'floor_spacing_m':FLOOR_M,
+             'source_style':'Fine light grid and gray panes; no lit cells or visible interiors',
+-            'columns':columns,'source_asset_shell_meshes_superseded_only_in_S23':True}
++            'columns':columns,'source_asset_shell_meshes_superseded_in_shared_city_world':True}
+ 
+ 
+ def _make_cream_strip_tower():
+@@ -189,12 +189,13 @@
+     return {'world_layout':s,'window_strips_world_x_m':CREAM_WINDOW_STRIPS,
+             'closed_volume':mass.name,'window_mesh':window.name,'floor_strip_cells':cells,
+             'source_style':'Cream piers, narrow grey windows, repeated turquoise and violet spandrels',
+-            'source_apartment_visible_meshes_superseded_only_in_S23':True}
++            'source_apartment_visible_meshes_superseded_in_shared_city_world':True}
+ 
+ 
+ def _register_distant_grid(objects):
+     """One fixed architectural placement; preserve the existing window mesh count."""
+     from mathutils import Vector
++    import bpy
+     from . import common as C
+     origin=Vector(GRID_REGISTRATION['old_origin']);target=Vector(GRID_REGISTRATION['new_origin'])
+     scale=Vector(GRID_REGISTRATION['axis_scale'])
+@@ -209,10 +210,15 @@
+         obj['S23_fixed_grid_registration']=VERSION
+     soil=C.mat('S23 distant foundation mineral ground',(.20,.19,.15),.93)
+     C.box('S23 distant grid physical foundation',(-34.,-500.,.015),(32.,24.,.25),soil)
+-    C.box('S23 garden fixed ground behind frontage',(-43.,-110.,.015),(44.2,170.,.25),soil)
++    if bpy.context.scene.get('city_street_junction_json'):
++        from .city_street_junction_r13 import distance_surface_contract
++        ground=distance_surface_contract()
++    else:
++        raise RuntimeError('Shared city facade requires the verified fixed junction/parcel world')
+     return {'fixed_transform':GRID_REGISTRATION,'before':before,
+             'closed_mass_dimensions_m':[28.,18.,65.],
+-            'grounded_base_z_m':.14,'same_transform_all_S23_frames':True}
++            'grounded_base_z_m':.14,'same_transform_all_city_frames':True,
++            'garden_ground_contract':ground,'old_overlapping_garden_patch_created':False}
+ 
+ 
+ def _wall_material():
+@@ -296,9 +302,9 @@
+ 
+ 
+ def refine_city_facade(camera, frame):
+-    """Scope to S23; call after city/camera creation, before scene packing."""
+-    if not 500<=int(frame)<=533:
+-        return {'status':'SKIPPED_OUTSIDE_S23','frame':int(frame),'scene_mutated':False}
++    """Call for all S19--S24 after shared city/camera creation and before packing."""
++    if not 393<=int(frame)<=622:
++        return {'status':'SKIPPED_OUTSIDE_SHARED_CITY','frame':int(frame),'scene_mutated':False}
+     import bpy
+     from mathutils import Vector
+     from bpy_extras.object_utils import world_to_camera_view
+@@ -330,7 +336,7 @@
+     apartment_depth={'source_root_transform_preserved':True,
+         'before':apartment_before,'after':{'location':list(apartment.location),'scale':list(apartment.scale)},
+         'purpose':'Replace only the coarse visible exterior with a fixed grounded cream-strip tower; no camera-centred scaling.',
+-        'source_sha256':APARTMENT_SHA256,'other_shots_changed':False}
++        'source_sha256':APARTMENT_SHA256,'other_city_shots_changed':True}
+     for obj in retired:obj.hide_render=True
+     wall.location=(WALL['x'],(WALL['y_min']+WALL['y_max'])*.5,WALL['top_z']*.5)
+     wall.dimensions=(WALL['width'],WALL['y_max']-WALL['y_min'],WALL['top_z'])
+@@ -349,7 +355,7 @@
+     projection={}
+     for name,point in anchors.items():
+         v=world_to_camera_view(scene,camera,Vector(point));projection[name]=[v.x*1080,(1-v.y)*1920,v.z]
+-    receipt={'schema':VERSION,'status':'CANDIDATE_PENDING_NATIVE_F515_F522_F530',
++    receipt={'schema':VERSION,'status':'CANDIDATE_PENDING_NATIVE_SHARED_WORLD_HOLDOUTS',
+         'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+         'frame':int(frame),'source_office_root':roots[0].name,'source_office_sha256':OFFICE_SHA256,
+         'superseded_visible_objects':[o.name for o in retired],'facade':facade,'palms':palms,
+@@ -358,9 +364,10 @@
+         'projected_anchors_px1080_and_camera_depth_m':projection,
+         'unchanged_existing_object_count':len(preserved),'camera_and_main_vehicle_unchanged':True,
+         'reference_images_or_ai_textures_used':False,'fixed_world_geometry':True,
++        'same_world_shots':[19,20,21,22,23,24],'native_holdouts_required':[401,475,500,515,530,606],
+         'limits':['Source pixel landmarks are observed; architecture dimensions, depth and concealed roots are inferred.',
+-                  'This exterior candidate changes only S23; the separate road material/full sidewalk casters are shared across the city.',
+-                  'Road/opposite-side ground registration and two-axis junction topology remain open; this is not a ground-world acceptance.',
++                  'Architecture, road, full palms and parcels now share one fixed world across S19--S24.',
++                  'The junction mesh has pure geometry support proof; camera metric and reference residuals remain open.',
+                   'Wall crest and lower hidden palm shaft may retain source residuals under the current fixed road geometry.',
+                   'A native still and moving camera comparison are required before visual acceptance.']}
+     roots[0]['S23_exterior_refinement_json']=json.dumps(receipt,sort_keys=True)
+--- a/car_references/video01/environment.py
++++ b/car_references/video01/environment.py
+@@ -98,6 +98,7 @@
+     'city_sale_geometry_status',
+     'city_sale_sidewalk_top_z',
+     'city_surface_r13_json',
++    'city_street_junction_json',
+     'coastal_atmosphere_diagnostics_json',
+     'coastal_finishing_json',
+     'coastal_radiance_refinement_json',
+@@ -1104,20 +1105,21 @@
+                 front_emitter_at_phase=front_tire_emitter)
+     if shot==23:
+         from .approach_yaris_refinement import refine_approaching_car
+-        from .city_facade_refinement import refine_city_facade
+         if not s23_static_diagnostic:
+             from .departure_smoke_vdb import refine_departure_smoke
+             receipt['departure_smoke_refinement']=refine_departure_smoke(
+                 cam,frame,_departure_pose,
+                 legacy_diagnostics=receipt.get('departure_smoke_native_streams'))
+         receipt['approaching_compact_car']=refine_approaching_car(cam,frame)
+-        receipt['city_facade_refinement']=refine_city_facade(cam,frame)
+         if not s23_static_diagnostic:
+             from .departure_contact_history import build_departure_tire_deposits
+             deposits=build_departure_tire_deposits(
+                 frame,vehicle,
+                 lambda absolute_frame:_departure_pose((absolute_frame-500)/33.))
+             receipt['departure_contact_history']=deposits['diagnostics']
++    if 19<=shot<=24:
++        from .city_facade_refinement import refine_city_facade
++        receipt['city_facade_refinement']=refine_city_facade(cam,frame)
+     if shot==24:
+         debris=build_crash_debris(frame,origin=tuple(location_data.get('crash_origin',(2.1,3.2,.14))))
+         receipt['crash_debris']=debris['diagnostics']
+--- a/car_references/video01/city_distance_refinement.py
++++ b/car_references/video01/city_distance_refinement.py
+@@ -318,6 +318,9 @@
+ 
+ 
+ def _append_distant_surfaces(C, bpy):
++    if bpy.context.scene.get('city_street_junction_json'):
++        from .city_street_junction_r13 import distance_surface_contract
++        return distance_surface_contract()
+     # Exact existing materials, surfaces and elevations. No overlap with or
+     # edits to the currently calibrated +/-90m near roadway and sidewalk.
+     names = {'road': 'Sale pale weathered asphalt',

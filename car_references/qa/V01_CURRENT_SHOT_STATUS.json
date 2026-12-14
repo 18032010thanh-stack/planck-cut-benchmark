@@ -1,5 +1,5 @@
 {
-  "schema": "CAR_V01_CURRENT_SHOT_STATUS_R13K_01",
+  "schema": "CAR_V01_CURRENT_SHOT_STATUS_R13L_01",
   "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
   "frame_index": "zero_based",
   "fps": 24,
@@ -168,9 +168,11 @@
         "last_verified_commit": null,
         "required_review": "125–143 và 143–152; F125/137/143"
       },
-      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_revision_evidence": "Current listing_phone_motion_refinement ff8626c9… already implements fixed20cm rigid growth/downward movement. Actual R12S125/141/147 match current helper and packed EXR capture/reopen; this supersedes historical H static-phone narrative.",
       "current_open_scope": [
-        "H dense80–159 review found Photo glyph flicker (coplanar foreground text/button) and static native phone versus source growth/downward motion. Q depth fix first, rigid phone trajectory remains open; native125/129 pending."
+        "Preserve current four-key rigid phone motion. Current143 and outgoing147 holdouts plus full125–151 native motion required.",
+        "Actual147 phone/UI ghost is stronger than source; transition/background cause remains open.",
+        "L clean rear-glass change can affect newly captured native phone picture; current output must be reviewed."
       ],
       "visual_pass": false,
       "motion_pass": false,
@@ -189,7 +191,7 @@
         "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
         "required_review": "144–185; 156–181; F149/166/179/185"
       },
-      "current_revision_evidence": "Actual F156/F166 verified. G181 replay verified and rejected for dark road/facades. K bounded world candidate156/166/181 pending.",
+      "current_revision_evidence": "Original F156/F166 verified; F181 now available for same-camera review. G181 rejected. K plan succeeded and three bounded-sky native jobs pending.",
       "current_open_scope": "F181 same-camera baseline and K native needed. Existing F road too dark; no road material change or full motion acceptance. Scope144–185 remains open.",
       "visual_pass": false,
       "motion_pass": false,
@@ -328,8 +330,12 @@
         "last_verified_commit": null,
         "required_review": "279–290; F279/285/288/290; board 09"
       },
-      "current_revision_evidence": "R13D actual F290 retained",
-      "current_open_scope": "Packed native component proof retained. Pale paint/reflection and full relative-camera motion remain open.",
+      "current_revision_evidence": "D290 actual retained. Q290 component cause/support audits led to L bounded common-world candidate279/285/290, with existing native component probe290.",
+      "current_open_scope": [
+        "Current approximate palette and solar halo preserved; complete physical prior exact outside five shifted frusta.",
+        "This independent S15 canary proceeds alongside K; frozen earlier waiting note is superseded by L integration decision.",
+        "SUN, paint, BRDF, camera, exposure retained; no native or whole-shot acceptance yet."
+      ],
       "visual_pass": false,
       "motion_pass": false,
       "environment_pass": false
@@ -387,8 +393,8 @@
         "last_verified_commit": "53cba86b5f1e12f71c0412df697f2fd89f4ce9f5",
         "required_review": "358–402; F358/369/382/386/390/396/399; board 10"
       },
-      "current_revision_evidence": "R13C actual F387; E2 display-white native pending",
-      "current_open_scope": "Native FX proof preserved. Currency distribution/pose and phone appearance remain open; semantic two-note candidate is separate and not integrated.",
+      "current_revision_evidence": "Two semantic note tracks and directory-first OCIO lookup are active in J; its plan succeeded, four native jobs pending. E2 failed old source is not reused for active white export.",
+      "current_open_scope": "Actual J display-white and note pose/identity, phone/capture, then full383–402 motion remain open.",
       "visual_pass": false,
       "motion_pass": false,
       "environment_pass": false
@@ -406,8 +412,8 @@
         "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
         "required_review": "393–422; F393/400/410/422; board 02"
       },
-      "current_revision_evidence": "Actual F401 camera27.4996738mm and31 packed images verified; rim/gear layout improves. F410/422 and current J white/currency still pending.",
-      "current_open_scope": "Cabin brightness, housing/pillar residuals, background and continuous393–422 motion remain open.",
+      "current_revision_evidence": "Actual F401/F422 camera27.4996738mm and31 packed images verified; gear/rim framing improves, F422 gear cap near source. F410 pending; J white/currency pending.",
+      "current_open_scope": "Overhead/housing shape and exposed material/reflection regions remain open. Actor-covered source regions cannot justify a global lighting adjustment. Full393–422 motion unaccepted.",
       "visual_pass": false,
       "motion_pass": false,
       "environment_pass": false
@@ -486,8 +492,8 @@
         "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
         "required_review": "500–533; 509–533; F500/512/515/522/530/533; boards 04/07/12"
       },
-      "current_revision_evidence": "Actual H2 F500 and original F508–511 verified. Four-frame24fps clip assembled with exact frame/plan hashes; duration0.166667s is not whole-shot motion QA.",
-      "current_open_scope": "Current road/junction/traffic, front/right smoke and rear glazing differ. Full492–536 sequence still incomplete; frozen ego remains unchanged during street reconstruction.",
+      "current_revision_evidence": "Actual H2F500 and original F504–511 verified. Eight-frame exact24fps clip0.333333s assembled. Additional512–515 downloaded for provenance verification; full492–536 incomplete.",
+      "current_open_scope": "Current road/traffic, front-right smoke and rear glass differ. New road/8.5m/s traffic are inactive: the trial deletes S22 van presence. Joint camera/metric depth cause is being resolved. L rear-glass native canary500 pending.",
       "visual_pass": false,
       "motion_pass": false,
       "environment_pass": false
@@ -505,8 +511,8 @@
         "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
         "required_review": "534–559; 558–606; 574–622; F534/546/558/560/572/578/582/588/590/596/606/622; boards 05/06/08/11/13"
       },
-      "current_revision_evidence": "Historical H534–622 only; H onset gate/native559/560/576/594/622 pending",
-      "current_open_scope": "Camera/debris/post-impact atmosphere source matches historical H; those old defects are still relevant. New gate suppresses early warm dust before560 and leaves post560 values exact. New city surface/palms are not yet reviewed.",
+      "current_revision_evidence": "I559/560/576/594/622 pending. L early rigid plate568–589 replaces the wrong orientation; fixed metric size and actualC1 join to right-hand590→592. Original590+poses/contact and all other debris exact. L588/590 added as bridge/late witnesses.",
+      "current_open_scope": "Early plate orientation, door/camera-relative trajectory, dust/debris details and whole534–622 movement remain open. Door source occlusions do not prove identity or permission to invent hidden motions. City new road/traffic inactive.",
       "visual_pass": false,
       "motion_pass": false,
       "environment_pass": false
@@ -514,26 +520,26 @@
   ],
   "native_runtime_job_status": "ACTUAL_NATIVE_COMPATIBILITY_PASS_PNG_AND_RECEIPTS_VERIFIED_NOT_VISUAL_PASS",
   "native_runtime_original_failure_run": 49229662421,
-  "candidate_after_H2": "K replaces failed all-upper sky with bounded fixed angular support; I and J remain immutable active requests",
+  "candidate_after_H2": "L adds bounded S15 world, clean rear privacy-glass candidate and early rigid plate candidate; I/J/K remain immutable active requests.",
   "next_native_frames": [
-    258,
-    273,
-    300,
-    316,
+    32,
+    125,
+    143,
+    147,
+    279,
+    285,
+    290,
     329,
-    356,
-    401,
-    466,
-    475,
-    515,
-    530,
-    559,
-    560,
+    500,
+    571,
+    574,
     576,
-    594,
-    622
+    580,
+    582,
+    588,
+    590
   ],
-  "candidate_render_request_id": "v01_r13k_sunset_bounded_observed_shared_field",
+  "candidate_render_request_id": "v01_r13l_campus_shared_sky_rear_glass_plate_and_phone_holdouts",
   "active_world_holdout_run": 49232095757,
   "active_original_replay_runs": {
     "F": 49232113702,
@@ -549,12 +555,13 @@
     395,
     398
   ],
-  "current_candidate_revision": "R13K",
-  "production_parent_commit": "8a4525e4763db861b9c345f9777b1dfe5676beaa",
+  "current_candidate_revision": "R13L",
+  "production_parent_commit": "947b0721642c9a1c419a65a53c230f2a27ae153a",
   "active_FX_holdout_run": 49232568446,
   "next_sunset_canary_frames": [
     156,
     166,
     181
-  ]
+  ],
+  "active_sunset_holdout_run": 49236129621
 }

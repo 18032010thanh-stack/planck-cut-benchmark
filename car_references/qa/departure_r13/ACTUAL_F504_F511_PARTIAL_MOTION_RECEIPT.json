@@ -1,0 +1,80 @@
+{
+  "status": "TECHNICAL_CLIP_PASS_NOT_MOTION_OR_VISUAL_ACCEPTANCE",
+  "git_sha": "9071eb2e8446868e9f75761c3f078b081e809a13",
+  "plan_id": "0dd2ca7040f68d28ccc9f7b2fc3e4161991ecb9a71054159f792c3596d43d31e",
+  "request_id": "v01_r13f_joint_cameras_and_causal_departure_motion",
+  "absolute_reference_frames_inclusive": [
+    504,
+    511
+  ],
+  "reference_start_seconds": 21.0,
+  "fps": 24,
+  "audio": "INTENTIONALLY_SILENT_MOTION_QA",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "job_sources": [
+    {
+      "job_id": "v01-009-000504-000507",
+      "run_id": "49226258338",
+      "run_attempt": 1,
+      "receipt_sha256": "2ae5b456005e0f7272f69bb7d04a40214361057fb1ad07f275642af8fe0d57fc"
+    },
+    {
+      "job_id": "v01-010-000508-000511",
+      "run_id": "49226258338",
+      "run_attempt": 1,
+      "receipt_sha256": "529584676144268784e5df250dbb2f8a4122714376773eef553388b4eadbe7ee"
+    }
+  ],
+  "input_png_sha256": {
+    "504": "7153b4ebd9b913c1e4b31912d77431506f7b4d042a707819bd5ee410abfc888c",
+    "505": "fcdf95fdc2d6d04b6890bed51cb5eeb59839d78212c8d3a99d68175b5412abae",
+    "506": "37b77b34244d67a55da6cfbcc110f27e74c35161c1c07012fa5c27d2d194e0c3",
+    "507": "0f3062bfbe5795a7bc143da382ee2824e41d65faf52b5ea11b31c2d4fd1f950b",
+    "508": "122777f0cd37e78a9b786882afe5e90fbb90e309f0bbe4ed3bd7df5dcaa8cb68",
+    "509": "a8b55e59ced9a3ba6b2ed1044d9d51bcf98c29aff7813ba6f930bdf20f5b3c89",
+    "510": "115263599d3c58c469403efd47ea3a14e4aadb69b29cad11dee297d716f9214b",
+    "511": "07df37f2132093c5925bbf3572ba89e8e6fe8e86786eff354a53d89bb3a18ee3"
+  },
+  "outputs": [
+    {
+      "file": "F504_F511_NATIVE_24FPS.mp4",
+      "sha256": "3ba0dcc2a394ac12144c0475ce33ee57b44e9ad0bd6d093e3268297c3f3db132",
+      "bytes": 304227,
+      "frames": 8,
+      "fps": 24,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "duration_seconds": 0.3333333333333333
+    },
+    {
+      "file": "F504_F511_NATIVE_24FPS_COMPARISON.mp4",
+      "sha256": "ed477d47f7625b9f55fd167ff368fd82cb84691ad7cedf716facd55802618756",
+      "bytes": 636568,
+      "frames": 8,
+      "fps": 24,
+      "dimensions": [
+        1440,
+        1280
+      ],
+      "duration_seconds": 0.3333333333333333
+    }
+  ],
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "review": {
+    "human_visible_evidence": "Root inspected equal-resolution reference/native pairs at504,506,508,511; earlier508\u2013511 all four poses inspected.",
+    "wall_clock_playback_reviewed": false,
+    "coverage": "8/45 requested contiguous492\u2013536 frames, exactly504\u2013511; no skipped-frame clip",
+    "findings": [
+      "Gross ego yaw evolves without a jump over the inspected sampled poses, but the full turn remains incomplete.",
+      "Old straight road/black near-curb gap and incorrect distant van/Yaris positions remain visibly different.",
+      "Native smoke forms a broad soft rear field; source has brighter, separated front/side and trailing plumes.",
+      "Native rear glass remains too grey/transmissive against the reference black-blue glazing.",
+      "Source contains the later2D seller, deliberately absent from this environment stage; its region is not a bare-environment brightness target."
+    ],
+    "visual_pass": false,
+    "motion_pass": false
+  }
+}

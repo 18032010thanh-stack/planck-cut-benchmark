@@ -1,0 +1,128 @@
+{
+  "schema": "V01_R13F_ACTUAL_F181_AND_SAME_CAMERA_G_REVIEW_R01",
+  "status": "STATIC_NATIVE_EVIDENCE_ENV_OPEN_G_WHOLE_UPPER_FIELD_REJECTED",
+  "run_id": 49226258338,
+  "source_commit": "9071eb2e8446868e9f75761c3f078b081e809a13",
+  "plan_id": "0dd2ca7040f68d28ccc9f7b2fc3e4161991ecb9a71054159f792c3596d43d31e",
+  "frame_zero_based": 181,
+  "timestamp_seconds": 7.541666666666667,
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "PNG_sha256": "c16aae795ea08d74abfd48eb12d83914dae735b0d878fa002b149a4118706e29",
+  "artifact_ZIP_SHA_CRC_verified": true,
+  "artifacts": [
+    {
+      "id": 16728087433,
+      "ZIP_sha256": "d9ad241d98b9570576d3784dadd758a49c1a28bc2760f1a0c8c995784c004178"
+    },
+    {
+      "id": 16727089400,
+      "ZIP_sha256": "8e1714a8d5af0e067fe1c1c8f3aa9a294c93750028fc2e8cb2ac774f6b0d921e"
+    }
+  ],
+  "job_receipt_sha256": "e243b0e1cb3732e65a24074121762788e8570c390e83512e699c939c5221c4b9",
+  "frame_receipt_sha256": "db7f4e77f777c389895d00cef92551c6a0f100c2767cb3cb9aeec0f53ee265f2",
+  "native_profile": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "fps": 24.0,
+    "camera_lens_mm": 21.5009098,
+    "camera_matrix_max_error_vs_frozen_candidate": 4.765946144402733e-07,
+    "packed_reopen_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+    "exact_packed_and_decoded_images": 15,
+    "unpacked_external_resources": []
+  },
+  "same_camera_G_comparison": {
+    "G_run": 49232110720,
+    "G_replay_source_commit": "c76329792c97a6b1aa525db95a4d6fbc67b95656",
+    "G_original_source_commit": "5328090b3fd387ef1c63c1fd4a5d680e661d8d30",
+    "G_PNG_sha256": "494470aad1d2cb0a2cdbd1c0b3fde962416b67967edfca7905ac90596ebdc208",
+    "camera_receipts_exact_equal": true,
+    "object_count_F_G": [
+      267,
+      267
+    ],
+    "builder_metadata_exact_equal": {
+      "sunset_world_context": true,
+      "sunset_camera_candidate": true,
+      "vehicle_transform": true,
+      "clean_coat_refinement": true,
+      "native_motion_blur": true,
+      "sunset_sky_refinement": true,
+      "clean_front_optical_refinement": true
+    },
+    "source_vehicle_SHA_exact_equal": true,
+    "actual_SUN_direction_exact_equal": true,
+    "cross_process_guard_hash_limit": "Material-slot and camera-branch sentinel hashes contain native as_pointer() values (body_normal_refinement._mesh_fingerprints; sunset_physical_sky_alignment._node_record) and cannot prove cross-process inequality. Other observed numeric normal differences are around1e-13. No complete F native component scene fingerprint is available.",
+    "road_patch": {
+      "bounds_xyxy_720": [
+        200,
+        1000,
+        420,
+        1180
+      ],
+      "source_resize": "Pillow LANCZOS1080x1920->720x1280; native images unchanged",
+      "definition": "Display-coded8bitRGB and .2126R+.7152G+.0722B, not linear radiance/illuminance.",
+      "values": {
+        "source": {
+          "RGB_mean_8bit": [
+            139.1529797979798,
+            84.079898989899,
+            52.61510101010101
+          ],
+          "display_luma_mean": 93.51667755555556
+        },
+        "F": {
+          "RGB_mean_8bit": [
+            47.682752525252525,
+            37.753838383838385,
+            28.213989898989897
+          ],
+          "display_luma_mean": 39.17594846969697
+        },
+        "G": {
+          "RGB_mean_8bit": [
+            31.007651515151515,
+            12.767424242424243,
+            1.1895707070707071
+          ],
+          "display_luma_mean": 15.809375535353535
+        }
+      },
+      "G_minus_F_display_luma_percent": -59.645200300428556,
+      "not_a_similarity_percentage": true
+    },
+    "sky_patch": {
+      "bounds_xyxy": [
+        0,
+        0,
+        720,
+        450
+      ],
+      "exact_RGB_pixel_fraction": 0.9711604938271605,
+      "mean_absolute_channel_difference_8bit": 0.009849794238683127,
+      "maximum_channel_difference_8bit": 2.0
+    }
+  },
+  "comparison_provenance": {
+    "source_PNG_sha256": "3c04592ba1ffc2d153fff842613a5148049a51c0b7e6b2d6335558de9ef1bd22",
+    "private_same_camera_board": "evidence/r13f/PRIVATE_SOURCE_F_G_TRIPLE_F000181.jpg",
+    "private_D_F_board": "evidence/r13f/PRIVATE_SOURCE_D_F_TRIPLE_F000181.jpg",
+    "D_F_is_not_one_factor": "D->F changes the joint camera, road and static context; only F/G has matching camera and recorded scene invariants."
+  },
+  "static_findings": [
+    "F181 retains the intended source composition more closely than the previousD camera/context, but exact body/splitter/headlamp geometry and complete skyline detail remain open.",
+    "F still has a broad pale hood and a much darker/cooler road than the exact source; clouds and skyline morphology differ substantially.",
+    "Under the sameF camera, G suppresses the pale hood but makes the road and facade illumination severely darker/yellower. G is rejected.",
+    "The near-identical visible sky patch while road display luma falls59.65percent supports the noncamera lighting root cause. It is not a linear irradiance percentage.",
+    "Missing source actor and actor-hidden surfaces are not scored as ENV defects."
+  ],
+  "next_required": [
+    "Review K156/166/181 against thisF physical-prior baseline and exact source.",
+    "Do not pass K merely for retainingF road brightness; F road is already too dark.",
+    "Use K181 native components to separate changed world transport from the unchanged road albedo before any road material action.",
+    "Connected S08 frames144-185 remain required for temporal acceptance."
+  ],
+  "visual_pass": false,
+  "motion_pass": false
+}

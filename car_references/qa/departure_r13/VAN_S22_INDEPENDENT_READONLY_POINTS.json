@@ -1,0 +1,73 @@
+{
+  "schema": "S22_VAN_INDEPENDENT_SOURCE_POINTS_R01",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_resolution": [
+    1080,
+    1920
+  ],
+  "source_fps": 24,
+  "selection": "FFmpeg select=eq(n,frame), no resize; independent full-image and native crop visual read",
+  "frames": [
+    {
+      "frame_zero_based": 475,
+      "source_timestamp_seconds": 19.791666666666668,
+      "source_png_sha256": "731f2c93d92fd218325ebd542e652598645d6771f864e56474a63bdb255bfa84",
+      "first_rear_passenger_window_outer_top_left_px": [
+        853,
+        608
+      ],
+      "window_uncertainty_px": 4,
+      "tire_ground_visibility": "Both contacts occluded by foreground ego roof/windshield",
+      "measured_front_tire_contact_px": null,
+      "front_contact_uncertainty_px": null
+    },
+    {
+      "frame_zero_based": 479,
+      "source_timestamp_seconds": 19.958333333333332,
+      "source_png_sha256": "0450131090fa555bff5980bb00562c655197e54d4344734cf65fca0806879e22",
+      "first_rear_passenger_window_outer_top_left_px": [
+        468,
+        607
+      ],
+      "window_uncertainty_px": 4,
+      "tire_ground_visibility": "Both contacts occluded by foreground ego roof/windshield",
+      "measured_front_tire_contact_px": null,
+      "front_contact_uncertainty_px": null
+    },
+    {
+      "frame_zero_based": 483,
+      "source_timestamp_seconds": 20.125,
+      "source_png_sha256": "eabcdcd5665cc871968acbf8c9aa29e40540eb9916a11a87f53fd95f2890529d",
+      "first_rear_passenger_window_outer_top_left_px": [
+        77,
+        606
+      ],
+      "window_uncertainty_px": 4,
+      "tire_ground_visibility": "Front contact visible; rear contact occluded by foreground ego",
+      "measured_front_tire_contact_px": [
+        16,
+        814
+      ],
+      "front_contact_uncertainty_px": 8
+    }
+  ],
+  "F483_rear_rim_center_px": [
+    255,
+    776
+  ],
+  "F483_rear_rim_center_uncertainty_px": 6,
+  "F483_inferred_axle_midpoint_ground_proxy_px": [
+    136,
+    814
+  ],
+  "inferred_proxy_uncertainty_px": 14,
+  "inferred_proxy_is_independent_contact_measurement": false,
+  "limitations": [
+    "F475/F479 supply no observed tire-ground position; do not fit hidden contacts as exact source pins.",
+    "Rounded window corner is a semantic visual proxy with4px uncertainty, not subpixel ground truth.",
+    "Image displacement alone does not determine world speed; lens, depth and relative camera motion are required.",
+    "No current world van keys were used to identify the source points.",
+    "No production change or optimizer."
+  ],
+  "private_crop_board": "research/street_topology_private/PRIVATE_VAN_S22_CROPS.png"
+}

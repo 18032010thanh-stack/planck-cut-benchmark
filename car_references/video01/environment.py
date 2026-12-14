@@ -890,6 +890,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             receipt['clean_caliper_winding']=refine_clean_caliper_normals(vehicle)
             from .clean_front_optical_refinement import refine_clean_front_optics
             receipt['clean_front_optical_refinement']=refine_clean_front_optics(vehicle)
+            from .rear_glass_tint_r13 import refine_rear_glass
+            bpy.context.view_layer.update()
+            receipt['rear_glass_tint_r13']=refine_rear_glass(vehicle)
         if state=='dirty':
             from .dirty_paint_refinement import refine_dirty_paint
             receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)
@@ -972,6 +975,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if shot==8:
         from .sunset_observed_field_r13 import refine_sunset_observed_field
         receipt['sunset_observed_field_r13']=refine_sunset_observed_field(frame)
+    if shot==15:
+        from .campus_observed_field_r13 import refine_campus_observed_field
+        receipt['campus_observed_field_r13']=refine_campus_observed_field(frame)
     if shot in {4,6}:
         from .lookout_phone_bundle import actor_guides
         if shot==6:

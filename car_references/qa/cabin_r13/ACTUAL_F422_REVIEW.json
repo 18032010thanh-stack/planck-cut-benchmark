@@ -1,0 +1,110 @@
+{
+  "schema": "V01_R13F_ACTUAL_CABIN_F422_HOLDOUT_REVIEW_R01",
+  "status": "ACTUAL_STATIC_HOLDOUT_COMPOSITION_RETAINED_ENV_AND_MOTION_OPEN",
+  "run_id": 49226258338,
+  "source_commit": "9071eb2e8446868e9f75761c3f078b081e809a13",
+  "frame_zero_based": 422,
+  "timestamp_seconds": 17.583333333333332,
+  "PNG_sha256": "b349b799d12f1be9ce8b1a65fd029557979ae321e9d61e8d1ad4b0879bea1c3d",
+  "source_reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "plan_id": "0dd2ca7040f68d28ccc9f7b2fc3e4161991ecb9a71054159f792c3596d43d31e",
+  "artifacts": [
+    {
+      "id": 16727347435,
+      "ZIP_sha256": "c3dbf11a6a13a80ced39cf0c1dd3cc27ff67d8e175526c9bbacc3611edccf27d"
+    },
+    {
+      "id": 16728335258,
+      "ZIP_sha256": "1580baf4ac1d6e0f0282476c14b48ad4b7b643c4dbc75ba405e9409b895097d8"
+    }
+  ],
+  "artifact_ZIP_SHA_CRC_verified": true,
+  "job_receipt_sha256": "fce847f0afbb3c8fc2221cfa23f83a2fd70071671de328a97f5663353efb5d33",
+  "frame_receipt_sha256": "d1d5cc2bef3138e1e1e167a74f2a9d047467429f726cb5487f9adfaeb8979b8c",
+  "native_profile": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "fps": 24.0,
+    "camera_lens_mm": 27.4996738,
+    "camera_matrix_max_abs_error_vs_frozen_candidate": 2.261312622431344e-07,
+    "helper_sha256": "a9544b2ca5b7dc390a7f64f3aab90c6326ef4b94a5bb62b93aadda5b50e80684",
+    "native_candidate_receipt": {
+      "location": [
+        -0.5105259611859769,
+        -0.542727201336133,
+        1.0057147947379368
+      ],
+      "target": [
+        0.4231133722330601,
+        -0.18466790433711866,
+        1.0162568498235303
+      ],
+      "lens": 27.49967343693762,
+      "roll": -0.06345269921990994,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "focus": null,
+      "sensor_fit": "VERTICAL",
+      "sensor_height": 36.0,
+      "frame_zero_based": 422.0,
+      "shot_id": 19,
+      "revision": "V01_R13_S19_JOINT_CAMERA_OPTICAL_DOLLY_01",
+      "status": "CANDIDATE_PENDING_GITHUB_F401_F410_F422_AND_CONNECTED_S19_QA",
+      "dolly_distance_from_F401_m": 0.06891983654339517,
+      "constant_optical_axis_speed_m_s": 0.07876552747816591,
+      "source_calibration_frames": [
+        401,
+        410
+      ],
+      "source_projection_check_frames": [
+        418,
+        422
+      ],
+      "F393_F400_motion": "short constant-velocity extrapolation through the existing wipe",
+      "geometry_lights_world_contacts_unchanged": true,
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    "packed_reopen_status": "PAYLOAD_AND_DECODED_IMAGE_RESOURCES_EXACT",
+    "images_exact": 31,
+    "unpacked_external_resources": []
+  },
+  "comparison": {
+    "source_PNG_sha256": "9e22f6e4073fe0335de5d6c330891a75f44345ffc60b84801d43a915e21121e2",
+    "private_board": "evidence/r13f/PRIVATE_CABIN_SOURCE_F_PAIR_F000422.jpg",
+    "source_frame_match": "Exact zero-based422 at24fps; private source pixels are not published."
+  },
+  "independent_visible_pixel_witness": {
+    "feature": "gear knob upper silhouette",
+    "coordinates": "1080x1920 exact source; native720x1280 scaled1.5 for coordinate comparison",
+    "source_y": 1798,
+    "source_uncertainty_px": 5,
+    "native_y": 1803,
+    "native_uncertainty_px": 3,
+    "native_minus_source_px": 5,
+    "calibration_status": "F422 was a held-out projection check, not a camera-fit frame; PNG now confirms this local alignment.",
+    "source_gear_roundness_and_printing": "Clearly visible round highlight and shift marks; native remains near-black and visibly faceted."
+  },
+  "static_findings": [
+    "Gear knob upper silhouette remains near the source at the late holdout; no gross dolly composition regression is visible.",
+    "Visible upper steering rim stays in the intended region. Actor occlusion prevents a complete source rim silhouette comparison.",
+    "Overhead casing is still too smooth and simplified relative to the source; the adjacent pillar contour and lining shape remain open.",
+    "Cabin, steering housing and gear remain too dark. Native gear silhouette is more faceted and its source shift markings are not legible.",
+    "Exterior wall/window geometry and material detail remain visibly simplified.",
+    "Source actor/cash-grip occlusion cannot be assessed in this ENV-only frame; absence of the actor is not scored as an ENV error."
+  ],
+  "remaining_holdout": [
+    410
+  ],
+  "connected_motion_frames": [
+    393,
+    422
+  ],
+  "visual_pass": false,
+  "motion_pass": false,
+  "limitations": [
+    "Static401 and422 do not establish connected optical-dolly or interaction contact acceptance.",
+    "No similarity percentage or ENV completion is claimed."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "active_source_sha256": {
+    "city_distance_refinement.py": "5d80cfc26db6b1cca8b5fb28841c5f0c412cfb917dce7b4e09b5a65e45c46c18",
+    "city_facade_refinement.py": "115296fcf92b98aa62de4b3624a4379a0d4f4371a0bccde5b460d58746f602dc",
+    "departure_smoke_eddies.py": "a08355fb9c6d14ea1f85acfede5c96531bc0bd0d0c47f5ab1533d7b843ab3afb",
+    "departure_smoke_refinement.py": "4db897db8e9ed77b826ace04a9b0c9ca5c29531eadaea5d9f3b508981befe66e",
+    "departure_trajectory_r13.py": "5738d448eea09964d63e41ba0627713f5b79b65c24921d8477b0b912c5a444bf",
+    "environment.py": "3e2440d0cf6c55608488e6c84625788c6a2767e00af80d9aeeea3ad34a553ec8",
+    "location_city.py": "f531cf3159ff6145285c83878008b2604436bc045cfb84962020cea8f5494592"
+  },
+  "baseline_HEAD": "947b0721642c9a1c419a65a53c230f2a27ae153a",
+  "checks": {
+    "all_owned_python_and_json_parse": true,
+    "base_geometry_15_checks": true,
+    "city_facade_refinement.py_exact_git_baseline": true,
+    "location_city.py_exact_git_baseline": true,
+    "road_patch_applies_cleanly": true,
+    "traffic_12_physical_only_checks": true
+  },
+  "files": [
+    {
+      "bytes": 20334,
+      "path": "car_references/video01/city_street_junction_r13.py",
+      "sha256": "c5062e2bb4b73dfbbf604d4252d98c31c91260417205727c3be6d74a605ab4fc"
+    },
+    {
+      "bytes": 17627,
+      "path": "car_references/video01/city_traffic_motion_r13.py",
+      "sha256": "5dd7d8b9e982dbd44b346550bb70500e943ff68885acb3d8f478e64252d4c361"
+    },
+    {
+      "bytes": 21944,
+      "path": "car_references/qa/departure_r13/audit_city_junction_r13.py",
+      "sha256": "36e0e568d78bf620f8da4722e44b6e1e203566a1321e6cf4e4ce1a39de2125f9"
+    },
+    {
+      "bytes": 43492,
+      "path": "car_references/qa/departure_r13/CITY_JUNCTION_R13_GEOMETRY_AND_CONFLICTS.json",
+      "sha256": "c72283ca2b25b44ab145258c1ac40cf226daacc1ae0d7c3fdeec02e2db590c72"
+    },
+    {
+      "bytes": 13127,
+      "path": "car_references/qa/departure_r13/audit_city_traffic_r13.py",
+      "sha256": "d27df8f56d70377682ac240a9b455115341cfca5d451f5e9d1eeebf04c575bda"
+    },
+    {
+      "bytes": 27249,
+      "path": "car_references/qa/departure_r13/CITY_TRAFFIC_R13_COMMON_CLOCK_PROOF.json",
+      "sha256": "ad796abb2bcdb810983738f1e28b5e8eadff41e5ac8d45060654712687fec407"
+    },
+    {
+      "bytes": 7715,
+      "path": "car_references/qa/departure_r13/audit_city_metric_incompatibility_r13.py",
+      "sha256": "6b647f33a0ceaa8b438d4d2d6667920dde0784777f3c65112adcaaded934c5c9"
+    },
+    {
+      "bytes": 18029,
+      "path": "car_references/qa/departure_r13/CITY_R13_METRIC_INCOMPATIBILITY.json",
+      "sha256": "726383a57e926e5e44c82319b778e54efdf4ae5e6bb065d2aa2e41aa3a366ff8"
+    },
+    {
+      "bytes": 2683,
+      "path": "car_references/qa/departure_r13/VAN_S22_INDEPENDENT_READONLY_POINTS.json",
+      "sha256": "f0a1e0b2708cd55ede63360f01f0898fb180a79778c955b918705c204eebdf83"
+    },
+    {
+      "bytes": 15839,
+      "path": "car_references/qa/departure_r13/CITY_WORLD_R13_ROAD_ONLY_CANDIDATE.patch",
+      "sha256": "bb29f2a106811427661031390f06dfa0238e6395c1a2622ea96a2018d584dc7d"
+    },
+    {
+      "bytes": 12470,
+      "path": "car_references/qa/departure_r13/CITY_WORLD_R13_INACTIVE_HANDOFF.md",
+      "sha256": "af947111cbbd44ba6ab7831306749a3d84792d6792771ab0fa4ab4bd34e61e8f"
+    }
+  ],
+  "known_failure": "8.5m/s trial loses van in all S22; old traffic also incompatible with new road. Both helpers and road patch remain inactive.",
+  "local_Blender_executed": false,
+  "motion_pass": false,
+  "new_GitHub_mutations_or_render_dispatches": false,
+  "schema": "CITY_R13_INACTIVE_ROAD_AND_TRAFFIC_RESEARCH_FREEZE_01",
+  "status": "INACTIVE_NOT_AUTHORIZED_FOR_NATIVE_ACTIVATION_WITHOUT_JOINT_CONTENT_RECONCILIATION",
+  "visual_pass": false
+}

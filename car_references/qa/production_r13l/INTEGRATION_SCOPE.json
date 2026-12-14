@@ -1,0 +1,48 @@
+{
+  "schema": "CAR_REFERENCES_R13L_INTEGRATION_01",
+  "parent_commit": "947b0721642c9a1c419a65a53c230f2a27ae153a",
+  "candidate_only": true,
+  "new_hooks": [
+    "Clean vehicle: rear_glass_tint_r13 after existing optics and native view-layer update",
+    "S15: campus_observed_field_r13 after retained coherent R12 weather",
+    "S24 plate: bounded568<=frame<590 rigid pose override; every590+ original pose untouched"
+  ],
+  "previous_pending_K_policy_superseded_for_independent_S15_canary": true,
+  "reason": "S15 uses separate unchanged scene/camera/palette and exact frozen files; independent native290 component probe can run alongside K without changing K source.",
+  "plate_join_parent_review": "Use actual retained right-hand590\u2192592 derivative, not replaced old586\u2192590 derivative; analytic Hermite only, original590+ unchanged.",
+  "protected_modules": {
+    "car_references/video01/location_city.py": {
+      "same_as_parent": true,
+      "sha256": "f531cf3159ff6145285c83878008b2604436bc045cfb84962020cea8f5494592"
+    },
+    "car_references/video01/city_facade_refinement.py": {
+      "same_as_parent": true,
+      "sha256": "115296fcf92b98aa62de4b3624a4379a0d4f4371a0bccde5b460d58746f602dc"
+    },
+    "car_references/video01/departure_trajectory_r13.py": {
+      "same_as_parent": true,
+      "sha256": "5738d448eea09964d63e41ba0627713f5b79b65c24921d8477b0b912c5a444bf"
+    },
+    "car_references/video01/departure_smoke_vdb.py": {
+      "same_as_parent": true,
+      "sha256": "04a43e263f5b4a3280e7c352cdad96e5b2391b3c21823bea9929aad561a99a8b"
+    },
+    "car_references/video01/reaction_context_refinement.py": {
+      "same_as_parent": true,
+      "sha256": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647"
+    },
+    "car_references/video01/listing_phone_motion_refinement.py": {
+      "same_as_parent": true,
+      "sha256": "ff8626c99bdc38b8ad05e8133cfb00a5e200b972fc2b5c1db6ea0a94dc606a95"
+    }
+  },
+  "native_frame_count": 16,
+  "component_probe_frames": [
+    290
+  ],
+  "original_reference_pixels_or_AI_production_assets": false,
+  "local_Blender_executed": false,
+  "full_current_video_qa_rounds": 0,
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false
+}

@@ -539,6 +539,14 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
     anchors = {}
     for key,piece in pieces.items():
         position,rotation = _pose_at(key,frame)
+        plate_candidate = None
+        if key == 'plate':
+            from .s24_plate_pose_r13 import plate_pose_override
+            plate_candidate = plate_pose_override(
+                frame, baseline_plate_poses=POSES['plate'], origin_world=origin, yaw=yaw)
+            if plate_candidate is not None:
+                position = Vector(plate_candidate['location_local_m'])
+                rotation = Euler(plate_candidate['rotation_euler_xyz_radians'], 'XYZ')
         piece.rotation_euler = rotation
         support=None
         wheel_contact=None
@@ -576,6 +584,8 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
             'rotation_xyz_radians':list(rotation),'vertices':vertices,'faces':faces,
             'mesh_names':[obj.name for obj in meshes],'geometry_sha256':signature,
             'source_dimensions':list(piece.get('source_dimensions',(.53,.115,.003)))}
+        if plate_candidate is not None:
+            diagnostics['pieces'][key]['early_plate_r13'] = plate_candidate
         if support is not None:
             diagnostics['pieces'][key]['ground_world_z']=support
             diagnostics['pieces'][key].update(wheel_contact)

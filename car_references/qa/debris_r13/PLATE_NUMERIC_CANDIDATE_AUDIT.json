@@ -1,0 +1,741 @@
+{
+  "schema": "V01_R13_S24_PLATE_FIXED_METRIC_NUMERIC_AUDIT_R01",
+  "status": "BOUNDED_RIGID_CANDIDATE_NATIVE_AND_MOTION_PENDING",
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "historical_native_evidence": {
+    "run": 49174104829,
+    "source_commit": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+    "full_diagnostic_video_sha256": "fbf16271efb5f959dcda47037ab29eec283f058a45a4cc5a17e30fac66d858b3",
+    "reuse_scope": "Existing plate rigid pose/geometry and S24 camera only; other historical environment appearance is not current."
+  },
+  "source_file_hashes": {
+    "car_references/video01/s24_plate_pose_r13.py": "10e9473e59f3af798f181390da52cc31dd5fb222d2fe6f5c0d340b1cdefe431f",
+    "car_references/video01/data/s24_plate_pose_r13.json": "77451679a7d64191ce5d86a0df962f31069e0e89f502f6ebf87bdd61360ae659",
+    "car_references/video01/reaction_context_refinement.py": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647"
+  },
+  "baseline_semantics": {
+    "plate_POSES_sha256": "90da9e6d3f48c426d80b1173e3689652557a1c3b15494c3d9ed818521e9719e7",
+    "_make_plate_source_sha256": "c507cc01a5006d8762c1294dda2ae630293a987ef1c912fc783f9a9e4c87f8e0",
+    "whole_crash_debris_file_is_not_pinned": true
+  },
+  "frame_audits": {
+    "568": {
+      "timestamp_seconds": 23.666666666666668,
+      "candidate_corners_px": [
+        [
+          451.6055770408044,
+          -5.5545629759960775
+        ],
+        [
+          453.9445223990597,
+          -571.9315756326578
+        ],
+        [
+          371.34762413481974,
+          -588.0028572005867
+        ],
+        [
+          379.27675384529005,
+          -31.96295405276851
+        ]
+      ],
+      "baseline_current_camera_corners_px": [
+        [
+          384.78327352698386,
+          -231.0527048159895
+        ],
+        [
+          560.6404228371364,
+          -166.48210267662012
+        ],
+        [
+          591.5029124195493,
+          -206.35881199332312
+        ],
+        [
+          414.71258347790126,
+          -269.0748094655778
+        ]
+      ],
+      "old_to_current_camera_corner_component_RMS_px": 91.97684315861949,
+      "candidate_bbox_xyxy": [
+        371.34762413481974,
+        -588.0028572005867,
+        453.9445223990597,
+        -5.5545629759960775
+      ],
+      "candidate_position_local_m": [
+        -0.13062096606843937,
+        -4.165068616585116,
+        2.654111891837955
+      ]
+    },
+    "570": {
+      "timestamp_seconds": 23.75,
+      "candidate_corners_px": [
+        [
+          648.0535164739052,
+          163.1878828800052
+        ],
+        [
+          390.49841391814266,
+          -129.22088273175518
+        ],
+        [
+          378.6904448773508,
+          -50.880266676712495
+        ],
+        [
+          641.5762803427391,
+          235.89162385918405
+        ]
+      ],
+      "baseline_current_camera_corners_px": [
+        [
+          442.54901215870024,
+          77.98506683334551
+        ],
+        [
+          666.1878227904772,
+          108.13221310506697
+        ],
+        [
+          691.339592807137,
+          69.51660558517722
+        ],
+        [
+          468.4596337385568,
+          41.401696012625166
+        ]
+      ],
+      "old_to_current_camera_corner_component_RMS_px": 68.22205320797357,
+      "candidate_bbox_xyxy": [
+        378.6904448773508,
+        -129.22088273175518,
+        648.0535164739052,
+        235.89162385918405
+      ],
+      "candidate_position_local_m": [
+        -0.01934843567451172,
+        -3.8374787623265187,
+        2.412783150420335
+      ],
+      "source_evidence": "Top-clipped source plate; visible bottom-end residual remains material. No four-corner fit or pass is claimed."
+    },
+    "571": {
+      "timestamp_seconds": 23.791666666666668,
+      "candidate_corners_px": [
+        [
+          659.9732590939415,
+          257.301795445308
+        ],
+        [
+          393.2338545612412,
+          138.85092404403576
+        ],
+        [
+          462.76841442228124,
+          149.80153506761212
+        ],
+        [
+          726.4171262097359,
+          269.4256142087521
+        ]
+      ],
+      "baseline_current_camera_corners_px": [
+        [
+          478.88168056111607,
+          166.34663344166938
+        ],
+        [
+          699.3863856497841,
+          222.4310029840458
+        ],
+        [
+          724.6889899818483,
+          182.87880308960882
+        ],
+        [
+          504.8618742888442,
+          128.75253511786286
+        ]
+      ],
+      "old_to_current_camera_corner_component_RMS_px": 58.8124539125934,
+      "candidate_bbox_xyxy": [
+        393.2338545612412,
+        138.85092404403576,
+        726.4171262097359,
+        269.4256142087521
+      ],
+      "candidate_position_local_m": [
+        0.036287829522452075,
+        -3.67368383519722,
+        2.2921187797115246
+      ],
+      "measured_source_corners_px": [
+        [
+          664,
+          262
+        ],
+        [
+          411,
+          151
+        ],
+        [
+          476,
+          160
+        ],
+        [
+          731,
+          276
+        ]
+      ],
+      "corner_coordinate_order": "local(-X,-Y),(+X,-Y),(+X,+Y),(-X,+Y); z=0",
+      "candidate_corner_component_RMS_px": 10.27638411166876,
+      "candidate_corner_distances_px": [
+        6.187711076177815,
+        21.522917328627162,
+        16.70579372186908,
+        8.01406767563463
+      ],
+      "baseline_corner_component_RMS_px": 182.64630283852156,
+      "uncertainty_px": 5,
+      "calibration_or_holdout": "calibration"
+    },
+    "573": {
+      "timestamp_seconds": 23.875,
+      "candidate_corners_px": [
+        [
+          709.634041873963,
+          443.0620382224258
+        ],
+        [
+          593.7885670623875,
+          546.9207805358616
+        ],
+        [
+          573.4666824449824,
+          461.0254818655471
+        ],
+        [
+          693.190656755277,
+          366.5299895849938
+        ]
+      ],
+      "baseline_current_camera_corners_px": [
+        [
+          549.4281113644605,
+          331.8055677700843
+        ],
+        [
+          756.4265321061936,
+          430.59745053923996
+        ],
+        [
+          783.2165647602174,
+          391.29019164536305
+        ],
+        [
+          576.730226593155,
+          294.05951598784975
+        ]
+      ],
+      "old_to_current_camera_corner_component_RMS_px": 43.08790330391447,
+      "candidate_bbox_xyxy": [
+        573.4666824449824,
+        366.5299895849938,
+        709.634041873963,
+        546.9207805358616
+      ],
+      "candidate_position_local_m": [
+        0.14756035991637972,
+        -3.346093980938622,
+        2.050790038293904
+      ],
+      "measured_source_corners_px": [
+        [
+          735,
+          449
+        ],
+        [
+          632,
+          526
+        ],
+        [
+          568,
+          452
+        ],
+        [
+          666,
+          383
+        ]
+      ],
+      "corner_coordinate_order": "local(-X,-Y),(+X,-Y),(+X,+Y),(-X,+Y); z=0",
+      "candidate_corner_component_RMS_px": 21.501223467550734,
+      "candidate_corner_distances_px": [
+        26.0517028565081,
+        43.56366221262097,
+        10.551963791617101,
+        31.78982632625891
+      ],
+      "baseline_corner_component_RMS_px": 131.6427086146012,
+      "uncertainty_px": 6,
+      "calibration_or_holdout": "translation-only calibration, rotation holdout"
+    },
+    "574": {
+      "timestamp_seconds": 23.916666666666668,
+      "candidate_corners_px": [
+        [
+          721.8308375182044,
+          517.2727308981889
+        ],
+        [
+          679.661564242865,
+          664.2205710197229
+        ],
+        [
+          630.8032234362041,
+          599.3427920061622
+        ],
+        [
+          679.1383764021568,
+          458.4538595803551
+        ]
+      ],
+      "baseline_current_camera_corners_px": [
+        [
+          583.7622636610882,
+          409.4841414847068
+        ],
+        [
+          780.8585829157763,
+          525.3941875928128
+        ],
+        [
+          808.7864553542137,
+          487.1101956239199
+        ],
+        [
+          612.1490223799726,
+          372.5108726372572
+        ]
+      ],
+      "old_to_current_camera_corner_component_RMS_px": 36.66244346186462,
+      "candidate_bbox_xyxy": [
+        630.8032234362041,
+        458.4538595803551,
+        721.8308375182044,
+        664.2205710197229
+      ],
+      "candidate_position_local_m": [
+        0.20319662511334352,
+        -3.182299053809323,
+        1.930125667585094
+      ],
+      "measured_source_corners_px": [
+        [
+          733,
+          518
+        ],
+        [
+          690,
+          664
+        ],
+        [
+          637,
+          594
+        ],
+        [
+          686,
+          451
+        ]
+      ],
+      "corner_coordinate_order": "local(-X,-Y),(+X,-Y),(+X,+Y),(-X,+Y); z=0",
+      "candidate_corner_component_RMS_px": 7.086945601025872,
+      "candidate_corner_distances_px": [
+        11.192815145940738,
+        10.340788436050197,
+        8.182020911897045,
+        10.131233934823992
+      ],
+      "baseline_corner_component_RMS_px": 119.4073769453303,
+      "uncertainty_px": 5,
+      "calibration_or_holdout": "calibration"
+    },
+    "576": {
+      "timestamp_seconds": 24.0,
+      "candidate_corners_px": [
+        [
+          716.3423857842788,
+          665.1750267218429
+        ],
+        [
+          737.6772687995152,
+          871.9442892648428
+        ],
+        [
+          759.0000311330662,
+          815.992969560374
+        ],
+        [
+          735.2291265174237,
+          610.6121814529145
+        ]
+      ],
+      "baseline_current_camera_corners_px": [
+        [
+          650.6753986961106,
+          555.9410467910616
+        ],
+        [
+          822.9807916117541,
+          698.5927750792281
+        ],
+        [
+          853.5139099378328,
+          663.7437420013271
+        ],
+        [
+          681.6471278193683,
+          521.9351889677682
+        ]
+      ],
+      "old_to_current_camera_corner_component_RMS_px": 26.55882477336284,
+      "candidate_bbox_xyxy": [
+        716.3423857842788,
+        610.6121814529145,
+        759.0000311330662,
+        871.9442892648428
+      ],
+      "candidate_position_local_m": [
+        0.31446915550727117,
+        -2.8547091995507254,
+        1.6887969261674736
+      ],
+      "source_evidence": "Nearly vertical narrow silhouette; dust makes individual corners uncertain. Candidate top/side residual remains open."
+    },
+    "578": {
+      "timestamp_seconds": 24.083333333333332,
+      "candidate_corners_px": [
+        [
+          750.7756547812377,
+          775.4813252688973
+        ],
+        [
+          750.9325913213072,
+          1006.7671769966545
+        ],
+        [
+          819.8024086014002,
+          1007.916120072927
+        ],
+        [
+          814.4539697077997,
+          776.1380811959687
+        ]
+      ],
+      "baseline_current_camera_corners_px": [
+        [
+          690.4247745559267,
+          794.0169369083608
+        ],
+        [
+          847.1827807388522,
+          903.5802042019087
+        ],
+        [
+          873.6298191695698,
+          867.8197744084412
+        ],
+        [
+          716.0027005512586,
+          759.2613348037453
+        ]
+      ],
+      "old_to_current_camera_corner_component_RMS_px": 16.456715265833395,
+      "candidate_bbox_xyxy": [
+        750.7756547812377,
+        775.4813252688973,
+        819.8024086014002,
+        1007.916120072927
+      ],
+      "candidate_position_local_m": [
+        0.42574168590119876,
+        -2.5271193452921277,
+        1.4474681847498532
+      ],
+      "measured_source_corners_px": [
+        [
+          760,
+          775
+        ],
+        [
+          757,
+          1004
+        ],
+        [
+          819,
+          1007
+        ],
+        [
+          811,
+          773
+        ]
+      ],
+      "corner_coordinate_order": "local(-X,-Y),(+X,-Y),(+X,+Y),(-X,+Y); z=0",
+      "candidate_corner_component_RMS_px": 4.373950320090866,
+      "candidate_corner_distances_px": [
+        9.236894430996946,
+        6.668636787611876,
+        1.2178405279924083,
+        4.666632654804768
+      ],
+      "baseline_corner_component_RMS_px": 82.90673628921701,
+      "uncertainty_px": 6,
+      "calibration_or_holdout": "calibration"
+    },
+    "580": {
+      "timestamp_seconds": 24.166666666666668,
+      "candidate_corners_px": [
+        [
+          819.7888145623824,
+          915.412506867025
+        ],
+        [
+          766.4082857627002,
+          1108.9895555419293
+        ],
+        [
+          828.5614638629656,
+          1123.0907593011552
+        ],
+        [
+          877.3622029203559,
+          927.6750490392749
+        ]
+      ],
+      "baseline_current_camera_corners_px": [
+        [
+          733.1474924465325,
+          983.4057788098739
+        ],
+        [
+          858.3216659312045,
+          1071.8937539703736
+        ],
+        [
+          878.0893703910067,
+          1037.0754491601754
+        ],
+        [
+          751.614106834137,
+          949.9390666564838
+        ]
+      ],
+      "old_to_current_camera_corner_component_RMS_px": 13.748083976838023,
+      "candidate_bbox_xyxy": [
+        766.4082857627002,
+        915.412506867025,
+        877.3622029203559,
+        1123.0907593011552
+      ],
+      "candidate_position_local_m": [
+        0.5370142162951264,
+        -2.19952949103353,
+        1.2061394433322328
+      ],
+      "measured_source_corners_px": [
+        [
+          809,
+          913
+        ],
+        [
+          760,
+          1114
+        ],
+        [
+          826,
+          1122
+        ],
+        [
+          879,
+          934
+        ]
+      ],
+      "corner_coordinate_order": "local(-X,-Y),(+X,-Y),(+X,+Y),(-X,+Y); z=0",
+      "candidate_corner_component_RMS_px": 5.463831371308483,
+      "candidate_corner_distances_px": [
+        11.055257077287589,
+        8.134536254995538,
+        2.7840353759130823,
+        6.533558290064327
+      ],
+      "baseline_corner_component_RMS_px": 77.90809008439886,
+      "uncertainty_px": 6,
+      "calibration_or_holdout": "calibration"
+    },
+    "582": {
+      "timestamp_seconds": 24.25,
+      "candidate_corners_px": [
+        [
+          869.908402350037,
+          1055.2917226113877
+        ],
+        [
+          789.0507614752605,
+          1191.5329559506836
+        ],
+        [
+          845.2915641384046,
+          1200.3171731954812
+        ],
+        [
+          922.3018426705937,
+          1062.1054577703221
+        ]
+      ],
+      "baseline_current_camera_corners_px": [
+        [
+          776.9128213007153,
+          1138.1207352268136
+        ],
+        [
+          859.0950467613502,
+          1211.800300426595
+        ],
+        [
+          871.562404382802,
+          1178.5903236671536
+        ],
+        [
+          788.3589099330449,
+          1106.5154049470746
+        ]
+      ],
+      "old_to_current_camera_corner_component_RMS_px": 15.002771732369185,
+      "candidate_bbox_xyxy": [
+        789.0507614752605,
+        1055.2917226113877,
+        922.3018426705937,
+        1200.3171731954812
+      ],
+      "candidate_position_local_m": [
+        0.6482867466890541,
+        -1.8719396367749324,
+        0.9648107019146124
+      ],
+      "measured_source_corners_px": [
+        [
+          871,
+          1042
+        ],
+        [
+          780,
+          1190
+        ],
+        [
+          821,
+          1207
+        ],
+        [
+          925,
+          1057
+        ]
+      ],
+      "corner_coordinate_order": "local(-X,-Y),(+X,-Y),(+X,+Y),(-X,+Y); z=0",
+      "candidate_corner_component_RMS_px": 10.78316817454678,
+      "candidate_corner_distances_px": [
+        13.336471625114374,
+        9.179664330943483,
+        25.194052123257585,
+        5.774578081450744
+      ],
+      "baseline_corner_component_RMS_px": 78.50883845551239,
+      "uncertainty_px": 8,
+      "calibration_or_holdout": "independent holdout"
+    }
+  },
+  "continuity_and_metric_checks": {
+    "sample_count": 1409,
+    "max_orthonormal_error": 9.992007221626409e-16,
+    "native_Euler_reconstruction_max_error": 7.771561172376096e-16,
+    "max_translation_speed_m_s": 5.061898854160743,
+    "max_translation_acceleration_m_s2": 23.188385229657825,
+    "max_angular_speed_degrees_s": 1554.7291912707747,
+    "bounding_prism_minimum_local_bottom_z_m": 0.06367899893596649,
+    "bounding_prism_is_not_native_collision_visibility_proof": true,
+    "unchanged_width_height_m": [
+      0.53,
+      0.115
+    ],
+    "scale": 1.0,
+    "C1_join_checks": {
+      "571.0": {
+        "position_per_frame_derivative_jump_norm": 0.0,
+        "rotation_body_rad_per_frame_derivative_jump_norm": 2.22838948798918e-06,
+        "left_limit_position_error_m": 2.109124517388365e-06,
+        "left_limit_rotation_error_rad": 1.130292920651209e-05
+      },
+      "574.0": {
+        "position_per_frame_derivative_jump_norm": 0.0,
+        "rotation_body_rad_per_frame_derivative_jump_norm": 7.080431683507001e-06,
+        "left_limit_position_error_m": 2.109124517388365e-06,
+        "left_limit_rotation_error_rad": 1.8002607537726683e-06
+      },
+      "578.0": {
+        "position_per_frame_derivative_jump_norm": 4.440892098500626e-11,
+        "rotation_body_rad_per_frame_derivative_jump_norm": 4.964780917903492e-06,
+        "left_limit_position_error_m": 2.109124517388365e-06,
+        "left_limit_rotation_error_rad": 3.6379824045044787e-06
+      },
+      "580.0": {
+        "position_per_frame_derivative_jump_norm": 4.5775667985222376e-11,
+        "rotation_body_rad_per_frame_derivative_jump_norm": 4.0079517565459856e-07,
+        "left_limit_position_error_m": 2.109124517373722e-06,
+        "left_limit_rotation_error_rad": 1.9010093957738887e-06
+      },
+      "582.0": {
+        "position_per_frame_derivative_jump_norm": 2.0183392233736313e-07,
+        "rotation_body_rad_per_frame_derivative_jump_norm": 1.9319671692744274e-06,
+        "left_limit_position_error_m": 2.1091245172305685e-06,
+        "left_limit_rotation_error_rad": 1.6834209485849974e-06
+      },
+      "590.0": {
+        "position_per_frame_derivative_jump_norm": 1.6554269191861592e-07,
+        "rotation_body_rad_per_frame_derivative_jump_norm": 1.5204551043711788e-06,
+        "left_limit_position_error_m": 6.430012235093805e-07,
+        "left_limit_rotation_error_rad": 1.7453368682385865e-06
+      }
+    },
+    "original_late_path_returned_without_override": true,
+    "late_quarterframe_count": 129,
+    "late_floor_clamp_must_remain_original": true
+  },
+  "research_decisions": [
+    "Two joint translation candidates were evaluated: fixed9.81 gravity and constant velocity/flutter prior. The latter was frozen; no additional joint optimizer loop was used.",
+    "Independent planar pose depths oscillate3.15->2.98->4.89->4.07m. These were rejected as an authored translation trajectory.",
+    "Quaternion shortest-path interpolation fails the576 silhouette. The candidate uses continuous rigid axis angles in one fixed world basis instead.",
+    "A single574 orientation measurement uses the two planar mirror branches; temporal silhouette chooses the retained branch. Rotation interpolation is analytic after this step."
+  ],
+  "acceptance_limits": [
+    "No texture warp, image-scale fit, geometry/font/material change, or added force/light is introduced.",
+    "No physics/contact pass is claimed; the bridge matches the actual outgoing590 derivative and needs native review.",
+    "Early570 and source573 corner residuals remain material; source dust/back-face appearance and font parity are not solved.",
+    "Source574 blank back with visible country band may expose an existing plate-face construction mismatch; do not alter the asset in this pose candidate.",
+    "Native570/576/582 and the connected568\u2013590 motion must determine retention; isolated projection agreement is not acceptance."
+  ],
+  "native_canaries": [
+    571,
+    574,
+    576,
+    580,
+    582
+  ],
+  "connected_motion_required": [
+    568,
+    590
+  ],
+  "physical_contact_pass": false,
+  "visual_pass": false,
+  "motion_pass": false
+}

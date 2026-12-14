@@ -1,0 +1,107 @@
+{
+  "status": "READ_ONLY_DIAGNOSIS_NO_PRODUCTION_CHANGE",
+  "question": "Does the current S07-S08 ghost mismatch justify one scalar blend-curve change or content-only UI opacity change?",
+  "conclusion": "Neither is established. Source has spatially uneven erasure and local blur/deformation of both body-outline and UI features; one global opacity change would also suppress source-preserved rails/car regions. The exact transition operator remains OPEN.",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "frame_index": "zero_based",
+  "source_frames": [
+    {
+      "frame": 141,
+      "timestamp_seconds": 5.875,
+      "sha256": "63af2a8385e673b9ca0e3251e076490700703c0881d78804a5b64a497c3eed1b",
+      "visual_observation": "Phone frame, notch, header and Capture item visible; outgoing clean evidence anchor."
+    },
+    {
+      "frame": 143,
+      "timestamp_seconds": 5.958333333333333,
+      "sha256": "b854a76e7f5842449befbb1ce174039c43f9d63632e2c60677d0aad1212f2940",
+      "visual_observation": "Top-right bezel and green flash already weaker while notch, left frame and lower Capture item remain strong. This is earlier than current whole-scene blend start144; incoming brightness/overlap and local deformation prevent a clean scalar alpha measurement."
+    },
+    {
+      "frame": 145,
+      "timestamp_seconds": 6.041666666666667,
+      "sha256": "5fa99a3716153defe998bb9b17121bbe14f06c3ea54b7e7f8b8d948dd929a8a7",
+      "visual_observation": "Top-right frame and left portion of header largely erased or washed out; right Raze letters, notch, lower Capture item and lower side rails persist. Notch edges visibly blurred/asymmetric, and upper frame is locally warped/fragmented."
+    },
+    {
+      "frame": 147,
+      "timestamp_seconds": 6.125,
+      "sha256": "5e65a862afe86ac6e54d5562494c47a864491c13a35728eae4077e27f63b9e0e",
+      "visual_observation": "Notch and most header are absent; a small sharp az-like letter remnant persists over the incoming high-rise. Lower side rails remain visible, Capture item is only fragmentary, shutter mostly gone. Incoming skyline/clouds and road occupy the same pixels, so raw brightness is not an opacity estimator."
+    },
+    {
+      "frame": 149,
+      "timestamp_seconds": 6.208333333333333,
+      "sha256": "ecc68845cc89816116e69bbf8a40e3796062d151801f972db9bba9a537295684",
+      "visual_observation": "Phone UI no longer identifiable; only weak residual dark side-edge traces may remain. Do not fit alpha from those traces because scene edges overlap."
+    },
+    {
+      "frame": 151,
+      "timestamp_seconds": 6.291666666666667,
+      "sha256": "b6088c843e1126638cf60f88b3d070541eeae6039b1eed34abc1c703b77dbba0",
+      "visual_observation": "Incoming road scene predominates; no reliable independent phone/UI opacity witness."
+    }
+  ],
+  "current_incoming_S08_weights": {
+    "143": 0.0,
+    "144": 0.1,
+    "145": 0.24,
+    "146": 0.43,
+    "147": 0.64,
+    "148": 0.8,
+    "149": 0.9,
+    "150": 0.96,
+    "151": 0.99
+  },
+  "current_blend_domain": "DISPLAY_RGB_AFTER_EACH_NATIVE_SCENE_TRANSFORM",
+  "native_actual": {
+    "run": 49186658948,
+    "source_commit": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+    "frame": 147,
+    "outgoing_S07_weight": 0.36,
+    "incoming_S08_weight": 0.64,
+    "outgoing_component_png_sha256": "c97f9ac40fe38e246dc57f3bf042235e0f8d7e038b9a04b8310026847af65dbb",
+    "incoming_component_png_sha256": "a4d10f003a42cbc38f0717f4bf2672d7e2ef412647f5d1f75b8864eda7231bcb",
+    "observation": "Uniform whole-component blend leaves much stronger complete phone outline and legible complete UI than source147. This native incoming S08 scene is historical and differs from current K; it cannot attribute all residual to finishing."
+  },
+  "hypotheses": [
+    {
+      "hypothesis": "One incorrect whole-component scalar fade curve",
+      "assessment": "Not sufficiently supported; no candidate numeric weights proposed. Raw local contrast is confounded by different incoming sky/road, missing independent same-time source plates and local shape changes."
+    },
+    {
+      "hypothesis": "Content-only UI opacity/white mismatch",
+      "assessment": "Insufficient alone: source transition also erases/deforms black bezel/notch and selects different parts of one header word. Native UI appearance has separate pre-transition differences, already left OPEN."
+    },
+    {
+      "hypothesis": "Spatial transition with local blur/deformation",
+      "assessment": "Consistent with direct source witnesses, but exact editorial algorithm is unknown; no implementation inferred or approved in this read-only review."
+    }
+  ],
+  "preserved": [
+    "Rigid20cm native phone trajectory and independently moving camera",
+    "Native same-frame physical capture, screen UVs and fixed UI geometry",
+    "Existing crossfade weights and native finishing chain"
+  ],
+  "limitations": [
+    "No clean source outgoing/incoming plates at identical147 timestamp",
+    "Incoming bright clouds, high-rises and double-yellow road contaminate the same pixels as phone features",
+    "No full transition motion audit yet",
+    "Current L147 will have different incoming K sky/camera/glass context; compare it before attributing residual globally"
+  ],
+  "next_native_review": [
+    "Current clean125/143 verifies preserved handset before transition",
+    "L147 compares full outline, notch, header fragments, Capture item, shutter and lower rails independently",
+    "If residual persists, design bounded spatial transition evidence and consecutive141-151 QA before editing weights; do not blindly scale UI or phone"
+  ],
+  "private_reference_boards_not_for_public_repository": [
+    "PRIVATE_FADE_F141_151.jpg",
+    "PRIVATE_FADE_SEMANTIC_CROPS.jpg",
+    "PRIVATE_COMPARE_F000147.jpg"
+  ]
+}

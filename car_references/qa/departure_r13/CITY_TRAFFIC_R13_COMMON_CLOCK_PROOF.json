@@ -1,0 +1,1044 @@
+{
+  "all_physical_geometry_checks_pass": true,
+  "checks": {
+    "all_traffic_same_clock_origin": true,
+    "phase_derivative_matches_own_hub_speed": true,
+    "shared_clock_no_gap_at_cut": true,
+    "traffic_and_frozen_ego_convex_footprints_separate": true,
+    "van_full_actual_source_hull_inside_real_road": true,
+    "van_lateral_acceleration_below_4_2": true,
+    "van_no_reverse": true,
+    "van_rear_kinematic_lateral_slip_zero": true,
+    "van_speed_in_7_to_10_m_s": true,
+    "yaris_full_actual_source_hull_inside_real_road": true,
+    "yaris_no_reverse": true,
+    "yaris_rear_kinematic_lateral_slip_zero": true
+  },
+  "clock": {
+    "hero_path_changed": false,
+    "hidden_elapsed_seconds": 0,
+    "origin_frame": 475,
+    "pose_reset_at_499_500": false,
+    "source_fps": 24
+  },
+  "independent_S22_measurements_file": "VAN_S22_INDEPENDENT_READONLY_POINTS.json",
+  "limitations": [
+    "S22 van exits the frame too early under the frozen camera; the 8.5m/s candidate deliberately does not mimic old20.47m/s keys.",
+    "Visible S22 window displacement and source483 contact remain incompatible with the S23 metric position at moderate speed; camera/geometry/timing need joint review.",
+    "S23 realistic-size van roof/width and Yaris roof/width retain large pixel residuals. Native canaries must not be called visual acceptance.",
+    "Yaris acceleration is5.85m/s2 and the source-derived uniform size is4.70m, not Toyota nominal3.995m. Both remain open.",
+    "Van existing anisotropic scale gives elliptical tires; the stated tangent rolling convention is not a recovered exact circular no-slip tire.",
+    "Pure source-hull checks do not replace actual native Blender tire BVH, mesh/readback, save/reopen or source/material guards."
+  ],
+  "minimum_gap_frame": {
+    "frame": 513.5,
+    "pair": [
+      "van",
+      "yaris"
+    ]
+  },
+  "minimum_vehicle_convex_separation_m": 0.7061177867584636,
+  "motion_pass": false,
+  "native_canary_plan": [
+    475,
+    500,
+    515,
+    530,
+    401,
+    606
+  ],
+  "physics": {
+    "van": {
+      "front_steer_abs_max_rad": 0.16913208346123107,
+      "full_height_source_hull_min_curb_clearance_m": 0.34674835315862573,
+      "lateral_acceleration_abs_max_m_s2": 4.1037499309122385,
+      "longitudinal_acceleration_min_max_m_s2": [
+        -4.179663151530001e-16,
+        2.089831575765001e-16
+      ],
+      "rear_acceleration_max_m_s2": 4.103749930912239,
+      "rear_kinematic_side_slip_abs_max_m_s": 8.881784197001252e-16,
+      "root_acceleration_max_numeric_m_s2": 4.267428438693212,
+      "speed_min_max_m_s": [
+        8.499999999999998,
+        8.500000000000002
+      ],
+      "tire_shape_and_native_contact_still_require_render_proof": true,
+      "wheel_rolling_speed_min_m_s": 8.173632074215027
+    },
+    "yaris": {
+      "front_steer_abs_max_rad": 0.013906706236442658,
+      "full_height_source_hull_min_curb_clearance_m": 0.6548964974249891,
+      "lateral_acceleration_abs_max_m_s2": 0.773115002337257,
+      "longitudinal_acceleration_min_max_m_s2": [
+        5.797295499547891,
+        5.829020538086914
+      ],
+      "rear_acceleration_max_m_s2": 5.84861880412095,
+      "rear_kinematic_side_slip_abs_max_m_s": 4.884981308350689e-15,
+      "root_acceleration_max_numeric_m_s2": 5.846108417742909,
+      "speed_min_max_m_s": [
+        12.982851838925004,
+        20.981080418636118
+      ],
+      "tire_shape_and_native_contact_still_require_render_proof": true,
+      "wheel_rolling_speed_min_m_s": 12.928896621569413
+    }
+  },
+  "projections_and_explicit_source_residuals": {
+    "van": [
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": true,
+        "bbox_residual_px": [
+          -2742.5977586997756,
+          -0.7279417654192457,
+          -2184.991230854238,
+          23.15037512278832
+        ],
+        "contact_residual_px": {},
+        "contacts_observed_px": {},
+        "contacts_projected_px": {
+          "front_left": [
+            -1886.5008925434227,
+            820.8840353693311
+          ],
+          "front_right": [
+            -1597.7344564942282,
+            793.6228525919563
+          ],
+          "rear_left": [
+            -1346.7163793698167,
+            804.0419830587576
+          ],
+          "rear_right": [
+            -1146.980510183304,
+            780.8961736771707
+          ]
+        },
+        "frame": 475,
+        "location_m": [
+          -8.52747301967271,
+          -16.75789963784658,
+          0.0
+        ],
+        "observed_bbox_px": [
+          654,
+          578,
+          1095,
+          799
+        ],
+        "outside_frame": true,
+        "projected_bbox_px": [
+          -2088.5977586997756,
+          577.2720582345808,
+          -1089.9912308542382,
+          822.1503751227883
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": 0.18967086871770586
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": true,
+        "bbox_residual_px": [
+          -2811.5700588754066,
+          -3.6470553218634905,
+          -2043.7619057343366,
+          39.93462492296419
+        ],
+        "contact_residual_px": {},
+        "contacts_observed_px": {},
+        "contacts_projected_px": {
+          "front_left": [
+            -2260.9056294973466,
+            837.3844476344966
+          ],
+          "front_right": [
+            -1918.9254395682865,
+            806.4885347255406
+          ],
+          "rear_left": [
+            -1600.2830533213614,
+            812.77206194319
+          ],
+          "rear_right": [
+            -1376.663627567509,
+            788.0777397253455
+          ]
+        },
+        "frame": 479,
+        "location_m": [
+          -8.080926120859818,
+          -18.107992758826246,
+          0.0
+        ],
+        "observed_bbox_px": [
+          294,
+          578,
+          733,
+          799
+        ],
+        "outside_frame": true,
+        "projected_bbox_px": [
+          -2517.5700588754066,
+          574.3529446781365,
+          -1310.7619057343366,
+          838.9346249229642
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": 0.2694823517183164
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          -2994.4579138062527,
+          -4.559885963117722,
+          -1938.3757232909325,
+          46.385324034880114
+        ],
+        "contact_residual_px": {
+          "front_left": [
+            -2747.074538667653,
+            45.39256277198274
+          ]
+        },
+        "contacts_observed_px": {
+          "front_left": [
+            16,
+            814
+          ]
+        },
+        "contacts_projected_px": {
+          "front_left": [
+            -2731.074538667653,
+            859.3925627719827
+          ],
+          "front_right": [
+            -2312.0085055855197,
+            823.3588853329779
+          ],
+          "rear_left": [
+            -1904.8348958473857,
+            824.8715049672645
+          ],
+          "rear_right": [
+            -1647.0104853789444,
+            797.8938546951293
+          ]
+        },
+        "frame": 483,
+        "location_m": [
+          -7.542820515918653,
+          -19.42337755258828,
+          0.0
+        ],
+        "observed_bbox_px": [
+          -72,
+          575,
+          369,
+          815
+        ],
+        "outside_frame": true,
+        "projected_bbox_px": [
+          -3066.4579138062527,
+          570.4401140368823,
+          -1569.3757232909325,
+          861.3853240348801
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": 0.3420211076859262
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          -75.36688237739799,
+          -42.52892821595117,
+          43.06773352763037,
+          2.058304525568701
+        ],
+        "contact_residual_px": {
+          "front_left": [
+            -66.08616597743952,
+            -5.853731723183614
+          ],
+          "rear_left": [
+            24.938708227803545,
+            2.863683079860607
+          ],
+          "rear_right": [
+            41.07471480409504,
+            -1.6214782024774195
+          ]
+        },
+        "contacts_observed_px": {
+          "front_left": [
+            437,
+            934
+          ],
+          "rear_left": [
+            483,
+            939
+          ],
+          "rear_right": [
+            551,
+            938
+          ]
+        },
+        "contacts_projected_px": {
+          "front_left": [
+            370.9138340225605,
+            928.1462682768164
+          ],
+          "front_right": [
+            452.88112617974934,
+            923.3949108470244
+          ],
+          "rear_left": [
+            507.93870822780355,
+            941.8636830798606
+          ],
+          "rear_right": [
+            592.074714804095,
+            936.3785217975226
+          ]
+        },
+        "frame": 500,
+        "location_m": [
+          -5.019606467300711,
+          -24.893614034907042,
+          0.0
+        ],
+        "observed_bbox_px": [
+          414,
+          830,
+          574,
+          940
+        ],
+        "outside_frame": false,
+        "projected_bbox_px": [
+          338.633117622602,
+          787.4710717840488,
+          617.0677335276304,
+          942.0583045255687
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": 0.4256951333399281
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          -79.37605705553028,
+          -42.12983114505505,
+          29.65531106953,
+          7.653806046547629
+        ],
+        "contact_residual_px": {},
+        "contacts_observed_px": {},
+        "contacts_projected_px": {
+          "front_left": [
+            284.31628047123263,
+            935.4210370540887
+          ],
+          "front_right": [
+            363.91593514557314,
+            931.3166106181081
+          ],
+          "rear_left": [
+            403.5597051636481,
+            947.5009407792246
+          ],
+          "rear_right": [
+            485.59337974260035,
+            942.7999369371055
+          ]
+        },
+        "frame": 508,
+        "location_m": [
+          -3.849570203466688,
+          -27.47407773724643,
+          0.0
+        ],
+        "observed_bbox_px": [
+          335,
+          846,
+          478,
+          940
+        ],
+        "outside_frame": false,
+        "projected_bbox_px": [
+          255.62394294446972,
+          803.870168854945,
+          507.65531106953,
+          947.6538060465476
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": 0.4256951333399281
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          -90.46117977200691,
+          -44.568387528487165,
+          15.47117457596471,
+          1.7874640180258439
+        ],
+        "contact_residual_px": {
+          "front_left": [
+            -80.49585791069563,
+            -5.199803494174716
+          ],
+          "rear_left": [
+            -7.343826244814352,
+            2.664368225677208
+          ],
+          "rear_right": [
+            14.569379887193122,
+            -0.46435585818915115
+          ]
+        },
+        "contacts_observed_px": {
+          "front_left": [
+            301,
+            948
+          ],
+          "rear_left": [
+            334,
+            951
+          ],
+          "rear_right": [
+            392,
+            950
+          ]
+        },
+        "contacts_projected_px": {
+          "front_left": [
+            220.50414208930437,
+            942.8001965058253
+          ],
+          "front_right": [
+            297.864848518911,
+            939.1727927000055
+          ],
+          "rear_left": [
+            326.65617375518565,
+            953.6643682256772
+          ],
+          "rear_right": [
+            406.5693798871931,
+            949.5356441418108
+          ]
+        },
+        "frame": 515,
+        "location_m": [
+          -2.8257884726119165,
+          -29.731983476793392,
+          0.0
+        ],
+        "observed_bbox_px": [
+          285,
+          863,
+          411,
+          952
+        ],
+        "outside_frame": false,
+        "projected_bbox_px": [
+          194.53882022799309,
+          818.4316124715128,
+          426.4711745759647,
+          953.7874640180258
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": 0.4256951333399281
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": null,
+        "contact_residual_px": {},
+        "contacts_observed_px": {},
+        "contacts_projected_px": {
+          "front_left": [
+            166.24032083595125,
+            950.9973230319499
+          ],
+          "front_right": [
+            241.28101743607033,
+            947.7791053555628
+          ],
+          "rear_left": [
+            261.1697360193185,
+            960.8112363525489
+          ],
+          "rear_right": [
+            338.808843253532,
+            957.1691609221945
+          ]
+        },
+        "frame": 522,
+        "location_m": [
+          -1.8020067417571468,
+          -31.989889216340355,
+          0.0
+        ],
+        "observed_bbox_px": null,
+        "outside_frame": false,
+        "projected_bbox_px": [
+          142.67757657578795,
+          833.1620564121343,
+          356.8560171371599,
+          960.9127538612685
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": 0.4256951333399281
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          -110.86824568721028,
+          -43.82530020222862,
+          -19.556607794290358,
+          -3.8967850583957215
+        ],
+        "contact_residual_px": {
+          "front_left": [
+            -104.71417687304734,
+            -7.762805067570184
+          ],
+          "rear_left": [
+            -48.7349529420589,
+            -2.9820538288591933
+          ],
+          "rear_right": [
+            -21.790032081039328,
+            -6.153322715559966
+          ]
+        },
+        "contacts_observed_px": {
+          "front_left": [
+            219,
+            969
+          ],
+          "rear_left": [
+            247,
+            973
+          ],
+          "rear_right": [
+            295,
+            973
+          ]
+        },
+        "contacts_projected_px": {
+          "front_left": [
+            114.28582312695266,
+            961.2371949324298
+          ],
+          "front_right": [
+            186.64045978207315,
+            958.4182064218596
+          ],
+          "rear_left": [
+            198.2650470579411,
+            970.0179461711408
+          ],
+          "rear_right": [
+            273.2099679189607,
+            966.84667728444
+          ]
+        },
+        "frame": 530,
+        "location_m": [
+          -0.6319704779231232,
+          -34.570352918679745,
+          0.0
+        ],
+        "observed_bbox_px": [
+          204,
+          894,
+          309,
+          974
+        ],
+        "outside_frame": false,
+        "projected_bbox_px": [
+          93.13175431278972,
+          850.1746997977714,
+          289.44339220570964,
+          970.1032149416043
+        ],
+        "tire_contact_uncertainty_px": 12,
+        "yaw_radians": 0.4256951333399281
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          -118.07623161760523,
+          -45.40220018769867,
+          -24.882324758929997,
+          -4.195543404147088
+        ],
+        "contact_residual_px": {},
+        "contacts_observed_px": {},
+        "contacts_projected_px": {
+          "front_left": [
+            97.25591064984968,
+            965.2918018211342
+          ],
+          "front_right": [
+            168.60452143592232,
+            962.6064173124977
+          ],
+          "rear_left": [
+            177.56894284306367,
+            973.7245425431425
+          ],
+          "rear_right": [
+            251.49279475073917,
+            970.7099070217884
+          ]
+        },
+        "frame": 533,
+        "location_m": [
+          -0.19320687898536448,
+          -35.538026807057015,
+          0.0
+        ],
+        "observed_bbox_px": [
+          195,
+          902,
+          292,
+          978
+        ],
+        "outside_frame": false,
+        "projected_bbox_px": [
+          76.92376838239477,
+          856.5977998123013,
+          267.11767524107,
+          973.8044565958529
+        ],
+        "tire_contact_uncertainty_px": 12,
+        "yaw_radians": 0.4256951333399281
+      }
+    ],
+    "yaris": [
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": null,
+        "contact_residual_px": {},
+        "contacts_observed_px": {},
+        "contacts_projected_px": {
+          "front_left": [
+            45.2954932759676,
+            892.3824514240414
+          ],
+          "front_right": [
+            -68.22834833096272,
+            894.7307002703593
+          ],
+          "rear_left": [
+            18.50163341313305,
+            882.664227193542
+          ],
+          "rear_right": [
+            -87.72211738766907,
+            884.707356780818
+          ]
+        },
+        "frame": 500,
+        "location_m": [
+          0.8310648862524949,
+          -36.14297227026136,
+          0.0
+        ],
+        "observed_bbox_px": null,
+        "outside_frame": false,
+        "projected_bbox_px": [
+          -99.05322232162996,
+          787.6364658901759,
+          57.87435976443794,
+          894.5175066516954
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": -3.0473299722068616
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          null,
+          -59.49608524932739,
+          46.16544683833314,
+          -12.261200509138462
+        ],
+        "contact_residual_px": {
+          "front_left": [
+            null,
+            -14.99373749151664
+          ],
+          "front_right": [
+            null,
+            -8.997426399783421
+          ]
+        },
+        "contacts_observed_px": {
+          "front_left": [
+            null,
+            944
+          ],
+          "front_right": [
+            null,
+            941
+          ]
+        },
+        "contacts_projected_px": {
+          "front_left": [
+            131.87427377004872,
+            929.0062625084834
+          ],
+          "front_right": [
+            6.034125625342313,
+            932.0025736002166
+          ],
+          "rear_left": [
+            94.77004674758922,
+            916.9131087477057
+          ],
+          "rear_right": [
+            -22.198946242373268,
+            919.47822154851
+          ]
+        },
+        "frame": 508,
+        "location_m": [
+          0.32249908968169494,
+          -31.520875881652866,
+          0.0
+        ],
+        "observed_bbox_px": [
+          null,
+          871,
+          101,
+          944
+        ],
+        "outside_frame": false,
+        "projected_bbox_px": [
+          -35.2355962756634,
+          811.5039147506726,
+          147.16544683833314,
+          931.7387994908615
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": -3.030053776384791
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          -19.29884129723473,
+          -47.80036679770069,
+          40.25921805370791,
+          -11.415888912623814
+        ],
+        "contact_residual_px": {
+          "front_left": [
+            31.46856065205435,
+            -11.978730178691421
+          ],
+          "front_right": [
+            -3.8798077682735084,
+            -10.082452428560828
+          ],
+          "rear_right": [
+            -14.138150640898914,
+            -18.1923816206463
+          ]
+        },
+        "contacts_observed_px": {
+          "front_left": [
+            201,
+            980
+          ],
+          "front_right": [
+            95,
+            982
+          ],
+          "rear_right": [
+            66,
+            974
+          ]
+        },
+        "contacts_projected_px": {
+          "front_left": [
+            232.46856065205435,
+            968.0212698213086
+          ],
+          "front_right": [
+            91.12019223172649,
+            971.9175475714392
+          ],
+          "rear_left": [
+            182.1358397673879,
+            952.5403151754886
+          ],
+          "rear_right": [
+            51.861849359101086,
+            955.8076183793537
+          ]
+        },
+        "frame": 515,
+        "location_m": [
+          -0.23696783295380744,
+          -26.956844268910235,
+          0.0
+        ],
+        "observed_bbox_px": [
+          56,
+          882,
+          211,
+          983
+        ],
+        "outside_frame": false,
+        "projected_bbox_px": [
+          36.70115870276527,
+          834.1996332022993,
+          251.2592180537079,
+          971.5841110873762
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": -3.0182407346429896
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          -24.020637036629637,
+          -45.23819470950855,
+          39.67564604242534,
+          -3.8115999113249472
+        ],
+        "contact_residual_px": {
+          "front_left": [
+            25.61101418649946,
+            -1.7990312443224639
+          ],
+          "front_right": [
+            -21.528212526395976,
+            -0.36012363961697247
+          ],
+          "rear_right": [
+            -18.63796872746832,
+            -11.662495453079941
+          ]
+        },
+        "contacts_observed_px": {
+          "front_left": [
+            347,
+            1020
+          ],
+          "front_right": [
+            230,
+            1024
+          ],
+          "rear_right": [
+            170,
+            1013
+          ]
+        },
+        "contacts_projected_px": {
+          "front_left": [
+            372.61101418649946,
+            1018.2009687556775
+          ],
+          "front_right": [
+            208.47178747360402,
+            1023.639876360383
+          ],
+          "rear_left": [
+            300.77698486213893,
+            996.9151626547346
+          ],
+          "rear_right": [
+            151.36203127253168,
+            1001.3375045469201
+          ]
+        },
+        "frame": 522,
+        "location_m": [
+          -0.9047465887672828,
+          -21.90776708311115,
+          0.0
+        ],
+        "observed_bbox_px": [
+          157,
+          905,
+          358,
+          1027
+        ],
+        "outside_frame": false,
+        "projected_bbox_px": [
+          132.97936296337036,
+          859.7618052904915,
+          397.67564604242534,
+          1023.188400088675
+        ],
+        "tire_contact_uncertainty_px": 8,
+        "yaw_radians": -3.0086168960510054
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          -32.55476628849323,
+          -48.229789056155596,
+          38.83767884274596,
+          1.363288685128964
+        ],
+        "contact_residual_px": {
+          "front_left": [
+            15.4447493923808,
+            -5.309598550093142
+          ],
+          "front_right": [
+            -0.33704934240626017,
+            0.8581418082851542
+          ],
+          "rear_right": [
+            -26.633647895437832,
+            -16.250569612341906
+          ]
+        },
+        "contacts_observed_px": {
+          "front_left": [
+            613,
+            1108
+          ],
+          "front_right": [
+            422,
+            1111
+          ],
+          "rear_right": [
+            350,
+            1091
+          ]
+        },
+        "contacts_projected_px": {
+          "front_left": [
+            628.4447493923808,
+            1102.6904014499069
+          ],
+          "front_right": [
+            421.66295065759374,
+            1111.8581418082852
+          ],
+          "rear_left": [
+            507.3984660915854,
+            1067.7246618602367
+          ],
+          "rear_right": [
+            323.36635210456217,
+            1074.749430387658
+          ]
+        },
+        "frame": 530,
+        "location_m": [
+          -1.8017064439455215,
+          -15.54349176241823,
+          0.0
+        ],
+        "observed_bbox_px": [
+          331,
+          944,
+          630,
+          1110
+        ],
+        "outside_frame": false,
+        "projected_bbox_px": [
+          298.4452337115068,
+          895.7702109438444,
+          668.837678842746,
+          1111.363288685129
+        ],
+        "tire_contact_uncertainty_px": 12,
+        "yaw_radians": -2.999594685190488
+      },
+      {
+        "S22_bbox_lower_edge_occluded_not_fit_truth": false,
+        "bbox_residual_px": [
+          -38.75697397747899,
+          -38.21548989366704,
+          36.68221226365131,
+          null
+        ],
+        "contact_residual_px": {},
+        "contacts_observed_px": {},
+        "contacts_projected_px": {
+          "front_left": [
+            775.2326776791436,
+            1148.8340221292806
+          ],
+          "front_right": [
+            544.2761075522452,
+            1160.6887313723091
+          ],
+          "rear_left": [
+            620.248415280714,
+            1104.3335885082583
+          ],
+          "rear_right": [
+            417.21674397677447,
+            1113.1069498659895
+          ]
+        },
+        "frame": 533,
+        "location_m": [
+          -2.1750423531780547,
+          -12.99357387224336,
+          0.0
+        ],
+        "observed_bbox_px": [
+          427,
+          951,
+          790,
+          null
+        ],
+        "outside_frame": false,
+        "projected_bbox_px": [
+          388.243026022521,
+          912.784510106333,
+          826.6822122636513,
+          1160.2264025911927
+        ],
+        "tire_contact_uncertainty_px": 12,
+        "yaw_radians": -2.99664199776521
+      }
+    ]
+  },
+  "schema": "V01_CITY_R13_COMMON_CLOCK_PROOF_02",
+  "source_files_sha256": {
+    "car_references/qa/departure_r13/audit_city_traffic_r13.py": "d27df8f56d70377682ac240a9b455115341cfca5d451f5e9d1eeebf04c575bda",
+    "car_references/video01/city_street_junction_r13.py": "c5062e2bb4b73dfbbf604d4252d98c31c91260417205727c3be6d74a605ab4fc",
+    "car_references/video01/city_traffic_motion_r13.py": "5dd7d8b9e982dbd44b346550bb70500e943ff68885acb3d8f478e64252d4c361"
+  },
+  "status": "INACTIVE_S22_CONTENT_MISMATCH_REQUIRES_JOINT_RECONCILIATION",
+  "traffic_source_hull_road_failure_count": 0,
+  "traffic_source_hull_road_failures": [],
+  "unchanged_asset_scale": {
+    "van": [
+      1.04,
+      1.18,
+      0.98
+    ],
+    "yaris": 1.1766843932616924
+  },
+  "van_path": {
+    "S23_single_position_anchor": "Approximate contact centroid at500 only; not an inferred velocity measurement.",
+    "heading_policy": "Fixed physical arc length; cubic smooth heading; continuous position/velocity/acceleration.",
+    "route": [
+      [
+        -9.193758609690454,
+        -10.0
+      ],
+      [
+        -6.8449984583105605,
+        -20.86779199764228
+      ],
+      14.066426131700997
+    ],
+    "speed_m_s": 8.5,
+    "turn_length_m": 11.242048158064001
+  },
+  "visual_pass": false,
+  "wheel_phase_derivative_max_error_m_s": 9.023963798426848e-10
+}

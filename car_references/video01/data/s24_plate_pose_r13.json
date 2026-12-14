@@ -1,0 +1,237 @@
+{
+  "schema": "V01_R13_S24_FIXED_METRIC_PLATE_POSE_CANDIDATE_R01",
+  "revision": "V01_R13_S24_CONTINUOUS_RIGID_PLATE_AXIS_PHASE_01",
+  "status": "NUMERIC_CANDIDATE_PENDING_NATIVE_571_574_576_580_582_AND_CONNECTED_568_590",
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "active_range_half_open": [
+    568.0,
+    590.0
+  ],
+  "measured_early_range": [
+    568,
+    582
+  ],
+  "bridge_inference_range": [
+    582,
+    590
+  ],
+  "camera_module_sha256": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647",
+  "baseline_plate_poses_sha256": "90da9e6d3f48c426d80b1173e3689652557a1c3b15494c3d9ed818521e9719e7",
+  "baseline_make_plate_source_sha256": "c507cc01a5006d8762c1294dda2ae630293a987ef1c912fc783f9a9e4c87f8e0",
+  "plate_width_height_m": [
+    0.53,
+    0.115
+  ],
+  "uniform_scale": 1.0,
+  "origin_world_m": [
+    2.1,
+    3.2,
+    0.14
+  ],
+  "fixed_world_basis_rows": [
+    [
+      0.9999999999999999,
+      -0.0,
+      0.0
+    ],
+    [
+      -0.0,
+      -0.03075467578697398,
+      0.9995269630766536
+    ],
+    [
+      0.0,
+      -0.9995269630766535,
+      -0.030754675786973985
+    ]
+  ],
+  "translation": {
+    "reference_frame": 574.0,
+    "position_local_m": [
+      0.20319662511334352,
+      -3.182299053809323,
+      1.930125667585094
+    ],
+    "velocity_m_per_second": [
+      1.3352703647271316,
+      3.9310782511031728,
+      -2.8959448970114448
+    ],
+    "fps": 24.0,
+    "description": "A single constant-velocity translation prior for the early flutter; inferred staging, not a recovered force simulation."
+  },
+  "rotation": {
+    "axis_knots": [
+      571,
+      574,
+      578,
+      580
+    ],
+    "axis_cubic_coefficients": [
+      [
+        [
+          0.008151525938959379,
+          0.0038272085242903905,
+          -0.03199173855049751
+        ],
+        [
+          -0.0037459891638888434,
+          -0.006297084817785421,
+          0.04589807196131784
+        ],
+        [
+          -0.0047353105806614,
+          0.006853356849135253,
+          -0.043808536096889436
+        ]
+      ],
+      [
+        [
+          5.551115123125783e-17,
+          1.0408340855860843e-17,
+          5.551115123125783e-17
+        ],
+        [
+          0.07336373345063446,
+          0.03444487671861353,
+          -0.2879256469544775
+        ],
+        [
+          0.02841186348396836,
+          -0.04112014109481152,
+          0.2628512165813366
+        ]
+      ],
+      [
+        [
+          -0.5142700796615624,
+          -0.06418730063290921,
+          0.681759153129132
+        ],
+        [
+          -0.29417887930965886,
+          0.03914732952293138,
+          -0.1820177877343002
+        ],
+        [
+          0.1129235084287524,
+          0.012446272018139415,
+          -0.28231550922686355
+        ]
+      ],
+      [
+        [
+          -3.078144992508454,
+          -0.8883642044795734,
+          -1.840133258012953
+        ],
+        [
+          -4.4008640311412375,
+          -0.9775914762224605,
+          -0.6586327394889889
+        ],
+        [
+          -4.643503119658607,
+          -0.6728975589711854,
+          -3.0560376361734876
+        ]
+      ]
+    ],
+    "representation": "three angular coordinates of one orthonormal rigid basis; C2 natural cubic inside knots, C1 endpoint-tangent extrapolation outside",
+    "branch_selection": "Temporal projected-axis continuity plus printed-face side; quaternion shortest-path interpolation was rejected at the576 holdout.",
+    "world_basis_is_fixed": true,
+    "camera_follow": false
+  },
+  "bridge": {
+    "start_frame": 582.0,
+    "end_frame": 590.0,
+    "position_cubic_coefficients": [
+      [
+        -0.00011393825204332301,
+        0.001043906530243215,
+        0.0008091922620287952
+      ],
+      [
+        -0.0021100075502903624,
+        -0.01954531130849976,
+        -0.004575033975044912
+      ],
+      [
+        0.05563626519696382,
+        0.16379492712929886,
+        -0.1206643707088102
+      ],
+      [
+        0.6482867466890541,
+        -1.8719396367749324,
+        0.9648107019146124
+      ]
+    ],
+    "axis_cubic_coefficients": [
+      [
+        0.011536095980565273,
+        -0.0037776711771030113,
+        -0.003778351648689419
+      ],
+      [
+        -0.14904235397907634,
+        0.04969417976095386,
+        0.041036844863082275
+      ],
+      [
+        0.16974723539668904,
+        -0.06979401017148362,
+        0.24338692393580963
+      ],
+      [
+        -4.002396662717143,
+        -0.8972467448640379,
+        -2.432958229205364
+      ]
+    ],
+    "purpose": "C1 inferred rigid transition to the exact existing590 pose AND unchanged outgoing590->592 derivative. No contact impulse is assumed.",
+    "axis_endpoint_derivative_finite_difference_frames": 0.0001,
+    "baseline_outgoing_derivative_interval": [
+      590,
+      592
+    ]
+  },
+  "source_constraints": {
+    "translation_keys": [
+      571,
+      573,
+      578,
+      580
+    ],
+    "rotation_keys": [
+      571,
+      574,
+      578,
+      580
+    ],
+    "independent_holdout_frames": [
+      570,
+      576,
+      582
+    ],
+    "partial_rotation_holdout_frame": 573,
+    "corner_uncertainty_px_1080": {
+      "571": 5,
+      "573": 6,
+      "574": 5,
+      "578": 6,
+      "580": 6,
+      "582": 8
+    },
+    "depth_and_aerodynamic_force_not_measured": true
+  },
+  "limits": [
+    "No texture warp, image-scale fit, geometry/font/material change, or added force/light is introduced.",
+    "No physics/contact pass is claimed; the bridge matches the actual outgoing590 derivative and needs native review.",
+    "Early570 and source573 corner residuals remain material; source dust/back-face appearance and font parity are not solved.",
+    "Source574 blank back with visible country band may expose an existing plate-face construction mismatch; do not alter the asset in this pose candidate.",
+    "Native570/576/582 and the connected568\u2013590 motion must determine retention; isolated projection agreement is not acceptance."
+  ],
+  "visual_pass": false,
+  "motion_pass": false
+}

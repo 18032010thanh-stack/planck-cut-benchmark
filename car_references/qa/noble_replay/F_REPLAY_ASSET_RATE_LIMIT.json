@@ -10,14 +10,25 @@
   "zip_crc_and_sha_verified": true,
   "assets_downloaded_and_hash_verified": 35,
   "failures": [
-    {"id": "currency_usd100_obverse_1990", "phase": "download", "http_status": 429},
-    {"id": "currency_usd100_reverse_1990", "phase": "download", "http_status": 429}
+    {
+      "id": "currency_usd100_obverse_1990",
+      "phase": "download",
+      "http_status": 429
+    },
+    {
+      "id": "currency_usd100_reverse_1990",
+      "phase": "download",
+      "http_status": 429
+    }
   ],
   "native_render_executed_in_failed_attempt": false,
   "action": "Re-run only failed jobs through GitHub connector after the temporary rate-limit failure",
   "retry_request_accepted": true,
-  "retry_success_not_yet_observed": true,
+  "retry_success_not_yet_observed": false,
   "original_native_source_or_asset_guards_changed": false,
   "visual_pass": false,
-  "motion_pass": false
+  "motion_pass": false,
+  "retry_asset_preparation_status": "LOCKED_ASSETS_PREPARED_NOT_VISUAL_READY",
+  "retry_plan_attempt": 2,
+  "retry_native_output_pending": true
 }
