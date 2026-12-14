@@ -119,7 +119,7 @@ def resolve_visible_roles(frame, shot_id=None):
                 "native_visual_pass":False,"native_motion_pass":False}
         if number==1:
             role["expression_state"] = s01_expression_at(frame)
-            role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED_BODY_PLACEMENT_STILL_SEPARATE"
+            role["source_state_precision"] = "ALL15_SOURCE_FRAMES_OBSERVED_RETAINED_HEAD_COMPONENT_AND_FOUR_SOURCE_GRIP_SLEEVE_KEYS_NATIVE_PENDING"
         elif number==3:
             from .owner_walking_expressions_r04 import expression_at
             role['expression_state']=expression_at(frame)
@@ -147,6 +147,12 @@ def resolve_visible_roles(frame, shot_id=None):
             from .owner_heart_graduate_r03 import heart_mouth_state
             role["expression_state"]={"eyes":"source_heart_symbols","mouth":heart_mouth_state(frame)}
             role["source_state_precision"]="ALL16_SOURCE_FRAMES_OBSERVED_ABSENT202203_EARLY204206_BODY_AND_FAR_CALF_THEN_LATER_HOLD_WITH_MOUTH_REPLACEMENTS"
+        elif number==12:
+            from .owner_wheel_tracks_r04 import row_at as wheel_row
+            wr=wheel_row(frame)
+            role['expression_state']={'face':'weighted_profile_closed_mouth','head_state':wr['head_state'],
+                'body_state':wr['body_state'],'arm_state':wr['arm_state']}
+            role['source_state_precision']='ALL13_SOURCE_FRAMES_OBSERVED_FOUR_HEAD_VIEWS_AND_INDEPENDENT_BODY_ARM_HAND_KEYS_NATIVE_PENDING'
         elif number==14 and actor=="owner":
             role["expression_state"]={"eyes":"blink" if frame in (266,267) else "weighted_open","mouth":"grin"}
             role["source_state_precision"]="FACE_EVERY_FRAME_OBSERVED_EXACT_BLINK266267"

@@ -1,0 +1,547 @@
+{
+  "schema": "CAR_OWNER_S01_SOURCE_COMPONENT_TRACKS_R04",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_frames_reviewed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "primary_review": "Original video_view at24fps all15frames followed by everyframe face/arm/grip crops",
+  "source_canvas": [
+    540,
+    960
+  ],
+  "retained_head_torso_reference_frame": 6,
+  "source_view_hand_count": 1,
+  "artwork_action": "Retain source F6 head, neck, torso, collar and expression foundation; independently correct observed sleeve/cuff/palm and same-grip wrapped fingertip source projections.",
+  "foundation_data_sha256": "a5b5fac5f859c043ceab26b8a86d87066401bfb329c99eda97cf2efc5c0235b7",
+  "head_method": "Per-frame observed profile nose/rear-face x-extrema determine uniform scale relativeF6; forehead skin-top y gives vertical registration; zero additional roll preserves source profile temple orientation. This is source landmark placement, not a recovered3D head.",
+  "head_research_rejected": "Normalized luminance registration was unstable across blink/brow states and sunlight; unconstrained fits produced unsupported roll and scale jumps. Ear-only fit was underconstrained. Those exploratory fits are not used at runtime.",
+  "head_source_annotation_uncertainty_canvas": "approximately1\u20132pixels. The retained head contour already has small source differences; the three registration landmarks do not prove full contour agreement.",
+  "body_method": "Four manually authored projected sleeve/cuff/palm keys0,6,9,14, shared path commands and bounded in-between contour interpolation. No whole-pose XY squash or hidden second arm.",
+  "wrapped_finger_exposure": "Three source-visible wrapped fingertip fragments0\u20138; no separable fingertip contour9\u201314 as wheel/view occludes them. Palm remains gripping throughout.",
+  "source_pixels_in_repo": false,
+  "runtime_external_source_files_required": false,
+  "head_tracks": {
+    "0": {
+      "scale": 0.9245283018867925,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        8.528301886792462,
+        -10.358490566037744
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "6564356d07d62f7c44cc6ff516515c5ca4c6b53a14bfb466b0bff8e73df33df8",
+      "source_profile_nose_x": 306,
+      "source_profile_rear_x": 404,
+      "source_forehead_top_y": 409,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "low",
+        "mouth": "small_open"
+      }
+    },
+    "1": {
+      "scale": 0.9433962264150944,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        7.396226415094361,
+        -8.018867924528308
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "9c35f3423c38f49f77b04cf2e243a8a25c3c1533b042f9598a9ea11ca9161ed9",
+      "source_profile_nose_x": 304,
+      "source_profile_rear_x": 404,
+      "source_forehead_top_y": 410,
+      "expression": {
+        "eyes": "blink",
+        "brows": "low",
+        "mouth": "speech_open"
+      }
+    },
+    "2": {
+      "scale": 0.9528301886792453,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        6.830188679245282,
+        -6.34905660377359
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "ecbf4bdfcc3e425fbea23eac486ed62df954d70e66b83f34c0fc5105f06cc213",
+      "source_profile_nose_x": 303,
+      "source_profile_rear_x": 404,
+      "source_forehead_top_y": 411,
+      "expression": {
+        "eyes": "blink",
+        "brows": "low",
+        "mouth": "speech_open"
+      }
+    },
+    "3": {
+      "scale": 0.9622641509433962,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        1.2641509433962028,
+        -4.679245283018872
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "2060015864fa3eef9e44fa1adc4d2dfba34d5d81a156aafd62e2fa7914cc47d4",
+      "source_profile_nose_x": 297,
+      "source_profile_rear_x": 399,
+      "source_forehead_top_y": 412,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "speech_open"
+      }
+    },
+    "4": {
+      "scale": 0.9811320754716981,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        1.1320754716981014,
+        -3.339622641509436
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "ab8bb97f99641b6eaa2c7c29c67ac2e485031dec22134db38a470169a5a44c0d",
+      "source_profile_nose_x": 296,
+      "source_profile_rear_x": 400,
+      "source_forehead_top_y": 412,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "speech_open"
+      }
+    },
+    "5": {
+      "scale": 0.9905660377358491,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        0.5660377358490791,
+        -1.669811320754718
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "ac336465b5a59cd4f5f6b5eeffa6f2e6fc653e90830ce6b25371f29af37981d5",
+      "source_profile_nose_x": 295,
+      "source_profile_rear_x": 400,
+      "source_forehead_top_y": 413,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "speech_open"
+      }
+    },
+    "6": {
+      "scale": 1.0,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        0.0,
+        0.0
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "ae8d12c1e625913d9992d7809f57847932df38f0426a614be7de169dce88e8cc",
+      "source_profile_nose_x": 294,
+      "source_profile_rear_x": 400,
+      "source_forehead_top_y": 414,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "speech_open"
+      }
+    },
+    "7": {
+      "scale": 1.009433962264151,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        -0.5660377358490223,
+        2.669811320754718
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "01fe1fe1b362d7d696c041b152ed022239a57edad7862c0c740d0be207710c3a",
+      "source_profile_nose_x": 293,
+      "source_profile_rear_x": 400,
+      "source_forehead_top_y": 416,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "speech_open"
+      }
+    },
+    "8": {
+      "scale": 1.028301886792453,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        -0.6981132075471805,
+        5.009433962264154
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "36e7243f9565c5e993cee4afa8ed8921222cf5927cc4f904629fd922b7b6c8fe",
+      "source_profile_nose_x": 292,
+      "source_profile_rear_x": 401,
+      "source_forehead_top_y": 417,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "speech_open"
+      }
+    },
+    "9": {
+      "scale": 1.0377358490566038,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        -1.2641509433962028,
+        6.679245283018872
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "c2ae66492bb1ed4b017a12a2a4c7f2193f049680cbc098b50fa6bcac93e2d9e6",
+      "source_profile_nose_x": 291,
+      "source_profile_rear_x": 401,
+      "source_forehead_top_y": 418,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "speech_open"
+      }
+    },
+    "10": {
+      "scale": 1.0471698113207548,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        -1.830188679245282,
+        8.34905660377359
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "8a4f2c3ebbee9287c24afd747fbb8bedd994fc6a14d8cefcb711b766a9090915",
+      "source_profile_nose_x": 290,
+      "source_profile_rear_x": 401,
+      "source_forehead_top_y": 419,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "toothy_grin"
+      }
+    },
+    "11": {
+      "scale": 1.0660377358490567,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        -1.9622641509433834,
+        11.688679245283026
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "8478be93552c6a182ec7905087025c85aef02dee60373b60a97da58181a0f272",
+      "source_profile_nose_x": 289,
+      "source_profile_rear_x": 402,
+      "source_forehead_top_y": 421,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "toothy_grin"
+      }
+    },
+    "12": {
+      "scale": 1.0754716981132075,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        -2.5283018867924625,
+        13.358490566037744
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "231960e0432bf8ec75d5abac06ac829decbef65f1a8cca29219e182bd6e5bbe8",
+      "source_profile_nose_x": 288,
+      "source_profile_rear_x": 402,
+      "source_forehead_top_y": 422,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "toothy_grin"
+      }
+    },
+    "13": {
+      "scale": 1.0849056603773586,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        -3.0943396226414848,
+        15.028301886792462
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "5952ecca4b8880f3d7879666d9b93fe9d455625dd2d914a603d73a3ff130adba",
+      "source_profile_nose_x": 287,
+      "source_profile_rear_x": 402,
+      "source_forehead_top_y": 423,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "toothy_grin"
+      }
+    },
+    "14": {
+      "scale": 1.1037735849056605,
+      "rotation_degrees": 0.0,
+      "translation_canvas": [
+        -3.226415094339643,
+        18.3679245283019
+      ],
+      "pivot_canvas": [
+        340.0,
+        485.0
+      ],
+      "source_jpeg_sha256": "3dd2bdd28e7eda2e36b4babcbd4b8f504e37ac17a22a41e917a4e0918fa26f48",
+      "source_profile_nose_x": 286,
+      "source_profile_rear_x": 403,
+      "source_forehead_top_y": 425,
+      "expression": {
+        "eyes": "weighted_open",
+        "brows": "raised",
+        "mouth": "closed"
+      }
+    }
+  },
+  "wrapped_finger_fragments": {
+    "0": [
+      [
+        181.4,
+        490.5,
+        3.8,
+        4.8
+      ],
+      [
+        183.3,
+        497.0,
+        3.8,
+        4.7
+      ],
+      [
+        185.4,
+        502.2,
+        3.3,
+        3.6
+      ]
+    ],
+    "1": [
+      [
+        178.4,
+        490.6,
+        3.7,
+        4.8
+      ],
+      [
+        180.3,
+        497.1,
+        3.8,
+        4.7
+      ],
+      [
+        182.4,
+        502.3,
+        3.2,
+        3.6
+      ]
+    ],
+    "2": [
+      [
+        175.5,
+        491.0,
+        3.6,
+        4.8
+      ],
+      [
+        177.6,
+        497.1,
+        3.7,
+        4.7
+      ],
+      [
+        179.5,
+        502.3,
+        3.2,
+        3.6
+      ]
+    ],
+    "3": [
+      [
+        172.5,
+        491.0,
+        3.6,
+        4.8
+      ],
+      [
+        174.6,
+        497.1,
+        3.6,
+        4.7
+      ],
+      [
+        176.2,
+        502.1,
+        3.0,
+        3.4
+      ]
+    ],
+    "4": [
+      [
+        169.3,
+        491.0,
+        3.4,
+        4.8
+      ],
+      [
+        171.1,
+        497.0,
+        3.6,
+        4.5
+      ],
+      [
+        173.0,
+        502.0,
+        3.0,
+        3.3
+      ]
+    ],
+    "5": [
+      [
+        166.2,
+        491.3,
+        3.1,
+        4.6
+      ],
+      [
+        167.8,
+        497.0,
+        3.4,
+        4.4
+      ],
+      [
+        169.9,
+        502.1,
+        3.0,
+        3.3
+      ]
+    ],
+    "6": [
+      [
+        163.3,
+        491.4,
+        3.1,
+        4.6
+      ],
+      [
+        164.8,
+        497.0,
+        3.4,
+        4.4
+      ],
+      [
+        167.0,
+        502.2,
+        2.8,
+        3.2
+      ]
+    ],
+    "7": [
+      [
+        159.5,
+        491.5,
+        2.8,
+        4.4
+      ],
+      [
+        161.7,
+        497.4,
+        2.7,
+        3.9
+      ],
+      [
+        163.4,
+        502.1,
+        2.3,
+        3.0
+      ]
+    ],
+    "8": [
+      [
+        157.0,
+        492.3,
+        2.3,
+        3.8
+      ],
+      [
+        158.8,
+        497.7,
+        2.2,
+        3.4
+      ],
+      [
+        161.2,
+        502.0,
+        1.4,
+        2.5
+      ]
+    ],
+    "9": [],
+    "10": [],
+    "11": [],
+    "12": [],
+    "13": [],
+    "14": []
+  },
+  "native_arm_segment_lengths_checked": false,
+  "native_contact_binding_checked": false,
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "full_video_qa_rounds": 0
+}

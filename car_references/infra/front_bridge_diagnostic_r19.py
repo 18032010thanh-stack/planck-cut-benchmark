@@ -1,8 +1,9 @@
 """Explicit native canary for one S24 camera plus the true front support.
 
-No native execution outside GitHub; no ordinary/final activation. The source
-XY/rotation keys remain authored animation, so contact proof cannot become a
-claim of force simulation. Only the front root and its semantic anchor move.
+No native execution outside GitHub. Explicit diagnostics and separately
+bound fresh ordinary candidates share this native geometry core. Source
+XY/rotation remains authored animation, never a force-simulation claim.
+Only the front root and its semantic anchor move.
 """
 from __future__ import annotations
 
@@ -73,7 +74,7 @@ def _matrix(obj):
     return [list(row) for row in obj.matrix_world]
 
 
-def _witness(scene, frame):
+def _witness(scene, frame, mode=None):
     """Actual licensed vertices plus a ray into the unchanged existing slab."""
     import bpy
     from mathutils import Matrix, Vector
@@ -82,9 +83,12 @@ def _witness(scene, frame):
     from car_references.video01.tire_surface_r15 import geometry_signature
 
     _runtime(); _frame(frame)
+    from . import s24_execution_mode_r22 as execution
+    bound = execution.require(scene,frame,mode)
+    mode = bound['identity']['execution_mode']
     candidate = _candidate()
     guard = _guard_module()
-    camera_receipt = camera_helper.verify_scene(scene, required=True)
+    camera_receipt = camera_helper.verify_scene(scene, required=True,mode=mode)
     if camera_receipt.get('frame_zero_based') != frame:
         raise RuntimeError('R19 single-camera declaration is from another frame')
     expected = candidate.evaluate_pose(frame, diagnostic_only=True)
@@ -154,7 +158,8 @@ def _witness(scene, frame):
     if frame >= 606 and (len(contacts) != 3
                          or min(p['stable_support_barycentrics']) <= 0.):
         raise RuntimeError('R19 stable end pose lost its original three-vertex support')
-    return {'schema': SCHEMA, 'frame_zero_based': frame,
+    return {'schema': execution.schema(SCHEMA,mode), 'frame_zero_based': frame,
+            'execution_mode':mode,'retained_pose_is_historical_math_contract':True,
             'candidate_payload_sha256': candidate.PAYLOAD_SHA256,
             'candidate_mode': expected['mode'],
             'piece_matrix_world': _matrix(piece),
@@ -169,8 +174,10 @@ def _witness(scene, frame):
             'force_simulation_pass': False, 'ordinary_final_use_allowed': False}
 
 
-def apply_diagnostic(scene, result, frame):
+def _apply(scene, result, frame, mode):
+    from . import s24_execution_mode_r22 as execution
     _runtime(); _frame(frame)
+    execution.require(scene,frame,mode)
     candidate = _candidate()
     from mathutils import Matrix
     import bpy
@@ -183,7 +190,7 @@ def apply_diagnostic(scene, result, frame):
             or result.get('s24_front_flight_native_diagnostic')
             or result.get('s24_front_shell_native_diagnostic')):
         raise RuntimeError('R19 requires the same-frame single-camera candidate before actor, without an old front diagnostic')
-    camera_helper.verify_scene(scene, required=True)
+    camera_helper.verify_scene(scene, required=True,mode=mode)
     guard = _guard_module()
     piece = scene.objects.get('V01_CRASH_front_assembly')
     anchor = scene.objects.get('V01_CRASH_ANCHOR_front_assembly')
@@ -225,7 +232,7 @@ def apply_diagnostic(scene, result, frame):
     if (roster != {obj.name for obj in scene.objects}
             or any(_matrix(scene.objects[name]) != matrix for name, matrix in protected.items())):
         raise RuntimeError('R19 changed an unowned transform, camera or object roster')
-    witness = _witness(scene, frame)
+    witness = _witness(scene, frame,mode)
     diagnostics['pieces']['front_assembly'].update(
         position=list(piece.location), rotation_xyz_radians=list(piece.rotation_quaternion.to_euler('XYZ')),
         minimum_geometry_world_z=witness['minimum_geometry_world_z_m'],
@@ -239,47 +246,76 @@ def apply_diagnostic(scene, result, frame):
         if row.get('object_id') == anchor.name:
             row.update(matrix_world=_matrix(anchor), matrix_local=[list(v) for v in anchor.matrix_local],
                        world_position=list(anchor.matrix_world.translation),
-                       status='R19_TRUE_SUPPORT_DIAGNOSTIC_NOT_ACCEPTED_PRODUCTION')
-    result['pose_diagnostic_only'] = True
+                       status=('R19_TRUE_SUPPORT_DIAGNOSTIC_NOT_ACCEPTED_PRODUCTION' if mode == execution.DIAGNOSTIC
+                               else 'R22_ORDINARY_FRONT_CANDIDATE_ACTUAL_MOTION_REVIEW_PENDING'))
+    result['pose_diagnostic_only'] = mode == execution.DIAGNOSTIC
     result['quality_pass'] = False
-    result['status'] = 'R19_FRONT_TRUE_SURFACE_NATIVE_DIAGNOSTIC_REVIEW_REQUIRED'
+    result['status'] = ('R19_FRONT_TRUE_SURFACE_NATIVE_DIAGNOSTIC_REVIEW_REQUIRED' if mode == execution.DIAGNOSTIC
+                        else 'R22_ORDINARY_FRONT_CONTINUOUS_CANDIDATE_REVIEW_REQUIRED')
     result['interaction_registry'] = build_interaction_registry(result, scene)
-    result['interaction_registry']['pose_diagnostic_only'] = True
+    result['interaction_registry']['pose_diagnostic_only'] = mode == execution.DIAGNOSTIC
     scene['interaction_manifest'] = json.dumps(result['interactions'], sort_keys=True)
     scene['interaction_registry_manifest'] = json.dumps(result['interaction_registry'], sort_keys=True)
-    scene['pose_diagnostic_only'] = True
-    scene['quality_gate'] = 'R19_FRONT_BRIDGE_NOT_ORDINARY_ENVIRONMENT_OR_FINAL'
-    proof = {'schema': SCHEMA, 'prior_front': prior, 'applied_candidate': pose,
+    if mode == execution.DIAGNOSTIC:
+        scene['pose_diagnostic_only'] = True
+    scene['quality_gate'] = ('R19_FRONT_BRIDGE_NOT_ORDINARY_ENVIRONMENT_OR_FINAL' if mode == execution.DIAGNOSTIC
+                            else 'R22_ORDINARY_FRONT_IMAGE_AND_CONTINUOUS_MOTION_PENDING')
+    proof = {'schema': execution.schema(SCHEMA,mode), 'prior_front': prior, 'applied_candidate': pose,
+             'frame_zero_based':frame,**execution.state_fields(scene,frame,mode),
+             'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+             'retained_applied_candidate_is_historical_math_contract':True,
              'native_witness': witness, 'unowned_transforms_preserved': len(protected),
-             'unchanged_mesh_materials': True, 'pose_diagnostic_only': True,
+             'unchanged_mesh_materials': True, 'pose_diagnostic_only': mode == execution.DIAGNOSTIC,
              'ordinary_final_use_allowed': False, 'force_simulation_pass': False,
              'native_visual_pass': False, 'native_motion_pass': False, 'full_video_qa_rounds': 0}
+    proof['state_sha256'] = execution.sha(proof)
     piece[PROPERTY] = json.dumps(proof, sort_keys=True)
-    result['s24_front_bridge_native_diagnostic'] = proof
+    execution.complete(scene,frame,mode,'front',proof['state_sha256'])
+    result['s24_front_bridge_native_diagnostic' if mode == execution.DIAGNOSTIC
+           else 's24_front_bridge_native_production'] = proof
     return proof
 
 
-def verify_scene(scene, frame, *, actual_save_reopen=False):
+def apply_diagnostic(scene, result, frame):
+    from .s24_execution_mode_r22 import DIAGNOSTIC
+    return _apply(scene,result,frame,DIAGNOSTIC)
+
+
+def apply_production(scene, result, frame):
+    from .s24_execution_mode_r22 import ORDINARY
+    return _apply(scene,result,frame,ORDINARY)
+
+
+def verify_scene(scene, frame, *, actual_save_reopen=False, mode=None):
+    from . import s24_execution_mode_r22 as execution
     _runtime(); _frame(frame)
+    execution.require(scene,frame,mode)
     piece = scene.objects.get('V01_CRASH_front_assembly')
-    if piece is None or not piece.get(PROPERTY) or scene.get('pose_diagnostic_only') is not True:
-        raise RuntimeError('R19 saved scene lost its diagnostic exclusion/witness')
-    proof = json.loads(piece[PROPERTY])
-    if (proof.get('schema') != SCHEMA or proof.get('ordinary_final_use_allowed') is not False
+    if piece is None or not piece.get(PROPERTY):
+        raise RuntimeError('R19 saved scene lost its bound native front witness')
+    proof = json.loads(piece[PROPERTY]); digest = proof.pop('state_sha256',None)
+    if (digest != execution.sha(proof) or proof.get('frame_zero_based') != frame
+            or proof.get('module_sha256') != hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+            or proof.get('ordinary_final_use_allowed') is not False
             or proof.get('force_simulation_pass') is not False):
-        raise RuntimeError('R19 cannot acquire production authority through serialization')
-    now = _witness(scene, frame)
+        raise RuntimeError('R19 saved front identity/source/authority changed')
+    mode = execution.verify_state(scene,frame,proof,digest,'front',SCHEMA,mode)
+    if proof.get('pose_diagnostic_only') is not (mode == execution.DIAGNOSTIC):
+        raise RuntimeError('R19 front proof changed its pre-bound diagnostic exclusion')
+    now = _witness(scene, frame,mode)
     if now != proof['native_witness']:
         raise RuntimeError('R19 actual pose/geometry/material/camera/support changed after its native witness')
     from car_references.video01.crash_debris import _front_plate_ray_evidence
     plate = scene.objects.get('V01_CRASH_plate')
     if plate is None:
         raise RuntimeError('R19 lost the independent original plate')
-    return {'schema': SCHEMA, 'frame_zero_based': frame,
+    return {'schema': execution.schema(SCHEMA,mode), 'frame_zero_based': frame,
+            'execution_mode':mode,'state_sha256':digest,
+            'native_witness_sha256':execution.sha(now),
             'actual_native_save_reopen_performed': actual_save_reopen is True,
             'native_pose_mesh_material_camera_surface_witness_equal': True,
             'actual_native_surface_contact_count': len(now['actual_native_surface_contacts']),
             'front_plate_native_rays_at_verification': _front_plate_ray_evidence(piece, plate, scene.camera),
-            'pose_diagnostic_only': True, 'ordinary_final_use_allowed': False,
+            'pose_diagnostic_only': mode == execution.DIAGNOSTIC, 'ordinary_final_use_allowed': False,
             'force_simulation_pass': False, 'native_visual_pass': False,
             'native_motion_pass': False, 'full_video_qa_rounds': 0}

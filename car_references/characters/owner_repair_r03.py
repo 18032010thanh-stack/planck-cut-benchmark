@@ -130,5 +130,5 @@ def get_pose_spec(shot_id,frame):
         measured_placement=placement_at(shot_id,frame),
         placement_evidence=receipt_at(shot_id,frame),
         native_visibility_flags={'visible_shadow':True},native_visual_pass=False,native_motion_pass=False,
-        warning='Combined ground and hand bindings are mandatory. S11 floor outlines are not anatomical joints; source title hides part of S12 crown. S12 neighbouring frames are not opened until their independently moving arm/hand components are authored.')
+        warning='Combined ground and hand bindings are mandatory. S11 floor outlines are not anatomical joints; source title hides part of S12 crown. The source-complete S12 library routes neighbouring frames to independently authored head/arm/hand states; this module retains its F241 foundation.')
     return spec

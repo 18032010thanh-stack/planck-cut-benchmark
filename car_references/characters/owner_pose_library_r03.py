@@ -178,15 +178,10 @@ def get_pose_spec(shot_id,frame):
     """Return complete authored pose data, never a substitute for a gap."""
     from .artwork_r01 import POSES
     if shot_id=="V01_S01" and 0<=frame<=14:
-        spec = s01_pose_spec(frame)
-        spec["drawing_id"] = "owner_s01_driver_profile_"+"_".join(s01_expression_at(frame).values())
-        spec["depth_anchor"] = "driver_seat"
-        spec["native_parent_anchor"] = "V01_E46_ROOT"
-        spec["contact_binding_status"] = "EXPLICIT_NATIVE_PLANE_CONTACTS"
-        spec["native_plane_contacts"] = [
-            {"landmark":landmark,"group":group,"clearance_m":.0015,
-             "surface":{"owner_root":"V01_E46_ROOT","source_part_contains":"/steering-wheel-rim_"}}
-            for landmark,group in spec["contact_groups"].items()]
+        from .owner_opening_library_r04 import get_pose_spec as opening_spec
+        spec=opening_spec(shot_id,frame)
+        if spec is None:
+            return None
     elif shot_id=="V01_S03" and 36<=frame<=69:
         from .owner_walking_library_r04 import get_pose_spec as walking_spec
         spec=walking_spec(shot_id,frame)
@@ -231,7 +226,10 @@ def get_pose_spec(shot_id,frame):
         if spec is None:
             return None
     elif shot_id in {"V01_S11","V01_S12"}:
-        from .owner_repair_r03 import get_pose_spec as repair_spec
+        if shot_id=="V01_S12":
+            from .owner_wheel_library_r04 import get_pose_spec as repair_spec
+        else:
+            from .owner_repair_r03 import get_pose_spec as repair_spec
         spec=repair_spec(shot_id,frame)
         if spec is None:
             return None

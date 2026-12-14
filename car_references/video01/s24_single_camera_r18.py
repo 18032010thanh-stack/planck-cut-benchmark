@@ -3,8 +3,9 @@
 Called after the ordinary environment/cash build, before source actor and
 explicit atmosphere/debris bridges. No other debris or common city geometry
 is moved here. Licensed airborne parts use the separate rigid basis API;
-their contact proof belongs to their bridge. This helper never activates
-ordinary production or changes the historical R17 context FAIL record.
+their contact proof belongs to their bridge. The shared core binds either
+an explicit diagnostic or a fresh ordinary R22 candidate before mutation.
+Neither mode changes the historical R17 context FAIL or claims acceptance.
 """
 from __future__ import annotations
 
@@ -202,8 +203,9 @@ def _rebuild_hardware(scene,ground):
             'shared_road_sidewalk_curb_unchanged':True,'source_context_pass':False}
 
 
-def apply_canary(scene,result,frame):
-    """Camera/context/cash only; explicit FX/debris bridges run afterwards."""
+def _apply(scene,result,frame,mode,request=None):
+    """One native geometry core, with execution authority fixed before mutation."""
+    from car_references.infra import s24_execution_mode_r22 as execution
     _runtime();frame = basis._frame(frame)
     if (frame != int(frame) or result.get('shot_id') != 'V01_S24'
             or int(result.get('frame',frame)) != frame or scene.get(DECLARATION)
@@ -211,6 +213,8 @@ def apply_canary(scene,result,frame):
             or result.get('actor_content_included')):
         raise RuntimeError('Single S24 camera requires one clean same-frame environment before actor build')
     frame = int(frame);pins = provenance()
+    execution.begin(scene,result,frame,mode,request=request)
+    native_schema = execution.schema(SCHEMA,mode)
     import bpy
     from mathutils import Matrix,Vector
     bpy.context.view_layer.update();camera = scene.camera
@@ -295,9 +299,11 @@ def apply_canary(scene,result,frame):
     result['camera'] = {'location':list(camera.location),'rotation_euler':list(camera.rotation_euler),
         'rotation_mode':camera.rotation_mode,'rotation_quaternion':None,'lens_mm':float(camera.data.lens),
         'sensor_fit':camera.data.sensor_fit,'sensor_height_mm':float(camera.data.sensor_height),
-        'shift_x':0.,'shift_y':0.,'local_optical_axis_roll_radians':0.,'calibration':SCHEMA}
+        'shift_x':0.,'shift_y':0.,'local_optical_axis_roll_radians':0.,'calibration':native_schema}
     result['reaction_camera_refinement'] = basis.contract(frame)
-    state = {'schema':SCHEMA,'frame_zero_based':frame,'provenance':pins,
+    state = {'schema':native_schema,'frame_zero_based':frame,'provenance':pins,
+        **execution.state_fields(scene,frame,mode),
+        'retained_basis_contract_is_historical_math_provenance':True,
         'camera_before':old_camera,'camera_after':after_camera,'basis':basis.contract(frame),
         'ground_sha256':ground['sha256'],'ground_names':ground['names'],'hardware':hardware,
         'stand_object':stand.name,'stand_before':stand_before,'stand_after':previous._matrix(stand),
@@ -310,25 +316,39 @@ def apply_canary(scene,result,frame):
         'other_object_matrix_count':len(protected),'other_object_matrix_sha256':_sha(protected),
         'separate_debris_atmosphere_bridges_required':True,
         'original_context_holdout_status':'FAIL_BACKGROUND_CONTEXT_STILL_SHIFTS_DO_NOT_PROMOTE',
-        'new_context_calibration_pass':False,'ordinary_activation':False,
+        'new_context_calibration_pass':False,'ordinary_activation':mode == execution.ORDINARY,
         'native_visual_pass':False,'motion_pass':False,'actor_anatomy_or_foot_contact_pass':False}
     state['state_sha256'] = _sha(state)
     scene[DECLARATION] = json.dumps(state,sort_keys=True,separators=(',',':'),allow_nan=False)
-    scene['pose_diagnostic_only'] = True;result['pose_diagnostic_only'] = True
+    if mode == execution.DIAGNOSTIC:
+        scene['pose_diagnostic_only'] = True;result['pose_diagnostic_only'] = True
+    execution.complete(scene,frame,mode,'camera',state['state_sha256'])
     result['s24_single_camera_r18'] = state
-    result['s24_single_camera_r18_before_save'] = verify_scene(scene,required=True)
+    result['s24_single_camera_r18_before_save'] = verify_scene(scene,required=True,mode=mode)
     return state
 
 
-def verify_scene(scene,required=False):
+def apply_canary(scene,result,frame):
+    from car_references.infra.s24_execution_mode_r22 import DIAGNOSTIC
+    return _apply(scene,result,frame,DIAGNOSTIC)
+
+
+def apply_production(scene,result,frame,request):
+    from car_references.infra.s24_execution_mode_r22 import ORDINARY
+    return _apply(scene,result,frame,ORDINARY,request=request)
+
+
+def verify_scene(scene,required=False,*,mode=None):
     """Owned camera/hardware/cash and actual support survive native reopen."""
     _runtime()
     if not scene.get(DECLARATION):
         if required:raise RuntimeError('Missing single S24 camera diagnostic declaration')
         return None
     provenance();state = json.loads(scene[DECLARATION]);digest = state.pop('state_sha256')
-    if state.get('schema') != SCHEMA or _sha(state) != digest:
+    if _sha(state) != digest:
         raise RuntimeError('Single S24 saved declaration identity changed')
+    from car_references.infra import s24_execution_mode_r22 as execution
+    mode = execution.verify_state(scene,state['frame_zero_based'],state,digest,'camera',SCHEMA,mode)
     current = previous._camera_state(scene.camera);expected = state['camera_after']
     if (previous._matrix_error(current['matrix_world'],expected['matrix_world']) > TOLERANCE
             or {k:v for k,v in current.items() if k != 'matrix_world'} != {k:v for k,v in expected.items() if k != 'matrix_world'}):
@@ -355,8 +375,9 @@ def verify_scene(scene,required=False):
     if abs(gap) > .0001 or surface != state['seller_support_surface']:
         raise RuntimeError('Single S24 registered seller lost its actual support')
     support = _hardware_support(scene,scene.objects[HARDWARE],ground)
-    return {'schema':SCHEMA,'frame_zero_based':state['frame_zero_based'],'state_sha256':digest,
+    return {'schema':execution.schema(SCHEMA,mode),'frame_zero_based':state['frame_zero_based'],'state_sha256':digest,
+            'execution_mode':mode,'execution_identity_sha256':state['execution_identity_sha256'],
             'ground_sha256':ground['sha256'],'hardware_support':support,
             'seller_guide_gap_m':gap,'seller_cash_geometry_authored_data_preserved':True,
             'old_context_numeric_FAIL_retained':True,'new_context_visual_pass':False,
-            'ordinary_activation':False,'motion_pass':False,'feet_or_skeleton_pass':False}
+            'ordinary_activation':mode == execution.ORDINARY,'motion_pass':False,'feet_or_skeleton_pass':False}

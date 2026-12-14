@@ -155,14 +155,16 @@ def _clearance(scene, piece, ground):
             "surfaces": sorted(owners)}
 
 
-def apply_canary(scene, result, frame):
+def _apply(scene, result, frame, mode):
+    from car_references.infra import s24_execution_mode_r22 as execution
     import bpy
     from mathutils import Matrix
     from .s24_camera_basis_r18 import rigid_matrix
     from .s24_single_camera_r18 import verify_scene as verify_camera
     from . import s24_metric_camera_r17 as proof
     from .reaction_context_refinement import project_native
-    verify_camera(scene, required=True)
+    execution.require(scene,frame,mode)
+    verify_camera(scene, required=True,mode=mode)
     if scene.get(DECLARATION):
         raise RuntimeError("Other-debris basis already applied")
     if type(frame) is not int or not 534 <= frame <= 622:
@@ -269,7 +271,8 @@ def apply_canary(scene, result, frame):
             raise RuntimeError("Other-debris helper moved protected object: " + name)
     if changed:
         proof._interaction_records(scene, result, changed)
-    state = {"schema": REVISION, "frame": frame, "diagnostic_only": True,
+    state = {"schema": execution.schema(REVISION,mode), "frame": frame, "diagnostic_only": mode == execution.DIAGNOSTIC,
+             **execution.state_fields(scene,frame,mode),
              "module_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
              "native_ground_sha256": ground["sha256"], "pieces": records,
              "door_rail_fracture_candidate": rail,
@@ -278,21 +281,34 @@ def apply_canary(scene, result, frame):
              "native_motion_pass": False, "whole_video_QA_rounds": 0}
     state["state_sha256"] = _sha(state)
     scene[DECLARATION] = json.dumps(state, sort_keys=True)
+    execution.complete(scene,frame,mode,'other_debris',state["state_sha256"])
     result["s24_other_debris_r19"] = state
     return state
 
 
-def verify_scene(scene, required=False):
+def apply_canary(scene, result, frame):
+    from car_references.infra.s24_execution_mode_r22 import DIAGNOSTIC
+    return _apply(scene,result,frame,DIAGNOSTIC)
+
+
+def apply_production(scene, result, frame):
+    from car_references.infra.s24_execution_mode_r22 import ORDINARY
+    return _apply(scene,result,frame,ORDINARY)
+
+
+def verify_scene(scene, required=False, *, mode=None):
     from . import s24_metric_camera_r17 as proof
     if not scene.get(DECLARATION):
         if required:
             raise RuntimeError("Required other-debris declaration missing")
         return None
     state = json.loads(scene[DECLARATION]); digest = state.pop("state_sha256")
-    if state.get("schema") != REVISION or _sha(state) != digest:
+    if _sha(state) != digest:
         raise RuntimeError("Other-debris state binding changed")
     if state["module_sha256"] != hashlib.sha256(Path(__file__).read_bytes()).hexdigest():
         raise RuntimeError("Other-debris helper source changed after application")
+    from car_references.infra import s24_execution_mode_r22 as execution
+    mode = execution.verify_state(scene,state["frame"],state,digest,"other_debris",REVISION,mode)
     if state.get("door_rail_fracture_candidate") is not None:
         from .door_rail_fracture_r20 import verify_record
         verify_record(state["door_rail_fracture_candidate"])
@@ -319,6 +335,7 @@ def verify_scene(scene, required=False):
             contacts[key] = _clearance(scene, piece, ground)
             if not -2e-6 <= contacts[key]["minimum_gap_m"] <= .001:
                 raise RuntimeError("Other-debris saved pavement contact failed")
-    return {"schema": REVISION, "frame": state["frame"],
+    return {"schema": execution.schema(REVISION,mode), "frame": state["frame"],
+            "execution_mode":mode,"execution_identity_sha256":state["execution_identity_sha256"],
             "state_sha256": digest, "actual_pavement_contacts": contacts,
             "original_mesh_identity_checked": True, "native_visual_pass": False}

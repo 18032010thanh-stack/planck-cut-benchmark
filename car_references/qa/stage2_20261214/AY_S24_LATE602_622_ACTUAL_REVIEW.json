@@ -1,0 +1,61 @@
+{
+  "schema": "CAR_V01_AY_PRINTED_PLATE_AND_LATE_DEBRIS_ACTUAL_REVIEW",
+  "run_id": 49378025628,
+  "producer_sha": "dbbeb1624ede4ccc9b23631e39d9f794c0421655",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actual_frames_reviewed": [
+    602,
+    606,
+    614,
+    622
+  ],
+  "archive_and_full_job_runtime_bindings_verified": true,
+  "each_frame_actual_save_reopen": true,
+  "observations": [
+    "Complete plate support includes all2164 evaluated MESH/FONT vertices. Each observed minimum gap is0.025004148483mm on the original sidewalk, with zero vertices below the existing2micron tolerance.",
+    "Actual front assembly uses one support vertex at602 and three at606/614/622. Source/native stills show it settling at the right without a visible ground penetration.",
+    "Foreground wheel position and apparent shrinking along the road are coherent in the four sampled frames; exact rolling continuity requires all intervening native frames.",
+    "At622 the source-style actor retains its front-facing head, lowered eyes, relaxed arms and visible cash grip. Whole actor motion is not established by this still.",
+    "The old source/context and door571/576 visibility holdouts are retained for continuous review."
+  ],
+  "remaining_P2": [
+    "Native plate face/direction and printing differ from the source.",
+    "Licensed body shape and brighter glossy red paint differ.",
+    "Native streetscape, palm/hedge density, paving and haze differ."
+  ],
+  "new_confirmed_front_or_plate_penetration_P1": [],
+  "scoped_native_support_pass": true,
+  "continuous_motion_pass": false,
+  "whole_environment_pass": false,
+  "complete_current_video_QA_rounds": 0,
+  "frames": [
+    {
+      "frame": 602,
+      "native_sha256": "81014321f7af828e3dc8e11764779e65a09d2b77a9e0e4a0ebcc44b61219c90c",
+      "plate_evaluated_vertices": 2164,
+      "plate_min_gap_m": 2.5004148483276367e-05,
+      "front_native_contact_vertices": 1
+    },
+    {
+      "frame": 606,
+      "native_sha256": "06e7ae03c4c334b033efd4e7131839f0aa2977be0977a825847448c780cfb7b8",
+      "plate_evaluated_vertices": 2164,
+      "plate_min_gap_m": 2.5004148483276367e-05,
+      "front_native_contact_vertices": 3
+    },
+    {
+      "frame": 614,
+      "native_sha256": "a1a633b3513ad4f26dc92262050566a3ac9ffc037dfb4d6dda192d59b21b279e",
+      "plate_evaluated_vertices": 2164,
+      "plate_min_gap_m": 2.5004148483276367e-05,
+      "front_native_contact_vertices": 3
+    },
+    {
+      "frame": 622,
+      "native_sha256": "02a199f526af34dc3f422049733700c78e8b289d489c26aa34ad4b02cbbaf6f9",
+      "plate_evaluated_vertices": 2164,
+      "plate_min_gap_m": 2.5004148483276367e-05,
+      "front_native_contact_vertices": 3
+    }
+  ]
+}

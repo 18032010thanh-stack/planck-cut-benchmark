@@ -2,7 +2,8 @@
 
 The original licensed mesh, tread, radius and child transforms are immutable.
 The full evaluated tire and rim are ray-tested against existing native ground.
-This explicit canary cannot establish ordinary footage or recovered forces.
+One native core supports explicit canaries and fresh ordinary candidates.
+Its contact evidence never establishes source motion or recovered forces.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import hashlib
 import json
 import math
 import os
+from pathlib import Path
 
 SCHEMA = 'V01_S24_FOREGROUND_WHEEL_R19_NATIVE_DIAGNOSTIC'
 REQUEST_KEY = 's24_foreground_wheel_bridge_diagnostic_frames'
@@ -160,13 +162,16 @@ def _contact(scene, piece, ground, expected, frame):
             'contact_candidate': True, 'source_motion_pass': False, 'shadow_contact_visual_pass': False}
 
 
-def _witness(scene, frame):
+def _witness(scene, frame, mode=None):
     from mathutils import Euler, Matrix
     from car_references.video01 import s24_single_camera_r18 as camera
     from car_references.video01 import s24_metric_camera_r17 as retained
     _runtime(frame)
+    from . import s24_execution_mode_r22 as execution
+    bound = execution.require(scene,frame,mode)
+    mode = bound['identity']['execution_mode']
     candidate = _candidate()
-    camera_receipt = camera.verify_scene(scene, required=True)
+    camera_receipt = camera.verify_scene(scene, required=True,mode=mode)
     if camera_receipt.get('frame_zero_based') != frame:
         raise RuntimeError('Wheel R19 camera receipt is from another frame')
     piece, anchor, root, meshes, points, states, ground = _native_context(scene)
@@ -175,7 +180,8 @@ def _witness(scene, frame):
     if (retained._matrix_error(_matrix(piece), [list(row) for row in target]) > MATRIX_LIMIT
             or max(abs(float(a)-b) for a, b in zip(anchor.matrix_world.translation, expected['world_center_m'])) > MATRIX_LIMIT):
         raise RuntimeError('Wheel R19 root/semantic anchor differs from its deterministic replay')
-    return {'schema': SCHEMA, 'frame_zero_based': frame,
+    return {'schema': execution.schema(SCHEMA,mode), 'frame_zero_based': frame,
+            'execution_mode':mode,
             'profile_sha256': candidate.DATA_SHA256,
             'single_camera_state_sha256': camera_receipt['state_sha256'],
             'actual_camera': retained._camera_state(scene.camera),
@@ -187,8 +193,10 @@ def _witness(scene, frame):
             'ordinary_final_use_allowed': False, 'force_simulation_pass': False}
 
 
-def apply_diagnostic(scene, result, frame):
+def _apply(scene, result, frame, mode):
+    from . import s24_execution_mode_r22 as execution
     _runtime(frame)
+    execution.require(scene,frame,mode)
     candidate = _candidate()
     import bpy
     from mathutils import Euler, Matrix
@@ -229,7 +237,7 @@ def apply_diagnostic(scene, result, frame):
     if (roster != {obj.name for obj in scene.objects}
             or any(_matrix(scene.objects[name]) != matrix for name, matrix in protected.items())):
         raise RuntimeError('Wheel R19 changed an unowned object transform, surface, front, camera or roster')
-    witness = _witness(scene, frame)
+    witness = _witness(scene, frame,mode)
     row = diagnostics['pieces']['wheel_foreground']
     for key in ('height_guard_adjustment', 'ground_world_z', 'minimum_surface_clearance',
                 'required_center_world_z', 'hidden_landing_inferred'):
@@ -245,27 +253,35 @@ def apply_diagnostic(scene, result, frame):
         if interaction.get('object_id') == anchor.name:
             interaction.update(matrix_world=_matrix(anchor), matrix_local=[list(row) for row in anchor.matrix_local],
                                world_position=list(anchor.matrix_world.translation),
-                               status='R19_WHEEL_ACTUAL_SUPPORT_DIAGNOSTIC_REVIEW_REQUIRED')
-    result['pose_diagnostic_only'] = True
+                               status=('R19_WHEEL_ACTUAL_SUPPORT_DIAGNOSTIC_REVIEW_REQUIRED' if mode == execution.DIAGNOSTIC
+                                       else 'R22_ORDINARY_WHEEL_CANDIDATE_MOTION_REVIEW_PENDING'))
+    result['pose_diagnostic_only'] = mode == execution.DIAGNOSTIC
     result['quality_pass'] = False
-    result['status'] = 'R19_WHEEL_BRIDGE_NATIVE_DIAGNOSTIC_REVIEW_REQUIRED'
+    result['status'] = ('R19_WHEEL_BRIDGE_NATIVE_DIAGNOSTIC_REVIEW_REQUIRED' if mode == execution.DIAGNOSTIC
+                        else 'R22_ORDINARY_WHEEL_CONTINUOUS_CANDIDATE_REVIEW_REQUIRED')
     result['interaction_registry'] = build_interaction_registry(result, scene)
-    result['interaction_registry']['pose_diagnostic_only'] = True
+    result['interaction_registry']['pose_diagnostic_only'] = mode == execution.DIAGNOSTIC
     scene['interaction_manifest'] = json.dumps(result['interactions'], sort_keys=True)
     scene['interaction_registry_manifest'] = json.dumps(result['interaction_registry'], sort_keys=True)
-    scene['pose_diagnostic_only'] = True
-    scene['quality_gate'] = 'R19_FOREGROUND_WHEEL_NOT_ORDINARY_ENVIRONMENT_OR_FINAL'
-    proof = {'schema': SCHEMA, 'frame_zero_based': frame, 'prior_wheel': prior,
+    if mode == execution.DIAGNOSTIC:
+        scene['pose_diagnostic_only'] = True
+    scene['quality_gate'] = ('R19_FOREGROUND_WHEEL_NOT_ORDINARY_ENVIRONMENT_OR_FINAL' if mode == execution.DIAGNOSTIC
+                            else 'R22_ORDINARY_WHEEL_IMAGE_AND_CONTINUOUS_MOTION_PENDING')
+    proof = {'schema': execution.schema(SCHEMA,mode), 'frame_zero_based': frame, 'prior_wheel': prior,
+             **execution.state_fields(scene,frame,mode),
+             'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
              'native_witness': witness, 'mesh_preservation': mesh_guard,
              'unowned_transforms_preserved': len(protected),
-             'pose_diagnostic_only': True, 'ordinary_final_use_allowed': False,
+             'pose_diagnostic_only': mode == execution.DIAGNOSTIC, 'ordinary_final_use_allowed': False,
              'old_linear_early_holdout_FAIL_retained': True,
              'source_silhouette_holdout_gate': 'OPEN_REVIEW_REQUIRED_NOT_PROMOTED',
              'initial592_airborne_confirmed': False, 'force_simulation_pass': False,
              'native_visual_pass': False, 'native_motion_pass': False, 'full_video_qa_rounds': 0}
     proof['state_sha256'] = candidate._sha(proof)
     piece[PROPERTY] = json.dumps(proof, sort_keys=True, allow_nan=False)
-    result['s24_foreground_wheel_bridge_native_diagnostic'] = proof
+    execution.complete(scene,frame,mode,'wheel',proof['state_sha256'])
+    result['s24_foreground_wheel_bridge_native_diagnostic' if mode == execution.DIAGNOSTIC
+           else 's24_foreground_wheel_bridge_native_production'] = proof
     return proof
 
 
@@ -282,20 +298,36 @@ def verify_witness(expected, observed, phase):
     return normalized, mesh_guard
 
 
-def verify_scene(scene, frame, *, actual_save_reopen=False):
+def apply_diagnostic(scene, result, frame):
+    from .s24_execution_mode_r22 import DIAGNOSTIC
+    return _apply(scene,result,frame,DIAGNOSTIC)
+
+
+def apply_production(scene, result, frame):
+    from .s24_execution_mode_r22 import ORDINARY
+    return _apply(scene,result,frame,ORDINARY)
+
+
+def verify_scene(scene, frame, *, actual_save_reopen=False, mode=None):
+    from . import s24_execution_mode_r22 as execution
     _runtime(frame)
+    execution.require(scene,frame,mode)
     candidate = _candidate()
     piece = scene.objects.get(PIECE)
-    if piece is None or not piece.get(PROPERTY) or scene.get('pose_diagnostic_only') is not True:
-        raise RuntimeError('Wheel R19 saved scene lost its diagnostic declaration')
+    if piece is None or not piece.get(PROPERTY):
+        raise RuntimeError('Wheel R19 saved scene lost its bound native declaration')
     proof = json.loads(piece[PROPERTY])
     digest = proof.pop('state_sha256', None)
-    if (not digest or candidate._sha(proof) != digest or proof.get('schema') != SCHEMA
+    if (not digest or candidate._sha(proof) != digest
+            or proof.get('module_sha256') != hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
             or proof.get('frame_zero_based') != frame
             or proof.get('ordinary_final_use_allowed') is not False
             or proof.get('force_simulation_pass') is not False):
         raise RuntimeError('Wheel R19 serialized proof is stale or changed its authority')
-    now = _witness(scene, frame)
+    mode = execution.verify_state(scene,frame,proof,digest,'wheel',SCHEMA,mode)
+    if proof.get('pose_diagnostic_only') is not (mode == execution.DIAGNOSTIC):
+        raise RuntimeError('Wheel R19 proof changed its pre-bound diagnostic exclusion')
+    now = _witness(scene, frame,mode)
     # The retained guard already proved exact authored/data fields and both
     # native transform equations within2e-6. Preserve every observed delta in
     # the receipt; normalize only that admitted derived matrix_local field.
@@ -303,7 +335,8 @@ def verify_scene(scene, frame, *, actual_save_reopen=False):
     normalized, mesh_guard = verify_witness(
         proof['native_witness'], now,
         'r19_wheel_actual_reopen' if actual_save_reopen else 'r19_wheel_before_save')
-    return {'schema': SCHEMA, 'frame_zero_based': frame, 'state_sha256': digest,
+    return {'schema': execution.schema(SCHEMA,mode), 'frame_zero_based': frame, 'state_sha256': digest,
+            'execution_mode':mode,
             'actual_native_save_reopen_performed': actual_save_reopen is True,
             'native_witness_sha256': candidate._sha(normalized),
             'native_observed_witness_sha256': candidate._sha(now),

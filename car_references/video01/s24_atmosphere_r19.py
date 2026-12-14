@@ -4,7 +4,8 @@ The pre-impact eddy is shallow in world depth, with source-observed regional
 contrast used only as a broad proxy. After impact, a finite upper near cohort
 veils the overhead fragment while remaining behind the foreground seller.
 No source raster, camera-facing opacity plane or actor-material recoloring.
-This module is diagnostic-only until actual images and continuous motion pass.
+Diagnostic and fresh ordinary candidates share one native field core. Actual
+images and continuous motion remain unaccepted until separately reviewed.
 """
 from pathlib import Path
 import copy
@@ -197,16 +198,19 @@ def _add_upper_near_density(material, state):
     links.new(combined, socket)
 
 
-def apply_canary(scene, result, frame):
-    """Called only after the explicit single-camera diagnostic, before actors."""
+def _apply(scene, result, frame, mode):
+    """Called after the same-mode single-camera core, before actors."""
+    from car_references.infra import s24_execution_mode_r22 as execution
     import bpy
     from mathutils import Matrix
     from .s24_camera_basis_r18 import rigid_matrix
     from .s24_single_camera_r18 import verify_scene as verify_camera
     from .crash_atmosphere_refinement import _scene_settings
+    execution.frame_value(frame)
     frame = _finite_frame(frame)
     verify_sources()
-    verify_camera(scene, required=True)
+    execution.require(scene, int(frame), mode)
+    verify_camera(scene, required=True, mode=mode)
     if scene.get("s24_atmosphere_r19"):
         raise RuntimeError("R19 atmosphere already applied")
     settings = _scene_settings(scene, scene.camera)
@@ -257,7 +261,8 @@ def apply_canary(scene, result, frame):
     if settings != _scene_settings(scene, scene.camera):
         raise RuntimeError("R19 atmosphere changed protected render/camera/color settings")
     receipt = {
-        "schema": REVISION, "frame": frame, "diagnostic_only": True,
+        "schema": execution.schema(REVISION,mode), "frame": frame, "diagnostic_only": mode == execution.DIAGNOSTIC,
+        **execution.state_fields(scene,int(frame),mode),
         "module_sha256": _sha(__file__), "data_sha256": DATA_SHA256,
         "base_source_pins": BASE_PINS, "preimpact_state": candidate,
         "inherited_r15_tail_before_refinement": inherited_dust,
@@ -270,11 +275,22 @@ def apply_canary(scene, result, frame):
     receipt["native_witness"] = _native_witness(medium, light)
     receipt["state_sha256"] = _canonical_sha(receipt)
     scene["s24_atmosphere_r19"] = json.dumps(receipt, sort_keys=True)
+    execution.complete(scene,int(frame),mode,'atmosphere',receipt["state_sha256"])
     result["s24_atmosphere_r19"] = receipt
     return receipt
 
 
-def verify_scene(scene, required=False):
+def apply_canary(scene, result, frame):
+    from car_references.infra.s24_execution_mode_r22 import DIAGNOSTIC
+    return _apply(scene,result,frame,DIAGNOSTIC)
+
+
+def apply_production(scene, result, frame):
+    from car_references.infra.s24_execution_mode_r22 import ORDINARY
+    return _apply(scene,result,frame,ORDINARY)
+
+
+def verify_scene(scene, required=False, *, mode=None):
     if not scene.get("s24_atmosphere_r19"):
         if required:
             raise RuntimeError("Required native R19 atmosphere is missing")
@@ -282,9 +298,10 @@ def verify_scene(scene, required=False):
     verify_sources()
     state = json.loads(scene["s24_atmosphere_r19"])
     digest = state.pop("state_sha256")
-    if (state.get("schema") != REVISION or _canonical_sha(state) != digest
-            or state["module_sha256"] != _sha(__file__)):
+    if (_canonical_sha(state) != digest or state["module_sha256"] != _sha(__file__)):
         raise RuntimeError("R19 native atmosphere state/source binding changed")
+    from car_references.infra import s24_execution_mode_r22 as execution
+    mode = execution.verify_state(scene,int(state["frame"]),state,digest,"atmosphere",REVISION,mode)
     medium = scene.objects.get(state["medium_object"])
     light = scene.objects.get(state["scatter_light"])
     if medium is None or light is None or medium.hide_render or light.hide_render:
@@ -306,6 +323,7 @@ def verify_scene(scene, required=False):
     if {k: v for k, v in actual.items() if k not in ("medium_world", "light_world")} != {
             k: v for k, v in expected.items() if k not in ("medium_world", "light_world")}:
         raise RuntimeError("R19 native density, medium or light changed after save")
-    return {"schema": REVISION, "frame": state["frame"], "state_sha256": digest,
+    return {"schema": execution.schema(REVISION,mode), "frame": state["frame"], "state_sha256": digest,
+            "execution_mode":mode,"execution_identity_sha256":state["execution_identity_sha256"],
             "native_density_and_world_basis_verified": True,
             "native_visual_pass": False, "native_motion_pass": False}

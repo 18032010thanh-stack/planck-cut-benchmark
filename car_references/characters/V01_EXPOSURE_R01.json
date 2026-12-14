@@ -60,6 +60,19 @@
       "frame_end_inclusive": 14,
       "source_frames_inspected": [
         0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
         14
       ],
       "layers": [
@@ -82,7 +95,9 @@
         "Only visible upper-body artwork is needed. Keep near/far arm and wheel/glass/pillar occlusion. Full lower body is hidden. Mouth states need their own exact exposures."
       ],
       "observed_state_events": [],
-      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE",
+      "source_component_library": "owner_opening_library_r04",
+      "source_runtime_contract": "Head/body and arm/grip tracks are already applied in curves; outer placement identity; one visible grip with wrapped fingertip fragments onlyF0\u20138; native rim wrap remains pending."
     },
     {
       "shot_id": "V01_S02",
@@ -790,32 +805,70 @@
         }
       ],
       "observations": [
-        "Every source frame234..246 inspected. Hands remain on detached tire while body changes. Wheel is still detached at end. L/R anchor labels mean far/near contacts, not anatomical left/right. Early shoe/support remains inferred; do not promote late sole241..246 to earlier observed feet."
+        "Every source frame234..246 inspected. Both visible grips follow the real detached tire; first two frames have no visible feet. F236\u2013240 contain a cropped near-shoe sole segment; F241\u2013246 retain the later near shoe. Far-foot support is not inferred.",
+        "Four observed skull views235/236/241/244 are separate; failed F241 head-similarity reuse is retained as negative evidence. Head holds within each view agree to below0.125canvaspx at the tested probes; this is not native anatomy acceptance.",
+        "Arms/hand changes at234/235,236,238,239,241,242,244 are explicit source states. The two near-hand skin strips in236\u2013238 contain no invented hidden fingers. Frame234 fade is not baked into artwork."
       ],
       "observed_state_events": [
         {
           "frame_start": 234,
+          "frame_end_inclusive": 234,
+          "part": "body/arms/head",
+          "state": "initial cropped body235 with separately offset arms/grips",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 235,
           "frame_end_inclusive": 235,
-          "part": "body",
-          "state": "initial deep approach over tire",
+          "part": "body/arms/head",
+          "state": "initial cropped view; feet outside frame",
           "evidence": "EVERY_FRAME_INSPECTED"
         },
         {
           "frame_start": 236,
+          "frame_end_inclusive": 237,
+          "part": "body/arms/head",
+          "state": "deep body and neck view; two skin grip fragments; near toe visible",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 238,
+          "frame_end_inclusive": 238,
+          "part": "body/arms/head",
+          "state": "same skull/body with extended forearms",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 239,
           "frame_end_inclusive": 240,
-          "part": "body/arms",
-          "state": "low chest and bent-arm weight over rolling tire",
+          "part": "body/arms/head",
+          "state": "same skull with new near exposed thumb curl and longer forearms",
           "evidence": "EVERY_FRAME_INSPECTED"
         },
         {
           "frame_start": 241,
+          "frame_end_inclusive": 241,
+          "part": "body/arms/head",
+          "state": "retained late canonical241",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 242,
+          "frame_end_inclusive": 243,
+          "part": "body/arms/head",
+          "state": "late skull/body/legs held; both wrists and hand paths replaced",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 244,
           "frame_end_inclusive": 246,
-          "part": "body/legs",
-          "state": "straighter upper body with bent knees and planted near shoe",
+          "part": "body/arms/head",
+          "state": "raised head and straighter sleeves; late near shoe held",
           "evidence": "EVERY_FRAME_INSPECTED"
         }
       ],
-      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE",
+      "source_component_library": "owner_wheel_library_r04"
     },
     {
       "shot_id": "V01_S13",
