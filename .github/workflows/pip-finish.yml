@@ -10,46 +10,44 @@ concurrency:
   group: dream-house-conform-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  plan:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 5
-    outputs:
-      matrix: ${{ steps.plan.outputs.matrix }}
-      parallel: ${{ steps.plan.outputs.parallel }}
-      mode: ${{ steps.mode.outputs.mode }}
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout: |
-            production
-            stage
-      - id: mode
-        run: |
-          python - <<'PY'
-          import os,json
-          request=json.load(open('production/finish_request.json'))
-          with open(os.environ['GITHUB_OUTPUT'],'a') as stream:
-              print('mode='+request.get('mode','render'),file=stream)
-          PY
-      - id: plan
-        run: python production/finish.py plan --request production/finish_request.json --output finish-plan
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: dream-house-conform-lock-${{ github.run_id }}-${{ github.run_attempt }}
-          path: finish-plan
-          if-no-files-found: error
-          retention-days: 30
   render:
-    needs: plan
-    if: needs.plan.outputs.mode == 'render'
     runs-on: ubuntu-22.04
     timeout-minutes: 50
     strategy:
       fail-fast: false
-      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+      max-parallel: 10
+      matrix:
+        include:
+          - id: '0001-0060'
+            start: 1
+            end: 60
+          - id: '0061-0120'
+            start: 61
+            end: 120
+          - id: '0121-0180'
+            start: 121
+            end: 180
+          - id: '0181-0240'
+            start: 181
+            end: 240
+          - id: '0241-0300'
+            start: 241
+            end: 300
+          - id: '0301-0360'
+            start: 301
+            end: 360
+          - id: '0361-0420'
+            start: 361
+            end: 420
+          - id: '0421-0480'
+            start: 421
+            end: 480
+          - id: '0481-0540'
+            start: 481
+            end: 540
+          - id: '0541-0599'
+            start: 541
+            end: 599
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -65,6 +63,36 @@ jobs:
           python-version: '3.11'
           cache: pip
           cache-dependency-path: production/requirements.txt
+      - name: Validate bound599 request and exact finishing chunk
+        id: plan
+        env:
+          EXPECTED_CHUNKS_SHA256: b00a68a330ebdbbf9859868d123b4af21a13e2207caedc3269e943a94081ab9e
+          CURRENT_MATRIX_JSON: ${{ toJSON(matrix) }}
+          MATRIX_JOB_INDEX: ${{ strategy.job-index }}
+          MATRIX_JOB_TOTAL: ${{ strategy.job-total }}
+        run: |
+          python production/finish.py plan --request production/finish_request.json --output finish-plan
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          request=json.loads(Path('production/finish_request.json').read_text())
+          lock=json.loads(Path('finish-plan/finish-plan.json').read_text())
+          chunks=lock['chunks']
+          actual=hashlib.sha256(json.dumps(chunks,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+          assert actual==os.environ['EXPECTED_CHUNKS_SHA256'], 'Bound request differs from the exact10-chunk matrix'
+          assert request.get('mode','render')=='render' and request['frame_count']==599 and request['chunk_frames']==60
+          assert len(chunks)==int(os.environ['MATRIX_JOB_TOTAL'])==10 and request.get('parallel',8)>=10
+          assert json.loads(os.environ['CURRENT_MATRIX_JSON'])==chunks[int(os.environ['MATRIX_JOB_INDEX'])]
+          assert lock['source_commit']==os.environ['GITHUB_SHA']
+          PY
+      - name: Preserve the validated conform lock once
+        if: matrix.id == '0001-0060'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dream-house-conform-lock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: finish-plan
+          if-no-files-found: error
+          retention-days: 30
       - run: python -m pip install --disable-pip-version-check -q -r production/requirements.txt
       - name: Native Blender compositor and typography
         env:
@@ -79,8 +107,8 @@ jobs:
           compression-level: 0
           retention-days: 30
   join:
-    needs: [plan, render]
-    if: always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.plan.outputs.mode == 'join')
+    needs: render
+    if: always() && needs.render.result == 'success'
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:

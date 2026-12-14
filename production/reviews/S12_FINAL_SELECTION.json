@@ -1,0 +1,166 @@
+{
+  "schema": "dream.s12-final-binding/v1",
+  "status": "READY_FOR_ASSEMBLY_NOT_WHOLE_FILM_APPROVAL",
+  "frames": 599,
+  "retained_output_frames": 570,
+  "replaced_s12_positions": 29,
+  "request_sha256": "a9d93dbbf85f2d7e17e20910aca1352d15f71cb79ed56eff8bd2e1a79a93bcbc",
+  "actual_canary_observations": {
+    "schema": "dream.scoped-canary-observations/v1",
+    "status": "FOUR_ACTUALLY_REVIEWED_F312_FAILED_REQUIRES_REPAIR",
+    "run_id": 49316198809,
+    "source_commit": "eacc498836f3259daf9699e6765f6344336ea7cd",
+    "observations": [
+      {
+        "frame": 281,
+        "status": "PASS_FOR_SCOPED_GARMENT_REPAIR",
+        "reviewer": "Pip / root",
+        "reviewed_at_utc": "2026-12-14T15:21:36.382190+00:00",
+        "artifact_id": 16768284583,
+        "png_sha256": "b09775a2cf7b8b2fa9a70cf9c5f6ab3fabc25d7ff3a1f65389dcfc644aa03452",
+        "dependency_sha256": "448387618f179d1d74b6752625707648cf17332d5b557670e265c2ae042d2c0e",
+        "proof_sha256": "4138f87e8f4a23f28e823daa943a9f8ec1f528c8f04c48b9c5ecd1bad7b46117",
+        "reference_frame": 281,
+        "reference_source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "findings": [
+          "Separate trouser legs, wide cuffs and two distinct shoes are readable in the actual native render.",
+          "Bent lower-body silhouette and two-hand tool placement remain coherent; no new visible garment/hand intersection in the scoped sample.",
+          "This does not approve the unrendered25 positions or final motion. Inherited warehouse asset/layout differences remain; no exact replica claim."
+        ],
+        "blocking_defects": []
+      },
+      {
+        "frame": 303,
+        "status": "PASS_FOR_SCOPED_PUSH_CONTACT_REPAIR",
+        "reviewer": "Pip / root",
+        "reviewed_at_utc": "2026-12-14T15:34:47.094685+00:00",
+        "artifact_id": 16773696517,
+        "png_sha256": "90245d52cac08b258e7d5719850ecf28fd8e578caab5e541818fbab517c899f2",
+        "dependency_sha256": "b43ff7a9b2e2d62398e5ca67b669c9e517767efaba443048e930eb1df07d0cf1",
+        "proof_sha256": "e71fc322bfce3493f1fd7ae6a961bfae928bb20f607fc7b9fe97ee10c775efcd",
+        "reference_frame": 303,
+        "reference_source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "findings": [
+          "The actual native pose leans toward the car, with bent elbows and hands meeting the visible upper body surface.",
+          "Two trouser legs and feet remain distinct; the cropped left arm/car contact is coherent in the actual render.",
+          "No new blocking scoped contact defect observed. Native car/warehouse asset differences remain; F304–305 and continuous motion are not yet visually approved."
+        ],
+        "blocking_defects": []
+      },
+      {
+        "frame": 312,
+        "status": "FAIL_FOR_SQUAT_SILHOUETTE",
+        "reviewer": "Pip / root",
+        "reviewed_at_utc": "2026-12-14T15:34:08.088035+00:00",
+        "artifact_id": 16773866417,
+        "png_sha256": "656b87a6b95e05223e25b906147dbc73322c4a06a63d81eeab5a75fb7e94ad34",
+        "dependency_sha256": "e50b55ec1e7d52c4598448881209ab094d6f9bcf12ceefb1b130ae81bd6b789d",
+        "proof_sha256": "2ed753f29926304a9460a94da43f498f41ee7a11827afcb237e20a3f60062120",
+        "reference_frame": 312,
+        "reference_source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "findings": [
+          "Actual full-size native render shows a near-standing/leaning lower body with almost straight shins.",
+          "The exact original frame312 shows a compact deep squat with visibly folded knees and low hips.",
+          "The proposed knee-hint change has not produced the required visible pose. This frame is excluded from final selection until the scoped312–314 repair is rendered and actually reviewed."
+        ],
+        "blocking_defects": [
+          "Lower-body silhouette does not read as the required deep squat."
+        ]
+      },
+      {
+        "frame": 320,
+        "status": "PASS_FOR_SCOPED_KNEELING_HAND_REPAIR",
+        "reviewer": "Pip / root",
+        "reviewed_at_utc": "2026-12-14T15:27:36.795804+00:00",
+        "artifact_id": 16774560441,
+        "png_sha256": "e9afd906c88654b01eeb8af053adc140390937347df5bed8eeb5f0b524c15cf4",
+        "dependency_sha256": "b91eef7a9e9bb290784a6c1a7643bb24272052c0b661572b86fb6d68872326f8",
+        "proof_sha256": "6e90fd7e0219b3c184849291cf082b6f9af2e716292a86e0ded7a3da299c3aab",
+        "reference_frame": 320,
+        "reference_source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "findings": [
+          "Kneeling silhouette keeps the rear shoe and the small forward sole distinct against the floor.",
+          "The near forearm/hand terminates at the machine with the intended foreground occlusion; no visibly protruding duplicate hand in this native sample.",
+          "No new blocking scoped defect observed. Full motion and the remaining frame321 still require actual final-film review; inherited environment differences are retained."
+        ],
+        "blocking_defects": []
+      }
+    ]
+  },
+  "actual_squat_repair_review": {
+    "schema": "dream.scoped-repair-review/v1",
+    "status": "PASS_FOR_SCOPED_VISIBLE_SQUAT_REPAIR",
+    "reviewer": "Pip / root",
+    "reviewed_at_utc": "2026-12-14T16:06:18.884055Z",
+    "run_id": 49324825378,
+    "run_attempt": 1,
+    "source_commit": "d6fca5be8fe76ad453ea991d61eaeb49b660dce6",
+    "artifact_id": 16776421759,
+    "zip_sha256": "4aa1b66836a1ea2b56460f7052a219bb88de18b1ec5a65e44282a704f232020e",
+    "actually_viewed_native_positions": [
+      312,
+      314
+    ],
+    "reference_frame_actually_viewed": 312,
+    "reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+    "findings": [
+      "F312 full-size native image now shows a compact bent-knee squat; the grey trouser contour folds clearly instead of reading as straight standing shins.",
+      "Both pale feet remain supported at the floor and distinct; the torso and hands remain connected at the rear machinery.",
+      "F314 actual native proof retains the same repaired pose through the exposure end; no new blocking scoped anatomy/contact defect observed.",
+      "Inherited warehouse/asset differences remain. This approves the scoped repair for assembly, not the full599 film, general retargeting, or all S12 library poses."
+    ],
+    "blocking_defects": [],
+    "selected_frames": [
+      {
+        "frame": 312,
+        "png_sha256": "c89e3dba6a9ed6e4f65d7c0719c41dfb128d0c0d4adc98d2d40e12e76ee00c8a",
+        "dependency_sha256": "6721df22d1072575eac0a83147d1206b960f67d542f0c72bceb8d03200129f5d",
+        "pose_sha256": "e618accc049ca87c33ec3ce370473e954a9b5f17231a1da3d51ec55dceb8c5c8"
+      },
+      {
+        "frame": 313,
+        "png_sha256": "1b7ef8ae0b7927abd37b772d383cb8d955518bdb7569186bb6157a3df1e5bbe8",
+        "dependency_sha256": "4c7954caebd5acc3fbfbb22c033d0af301c2e436a2e3a22c21ece29ab54f7a04",
+        "pose_sha256": "5f44bf4d02bca035c46d84da3e58385db1bafc6d34eab7dee41c807b07bb875b"
+      },
+      {
+        "frame": 314,
+        "png_sha256": "ba37474113373f26edb3253e8d6f753a7843b3f93b4a7aad8f680710c20960f9",
+        "dependency_sha256": "6fefc661e4f5cf7d1c5e450d1ac47e4cfb600a9cf2a41ac328edabf97ca27d9f",
+        "pose_sha256": "3a4758563ea67167ec41709baf543f3357dc23775d1f0237a6ae119d3da97f22"
+      }
+    ],
+    "frame313_observation_basis": "The GitHub proof JPG for313 is byte-identical to312; no separate full-size313 viewing is claimed.",
+    "replaced_failed_binding": {
+      "artifact_id": 16773866417,
+      "frame": 312,
+      "png_sha256": "656b87a6b95e05223e25b906147dbc73322c4a06a63d81eeab5a75fb7e94ad34"
+    }
+  },
+  "collections": [
+    {
+      "scope": "canary",
+      "frames": 4,
+      "file_sha256": "5306c49e0382be7ebe48c65fcfd724a74f23d3f6fb53fa40136e72a069dbeb21",
+      "canonical_sha256": "3f60dcfcd8c50adebbceac519f6693d4c0086f5db11a203505f4499a81a0ab73"
+    },
+    {
+      "scope": "garment20",
+      "frames": 20,
+      "file_sha256": "b0d1724729522cc9c9bdf6b854d4735e6745f81f7b4ea86f1480a1b51260a6fa",
+      "canonical_sha256": "307e7066b160c090c475c473f46f2acca6fde1ccab35327994450ec24c438cf1"
+    },
+    {
+      "scope": "contact3",
+      "frames": 3,
+      "file_sha256": "833f5a2d53008b3b45ef262cb646dcbae4a53fa37b1ffbc19ad4b11ce0909cc6",
+      "canonical_sha256": "60797e9254fb74c30d6f07a27784494bacff455f81ca6948a5282b00737a1e30"
+    },
+    {
+      "scope": "squat3",
+      "frames": 3,
+      "file_sha256": "3027f60dd921926a838794646442af1413a07c989788c2c81187baf891d91498",
+      "canonical_sha256": "5ebf58ac3e55555becd488cc18133034af4bae2a0498c4780b0dfbf1906a9f30"
+    }
+  ]
+}
