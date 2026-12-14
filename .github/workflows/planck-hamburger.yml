@@ -55,10 +55,10 @@ jobs:
       - run: bash production/pipeline_tools/setup_blender.sh
       - name: Validate imported asset and all major native stage transitions
         run: |
-          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python hamburger/render_burger.py -- --asset burger-input/burger.glb --lock burger-input/asset_lock.json --output preflight-validation --frames 0,26,59,91,158,221,222,277,296,297,357,432,622,720,800,852,1100,1264,1448,1543,1596,1722,1898,2074,2103,2158,2185,2422,2599,2815,2852,2858,2859,3223 --validate-only
+          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python hamburger/render_burger.py -- --asset burger-input/burger.glb --lock burger-input/asset_lock.json --output preflight-validation --frames 0,26,59,91,158,221,222,277,296,297,317,318,357,432,622,720,800,852,1100,1264,1448,1543,1596,1722,1898,2074,2103,2158,2185,2422,2599,2815,2852,2858,2859,3223 --validate-only
       - name: Render actual imported burger opening and orthogonal cut
         run: |
-          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python hamburger/render_burger.py -- --asset burger-input/burger.glb --lock burger-input/asset_lock.json --output preflight-render --frames 0,59,158,222,296,297,432,800 --save-blend
+          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python hamburger/render_burger.py -- --asset burger-input/burger.glb --lock burger-input/asset_lock.json --output preflight-render --frames 0,59,158,222,317,318,432,800 --save-blend
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

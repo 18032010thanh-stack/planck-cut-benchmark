@@ -390,8 +390,13 @@ class BurgerFilm(base.Film):
             self.fruit_planes.append(p);signs.append(neg)
             if neg:hi[axis]=p
             else:lo[axis]=p
-        self.fruit_display_planes=self.fruit_planes
         self.burger_bun_domain=(lo.copy(),hi.copy())
+        # Incoming knife owner13 still enters while cut12 retains original
+        # bread geometry. Reserve its real Y plane without clipping the
+        # macro source again or changing the microscopic retained domain.
+        axis=AXES[LAST_BUN_ASSET_CUT%3];p=(lo[axis]+hi[axis])*.5
+        self.fruit_planes.append(p);signs.append(target[axis]<=p)
+        self.fruit_display_planes=self.fruit_planes
         self.burger_cut_report={'target':list(target),'planes':self.fruit_planes,'keep_negative':signs,
              'actual_asset_through_cut':LAST_BUN_ASSET_CUT,'inside_top_bun':True,
              'initial_bounds':[list(x) for x in initial],'retained_bun_bounds':[list(lo),list(hi)]}
