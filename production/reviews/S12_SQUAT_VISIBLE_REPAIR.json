@@ -1,0 +1,41 @@
+{
+  "schema": "dream.scoped-repair-authorization/v1",
+  "status": "OBSERVED_DEFECT_REPAIR_AUTHORIZED_NATIVE_REVIEW_PENDING",
+  "reviewer": "Pip / root",
+  "reviewed_at_utc": "2026-12-14T15:40:33.292361+00:00",
+  "authorized_render_frames": [
+    312,
+    313,
+    314
+  ],
+  "actual_failed_observation": {
+    "frame": 312,
+    "status": "FAIL_FOR_SQUAT_SILHOUETTE",
+    "reviewer": "Pip / root",
+    "reviewed_at_utc": "2026-12-14T15:34:08.088035+00:00",
+    "artifact_id": 16773866417,
+    "png_sha256": "656b87a6b95e05223e25b906147dbc73322c4a06a63d81eeab5a75fb7e94ad34",
+    "dependency_sha256": "e50b55ec1e7d52c4598448881209ab094d6f9bcf12ceefb1b130ae81bd6b789d",
+    "proof_sha256": "2ed753f29926304a9460a94da43f498f41ee7a11827afcb237e20a3f60062120",
+    "reference_frame": 312,
+    "reference_source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+    "findings": [
+      "Actual full-size native render shows a near-standing/leaning lower body with almost straight shins.",
+      "The exact original frame312 shows a compact deep squat with visibly folded knees and low hips.",
+      "The proposed knee-hint change has not produced the required visible pose. This frame is excluded from final selection until the scoped312–314 repair is rendered and actually reviewed."
+    ],
+    "blocking_defects": [
+      "Lower-body silhouette does not read as the required deep squat."
+    ]
+  },
+  "repair": {
+    "file": "stage/work_contact_views.py",
+    "sha256": "d88847f96bed7980b56068ba52d044e00b63a751eef347d7180db00e13ef2d8b",
+    "patch_sha256": "8112e66a0ea83a12dfc13e31c894a8b5a9db6e586d87be607f352bcb307092f4",
+    "findings_sha256": "531b66966c4b88d9c278147b19597246894a3891177aa6edda5813a924b10ed4",
+    "scope": "Move the upper body rigidly behind fixed soles and expose bent-knee trouser contours only at312–314; preserve lengths, apparatus contacts and camera."
+  },
+  "unrendered_positions_visually_approved": false,
+  "final_motion_or_master_approved": false,
+  "export_actor_library": "Keep corrected S12 actor-only library from this same job; no full environment scene export."
+}

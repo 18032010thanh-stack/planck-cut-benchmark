@@ -1,31 +1,26 @@
 {
-  "id": "dream-house-s12-contact3-after-303-320-20261214",
+  "id": "dream-house-s12-squat3-visible-repair-20261214",
   "project": "dream-house",
-  "stage": "production",
+  "stage": "canary",
   "authorized": true,
-  "parallel": 2,
+  "parallel": 1,
   "canary_evidence": {
     "reviewed": true,
     "run_id": 49316198809,
-    "review_file": "production/reviews/S12_CONTACT_CANARIES_303_320.json"
+    "review_file": "production/reviews/S12_SQUAT_VISIBLE_REPAIR.json"
   },
   "jobs": [
     {
-      "id": "s12-final29-rest-11",
+      "id": "s12-squat-visible-repair-312-314",
       "scene": "S12",
       "frames": [
-        304,
-        305
+        312,
+        313,
+        314
       ],
-      "mode": "integrated"
-    },
-    {
-      "id": "s12-final29-rest-13",
-      "scene": "S12",
-      "frames": [
-        321
-      ],
-      "mode": "integrated"
+      "mode": "integrated",
+      "save_scene": false,
+      "export_actor_library": true
     }
   ]
 }

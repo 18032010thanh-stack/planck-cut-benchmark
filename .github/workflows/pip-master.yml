@@ -15,17 +15,15 @@ jobs:
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 1
       matrix:
         include:
-          - id: s12-final29-rest-11
+          - id: s12-squat-visible-repair-312-314
             scene: S12
-            frames: [304, 305]
+            frames: [312, 313, 314]
             mode: integrated
-          - id: s12-final29-rest-13
-            scene: S12
-            frames: [321]
-            mode: integrated
+            save_scene: false
+            export_actor_library: true
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -39,12 +37,12 @@ jobs:
             audio
             fonts
             credits
-      - name: Validate authorized contact3 request and exact matrix row
+      - name: Validate authorized squat3 request and exact matrix row
         id: plan
         env:
-          EXPECTED_JOBS_SHA256: 2543c68705046a9d39ef6fbde4067180dc7bc9003f01fef44360c5026b0342b1
-          EXPECTED_REQUEST_SHA256: 40022640abb03610178248441453504c78ebb99ffa72e6edb3d9ee322ea1e82f
-          EXPECTED_REVIEW_SHA256: 17ba28490a81ee015020d58b6a72fc9f27e21be32b8817ad13cab88959701064
+          EXPECTED_JOBS_SHA256: 018fc6f26749127bdf1b81ac0c88d0f3f402a7215d19f627780a235b676951e5
+          EXPECTED_REQUEST_SHA256: fd979c3f132163c80f5b771397669b2807ee443553260e92946f8a36e7977a63
+          EXPECTED_REVIEW_SHA256: d619d8010c361f01434f54180dff61c873ed822e760167acb56d5785f97aa348
           CURRENT_MATRIX_JSON: ${{ toJSON(matrix) }}
           MATRIX_JOB_INDEX: ${{ strategy.job-index }}
           MATRIX_JOB_TOTAL: ${{ strategy.job-total }}
@@ -58,14 +56,14 @@ jobs:
           assert hashlib.sha256(Path(request['canary_evidence']['review_file']).read_bytes()).hexdigest()==os.environ['EXPECTED_REVIEW_SHA256']
           jobs=request['jobs']
           actual=hashlib.sha256(json.dumps(jobs,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-          assert actual==os.environ['EXPECTED_JOBS_SHA256'], 'Contact jobs differ from the exact 2-row matrix'
-          assert request['stage']=='production' and len(jobs)==int(os.environ['MATRIX_JOB_TOTAL'])==2
-          assert request['parallel']==2, 'Request must authorize the fixed 2-worker contact scope'
+          assert actual==os.environ['EXPECTED_JOBS_SHA256'], 'Squat repair job differs from the exact 1-row matrix'
+          assert request['stage']=='canary' and len(jobs)==int(os.environ['MATRIX_JOB_TOTAL'])==1
+          assert request['parallel']==1, 'Request must authorize the fixed 1-worker squat repair scope'
           assert sum(len(j['frames']) for j in jobs)==3
           assert json.loads(os.environ['CURRENT_MATRIX_JSON'])==jobs[int(os.environ['MATRIX_JOB_INDEX'])]
           PY
       - name: Preserve the validated production lock once
-        if: matrix.id == 's12-final29-rest-11'
+        if: matrix.id == 's12-squat-visible-repair-312-314'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: production-lock-${{ github.run_id }}-${{ github.run_attempt }}

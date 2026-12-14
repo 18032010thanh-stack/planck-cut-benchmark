@@ -42,44 +42,53 @@ HELD_BODY_REVISION = 's12-five-held-body-repairs-01-candidate'
 
 
 def _rear_squat_312(p):
-    """A supported rear squat, with the existing upper-body/contact placement.
+    """Source-visible folded rear squat, confined to F312--314.
 
-    The generic floor-work action arrived with its side-view hip axis and a
-    ground-level knee pole.  For this rear exposure the two soles carry weight;
-    neither knee is a support. The far knee is occluded and its depth is inferred.
+    The old high knee poles bent mostly in camera depth: their thighs stayed
+    under the hoodie and the exposed shins painted as two straight columns.
+    Retarget the whole upper body rigidly behind the fixed soles, then use
+    fixed-length knee folds and the existing continuous trouser/shoe contours.
+    No source image, independent limb scale or generic rig change is used.
     """
     old_axis = p.get('work_shoulder_axis', p['shoulder_axis'])
+    for key in ('hip', 'chest', 'head'):
+        p[key] = list(V(p[key])+V((-.10, .40, -.05)))
     soles = [work_views._floor(xy) for xy in ((258, 545), (275, 546))]
     p['feet'] = [list(row[0]) for row in soles]
     p['work_shoulder_axis'] = list(old_axis)
     p['shoulder_axis'] = [1., 0., 0.]
     p['knee_targets'] = None
     p['knee_hints'] = [
-        [-.049847427293561695, -.9178175799781128, .39386053861149073],
-        [.23788535487915113, -.7184376591342736, .6536496675373483],
+        [0.9516177656874889, 0.12263114049906298, -0.28175384896723416],
+        [0.9651393619597185, 0.17707370414071794, 0.19274572705477339],
     ]
     p['foot_frames'] = [
         {'up': [0.,0.,1.], 'forward': [-1.,0.,0.]},
         {'up': [0.,0.,1.], 'forward': [1.,0.,0.]},
     ]
+    p['foot_profile'] = 's12_sweep_soft.threequarter'
     p['support_points'] = ['sole0', 'sole1']
     p['derived_from'] = p['template_id']
-    p['template_id'] = 'shot_specific.s12.rear_squat_312.v01'
-    p['template_version'] = '0.2.1-candidate'
-    p['held_body_revision'] = HELD_BODY_REVISION
+    p['template_id'] = 'shot_specific.s12.rear_squat_312.v02'
+    p['template_version'] = '0.2.2-candidate'
+    p['held_body_revision'] = 's12-rear-squat-visible-02-candidate'
     p.setdefault('contact_evidence', {})['squat_soles'] = [row[1] for row in soles]
     p.setdefault('view_retarget', {})['rear_squat_312'] = {
         'source_hold': [312,314],
         'sole_bottom_targets_540': [[258,545],[275,546]],
-        'observation_uncertainty_px': 4,
-        'near_knee_target_540': [278,525],
-        'far_knee_depth': 'occluded anatomical inference; unweighted knee',
-        'unchanged': ['pelvis','chest','head','upper-arm girdle','apparatus palms','camera'],
+        'observation_uncertainty_px': 3,
+        'upper_body_translation_m': [-.10,.40,-.05],
+        'near_knee_target_540': [280.8,532.0],
+        'near_knee_projection_residual_px': .141,
+        'far_knee_depth': 'partly occluded anatomical inference; unweighted knee at0.120m, not a claimed source joint',
+        'garment_view': 'existing s12_sweep_soft.threequarter continuous folded contour',
+        'unchanged': ['relative pelvis/chest/head offsets','girdle width/orientation',
+                      'fixed limb lengths','physical soles','apparatus palms','camera'],
         'native_visual_status': 'PENDING_GITHUB',
     }
-    p['observation'] = ('Held rear deep squat on two floor-supported soles; '
-                        'raised knees, fixed thigh/shin lengths, unchanged upper body. '
-                        'Far-knee depth is inferred; only S12 F312-314.')
+    p['observation'] = ('Held source-visible rear squat with folded trouser silhouettes; '
+                        'two original floor soles, rigid upper-body retarget and fixed limb lengths. '
+                        'Far-knee depth is inferred; only S12 F312-314. Native visual review pending.')
     return p
 
 
@@ -197,7 +206,8 @@ def act(frame, notes):
     def final_library(f, ns, pose, *args, **kwargs):
         answer = original_library(f, ns, _retarget(f, pose), *args, **kwargs)
         ns[-1]['final_machine_contact_owner'] = {
-            'version': (HELD_BODY_REVISION if group[1] in ('rear_crouch','cabinet') else VERSION), 'family': group[1],
+            'version': ('s12-rear-squat-visible-02-candidate' if group[1]=='rear_crouch' else
+                        HELD_BODY_REVISION if group[1]=='cabinet' else VERSION), 'family': group[1],
             'source_hold': list(group[0]), 'native_visual_status': 'PENDING'}
         return answer
 
