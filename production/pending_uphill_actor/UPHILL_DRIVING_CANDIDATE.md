@@ -48,3 +48,12 @@ Reuse `ink.arm`, `ink.leg`, `figure.sleeve` and `figure.sidebody` for drawing co
 - `uphill_driving_geometry_check.json` records a small geometry check of all three hero modes, queue steering feasibility, changed existing gear/pedal states, rigid root motion, and rejection of absent controls/unreachable arms. It is not a render or visual review. The read-only Blender check, when recorded there, uses the existing E02 hero archive and verifies that object count, action count and playhead remain unchanged; current queue geometry is checked from source-coordinate fixtures only.
 
 No production integration, render, timeline modification, release change, or remote mutation was performed.
+# U20 implementation note after source action-map review
+
+For F371–379, preserve one wheel hand and one console/gear hand while the
+leg silhouette changes. The existing `gear_reach` mode already accepts two
+caller-supplied `rest_soles`; use sparse source-fitted footwell endpoints there.
+Do not use `pedal_foot` for this shot, because it assigns both hands to the wheel.
+The source does not establish which pedal is contacted. No combined pedal mode
+or invented pumping cycle is required until actual contact evidence demands it.
+

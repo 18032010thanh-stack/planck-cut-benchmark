@@ -1,4 +1,4 @@
-name: Uphill | Native environment
+name: Uphill | Native environment production
 on:
   push:
     branches: [pip-uphill-environment-20261214]
@@ -7,32 +7,58 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: uphill-environment-${{ github.ref }}-6726540530e8e1822cbcea7e8fab92904f3b36f0
-  cancel-in-progress: true
+  group: uphill-production-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  UPHILL_REQUEST_PATH: uphill/request.json
 jobs:
   render:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 20
       matrix:
         include:
-          - id: opening-cabin
-            runner: ubuntu-24.04
-          - id: gear-closeup
-            runner: ubuntu-24.04
-          - id: rear-street
+          - id: environment-01
             runner: ubuntu-22.04
-          - id: curb-camera
+          - id: environment-02
+            runner: ubuntu-24.04
+          - id: environment-03
+            runner: ubuntu-26.04
+          - id: environment-04
             runner: ubuntu-22.04
-          - id: traffic-overhead
+          - id: environment-05
             runner: ubuntu-24.04
-          - id: rear-queue
+          - id: environment-06
+            runner: ubuntu-26.04
+          - id: environment-07
+            runner: ubuntu-22.04
+          - id: environment-08
             runner: ubuntu-24.04
-          - id: pickup-cabin
+          - id: environment-09
+            runner: ubuntu-26.04
+          - id: environment-10
+            runner: ubuntu-22.04
+          - id: environment-11
             runner: ubuntu-24.04
-          - id: skyline-cabin
+          - id: environment-12
+            runner: ubuntu-26.04
+          - id: environment-13
+            runner: ubuntu-22.04
+          - id: environment-14
+            runner: ubuntu-24.04
+          - id: environment-15
+            runner: ubuntu-26.04
+          - id: environment-16
+            runner: ubuntu-22.04
+          - id: environment-17
+            runner: ubuntu-24.04
+          - id: environment-18
+            runner: ubuntu-26.04
+          - id: environment-19
+            runner: ubuntu-22.04
+          - id: environment-20
             runner: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -42,10 +68,32 @@ jobs:
           sparse-checkout: |
             uphill
             fonts
-      - name: Validate the bounded request
+      - name: Validate the exact production request and audited source
         env:
-          EXPECTED_REQUEST_SHA256: 3634feccd185560367ed484b208a962b0299083def7ab5f38c7ba5937902a786
-        run: python3 uphill/plan.py
+          EXPECTED_REQUEST_SHA256: 612b190d28de68ece8689a46b3c141fdc99dfbe3e05f27ec764ddc6e998bc04b
+          AUDITED_SOURCE_COMMIT: 48d25e63298728f274200f312f2d190d0bac1700
+          EXPECTED_EQUIVALENCE_SHA256: 376be3184b5b1e00b68cf7c067bfacf59b9b5034323dbaa831f9296c88f3b97c
+        run: |
+          python3 uphill/plan.py
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          from uphill.native_equivalence import load_equivalence
+          repo = Path.cwd()
+          request = json.loads((repo/os.environ['UPHILL_REQUEST_PATH']).read_text())
+          equivalence = load_equivalence(repo, request)
+          assert equivalence is not None
+          assert equivalence['manifest_sha256'] == os.environ['EXPECTED_EQUIVALENCE_SHA256']
+          manifest = json.loads((repo/equivalence['manifest_file']).read_text())
+          assert manifest['source_commit'] == os.environ['AUDITED_SOURCE_COMMIT']
+          assert request['parallel'] == len(request['jobs']) == 20
+          assert {j['id'] for j in request['jobs']} == {f'environment-{i:02d}' for i in range(1,21)}
+          assert all(j['runner'] in {'ubuntu-22.04','ubuntu-24.04','ubuntu-26.04'} for j in request['jobs'])
+          assert sum(bool(j.get('archive_scene')) for j in request['jobs']) == 1
+          print(json.dumps({'manifest_sha256':equivalence['manifest_sha256'],
+                            'native_renders':len(set(equivalence['mapping'].values())),
+                            'output_frames':len(equivalence['mapping'])}))
+          PY
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
@@ -56,7 +104,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
-      - name: Render requested environment positions
+      - name: Render and finish all assigned output positions
         env:
           GH_TOKEN: ${{ github.token }}
           RENDER_JOB_ID: ${{ matrix.id }}
@@ -66,6 +114,41 @@ jobs:
         with:
           name: uphill-${{ github.run_id }}-${{ matrix.id }}-${{ github.run_attempt }}
           path: uphill-output
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            uphill
+            fonts
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg and ffprobe
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - run: python -m pip install --disable-pip-version-check -q Pillow==11.1.0 imageio-ffmpeg==0.6.0
+      - name: Assemble this run's verified frames and adapted audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u uphill/assemble_run.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: uphill-environment-film-${{ github.run_id }}
+          path: uphill-final
           if-no-files-found: error
           compression-level: 0
           retention-days: 30

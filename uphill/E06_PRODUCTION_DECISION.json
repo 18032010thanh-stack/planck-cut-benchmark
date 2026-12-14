@@ -1,0 +1,46 @@
+{
+  "schema": "uphill.full-film-production-decision/v1",
+  "status": "AUTHORIZED_RENDER_FOR_WHOLE_FILM_REVIEW_NOT_MASTER_APPROVAL",
+  "authorization": "User Stage2 confirmation, continued by dot; one actual whole-result review and concrete fixes.",
+  "source_commit": "48d25e63298728f274200f312f2d190d0bac1700",
+  "source_hashes_verified": true,
+  "native_states": 218,
+  "output_frames": 454,
+  "pending_canary_runs": [
+    49253343652,
+    49257332369
+  ],
+  "decision": "Proceed with the complete review film; existing canaries continue unchanged. Preserve raw native frames so observed finishing defects do not require geometry rerenders.",
+  "actual_reviews": [
+    {
+      "frame": 214,
+      "artifact_id": 16735820997,
+      "run_id": 49253343652,
+      "source_commit": "5f0c7105f2355b7a7d9cc6b7c9b19345b3256821",
+      "file_sha256": "d6edcd17b54ec8d19af294e9ee691a551c1151f4d93c0039c54ce72709c7330f",
+      "review": "ACTUAL_NATIVE_IMAGE_VIEWED",
+      "observation": "Camera correction exposed the intended cabin/window composition. Body was too angular; current source E06 applies a bounded curved-pillar/door/oval-mirror correction, with the E06 actual canary still pending."
+    },
+    {
+      "frame": 129,
+      "artifact_id": 16736431818,
+      "run_id": 49253343652,
+      "source_commit": "5f0c7105f2355b7a7d9cc6b7c9b19345b3256821",
+      "file_sha256": "1c99cb2ee6922f672bc79912bb083d1a33f5418271b1e300959eeff682f3eba3",
+      "review": "ACTUAL_NATIVE_IMAGE_VIEWED",
+      "observation": "Garage/apartment tone and vignette improved. Hero remains more side-on and queue more exposed than source. Bounded camera-only study failed to improve this without breaking fixed lamp/building composition, so current camera is retained for full-film review."
+    },
+    {
+      "frame": 288,
+      "artifact_id": 16736216930,
+      "run_id": 49253343652,
+      "source_commit": "5f0c7105f2355b7a7d9cc6b7c9b19345b3256821",
+      "file_sha256": "bc37fb53f314c0e1fdb4dd07b16a1dbdd2a0b6467b68cdf0a66ef9c2fa9d6015",
+      "review": "ACTUAL_NATIVE_IMAGE_VIEWED",
+      "observation": "Camera is inside the cabin; wheel does not intrude into the source close-up framing. Seat/window remain visible behind the absent actor. Radial finishing leaves the title sharp."
+    }
+  ],
+  "u08_camera_decision": "Retain current camera; documented mismatch remains subject to actual whole-film review.",
+  "audio_auditioned": false,
+  "master_freeze_authorized_by_this_record": false
+}
