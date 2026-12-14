@@ -1,0 +1,895 @@
+{
+  "schema": "uphill.local-asr-audit/v1",
+  "status": "ASR_ONLY_AUDIO_NOT_AUDITIONED",
+  "audio_not_auditioned": true,
+  "auditory_review": "NOT_PERFORMED",
+  "reference_audio_auditioned": false,
+  "scope": "Local automated speech recognition of the adapted A01 mix and cue timing estimates; no perceptual approval, no source-audio comparison, no sound-effect identification",
+  "input": {
+    "file": "/workspace/scratch/96cf9fbbbff1/results/audio_a01/mix.wav",
+    "sha256": "f175601761d181c6555d79a7ae739d6163926a0c0adadad7b1faa678baf4883c",
+    "duration_seconds_from_existing_manifest": 18.916666666666668,
+    "existing_manifest": "/workspace/scratch/96cf9fbbbff1/results/audio_a01/audio_manifest.json",
+    "existing_measurements_reused": true
+  },
+  "privacy": {
+    "external_audio_uploads": false,
+    "paid_services": false,
+    "regeneration": false,
+    "offline_inference": true
+  },
+  "implementation": {
+    "package": "faster-whisper",
+    "version": "1.2.1",
+    "engine": "CTranslate2",
+    "engine_version": "4.9.3",
+    "compute": "CPU int8",
+    "cpu_threads": 4,
+    "model": "Systran/faster-whisper-base",
+    "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "license": "MIT",
+    "model_total_bytes": 147884932,
+    "expected_text_prompt_used": false,
+    "input_decode": "Standard-library PCM WAV read, stereo mean, SciPy polyphase48000-to16000Hz resampling in memory; bypasses PyAV19 metadata_errors API incompatibility; original mix unchanged",
+    "settings": {
+      "beam_size": 5,
+      "temperature": 0.0,
+      "word_timestamps": true,
+      "condition_on_previous_text": false,
+      "vad_filter": false,
+      "task": "transcribe"
+    },
+    "language_hint_scope": "Five local windows covering all10 cues: English opening block, later English cue, two Portuguese cues, one Japanese cue"
+  },
+  "primary_sources": [
+    "https://github.com/SYSTRAN/faster-whisper",
+    "https://huggingface.co/Systran/faster-whisper-base",
+    "https://github.com/openai/whisper/blob/main/LICENSE"
+  ],
+  "inference_seconds": 4.846,
+  "passes": [
+    {
+      "id": "full_mix",
+      "window": [
+        0.0,
+        18.916666666666668
+      ],
+      "forced_language": null,
+      "detected_language": "pt",
+      "language_probability": 0.5048332214355469,
+      "seconds": 1.36,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.88,
+          "text": " Isso é tão fácil.",
+          "avg_logprob": -0.5916659000308014,
+          "no_speech_prob": 0.027758775278925896,
+          "compression_ratio": 1.0458715596330275,
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.16,
+              "word": " Isso",
+              "probability": 0.09375695139169693
+            },
+            {
+              "start": 0.16,
+              "end": 0.34,
+              "word": " é",
+              "probability": 0.8409990668296814
+            },
+            {
+              "start": 0.34,
+              "end": 0.52,
+              "word": " tão",
+              "probability": 0.7672441601753235
+            },
+            {
+              "start": 0.52,
+              "end": 0.88,
+              "word": " fácil.",
+              "probability": 0.6978985667228699
+            }
+          ]
+        },
+        {
+          "start": 2.4,
+          "end": 2.54,
+          "text": " Stop.",
+          "avg_logprob": -0.5916659000308014,
+          "no_speech_prob": 0.027758775278925896,
+          "compression_ratio": 1.0458715596330275,
+          "words": [
+            {
+              "start": 2.4,
+              "end": 2.54,
+              "word": " Stop.",
+              "probability": 0.0828249454498291
+            }
+          ]
+        },
+        {
+          "start": 4.1,
+          "end": 5.4,
+          "text": " Sange, listen carefully.",
+          "avg_logprob": -0.5916659000308014,
+          "no_speech_prob": 0.027758775278925896,
+          "compression_ratio": 1.0458715596330275,
+          "words": [
+            {
+              "start": 4.1,
+              "end": 4.48,
+              "word": " Sange,",
+              "probability": 0.30912037193775177
+            },
+            {
+              "start": 4.8,
+              "end": 4.92,
+              "word": " listen",
+              "probability": 0.059751883149147034
+            },
+            {
+              "start": 4.92,
+              "end": 5.4,
+              "word": " carefully.",
+              "probability": 0.9950481057167053
+            }
+          ]
+        },
+        {
+          "start": 5.94,
+          "end": 6.86,
+          "text": " There's only one way.",
+          "avg_logprob": -0.5916659000308014,
+          "no_speech_prob": 0.027758775278925896,
+          "compression_ratio": 1.0458715596330275,
+          "words": [
+            {
+              "start": 5.94,
+              "end": 6.16,
+              "word": " There's",
+              "probability": 0.4608305562287569
+            },
+            {
+              "start": 6.16,
+              "end": 6.34,
+              "word": " only",
+              "probability": 0.9982085227966309
+            },
+            {
+              "start": 6.34,
+              "end": 6.62,
+              "word": " one",
+              "probability": 0.9949924349784851
+            },
+            {
+              "start": 6.62,
+              "end": 6.86,
+              "word": " way.",
+              "probability": 0.9998043179512024
+            }
+          ]
+        },
+        {
+          "start": 7.3,
+          "end": 8.28,
+          "text": " We're getting out of this.",
+          "avg_logprob": -0.5916659000308014,
+          "no_speech_prob": 0.027758775278925896,
+          "compression_ratio": 1.0458715596330275,
+          "words": [
+            {
+              "start": 7.3,
+              "end": 7.42,
+              "word": " We're",
+              "probability": 0.9746793806552887
+            },
+            {
+              "start": 7.42,
+              "end": 7.6,
+              "word": " getting",
+              "probability": 0.9986306428909302
+            },
+            {
+              "start": 7.6,
+              "end": 7.82,
+              "word": " out",
+              "probability": 0.9985948204994202
+            },
+            {
+              "start": 7.82,
+              "end": 7.94,
+              "word": " of",
+              "probability": 0.9968681931495667
+            },
+            {
+              "start": 7.94,
+              "end": 8.28,
+              "word": " this.",
+              "probability": 0.9973033666610718
+            }
+          ]
+        },
+        {
+          "start": 12.56,
+          "end": 13.8,
+          "text": " Listen to me.",
+          "avg_logprob": -0.5916659000308014,
+          "no_speech_prob": 0.027758775278925896,
+          "compression_ratio": 1.0458715596330275,
+          "words": [
+            {
+              "start": 12.56,
+              "end": 13.08,
+              "word": " Listen",
+              "probability": 0.07859601080417633
+            },
+            {
+              "start": 13.08,
+              "end": 13.6,
+              "word": " to",
+              "probability": 0.9971837401390076
+            },
+            {
+              "start": 13.6,
+              "end": 13.8,
+              "word": " me.",
+              "probability": 0.9972366094589233
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "damn",
+      "window": [
+        8.85,
+        10.275
+      ],
+      "forced_language": "pt",
+      "detected_language": "pt",
+      "language_probability": 1,
+      "seconds": 0.59,
+      "segments": [
+        {
+          "start": 8.85,
+          "end": 9.99,
+          "text": " Caralho Mãeus!",
+          "avg_logprob": -0.8004339174790815,
+          "no_speech_prob": 0.0957353413105011,
+          "compression_ratio": 0.6521739130434783,
+          "words": [
+            {
+              "start": 8.85,
+              "end": 9.45,
+              "word": " Caralho",
+              "probability": 0.8655973474184672
+            },
+            {
+              "start": 9.45,
+              "end": 9.99,
+              "word": " Mãeus!",
+              "probability": 0.3978879377245903
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doing",
+      "window": [
+        10.183333333,
+        11.4
+      ],
+      "forced_language": "ja",
+      "detected_language": "ja",
+      "language_probability": 1,
+      "seconds": 0.517,
+      "segments": [
+        {
+          "start": 10.1833,
+          "end": 11.0033,
+          "text": "何してるの?",
+          "avg_logprob": -0.4596259444952011,
+          "no_speech_prob": 0.060618456453084946,
+          "compression_ratio": 0.64,
+          "words": [
+            {
+              "start": 10.1833,
+              "end": 10.4633,
+              "word": "何",
+              "probability": 0.5843208432197571
+            },
+            {
+              "start": 10.4633,
+              "end": 10.7233,
+              "word": "して",
+              "probability": 0.9983931183815002
+            },
+            {
+              "start": 10.7233,
+              "end": 10.8833,
+              "word": "る",
+              "probability": 0.945638120174408
+            },
+            {
+              "start": 10.8833,
+              "end": 11.0033,
+              "word": "の?",
+              "probability": 0.9917569756507874
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what_was_that",
+      "window": [
+        17.641666667000003,
+        18.916666666666668
+      ],
+      "forced_language": "pt",
+      "detected_language": "pt",
+      "language_probability": 1,
+      "seconds": 0.506,
+      "segments": [
+        {
+          "start": 17.6417,
+          "end": 18.8417,
+          "text": " que porra é essa menu.",
+          "avg_logprob": -1.0058326070958918,
+          "no_speech_prob": 0.041518017649650574,
+          "compression_ratio": 0.7419354838709677,
+          "words": [
+            {
+              "start": 17.6417,
+              "end": 17.8417,
+              "word": " que",
+              "probability": 0.39504387974739075
+            },
+            {
+              "start": 17.8417,
+              "end": 18.1817,
+              "word": " porra",
+              "probability": 0.5830691158771515
+            },
+            {
+              "start": 18.1817,
+              "end": 18.3017,
+              "word": " é",
+              "probability": 0.2836996912956238
+            },
+            {
+              "start": 18.3017,
+              "end": 18.5217,
+              "word": " essa",
+              "probability": 0.23184321820735931
+            },
+            {
+              "start": 18.5217,
+              "end": 18.8417,
+              "word": " menu.",
+              "probability": 0.2420271560549736
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english_opening",
+      "window": [
+        0.0,
+        8.7
+      ],
+      "forced_language": "en",
+      "detected_language": "en",
+      "language_probability": 1,
+      "seconds": 1.133,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.98,
+          "text": " This is so easy.",
+          "avg_logprob": -0.28977365957366097,
+          "no_speech_prob": 0.0295069832354784,
+          "compression_ratio": 1.0930232558139534,
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.14,
+              "word": " This",
+              "probability": 0.7130603194236755
+            },
+            {
+              "start": 0.14,
+              "end": 0.28,
+              "word": " is",
+              "probability": 0.9915817379951477
+            },
+            {
+              "start": 0.28,
+              "end": 0.48,
+              "word": " so",
+              "probability": 0.9957470297813416
+            },
+            {
+              "start": 0.48,
+              "end": 0.98,
+              "word": " easy.",
+              "probability": 0.9975371360778809
+            }
+          ]
+        },
+        {
+          "start": 2.08,
+          "end": 2.56,
+          "text": " Stop.",
+          "avg_logprob": -0.28977365957366097,
+          "no_speech_prob": 0.0295069832354784,
+          "compression_ratio": 1.0930232558139534,
+          "words": [
+            {
+              "start": 2.08,
+              "end": 2.56,
+              "word": " Stop.",
+              "probability": 0.5954548120498657
+            }
+          ]
+        },
+        {
+          "start": 3.96,
+          "end": 5.4,
+          "text": " Son, listen carefully.",
+          "avg_logprob": -0.28977365957366097,
+          "no_speech_prob": 0.0295069832354784,
+          "compression_ratio": 1.0930232558139534,
+          "words": [
+            {
+              "start": 3.96,
+              "end": 4.32,
+              "word": " Son,",
+              "probability": 0.19013459980487823
+            },
+            {
+              "start": 4.5,
+              "end": 4.92,
+              "word": " listen",
+              "probability": 0.959990382194519
+            },
+            {
+              "start": 4.92,
+              "end": 5.4,
+              "word": " carefully.",
+              "probability": 0.9996861219406128
+            }
+          ]
+        },
+        {
+          "start": 5.96,
+          "end": 6.84,
+          "text": " There's only one way.",
+          "avg_logprob": -0.28977365957366097,
+          "no_speech_prob": 0.0295069832354784,
+          "compression_ratio": 1.0930232558139534,
+          "words": [
+            {
+              "start": 5.96,
+              "end": 6.16,
+              "word": " There's",
+              "probability": 0.9918723106384277
+            },
+            {
+              "start": 6.16,
+              "end": 6.34,
+              "word": " only",
+              "probability": 0.9992096424102783
+            },
+            {
+              "start": 6.34,
+              "end": 6.6,
+              "word": " one",
+              "probability": 0.9982463121414185
+            },
+            {
+              "start": 6.6,
+              "end": 6.84,
+              "word": " way.",
+              "probability": 0.9997480511665344
+            }
+          ]
+        },
+        {
+          "start": 7.3,
+          "end": 8.1,
+          "text": " We're getting out of this.",
+          "avg_logprob": -0.28977365957366097,
+          "no_speech_prob": 0.0295069832354784,
+          "compression_ratio": 1.0930232558139534,
+          "words": [
+            {
+              "start": 7.3,
+              "end": 7.42,
+              "word": " We're",
+              "probability": 0.9964063763618469
+            },
+            {
+              "start": 7.42,
+              "end": 7.62,
+              "word": " getting",
+              "probability": 0.9989748001098633
+            },
+            {
+              "start": 7.62,
+              "end": 7.82,
+              "word": " out",
+              "probability": 0.9985058307647705
+            },
+            {
+              "start": 7.82,
+              "end": 7.92,
+              "word": " of",
+              "probability": 0.9986003041267395
+            },
+            {
+              "start": 7.92,
+              "end": 8.1,
+              "word": " this.",
+              "probability": 0.9987353682518005
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english_listen",
+      "window": [
+        13.058333333,
+        14.108333333
+      ],
+      "forced_language": "en",
+      "detected_language": "en",
+      "language_probability": 1,
+      "seconds": 0.74,
+      "segments": [
+        {
+          "start": 13.0583,
+          "end": 13.7583,
+          "text": " Listen to me.",
+          "avg_logprob": -0.5023643118994576,
+          "no_speech_prob": 0.0664215236902237,
+          "compression_ratio": 0.6190476190476191,
+          "words": [
+            {
+              "start": 13.0583,
+              "end": 13.3983,
+              "word": " Listen",
+              "probability": 0.8915684819221497
+            },
+            {
+              "start": 13.3983,
+              "end": 13.5983,
+              "word": " to",
+              "probability": 0.9900454878807068
+            },
+            {
+              "start": 13.5983,
+              "end": 13.7583,
+              "word": " me.",
+              "probability": 0.9941852688789368
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cue_comparison": [
+    {
+      "cue_id": "easy",
+      "expected_native_text": "This is so easy",
+      "language": "en",
+      "cue_window": [
+        0.0,
+        1.083333333
+      ],
+      "recognized_text": "This is so easy.",
+      "status": "ASR_NORMALIZED_EXACT_MATCH",
+      "normalized_exact_match": true,
+      "recognized_word_span": [
+        0.0,
+        0.98
+      ],
+      "asr_word_time_offset_from_cue_seconds": [
+        0.0,
+        -0.1033
+      ],
+      "recognition_pass": "english_opening",
+      "word_probabilities": [
+        0.7131,
+        0.9916,
+        0.9957,
+        0.9975
+      ],
+      "interpretation": "Recoverable by this local recognizer; no auditory approval"
+    },
+    {
+      "cue_id": "stop",
+      "expected_native_text": "Stop!",
+      "language": "en",
+      "cue_window": [
+        2.333333333,
+        2.833333333
+      ],
+      "recognized_text": "Stop.",
+      "status": "ASR_NORMALIZED_EXACT_MATCH",
+      "normalized_exact_match": true,
+      "recognized_word_span": [
+        2.08,
+        2.56
+      ],
+      "asr_word_time_offset_from_cue_seconds": [
+        -0.2533,
+        -0.2733
+      ],
+      "recognition_pass": "english_opening",
+      "word_probabilities": [
+        0.5955
+      ],
+      "interpretation": "Recoverable by this local recognizer; no auditory approval"
+    },
+    {
+      "cue_id": "son",
+      "expected_native_text": "Son...",
+      "language": "en",
+      "cue_window": [
+        4.125,
+        4.625
+      ],
+      "recognized_text": "Son,",
+      "status": "ASR_NORMALIZED_EXACT_MATCH",
+      "normalized_exact_match": true,
+      "recognized_word_span": [
+        3.96,
+        4.32
+      ],
+      "asr_word_time_offset_from_cue_seconds": [
+        -0.165,
+        -0.305
+      ],
+      "recognition_pass": "english_opening",
+      "word_probabilities": [
+        0.1901
+      ],
+      "interpretation": "Recoverable by this local recognizer; no auditory approval"
+    },
+    {
+      "cue_id": "carefully",
+      "expected_native_text": "listen carefully.",
+      "language": "en",
+      "cue_window": [
+        4.75,
+        5.75
+      ],
+      "recognized_text": "listen carefully.",
+      "status": "ASR_NORMALIZED_EXACT_MATCH",
+      "normalized_exact_match": true,
+      "recognized_word_span": [
+        4.5,
+        5.4
+      ],
+      "asr_word_time_offset_from_cue_seconds": [
+        -0.25,
+        -0.35
+      ],
+      "recognition_pass": "english_opening",
+      "word_probabilities": [
+        0.96,
+        0.9997
+      ],
+      "interpretation": "Recoverable by this local recognizer; no auditory approval"
+    },
+    {
+      "cue_id": "one_way",
+      "expected_native_text": "There's only one way",
+      "language": "en",
+      "cue_window": [
+        6.0,
+        7.208333333
+      ],
+      "recognized_text": "There's only one way.",
+      "status": "ASR_NORMALIZED_EXACT_MATCH",
+      "normalized_exact_match": true,
+      "recognized_word_span": [
+        5.96,
+        6.84
+      ],
+      "asr_word_time_offset_from_cue_seconds": [
+        -0.04,
+        -0.3683
+      ],
+      "recognition_pass": "english_opening",
+      "word_probabilities": [
+        0.9919,
+        0.9992,
+        0.9982,
+        0.9997
+      ],
+      "interpretation": "Recoverable by this local recognizer; no auditory approval"
+    },
+    {
+      "cue_id": "getting_out",
+      "expected_native_text": "we're getting out of this.",
+      "language": "en",
+      "cue_window": [
+        7.333333333,
+        8.583333333
+      ],
+      "recognized_text": "We're getting out of this.",
+      "status": "ASR_NORMALIZED_EXACT_MATCH",
+      "normalized_exact_match": true,
+      "recognized_word_span": [
+        7.3,
+        8.1
+      ],
+      "asr_word_time_offset_from_cue_seconds": [
+        -0.0333,
+        -0.4833
+      ],
+      "recognition_pass": "english_opening",
+      "word_probabilities": [
+        0.9964,
+        0.999,
+        0.9985,
+        0.9986,
+        0.9987
+      ],
+      "interpretation": "Recoverable by this local recognizer; no auditory approval"
+    },
+    {
+      "cue_id": "damn",
+      "expected_native_text": "Caralho, mano!",
+      "language": "pt-BR",
+      "cue_window": [
+        9.0,
+        10.125
+      ],
+      "recognized_text": "Caralho Mãeus!",
+      "status": "ASR_PARTIAL_PHRASE_RECOVERED_FINAL_WORD_UNCONFIRMED",
+      "normalized_exact_match": false,
+      "recognized_word_span": [
+        8.85,
+        9.99
+      ],
+      "asr_word_time_offset_from_cue_seconds": [
+        -0.15,
+        -0.135
+      ],
+      "recognition_pass": "damn",
+      "word_probabilities": [
+        0.8656,
+        0.3979
+      ],
+      "interpretation": "Main Portuguese phrase recognized; intended final word mano was not reliably recovered. ASR/model ambiguity, not proof of an audio defect."
+    },
+    {
+      "cue_id": "doing",
+      "expected_native_text": "何してるの?",
+      "language": "ja",
+      "cue_window": [
+        10.333333333,
+        11.25
+      ],
+      "recognized_text": "何してるの?",
+      "status": "ASR_NORMALIZED_EXACT_MATCH",
+      "normalized_exact_match": true,
+      "recognized_word_span": [
+        10.1833,
+        11.0033
+      ],
+      "asr_word_time_offset_from_cue_seconds": [
+        -0.15,
+        -0.2467
+      ],
+      "recognition_pass": "doing",
+      "word_probabilities": [
+        0.5843,
+        0.9984,
+        0.9456,
+        0.9918
+      ],
+      "interpretation": "Recoverable by this local recognizer; no auditory approval"
+    },
+    {
+      "cue_id": "listen",
+      "expected_native_text": "listen to me",
+      "language": "en",
+      "cue_window": [
+        13.208333333,
+        13.958333333
+      ],
+      "recognized_text": "Listen to me.",
+      "status": "ASR_NORMALIZED_EXACT_MATCH",
+      "normalized_exact_match": true,
+      "recognized_word_span": [
+        13.0583,
+        13.7583
+      ],
+      "asr_word_time_offset_from_cue_seconds": [
+        -0.15,
+        -0.2
+      ],
+      "recognition_pass": "english_listen",
+      "word_probabilities": [
+        0.8916,
+        0.99,
+        0.9942
+      ],
+      "interpretation": "Recoverable by this local recognizer; no auditory approval"
+    },
+    {
+      "cue_id": "what_was_that",
+      "expected_native_text": "Que porra é essa, mano?",
+      "language": "pt-BR",
+      "cue_window": [
+        17.791666667,
+        18.916666667
+      ],
+      "recognized_text": "que porra é essa menu.",
+      "status": "ASR_PARTIAL_PHRASE_RECOVERED_FINAL_WORD_UNCONFIRMED",
+      "normalized_exact_match": false,
+      "recognized_word_span": [
+        17.6417,
+        18.8417
+      ],
+      "asr_word_time_offset_from_cue_seconds": [
+        -0.15,
+        -0.075
+      ],
+      "recognition_pass": "what_was_that",
+      "word_probabilities": [
+        0.395,
+        0.5831,
+        0.2837,
+        0.2318,
+        0.242
+      ],
+      "interpretation": "Main Portuguese phrase recognized; intended final word mano was not reliably recovered. ASR/model ambiguity, not proof of an audio defect."
+    }
+  ],
+  "limitations": [
+    "This is automated speech-recognition evidence only. audio_not_auditioned remains true; auditory_review remains NOT_PERFORMED.",
+    "No original/reference audio was auditioned or compared. The input is the subtitle-derived adapted A01 mix.",
+    "The unprompted full-mix pass misdetected Portuguese; subsequent passes used only known-language hints, not expected text.",
+    "Both Portuguese main phrases were recovered, but the final mano was misrecognized in each. Human intelligibility cannot be inferred from this small-model mismatch.",
+    "Word timestamps are approximate ASR output. Some clip onsets snap to the150ms padded-window start; they are not verified phonetic onset/offset measurements.",
+    "This does not verify timbre, naturalness, emotional delivery, mix balance, sound-effect fidelity or perceptual quality.",
+    "Existing numerical audio measurements were reused; no repeated RMS/clipping/coverage audit, audio regeneration, source changes or render was performed.",
+    "The exact Son string match has model word probability0.1901; it remains a low-confidence recognition despite matching the intended spelling."
+  ],
+  "cue_sheet": {
+    "file": "/workspace/scratch/96cf9fbbbff1/production-repo/uphill/audio_cues.json",
+    "sha256": "2814e864375b8707a7ef7ddf97a0b38fd80a951ad11549d53763d7fca8385dec",
+    "checkout_commit": "737e1aab3d330730a2f4befe2941b16c7b578d56",
+    "manifest_native_text_consistency": "All10 synthesis texts match corresponding cue-sheet native lines"
+  },
+  "summary": {
+    "cue_count": 10,
+    "normalized_exact_matches": 8,
+    "english_exact_matches": 7,
+    "japanese_exact_matches": 1,
+    "portuguese_final_word_unconfirmed": [
+      "damn",
+      "what_was_that"
+    ],
+    "global_auto_detection": "SelectedPortuguese; translated opening English and had timing drift. Preserved as diagnostic, not used as the authoritative cue transcript.",
+    "additional_check_reason": "Two English-language-hinted windows resolved the concrete global-language misdetection; no expected text was supplied.",
+    "extra_recognized_words_in_english_opening": [],
+    "timing_caution": "ASR onset estimates are up to0.2533seconds earlier than the allocated cue start. Exact speech onset/offset alignment was not verified.",
+    "low_probability_exact_word": {
+      "cue_id": "son",
+      "recognized_word": "Son",
+      "model_word_probability": 0.1901,
+      "note": "The text matches, but this model probability is low and is not calibrated human-intelligibility confidence."
+    }
+  }
+}
