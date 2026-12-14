@@ -1,0 +1,60 @@
+{
+  "schema": "dream-house.scoped-production-review/v1",
+  "reviewed": true,
+  "final_quality_gate": "OPEN",
+  "whole_video_similarity": "NOT_ASSIGNED",
+  "scope": [
+    "S02 complete foreground with proven-static background subject to receipts",
+    "S03 complete native rear-view house transition",
+    "S11 complete supported jackpot reaction"
+  ],
+  "evidence": [
+    {
+      "scene": "S02",
+      "frame": 20,
+      "artifact_id": 16703989035,
+      "finding": "Folded-arm action and closed-eye exposure match the source beat. No new anatomy blocker. Background asset and line-contour differences remain."
+    },
+    {
+      "scene": "S03",
+      "frame": 41,
+      "artifact_id": 16704885293,
+      "finding": "Rear neck stays connected through the fast house transition. Crop and moving-house order readable. Full temporal transition still requires QA."
+    },
+    {
+      "scene": "S11",
+      "frames": [
+        249,
+        251,
+        255
+      ],
+      "artifact_id": 16704821017,
+      "finding": "Native reactions and supported legs/hands now remain coherent across three held beats. Pose/framing and environment asset residuals remain; no whole-video similarity approval."
+    }
+  ],
+  "source_commit": "f9ddab7f009fdff3c03847d62164c2815fcb8a86",
+  "retained_native": [
+    {
+      "scene": "S03",
+      "frame": 41,
+      "run_id": 49177844297,
+      "artifact_id": 16704885293
+    },
+    {
+      "scene": "S11",
+      "frames": [
+        249,
+        251,
+        255
+      ],
+      "run_id": 49177844297,
+      "artifact_id": 16704821017
+    }
+  ],
+  "compatibility": "Current published source has no functional S02/S03/S11 changes versus these reviewed R4 branches. Unpublished art/motion changes are excluded.",
+  "pending": [
+    "Full sequence motion and caption/audio QA",
+    "Exact raw PNG verification and producer binding",
+    "S02 alpha/composite equivalence and background hold proof"
+  ]
+}

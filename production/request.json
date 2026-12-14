@@ -1,5 +1,5 @@
 {
-  "id": "dream-house-r6-portrait-optics-sequence-04",
+  "id": "dream-house-r6-stable-sequences-production-05",
   "project": "dream-house",
   "stage": "production",
   "authorized": true,
@@ -7,74 +7,101 @@
   "canary_evidence": {
     "reviewed": true,
     "run_id": 49177844297,
-    "review_file": "production/reviews/P4_PORTRAIT_OPTICS_REVIEW.json"
+    "review_file": "production/reviews/P5_STABLE_SEQUENCE_REVIEW.json"
   },
   "jobs": [
     {
-      "id": "s05-foreground-p4",
-      "scene": "S05",
+      "id": "s02-foreground-p5",
+      "scene": "S02",
       "frames": [
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
-        76,
-        77,
-        78,
-        79,
-        80,
-        81,
-        82,
-        83,
-        84,
-        85
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
       ],
       "mode": "foreground",
       "export_actor_library": true
     },
     {
-      "id": "s05-clean-p4",
-      "scene": "S05",
+      "id": "s02-clean-p5",
+      "scene": "S02",
       "frames": [
-        72,
-        80
+        12,
+        20,
+        35
       ],
       "mode": "background"
     },
     {
-      "id": "s09-foreground-p4",
-      "scene": "S09",
+      "id": "s03-sequence-p5-1",
+      "scene": "S03",
       "frames": [
-        185,
-        186,
-        187,
-        188,
-        189,
-        190,
-        191,
-        192,
-        193,
-        194,
-        195,
-        196,
-        197,
-        198,
-        199
+        36,
+        37,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        45
       ],
-      "mode": "foreground",
+      "mode": "integrated",
       "export_actor_library": true
     },
     {
-      "id": "s09-clean-p4",
-      "scene": "S09",
+      "id": "s03-sequence-p5-2",
+      "scene": "S03",
       "frames": [
-        188,
-        194
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
       ],
-      "mode": "background"
+      "mode": "integrated"
+    },
+    {
+      "id": "s11-sequence-p5",
+      "scene": "S11",
+      "frames": [
+        250,
+        252,
+        253,
+        254,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262
+      ],
+      "mode": "integrated",
+      "export_actor_library": true
     }
   ]
 }
