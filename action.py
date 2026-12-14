@@ -260,10 +260,41 @@ def opening(f):
         zoom=1+.0047495396857398335*(f-6)
         fx,fy=271.3495259063556,469.982650814619
         x=fx+(9-fx)*zoom;y=fy+(437.8087630841291-fy)*zoom;s=.96*zoom
-        elbow,wrist=((109,290),(117,445)) if f<=9 else ((131,285),(135,378))
-        # The tucked-hand view is attached at this wrist and drawn before
-        # the oversized sleeve; the cuff occludes its palm and folded fingers.
-        actor(x,y,s,f,'back','back',tilt=0,arms=[((-125,266),(-124,408),'hang',0),(elbow,wrist,'tucked_rear',0 if f<=9 else -.18)],breath_scale=0,face_profile='rear_opening',hand_scale=1 if f<=9 else .72)
+        if f<=9:
+            actor(x,y,s,f,'back','back',tilt=0,arms=[((-125,266),(-124,408),'hang',0),((109,290),(117,445),'tucked_rear',0)],breath_scale=0,face_profile='rear_opening',hand_scale=1)
+        else:
+            # A measured folded sleeve/waist view for the single10–11
+            # exposure family. The source retains a small INNER skin wedge;
+            # its fingers and wrist are covered by the real sleeve/torso.
+            # Shoulder/elbow/wrist keep181/171-unit anatomical links through
+            # a foreshortened depth view, not stretched2D segments. Cloth
+            # contours are authored separately from those hidden joints.
+            elbow,wrist=(144,285),(134,366)
+            upper=hypot(elbow[0]-91,elbow[1]-157);lower=hypot(wrist[0]-elbow[0],wrist[1]-elbow[1])
+            if upper>=181 or lower>=171:raise ValueError('Unreachable S01 folded arm view')
+            original_arm=ink_state.arm;original_p=ink_state.p
+            torso={
+              'M-92 123 Q-16 92 92 123 L118 187 96 258 90 429 C77 472 -73 472 -91 430 L-95 269 -119 184Z':
+              'M-92 123 Q-16 92 92 123 L118 187 117 258 113 418 Q112 441 76 444 Q-14 451 -65 442 Q-91 438 -91 420 L-95 269 -119 184Z',
+              'M-92 126 L-31 110 14 166 C-22 234 4 365 -19 453 Q-81 450 -87 425 L-91 263 -112 169Z':
+              'M-92 126 L-31 110 14 166 C-22 234 4 354 -19 439 Q-81 438 -87 413 L-91 263 -112 169Z',
+              'M-96 242 L-90 425 C-73 472 74 472 90 429 L95 239 M-92 123 L-50 106 M50 105 L92 123':
+              'M-96 242 L-90 420 Q-91 438 -65 442 Q-14 451 76 444 Q112 441 113 418 L117 239 M-92 123 L-50 106 M50 105 L92 123'}
+            seen=set()
+            def folded_torso(path,c=None,w=0,k=K):
+                if path in torso:seen.add(path)
+                return original_p(torso.get(path,path),c,w,k)
+            def folded_arm(a,e,b,side,g,kind,rot,front=False,hand_scale=1):
+                if side<0:return original_arm(a,e,b,side,g,kind,rot,front,hand_scale)
+                ink_state.hand(*b,-.42,'tucked_rear',-side,g,.94)
+                original_p('M55 145 Q94 119 137 145 C144 183 156 237 166 279 Q171 299 161 348 L157 365 Q154 380 141 379 Q125 379 117 367 L109 294 71 217Z',R,8)
+                original_p('M135 151 C144 184 156 239 163 280 Q166 300 159 348 L153 365 Q159 319 144 282 L115 188Z',L)
+                original_p('M94 262 Q100 287 109 294',None,4,L)
+            ink_state.arm=folded_arm;ink_state.p=folded_torso
+            try:
+                actor(x,y,s,f,'back','back',tilt=0,arms=[((-125,266),(-124,408),'hang',0),(elbow,wrist,'tucked_rear',-.42)],breath_scale=0,face_profile='rear_opening',hand_scale=.72)
+                if len(seen)!=3:raise ValueError('S01 torso view no longer matches its native base paths')
+            finally:ink_state.arm=original_arm;ink_state.p=original_p
     elif f<=35:close(f)
     elif f<=53:rear(f)
     elif f<=68:

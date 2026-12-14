@@ -1,0 +1,149 @@
+{
+  "schema": "dream-house.scoped-repair-evidence/v1",
+  "status": "GEOMETRY_SCOPE_PASS_NATIVE_REVIEW_PENDING",
+  "S01": {
+    "status": "FROZEN_CANDIDATE_PENDING_NATIVE_10_11",
+    "source_files": {
+      "action.py": "0f8d86ae17c9bd731225af634a7429ee8ef75e092310eae3b52b80c5dc6843e6"
+    },
+    "baseline_sha256": "9216de3335b17528c52179be196275ebbe23696d006b051e33deb4a276ae4206",
+    "changed_frames": [
+      10,
+      11
+    ],
+    "all_other_opening_frames_exact": 197,
+    "all_other_function_AST_exact": true,
+    "all_other_opening_branches_exact": true,
+    "non_arm_non_torso_native_paths_exact": true,
+    "fixed_arm_lengths": [
+      181,
+      171
+    ],
+    "max_length_error": 0.0,
+    "source_evidence": "S01_ALL_SOURCE_EXPOSURES.jpg; S01_F10_ARM_DETAIL.png; S01_SOURCE_OUTLINE_MEASUREMENTS.json",
+    "finite_proof": "/workspace/scratch/68bf490aa6ef/analysis_motion/a2_s01/S01_FOLD_FINITE_PREFLIGHT.json",
+    "native_required": [
+      10,
+      11
+    ],
+    "release_set": [],
+    "retained_repairs": [
+      "S03 rear42\u201353",
+      "S05 rear profile69\u201385",
+      "S09 fists185\u2013191"
+    ],
+    "limitations": [
+      "The source inner skin wedge is visible, correcting the earlier overly broad fully-hidden-hand interpretation.",
+      "The fixed-depth arm is a feasible hidden anatomical view, not uniquely measured3D anatomy.",
+      "Only one discrete10\u201311 profile is used; the existing camera/root push-in remains exact.",
+      "Legs and cropped feet remain unchanged; no new sole/world-support approval.",
+      "Native GitHub visual approval still pending."
+    ]
+  },
+  "S18": {
+    "status": "GEOMETRY_SCOPE_PASS_NATIVE_REVIEW_PENDING",
+    "helper_sha256": "2a99a1c8b0fc96efcbeba922ada46278953d1e3c3872e4434f24738467471297",
+    "source_blend_sha256": "d574e4feb429006a50b25360a68c0a241b5666c33885506b80e413c6d245f304",
+    "frames_checked": [
+      476,
+      477,
+      478,
+      479,
+      480,
+      481,
+      482,
+      483,
+      484,
+      485,
+      486,
+      487,
+      488,
+      489,
+      490,
+      491,
+      492,
+      493,
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "all_noncar_state_exact": true,
+    "child_local_state_exact": true,
+    "all_mesh_geometry_uv_material_indices_exact": true,
+    "idempotent": true,
+    "non_S18_noop": true,
+    "four_tire_contacts": [
+      {
+        "tire": "3_Wheel_Scene_-_Root.002_0",
+        "gap_m": 1.8388032913208008e-05,
+        "floor": "V2 foundation floor"
+      },
+      {
+        "tire": "3_Wheel.002_Scene_-_Root.002_0",
+        "gap_m": 2.9802322387695312e-08,
+        "floor": "V2 foundation floor"
+      },
+      {
+        "tire": "3_Wheel.004_Scene_-_Root.002_0",
+        "gap_m": 1.850724220275879e-05,
+        "floor": "V2 foundation floor"
+      },
+      {
+        "tire": "3_Wheel.006_Scene_-_Root.002_0",
+        "gap_m": 2.9802322387695312e-08,
+        "floor": "V2 foundation floor"
+      }
+    ],
+    "proposal": {
+      "version": "s18-existing-gtr-rigid-pose-01-candidate",
+      "root": "V3_GTR",
+      "location": [
+        0.1878881476409434,
+        9.034204893286697,
+        0.0
+      ],
+      "yaw": 3.060779514744085,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "changed_frames": [
+        476,
+        505
+      ],
+      "measured_source_frames": [
+        476,
+        489,
+        505
+      ],
+      "prediction_rms_px": {
+        "before": 42.675551,
+        "after": 21.056567
+      },
+      "limits": [
+        "Front-wheel projection retains a 39\u201342 px residual.",
+        "Right desk and room projection are unchanged.",
+        "Cross-shot parked-car continuity still requires film review."
+      ],
+      "visual_gate": "CANDIDATE_REQUIRES_NATIVE_QA"
+    },
+    "render_performed": false,
+    "scene_saved": false
+  },
+  "existing_native": {
+    "S01_F6": "Retain actual R6B6; source1\u20139 remains exact. OldF10 is superseded.",
+    "S18": "Existing30 raw frames remain candidates until actual new three-frame review establishes improvement."
+  },
+  "master_packaging": "Builder and catalogue only; no master bundle request, freeze approval or publication is created.",
+  "release_status": "CANDIDATE_NO_FINAL_OR_SIMILARITY_CLAIM"
+}
