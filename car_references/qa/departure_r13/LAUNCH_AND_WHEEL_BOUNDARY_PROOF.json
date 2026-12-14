@@ -1,0 +1,132 @@
+{
+  "schema": "V01_R13_LAUNCH_AND_HUB_ROLL_BOUNDARY_01",
+  "source_inspection": {
+    "sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "source_ref": "sediment://file_00000000e4d4820bb29a2f517a6401ba",
+    "video_view_window_seconds": [
+      20.416666666666668,
+      20.875
+    ],
+    "fps": 24,
+    "frames_viewed": [
+      490,
+      491,
+      492,
+      493,
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500
+    ],
+    "resolution": [
+      540,
+      960
+    ],
+    "finding": "Vehicle/background stationary F490--494, first visible car motion F495, strong acceleration F496--499, hard camera cut F500",
+    "approximate_handle_x_native_px": {
+      "494": 968,
+      "495": 956,
+      "496": 896,
+      "497": 790,
+      "498": 610,
+      "499": 370
+    },
+    "manual_handle_x_bound_px": 20,
+    "note": "Handle X observations are approximate visual witnesses, not optimized constraints. Source animation and body framing need native cut-window review."
+  },
+  "implementation": {
+    "held_stationary_frames": [
+      475,
+      494
+    ],
+    "C2_bridge_frames": [
+      494,
+      500
+    ],
+    "camera": "Original S22 camera held fixed; source hard cut at F500 to S23 camera",
+    "ordinary_road_physics_pass": false,
+    "wheel_no_slip_pass": false,
+    "visual_pass": false,
+    "motion_pass": false
+  },
+  "checks": {
+    "all_translation_derivative_controls_nonpositive": true,
+    "nose_forward_speed_nonnegative": true,
+    "stationary_475_through_494": true,
+    "C2_at_launch_onset": true,
+    "C2_vehicle_and_yaw_at_500": true,
+    "scalar_root_arc_phase_continuous": true,
+    "S22_camera_static_until_499": true,
+    "camera_hard_cut_matches_source": true,
+    "hub_distance_matches_independent_integral": true,
+    "spin_derivative_matches_longitudinal_hub_rate": true,
+    "wheel_prefix_immutable_under_query_order": true,
+    "both_modules_keep_no_slip_false": true
+  },
+  "all_numeric_checks_pass": true,
+  "C2_at_500_absolute_errors": {
+    "position": 0.0,
+    "velocity": 0.0,
+    "acceleration": 7.105427357601002e-15,
+    "yaw": 0.0,
+    "yaw_rate": 0.0,
+    "yaw_acceleration": 3.552713678800501e-15
+  },
+  "C2_at_494_absolute_errors": {
+    "position": 0.0,
+    "velocity": 0.0,
+    "acceleration": 0.0,
+    "yaw": 0.0,
+    "yaw_rate": 0.0,
+    "yaw_acceleration": 0.0
+  },
+  "launch_bounds": {
+    "peak_speed_m_per_s": 7.611805256647518,
+    "peak_acceleration_m_per_s2": 53.01996178686454,
+    "peak_acceleration_frame": 498.635,
+    "nose_forward_speed_min_m_per_s": 0.0,
+    "world_velocity_x_min_max": [
+      -3.3464953261442383,
+      0.0
+    ],
+    "world_velocity_y_min_max": [
+      -6.887275354633568,
+      0.0
+    ],
+    "yaw_rad_min_max": [
+      -0.07370755902800194,
+      0.002474093745378641
+    ],
+    "root_arc_494_500_m": 0.7963064981154147
+  },
+  "wheel_numeric_error": {
+    "independent_integral_max_m": 6.693202436736101e-08,
+    "longitudinal_rate_max_m_per_s": 1.5613670356628973e-08,
+    "longitudinal_rolling_residual_max_m_per_s": 1.5613670356628973e-08
+  },
+  "wheel_distances_at_500_m": {
+    "front_left": 0.8943801119131589,
+    "front_right": 0.8034108311604065,
+    "rear_left": 0.7819608982128986,
+    "rear_right": 0.6729654286384482
+  },
+  "wheel_distances_at_533_m": {
+    "front_left": 25.377023979638896,
+    "front_right": 26.30273781611254,
+    "rear_left": 24.583499334276688,
+    "rear_right": 25.534814476847327
+  },
+  "material_limits": [
+    "Launch still reaches about 53 m/s^2; source motion is stylized and normal-road physical acceptance remains false.",
+    "Lateral drift remains. Matching rolling-axis velocity does not make the contact patch no-slip.",
+    "Root/camera/native appearance must be checked at actual source timestamps.",
+    "Per-wheel phase changes the frozen fit\u2019s old common 0.72m wheel phase; native tire contour and spoke appearance need recheck."
+  ],
+  "file_sha256": {
+    "departure_trajectory_r13.py": "677097201c96f4892732e02c62f710ed3ae6e8c5edcdc72b9a90104a5390bf66",
+    "departure_wheel_motion_r13.py": "8d7d6a33de8edbe6d8c4a12129cd2d15808ea295708d73de0a254290cd9e32be"
+  }
+}

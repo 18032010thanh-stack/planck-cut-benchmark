@@ -1,17 +1,17 @@
 {
-  "request_id": "v01_r13b_scoped_paint_cloud_rear_optics_and_dirty_recovery",
+  "request_id": "v01_r13c_coastal_energy_recovery_and_continuous_departure_canaries",
   "stage": "env_canary",
   "frames": [
-    32,
-    52,
-    181,
-    195,
-    210,
-    226,
-    290,
     300,
     316,
-    329
+    329,
+    387,
+    393,
+    499,
+    500,
+    515,
+    522,
+    530
   ],
   "frame_count": 623,
   "width": 720,
@@ -23,69 +23,6 @@
   "save_blend": true,
   "render_timeout_minutes": 30,
   "chunks": [
-    {
-      "frames": [
-        32
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        52
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        181
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        850
-      ]
-    },
-    {
-      "frames": [
-        195
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        210
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        226
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        290
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
     {
       "frames": [
         300
@@ -112,46 +49,105 @@
       "frame_reservation_seconds": [
         650
       ]
+    },
+    {
+      "frames": [
+        387
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        393
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        499
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        1050
+      ]
+    },
+    {
+      "frames": [
+        500
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        1050
+      ]
+    },
+    {
+      "frames": [
+        515
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        1050
+      ]
+    },
+    {
+      "frames": [
+        522
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        1050
+      ]
+    },
+    {
+      "frames": [
+        530
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        1050
+      ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
-  "component_probe_frames": [
-    181
-  ],
   "quality_scope": {
-    "clean_coat_single_factor": [
-      52,
-      181,
-      290
-    ],
-    "dirty_contract_recovery": [
-      195,
-      210,
-      226
-    ],
-    "coastal_cloud_surface_solar": [
+    "coastal_recovery": [
       300,
       316,
       329
     ],
-    "rear_lens_and_trunk_retainers": [
-      32,
-      300,
-      316,
-      329
+    "departure_native_grounded_history": [
+      500,
+      515,
+      522,
+      530
     ],
+    "static_diagnostic_override": false,
     "full_video_qa_rounds": 0,
     "visual_pass": false,
-    "motion_pass": false
+    "motion_pass": false,
+    "currency_ambient_only": [
+      387,
+      393
+    ],
+    "departure_launch_boundary": [
+      499,
+      500
+    ]
   },
   "recovery_of": {
-    "run_id": 49221066081,
-    "git_sha": "2e08be8296743076966b79fed4ead8dcd316d611",
+    "run_id": 49222482007,
+    "git_sha": "f24bc76649843667c93203403d6eed8040614b2c",
     "failed_frames": [
-      195,
-      210,
-      226
+      300,
+      316,
+      329
     ],
-    "reason": "Consumer conflated overall dirty material revision and frozen optics revision; explicit optics_revision preserves the verified winding contract."
+    "reason": "Wider finite bank exposed a low-cloud bright radiance upper10.5305; uniform RGB source gain .75 restores conservative all-domain upper9.78509 at unchanged glare threshold10."
   }
 }

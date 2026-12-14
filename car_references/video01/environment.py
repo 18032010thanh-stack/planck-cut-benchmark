@@ -228,9 +228,8 @@ def _camera(location, target, lens, roll=0., focus=None, shift_y=0.):
 
 def _departure_pose(progress):
     """One analytic path shared by the car, wheel traces and smoke births."""
-    frame=500+33*_clamp(progress)
-    x,y,yaw=sample_street_motion(DEPARTURE_POSE_KEYS,frame)
-    return (x,y,0),yaw,.72+sampled_path_distance(DEPARTURE_POSE_KEYS,frame)
+    from .departure_trajectory_r13 import pose_at_phase
+    return pose_at_phase(progress)
 
 
 def _departure_rear_emitter(progress):
@@ -809,16 +808,16 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         # roof/header above, steering rim at the right edge (F466 evidence).
         camera_location=(-.35,-.20,.85);target=(2.1,-.20,1.48);lens=28
     elif shot==22:
-        moving=_ease((frame-490)/9)
-        travel=.72*moving
-        position=(0,-travel,0);spin=travel/.3208
+        from .departure_trajectory_r13 import launch_state
+        launch=launch_state(frame);launch_camera=launch['camera']
+        position=launch['location'];yaw=launch['yaw'];spin=launch['wheel_spin'];steer=launch['steer']
         # Joint door/ground/van fit. The previous 44mm car-only view placed
         # the source van's road contact almost on its horizon and ~160px low.
         # A wider, closer native view retains the primary near-door pins
         # without elevating the van or changing its scale between cuts.
-        camera_location=(1.846161,-.139956-.34*moving,1.509239)
-        target=(-1.145080,.089120-.34*moving,1.055866)
-        lens=20.279802;shift_y=-.09197365
+        camera_location=launch_camera['location'];target=launch_camera['target']
+        lens=launch_camera['lens'];shift_y=launch_camera['shift_y']
+        receipt['departure_launch']=launch
         receipt['S22_grounded_camera_van_fit']={
             'reference_frames':[475,479,483,487,500,508,515,530,533],
             'van_road_z':0,'van_lane_x':-8.3,
@@ -830,19 +829,20 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         # Observed departure is a broad slide out into the road, not a
         # straight forward move.  Directly authored yaw intentionally leads
         # the path during the tire-smoke moment; no physical sim is assumed.
-        position,yaw,travel=_departure_pose(u)
-        spin=travel/.3208;steer=_departure_steering(u,yaw)
-        camera_location,target=_departure_camera(u);lens=32
+        from .departure_trajectory_r13 import vehicle_state as departure_state, camera_pose as departure_camera
+        departure=departure_state(frame);optics=departure_camera(frame)
+        position=departure['location'];yaw=departure['yaw'];travel=departure['distance_m']
+        spin=departure['wheel_spin'];steer=departure['steer']
+        camera_location=optics['location'];target=optics['target'];lens=optics['lens']
+        roll=optics['roll'];shift_y=optics['shift_y'];focus=optics['focus']
         if not s23_static_diagnostic:
             smoke.append((_departure_rear_emitter(u),u,.72*6.,_departure_rear_emitter))
             smoke.append(((.5,-1.2,.07),u,.30*4.*(1-.40*u)))
-        receipt['departure_motion_fit']={
-            'reference_frames':[key[0] for key in DEPARTURE_POSE_KEYS],
-            'observed_heading':'right-facing F515; rear-on F522; left-facing F526-F533',
-            'camera_basis':'static facade corner tracking plus foreground growth',
-            'steering_basis':'bounded trajectory/body-angle countersteer; candidate',
-            'status':'CANDIDATE_PENDING_ACTUAL_SPEED_GITHUB_CLIP_QA',
-        }
+        receipt['departure_motion_fit']={'vehicle':departure,'camera':optics,
+            'reference_frames':[500,504,508,515,522,526,530,533],
+            'status':'CANDIDATE_PENDING_NATIVE_CONTACTS_VISUAL_AND_ACTUAL_SPEED_QA',
+            'native_history_and_road_support_guards_unchanged':True,
+            'ordinary_road_physics_pass':False,'visual_pass':False,'motion_pass':False}
     elif shot==24:
         reaction=tuple(location_data.get('seller_reaction_stand',(2.1,-.3,.14)))
         from .reaction_context_refinement import camera_pose, camera_contract
@@ -917,6 +917,10 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         repair_state=refine_repair_state(vehicle)
         extras.update(repair_state['anchors'])
         receipt['repair_state_refinement']=repair_state['diagnostics']
+        receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
+    if shot in (22,23) and vehicle:
+        from .departure_wheel_motion_r13 import apply_wheel_motion
+        receipt['departure_individual_wheel_motion']=apply_wheel_motion(vehicle,frame)
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
     if shot==24:

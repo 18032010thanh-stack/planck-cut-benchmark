@@ -1,0 +1,1295 @@
+{
+  "schema": "V01_S23_R13_JOINT_CONTINUOUS_NATIVE_CANDIDATE_01",
+  "status": "SOURCE_ONLY_NUMERIC_CANDIDATE_REQUIRES_NATIVE_IMAGE_AND_CONTIGUOUS_MOTION_QA",
+  "reference": {
+    "sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "frames_inclusive": [
+      500,
+      533
+    ],
+    "fps": 24,
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  "asset": {
+    "path": "car_references/assets/road-bmw-m3-e46.glb",
+    "sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "changes": "None; original rigid native geometry used for projection"
+  },
+  "source_datasets": [
+    "car_references/qa/V01_R12_S23_VERIFIED_LANDMARK_DATASET.json",
+    "car_references/qa/V01_R12_S23_METRIC_SOURCE_SUPPLEMENT.json"
+  ],
+  "observation_notes": {
+    "training": "Four static tracks across all 34 source frames; trusted wheel landmarks at 508,512,515,518,522,526,533; roof 500,522; tire contour 500; mirror and curb 500",
+    "holdout": "Front ground Y at 512 and 518; roof 508,512,515,518; all native video motion and appearance",
+    "weak_features": "Window landmarks through 522 have 0.15 weight because actual asset differs; later window landmarks excluded from objective",
+    "manual_F500_mirror": {
+      "source_xy": [
+        492.0,
+        1239.0
+      ],
+      "bound_px": 12.0,
+      "predicted_xy": [
+        484.69076203721653,
+        1238.1757353747587
+      ],
+      "error_xy": [
+        -7.30923796278347,
+        -0.8242646252413124
+      ]
+    },
+    "manual_F500_curb": [
+      {
+        "source_xy": [
+          267.0,
+          1470.0
+        ],
+        "predicted_x_at_source_y": 268.67719609639937,
+        "bound_px": 12.0
+      },
+      {
+        "source_xy": [
+          391.0,
+          1700.0
+        ],
+        "predicted_x_at_source_y": 387.44207322959556,
+        "bound_px": 12.0
+      },
+      {
+        "source_xy": [
+          494.0,
+          1910.0
+        ],
+        "predicted_x_at_source_y": 495.87956974251375,
+        "bound_px": 12.0
+      }
+    ],
+    "static_track_depths_m_inferred": [
+      15.130425837028488,
+      38.714506975296736,
+      149.9999999999973,
+      8.000000000012266
+    ],
+    "static_world_points": "Fixed source-ray witnesses, not registered production scene geometry; low residual does not certify the existing background"
+  },
+  "method": {
+    "path": "Single degree-seven Bezier in world XY, root Z=0; analytic derivatives in seconds",
+    "yaw": "Single degree-seven Bezier, independent yaw permits drift",
+    "camera": "Constant-height linear translation with linear yaw, pitch, and tiny linear lens change; jointly fitted across shot",
+    "wheel_spin": "Integral of the same root path, absolute clock, no piecewise-polyline speed; initial phase retains inherited 0.72m",
+    "constraints": "45m/s^2 stylized maximum on 133 samples, 32m/s speed, yaw-rate <=5rad/s, yaw-acceleration <=18rad/s^2, all four steered contact-patch rectangles inside X[-17.045,1.045]",
+    "ordinary_road_physics": "FAIL / UNPROVEN: bound still ~4.59g; rear slip and nonzero no-slip residual retained and exposed, not relabelled as plausible dry-road dynamics",
+    "calibration_caveat": "Monocular static depths and camera are inferred, not authored camera. Static depths reach prior limits; unresolved camera/geometry parallax may be contributing to reconstructed acceleration. No claim of unique solution."
+  },
+  "path_control_points_m": [
+    [
+      -0.3391181894328405,
+      -0.72
+    ],
+    [
+      -0.9297056012442233,
+      -2.0644781359977933
+    ],
+    [
+      0.3763747918094953,
+      -2.6976273606415955
+    ],
+    [
+      0.49235507267941897,
+      -13.000026145983872
+    ],
+    [
+      -9.318438611470752,
+      -10.675540776831307
+    ],
+    [
+      -5.999016830658804,
+      -15.924022985254577
+    ],
+    [
+      -5.70047931423488,
+      -19.824446219252284
+    ],
+    [
+      -3.4085340755443068,
+      -24.084957159493168
+    ]
+  ],
+  "yaw_control_points_rad": [
+    -0.07370755902800194,
+    -0.28583001794566965,
+    0.3123153802777497,
+    -3.113288459417903,
+    -0.24510359765696849,
+    0.4225836984687852,
+    0.12781861582402612,
+    0.643321390320363
+  ],
+  "camera_parameter_names": [
+    "x_at_515_m",
+    "y_at_515_m",
+    "z_m",
+    "pitch_offset_rad",
+    "lens_at_515_mm",
+    "yaw_change_500_to_533_rad",
+    "pitch_change_500_to_533_rad",
+    "camera_x_change_500_to_533_m",
+    "camera_y_change_500_to_533_m",
+    "relative_lens_change_500_to_533",
+    "heading_offset_rad"
+  ],
+  "camera_parameters": [
+    2.1013221794366466,
+    5.269759696653008,
+    2.378233900254792,
+    -0.009557277244759611,
+    45.265356251891525,
+    0.05113284863912821,
+    0.0322810494736618,
+    -0.0420808750744349,
+    -0.2345233835491538,
+    -0.001482909418630261,
+    0.1373981837330247
+  ],
+  "dense_bounds": {
+    "sampling_step_frame": 0.001,
+    "speed_m_per_s_peak": {
+      "value": 24.6291460048441,
+      "frame_zero_based": 533.0
+    },
+    "acceleration_m_per_s2_peak": {
+      "value": 45.00461794501742,
+      "frame_zero_based": 505.079
+    },
+    "tangential_acceleration_m_per_s2_min_max": [
+      -31.413234266799304,
+      43.697800505695284
+    ],
+    "normal_acceleration_m_per_s2_min_max": [
+      -29.003915365316082,
+      44.50450315441073
+    ],
+    "body_longitudinal_acceleration_m_per_s2_min_max": [
+      -18.861978928141298,
+      44.87757590429418
+    ],
+    "body_lateral_acceleration_m_per_s2_min_max": [
+      -19.845482622621823,
+      44.67141171292269
+    ],
+    "yaw_rate_abs_rad_per_s_peak": {
+      "value": 2.7876469402177686,
+      "frame_zero_based": 521.46
+    },
+    "yaw_acceleration_abs_rad_per_s2_peak": {
+      "value": 17.999999999960878,
+      "frame_zero_based": 533.0
+    },
+    "conservative_contact_patch_world_x_m_min_max": [
+      -6.724249014236287,
+      0.7392330270986447
+    ],
+    "patch_right_edge_clearance_to_curb_x1_05_m": 0.31076697290135535,
+    "ground_z_m": 0.0,
+    "contact_test_scope": "Planar X footprint only; native ray/support and tire geometry still required",
+    "wheel_no_slip_pass": false,
+    "ordinary_road_physics_pass": false,
+    "production_motion_pass": false,
+    "production_visual_pass": false
+  },
+  "wheel_slip_proof": {
+    "front_left": {
+      "slip_angle_deg_min_max": [
+        -0.8313469616445519,
+        2.685389695823739
+      ],
+      "wheel_centre_longitudinal_m_per_s_min_max": [
+        7.588326473070739,
+        22.41110045726225
+      ],
+      "root_arc_linear_spin_speed_minus_wheel_longitudinal_m_per_s_min_max": [
+        -1.3518990864322733,
+        2.2180455475818484
+      ],
+      "no_slip_pass": false
+    },
+    "front_right": {
+      "slip_angle_deg_min_max": [
+        -3.111554435789535,
+        0.936845378762151
+      ],
+      "wheel_centre_longitudinal_m_per_s_min_max": [
+        6.697928183898252,
+        26.25921425592768
+      ],
+      "root_arc_linear_spin_speed_minus_wheel_longitudinal_m_per_s_min_max": [
+        -2.656859469829314,
+        2.387241024784231
+      ],
+      "no_slip_pass": false
+    },
+    "rear_left": {
+      "slip_angle_deg_min_max": [
+        -17.233493857294842,
+        25.547533114403883
+      ],
+      "wheel_centre_longitudinal_m_per_s_min_max": [
+        7.379713302002377,
+        22.41695068838519
+      ],
+      "root_arc_linear_spin_speed_minus_wheel_longitudinal_m_per_s_min_max": [
+        -0.9789253507528102,
+        2.21219531645891
+      ],
+      "no_slip_pass": false
+    },
+    "rear_right": {
+      "slip_angle_deg_min_max": [
+        -14.810994561914143,
+        29.370526132284937
+      ],
+      "wheel_centre_longitudinal_m_per_s_min_max": [
+        6.237865411235332,
+        26.29776413792768
+      ],
+      "root_arc_linear_spin_speed_minus_wheel_longitudinal_m_per_s_min_max": [
+        -2.0403297129898057,
+        2.7269852150530696
+      ],
+      "no_slip_pass": false
+    }
+  },
+  "camera_motion": {
+    "translation_500_to_533_m": 0.23826879249782945,
+    "speed_m_per_s": 0.17328639454387595,
+    "yaw_change_degrees": 2.9296964215033015,
+    "pitch_change_degrees": 1.8495678930938289,
+    "lens_500_533_mm": [
+      45.29586735331133,
+      45.22874293018775
+    ],
+    "acceleration_translation_m_per_s2": 0.0
+  },
+  "start_boundary": {
+    "position": [
+      -0.3391181894328405,
+      -0.72,
+      0.0
+    ],
+    "velocity_world_m_per_s": [
+      -3.0066268237670397,
+      -6.844615965079675,
+      0.0
+    ],
+    "yaw": -0.07370755902800194,
+    "yaw_rate": -1.0798961544899446,
+    "old_S22_at499": {
+      "position": [
+        0.0,
+        -0.72,
+        0.0
+      ],
+      "yaw": 0.0,
+      "terminal_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "continuity_pass": false,
+    "required": "S22 launch bridge with source cut-window checks; keep this integration issue open"
+  },
+  "end_boundary": {
+    "position": [
+      -3.4085340755443068,
+      -24.084957159493168,
+      0.0
+    ],
+    "velocity_world_m_per_s": [
+      11.668084851515648,
+      -21.689873877589957,
+      0.0
+    ],
+    "yaw": 0.643321390320363,
+    "yaw_rate": 2.6243777610722603
+  },
+  "numeric_fit": {
+    "status": "Optimization terminated successfully",
+    "params": [
+      -0.9297056012442233,
+      -2.0644781359977933,
+      0.3763747918094953,
+      -2.6976273606415955,
+      0.49235507267941897,
+      -13.000026145983872,
+      -9.318438611470752,
+      -10.675540776831307,
+      -5.999016830658804,
+      -15.924022985254577,
+      -5.70047931423488,
+      -19.824446219252284,
+      -3.4085340755443068,
+      -24.084957159493168,
+      -0.07370755902800194,
+      -0.28583001794566965,
+      0.3123153802777497,
+      -3.113288459417903,
+      -0.24510359765696849,
+      0.4225836984687852,
+      0.12781861582402612,
+      0.643321390320363,
+      2.1013221794366466,
+      5.269759696653008,
+      2.378233900254792,
+      -0.009557277244759611,
+      45.265356251891525,
+      0.05113284863912821,
+      0.0322810494736618,
+      -0.0420808750744349,
+      -0.2345233835491538,
+      -0.001482909418630261,
+      0.1373981837330247,
+      2.716707672614274,
+      3.6562143870371226,
+      5.010635294096238,
+      2.079441541681369,
+      -0.3391181894328405
+    ],
+    "acceleration_limit": 45.0,
+    "peak_speed": 24.6291460048441,
+    "peak_accel": 45.00461690433205,
+    "peak_yaw_rate": 2.787644207191004,
+    "peak_yaw_acc": 17.999999999960878,
+    "min_constraint": -0.00010259787404562657,
+    "static_rms": 0.11576353945195,
+    "silhouette_errors": [
+      10.597965341125805,
+      7.423755830611322,
+      3.611191729473224,
+      1.0340767975192957,
+      6.036180977521922,
+      13.15457711936131,
+      1.2437520941369251,
+      5.70637405089707
+    ],
+    "pixel_rms_weighted": 0.4957671382991082,
+    "camera_params": [
+      2.1013221794366466,
+      5.269759696653008,
+      2.378233900254792,
+      -0.009557277244759611,
+      45.265356251891525,
+      0.05113284863912821,
+      0.0322810494736618,
+      -0.0420808750744349,
+      -0.2345233835491538,
+      -0.001482909418630261,
+      0.1373981837330247
+    ],
+    "rows": [
+      {
+        "frame": 500,
+        "position": [
+          -0.3391181894328405,
+          -0.72,
+          0.0
+        ],
+        "yaw": -0.07370755902800194,
+        "steer": -0.5248881306337259,
+        "roof_y": 1121.9993725598692,
+        "roof_error": 1.9993725598692436,
+        "features": {}
+      },
+      {
+        "frame": 504,
+        "position": [
+          -0.471854958002841,
+          -2.0795942746825156,
+          0.0
+        ],
+        "yaw": -0.20783904661711872,
+        "steer": 0.044441938260776255,
+        "roof_y": 1070.1892951891655,
+        "roof_error": null,
+        "features": {
+          "window_top_plus": {
+            "source": [
+              538.0,
+              1156.0
+            ],
+            "predicted": [
+              603.8247920146183,
+              1149.0836322093035
+            ],
+            "error": [
+              65.82479201461831,
+              -6.91636779069654
+            ],
+            "bound": 15.0
+          },
+          "window_top_minus": {
+            "source": [
+              882.0,
+              1146.0
+            ],
+            "predicted": [
+              959.349722968376,
+              1146.4339719056443
+            ],
+            "error": [
+              77.349722968376,
+              0.43397190564428456
+            ],
+            "bound": 15.0
+          },
+          "window_bottom_plus": {
+            "source": [
+              479.0,
+              1293.0
+            ],
+            "predicted": [
+              581.0656101927464,
+              1282.721237763712
+            ],
+            "error": [
+              102.06561019274636,
+              -10.278762236288003
+            ],
+            "bound": 14.0
+          },
+          "window_bottom_minus": {
+            "source": [
+              954.0,
+              1285.0
+            ],
+            "predicted": [
+              1042.8729572484992,
+              1278.1112359555373
+            ],
+            "error": [
+              88.87295724849923,
+              -6.888764044462732
+            ],
+            "bound": 14.0
+          }
+        }
+      },
+      {
+        "frame": 508,
+        "position": [
+          -0.7066481943239331,
+          -4.475718080449799,
+          0.0
+        ],
+        "yaw": -0.5258676810669254,
+        "steer": 0.1256874380595474,
+        "roof_y": 1007.437428148108,
+        "roof_error": -0.5625718518920166,
+        "features": {
+          "window_top_plus": {
+            "source": [
+              382.0,
+              1068.0
+            ],
+            "predicted": [
+              425.4590957807761,
+              1052.0670188911874
+            ],
+            "error": [
+              43.459095780776124,
+              -15.932981108812555
+            ],
+            "bound": 12.0
+          },
+          "window_top_minus": {
+            "source": [
+              613.0,
+              1066.0
+            ],
+            "predicted": [
+              681.1427321135974,
+              1060.8251537624883
+            ],
+            "error": [
+              68.14273211359739,
+              -5.1748462375117015
+            ],
+            "bound": 12.0
+          },
+          "window_bottom_plus": {
+            "source": [
+              303.0,
+              1161.0
+            ],
+            "predicted": [
+              350.50642615134063,
+              1138.4283239870151
+            ],
+            "error": [
+              47.506426151340634,
+              -22.57167601298488
+            ],
+            "bound": 10.0
+          },
+          "window_bottom_minus": {
+            "source": [
+              630.0,
+              1159.0
+            ],
+            "predicted": [
+              673.2925357611075,
+              1152.9482559977116
+            ],
+            "error": [
+              43.2925357611075,
+              -6.0517440022883875
+            ],
+            "bound": 10.0
+          },
+          "rear_right_cap": {
+            "source": [
+              770.0,
+              1332.0
+            ],
+            "predicted": [
+              757.0006034439159,
+              1326.3628748883816
+            ],
+            "error": [
+              -12.999396556084093,
+              -5.6371251116183885
+            ],
+            "bound": 12.0
+          },
+          "front_right_ground": {
+            "source": [
+              850.0,
+              1273.0
+            ],
+            "predicted": [
+              839.9480533129487,
+              1263.6781341909473
+            ],
+            "error": [
+              -10.051946687051327,
+              -9.321865809052724
+            ],
+            "bound": 12.0
+          }
+        }
+      },
+      {
+        "frame": 512,
+        "position": [
+          -1.7820803565265912,
+          -7.518091172324357,
+          0.0
+        ],
+        "yaw": -0.8341076307335886,
+        "steer": 0.31033978240506166,
+        "roof_y": 958.8313939156593,
+        "roof_error": -5.168606084340695,
+        "features": {
+          "window_top_plus": {
+            "source": [
+              447.0,
+              998.0
+            ],
+            "predicted": [
+              484.88690393446416,
+              984.4445820857605
+            ],
+            "error": [
+              37.88690393446416,
+              -13.555417914239456
+            ],
+            "bound": 9.0
+          },
+          "window_top_minus": {
+            "source": [
+              625.0,
+              1002.0
+            ],
+            "predicted": [
+              648.2130727504197,
+              994.1022440975725
+            ],
+            "error": [
+              23.213072750419656,
+              -7.897755902427548
+            ],
+            "bound": 10.0
+          },
+          "window_bottom_plus": {
+            "source": [
+              382.0,
+              1058.0
+            ],
+            "predicted": [
+              405.43565310419933,
+              1041.310048893607
+            ],
+            "error": [
+              23.435653104199332,
+              -16.689951106392982
+            ],
+            "bound": 8.0
+          },
+          "window_bottom_minus": {
+            "source": [
+              601.0,
+              1060.0
+            ],
+            "predicted": [
+              604.7224185313794,
+              1056.639640877572
+            ],
+            "error": [
+              3.7224185313793896,
+              -3.360359122428008
+            ],
+            "bound": 8.0
+          },
+          "rear_right_cap": {
+            "source": [
+              700.0,
+              1191.0
+            ],
+            "predicted": [
+              684.0737950937282,
+              1191.0242641279835
+            ],
+            "error": [
+              -15.926204906271778,
+              0.024264127983542494
+            ],
+            "bound": 10.0
+          },
+          "front_right_ground": {
+            "source": [
+              879.0,
+              1184.0
+            ],
+            "predicted": [
+              901.2373488305669,
+              1176.9587050116397
+            ],
+            "error": [
+              22.23734883056693,
+              -7.041294988360278
+            ],
+            "bound": 12.0
+          }
+        }
+      },
+      {
+        "frame": 515,
+        "position": [
+          -3.0530069609467017,
+          -9.814126991774858,
+          0.0
+        ],
+        "yaw": -0.866742109608707,
+        "steer": 0.36293417908226616,
+        "roof_y": 936.9801471416646,
+        "roof_error": -9.019852858335412,
+        "features": {
+          "window_top_plus": {
+            "source": [
+              589.0,
+              962.0
+            ],
+            "predicted": [
+              610.1718744577636,
+              956.991404019692
+            ],
+            "error": [
+              21.17187445776358,
+              -5.008595980307973
+            ],
+            "bound": 8.0
+          },
+          "window_top_minus": {
+            "source": [
+              710.0,
+              970.0
+            ],
+            "predicted": [
+              747.1757140962127,
+              964.0527635120761
+            ],
+            "error": [
+              37.17571409621269,
+              -5.947236487923874
+            ],
+            "bound": 10.0
+          },
+          "window_bottom_plus": {
+            "source": [
+              523.0,
+              1005.0
+            ],
+            "predicted": [
+              545.0299666804394,
+              1003.088246576651
+            ],
+            "error": [
+              22.02996668043943,
+              -1.911753423348955
+            ],
+            "bound": 6.0
+          },
+          "window_bottom_minus": {
+            "source": [
+              681.0,
+              1014.0
+            ],
+            "predicted": [
+              711.4405803033685,
+              1014.1407066457323
+            ],
+            "error": [
+              30.440580303368506,
+              0.14070664573227987
+            ],
+            "bound": 6.0
+          },
+          "rear_right_cap": {
+            "source": [
+              754.0,
+              1117.0
+            ],
+            "predicted": [
+              776.6749360470671,
+              1126.3590074452716
+            ],
+            "error": [
+              22.67493604706715,
+              9.359007445271573
+            ],
+            "bound": 8.0
+          },
+          "front_right_ground": {
+            "source": [
+              945.0,
+              1132.0
+            ],
+            "predicted": [
+              962.3858970492556,
+              1125.5168205477858
+            ],
+            "error": [
+              17.385897049255618,
+              -6.4831794522142445
+            ],
+            "bound": 14.0
+          }
+        }
+      },
+      {
+        "frame": 518,
+        "position": [
+          -4.362347365750061,
+          -12.000851937988587,
+          0.0
+        ],
+        "yaw": -0.6897639191260054,
+        "steer": 0.3312175911067766,
+        "roof_y": 924.218451639896,
+        "roof_error": -6.781548360104011,
+        "features": {
+          "window_top_plus": {
+            "source": [
+              754.0,
+              950.0
+            ],
+            "predicted": [
+              732.366717904733,
+              941.967214424397
+            ],
+            "error": [
+              -21.633282095266964,
+              -8.032785575603043
+            ],
+            "bound": 8.0
+          },
+          "window_top_minus": {
+            "source": [
+              861.0,
+              959.0
+            ],
+            "predicted": [
+              865.6873351152744,
+              945.9514257870155
+            ],
+            "error": [
+              4.687335115274436,
+              -13.048574212984477
+            ],
+            "bound": 8.0
+          },
+          "window_bottom_plus": {
+            "source": [
+              719.0,
+              980.0
+            ],
+            "predicted": [
+              689.4152582277161,
+              982.3374479480947
+            ],
+            "error": [
+              -29.584741772283905,
+              2.3374479480946775
+            ],
+            "bound": 7.0
+          },
+          "window_bottom_minus": {
+            "source": [
+              854.0,
+              989.0
+            ],
+            "predicted": [
+              852.7080965598004,
+              988.5612123928913
+            ],
+            "error": [
+              -1.291903440199576,
+              -0.43878760710867937
+            ],
+            "bound": 7.0
+          },
+          "rear_right_cap": {
+            "source": [
+              911.0,
+              1077.0
+            ],
+            "predicted": [
+              900.9982150948942,
+              1084.395709793317
+            ],
+            "error": [
+              -10.001784905105751,
+              7.39570979331711
+            ],
+            "bound": 10.0
+          },
+          "front_right_ground": {
+            "source": [
+              1008.0,
+              1087.0
+            ],
+            "predicted": [
+              991.2476408061544,
+              1086.0399770473239
+            ],
+            "error": [
+              -16.752359193845564,
+              -0.9600229526761268
+            ],
+            "bound": 14.0
+          }
+        }
+      },
+      {
+        "frame": 522,
+        "position": [
+          -5.52521816223953,
+          -14.878693834856012,
+          0.0
+        ],
+        "yaw": -0.25753794968937277,
+        "steer": 0.26386046577084726,
+        "roof_y": 914.7092168040967,
+        "roof_error": -11.29078319590326,
+        "features": {
+          "window_top_plus": {
+            "source": [
+              865.0,
+              934.0
+            ],
+            "predicted": [
+              823.4218579023088,
+              931.1277125880596
+            ],
+            "error": [
+              -41.57814209769117,
+              -2.8722874119404196
+            ],
+            "bound": 9.0
+          },
+          "window_top_minus": {
+            "source": [
+              965.0,
+              942.0
+            ],
+            "predicted": [
+              944.8125509269006,
+              931.3373961303122
+            ],
+            "error": [
+              -20.1874490730994,
+              -10.662603869687814
+            ],
+            "bound": 9.0
+          },
+          "window_bottom_plus": {
+            "source": [
+              863.0,
+              958.0
+            ],
+            "predicted": [
+              816.8533208300585,
+              966.3778744777821
+            ],
+            "error": [
+              -46.146679169941535,
+              8.377874477782143
+            ],
+            "bound": 9.0
+          },
+          "window_bottom_minus": {
+            "source": [
+              983.0,
+              966.0
+            ],
+            "predicted": [
+              966.1839172039222,
+              966.7046361039968
+            ],
+            "error": [
+              -16.816082796077808,
+              0.7046361039967906
+            ],
+            "bound": 9.0
+          },
+          "rear_left_cap": {
+            "source": [
+              827.0,
+              1027.0
+            ],
+            "predicted": [
+              784.6796108647468,
+              1045.7924206726673
+            ],
+            "error": [
+              -42.32038913525321,
+              18.792420672667276
+            ],
+            "bound": 10.0
+          },
+          "front_left_cap": {
+            "source": [
+              786.0,
+              1012.0
+            ],
+            "predicted": [
+              765.1644637170594,
+              1016.8783741206613
+            ],
+            "error": [
+              -20.835536282940552,
+              4.878374120661306
+            ],
+            "bound": 10.0
+          }
+        }
+      },
+      {
+        "frame": 526,
+        "position": [
+          -5.568758785980563,
+          -17.98910053149099,
+          0.0
+        ],
+        "yaw": 0.15002105375230493,
+        "steer": 0.15185964188423667,
+        "roof_y": 909.8459261699452,
+        "roof_error": null,
+        "features": {
+          "window_top_plus": {
+            "source": [
+              772.0,
+              931.0
+            ],
+            "predicted": [
+              782.4477286787396,
+              924.241470069958
+            ],
+            "error": [
+              10.447728678739622,
+              -6.758529930041959
+            ],
+            "bound": 8.0
+          },
+          "window_top_minus": {
+            "source": [
+              825.0,
+              936.0
+            ],
+            "predicted": [
+              875.8372808888272,
+              922.4385170318237
+            ],
+            "error": [
+              50.837280888827195,
+              -13.561482968176279
+            ],
+            "bound": 8.0
+          },
+          "window_bottom_plus": {
+            "source": [
+              796.0,
+              949.0
+            ],
+            "predicted": [
+              800.2877346910391,
+              954.6342894242093
+            ],
+            "error": [
+              4.287734691039077,
+              5.634289424209328
+            ],
+            "bound": 8.0
+          },
+          "window_bottom_minus": {
+            "source": [
+              855.0,
+              952.0
+            ],
+            "predicted": [
+              914.0203167281654,
+              951.8539817658099
+            ],
+            "error": [
+              59.020316728165426,
+              -0.14601823419013726
+            ],
+            "bound": 8.0
+          },
+          "rear_left_cap": {
+            "source": [
+              742.0,
+              1008.0
+            ],
+            "predicted": [
+              760.1121745471775,
+              1025.6512409664472
+            ],
+            "error": [
+              18.11217454717746,
+              17.651240966447176
+            ],
+            "bound": 9.0
+          },
+          "front_left_cap": {
+            "source": [
+              635.0,
+              995.0
+            ],
+            "predicted": [
+              646.0930008805268,
+              1004.2221573392
+            ],
+            "error": [
+              11.093000880526802,
+              9.222157339199953
+            ],
+            "bound": 9.0
+          }
+        }
+      },
+      {
+        "frame": 530,
+        "position": [
+          -4.609705914593205,
+          -21.411953219718733,
+          0.0
+        ],
+        "yaw": 0.4116171816825779,
+        "steer": 0.040649186461453185,
+        "roof_y": 907.5788653310327,
+        "roof_error": null,
+        "features": {
+          "window_top_plus": {
+            "source": [
+              604.0,
+              933.0
+            ],
+            "predicted": [
+              642.1513672695194,
+              920.0027106026566
+            ],
+            "error": [
+              38.15136726951937,
+              -12.997289397343366
+            ],
+            "bound": 8.0
+          },
+          "window_top_minus": {
+            "source": [
+              631.0,
+              935.0
+            ],
+            "predicted": [
+              713.8926926048941,
+              917.7481608428251
+            ],
+            "error": [
+              82.89269260489414,
+              -17.251839157174913
+            ],
+            "bound": 8.0
+          },
+          "window_bottom_plus": {
+            "source": [
+              633.0,
+              947.0
+            ],
+            "predicted": [
+              667.683739435746,
+              946.193431887046
+            ],
+            "error": [
+              34.68373943574602,
+              -0.8065681129539826
+            ],
+            "bound": 8.0
+          },
+          "window_bottom_minus": {
+            "source": [
+              658.0,
+              949.0
+            ],
+            "predicted": [
+              754.1063607732642,
+              942.7533958989968
+            ],
+            "error": [
+              96.10636077326421,
+              -6.246604101003186
+            ],
+            "bound": 8.0
+          }
+        }
+      },
+      {
+        "frame": 533,
+        "position": [
+          -3.4085340755443068,
+          -24.084957159493168,
+          0.0
+        ],
+        "yaw": 0.643321390320363,
+        "steer": 0.007414344032956652,
+        "roof_y": 907.4211736550773,
+        "roof_error": null,
+        "features": {
+          "window_top_plus": {
+            "source": [
+              480.0,
+              931.0
+            ],
+            "predicted": [
+              520.1311716319292,
+              918.5127060990845
+            ],
+            "error": [
+              40.13117163192919,
+              -12.48729390091546
+            ],
+            "bound": 9.0
+          },
+          "window_top_minus": {
+            "source": [
+              501.0,
+              934.0
+            ],
+            "predicted": [
+              575.4492673816325,
+              916.0898549640949
+            ],
+            "error": [
+              74.44926738163247,
+              -17.91014503590509
+            ],
+            "bound": 9.0
+          },
+          "window_bottom_plus": {
+            "source": [
+              514.0,
+              944.0
+            ],
+            "predicted": [
+              550.7225511176711,
+              942.0145283246203
+            ],
+            "error": [
+              36.72255111767106,
+              -1.9854716753796993
+            ],
+            "bound": 9.0
+          },
+          "window_bottom_minus": {
+            "source": [
+              529.0,
+              946.0
+            ],
+            "predicted": [
+              616.6091698663697,
+              938.35038762965
+            ],
+            "error": [
+              87.60916986636971,
+              -7.649612370350042
+            ],
+            "bound": 9.0
+          },
+          "front_left_cap": {
+            "source": [
+              347.0,
+              987.0
+            ],
+            "predicted": [
+              352.6631104002242,
+              990.1049964189841
+            ],
+            "error": [
+              5.663110400224184,
+              3.104996418984115
+            ],
+            "bound": 8.0
+          }
+        }
+      }
+    ],
+    "seconds": 52.54435086250305
+  },
+  "production_gates": {
+    "canary_frames": [
+      500,
+      515,
+      522,
+      530
+    ],
+    "extra_contact_risk_frame": 504,
+    "contiguous_motion_frames": [
+      500,
+      533
+    ],
+    "contiguous_motion_fps": 24,
+    "cut_window_frames": [
+      490,
+      508
+    ],
+    "crash_cut_frames": [
+      530,
+      536
+    ],
+    "video_image_pass": false,
+    "video_motion_pass": false,
+    "three_visual_review_rounds_complete": false
+  }
+}

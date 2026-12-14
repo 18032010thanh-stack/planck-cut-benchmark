@@ -13,10 +13,16 @@ import json
 import math
 from pathlib import Path
 
-VERSION='V01_CURRENCY_NATIVE_STUDIO_RESPONSE_R02_CAMERA_AXIS'
+VERSION='V01_CURRENCY_NATIVE_STUDIO_RESPONSE_R03_DIFFUSE_FILL'
 KEY_RAW=(-.25,.85,.45)
 KEY=tuple(x/math.sqrt(sum(v*v for v in KEY_RAW)) for x in KEY_RAW)
-AMBIENT=.018
+# R13 actual opaque EXR samples confirm that the .018 fill, rather than alpha
+# or the already corrected camera axes, crushes unlit paper to RGB 1--15/255
+# under the existing AgX look. Source F393's dark paper border is about47/255
+# and its engraving about37/255. A uniform diffuse fill preserves directional
+# folds while keeping those surfaces readable; it is shared by every note.
+# This is a radiometric candidate, not a measured reference lighting rig.
+AMBIENT=.065
 KEY_GAIN=1.8
 DESATURATION=.25
 
@@ -97,6 +103,14 @@ def apply_currency_studio(material):
     links.new(shader.outputs[0],output.inputs['Surface'])
     receipt={'schema':VERSION,'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'key_camera_space':KEY,'key_gain':KEY_GAIN,'ambient':AMBIENT,'desaturation':DESATURATION,
+        'diffuse_fill_refinement':{
+            'previous_ambient':.018,'candidate_ambient':AMBIENT,
+            'evidence_run_id':49221066081,'evidence_frames':[387,393],
+            'diagnosis':'Opaque alpha1 native EXR surfaces already have the low radiance; not an AlphaOver edge or missing camera-axis conversion.',
+            'source_F393_dark_border_RGB_luma_median':46.702,
+            'source_F393_dark_engraving_RGB_luma_median':36.8464,
+            'response':'Uniform diffuse ambient irradiance plus unchanged clamped directional key; no per-note colour or opacity edit.',
+            'native_visual_pass':False,'native_motion_pass':False},
         'native_normal_and_incoming_ray':True,'source_scan_hashes':sources,
         'cycles_camera_to_blender_camera_normal_scale':[1.,1.,-1.],
         'camera_axis_correction_basis':'Blender4.3.2 Cycles blender_camera_matrix() flips camera Z; svm vector_transform uses that matrix. R09 native390 exposed the missing conversion.',

@@ -59,6 +59,11 @@ LOW_SOURCE_RGB={
     309:{'shadow':(.4195089280,.2220094044,.0002400840),
          'bright':(1.2048682498,1.5609183413,2.3232899600)},
 }
+# The R13 wider finite cloud bank reaches brighter lower sky directions.
+# Reduce only the low-cloud bright source uniformly in RGB; keep its hue,
+# shadow source and the exact glare ceiling. The interval proof below must
+# succeed with this support before native construction can run.
+LOW_BRIGHT_SOURCE_GAIN = .75
 HIGH_MULTIPLIER_RANGE=(.65,1.35)
 HIGH_SOURCE_UPPER=3.40
 GLARE_THRESHOLD=10.
@@ -139,7 +144,7 @@ def radiance_state(frame):
         'halo_lobes':lobes,'halo_model':'positive angular aureole plus compact shoulder; same one preserved solar sphere',
         'post309_halo_energy_gain_inferred':gain,
         'low_shadow_rgb':_mix(LOW_SOURCE_RGB[300]['shadow'],LOW_SOURCE_RGB[309]['shadow'],t),
-        'low_bright_rgb':_mix(LOW_SOURCE_RGB[300]['bright'],LOW_SOURCE_RGB[309]['bright'],t),
+        'low_bright_rgb':tuple(LOW_BRIGHT_SOURCE_GAIN*v for v in _mix(LOW_SOURCE_RGB[300]['bright'],LOW_SOURCE_RGB[309]['bright'],t)),
         # This is interpolation of the observed early/gold vs protected late
         # radiance regimes. Cloud positions, alpha and field existence do not fade.
         'early_radiance_weight':1.-_smooth((frame-316.)/13.),
@@ -233,7 +238,8 @@ def radiance_bound():
     legacy_upper=max(v for palette in COASTAL_PALETTES.values() for _,color in palette for v in color)*1.35
     maximum=max(maximum,legacy_upper)
     if not math.isfinite(maximum) or maximum>=GLARE_THRESHOLD-.01:
-        raise RuntimeError('New S16 RGB/halo bound does not preserve the existing glare threshold10')
+        raise RuntimeError('New S16 RGB/halo bound does not preserve the existing glare threshold10: '
+                           + json.dumps({'upper': maximum, 'witness': witness}, sort_keys=True))
     return {'schema':'S16_RGB_HALO_INTERVAL_BOUND_R01','camera_value_upper':maximum,
         'legacy_scalar_branch_upper':legacy_upper,'threshold_preserved':GLARE_THRESHOLD,
         'minimum_headroom':GLARE_THRESHOLD-maximum,'worst_candidate_interval':witness,
