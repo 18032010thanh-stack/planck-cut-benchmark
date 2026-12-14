@@ -1,0 +1,744 @@
+{
+  "schema": "uphill.visible-source-placement/v1",
+  "status": "MANUAL_SOURCE_GUIDES_ONLY_NOT_STAGED_OR_APPROVED",
+  "source": {
+    "ref": "sediment://file_00000000d7ec82128de107385f917a98",
+    "sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+    "fps": 24,
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  "method": "Exact requested source frames inspected through video_view at 1080x1920; manual estimates rounded to 5 pixels. No extraction, scene fit, actor integration or hidden-joint reconstruction.",
+  "coordinate_contract": {
+    "origin": "top-left",
+    "point": "[x,y] pixels",
+    "bbox": "[left,top,right,bottom] of visible hair/face silhouette; neck excluded where distinguishable",
+    "cropped_bbox": "Visible fragment only, never extrapolated beyond the image",
+    "shoulders": "Visible garment/sleeve origin or outline guides, not measured anatomical joint centers",
+    "elbows": "Visible sleeve-bend guides only; broad hoodies can carry 35 px uncertainty",
+    "wrists": "Visible skin/cuff boundary center",
+    "hand_center": "Center of visible skin region, not hidden palm center",
+    "null": "Not reliably visible; no point inferred",
+    "contact_points": "Visible overlap/wrap region only; not a 3D surface/force certificate"
+  },
+  "confidence_legend": {
+    "high": "Clear small visible contour/contact; approximate 10..15 px",
+    "medium": "Manual visible outline or partly obscured region; approximate 20..35 px",
+    "low_to_medium": "Blurred source; approximate 30..35 px",
+    "not_measurable": "No point assigned"
+  },
+  "frames": [
+    {
+      "frame": 1,
+      "time_seconds": 0.0,
+      "actors": [
+        {
+          "actor": "red_driver",
+          "head_visible_bbox": [
+            395,
+            685,
+            635,
+            985
+          ],
+          "head_crop_edges": [],
+          "neck_base_visible": [
+            535,
+            975
+          ],
+          "shoulder_outline_guides": {
+            "console_side": [
+              445,
+              1030
+            ],
+            "wheel_side": [
+              620,
+              975
+            ]
+          },
+          "arms": {
+            "console_side": {
+              "elbow_bend_guide": [
+                505,
+                1215
+              ],
+              "wrist_cuff_center": [
+                645,
+                1335
+              ],
+              "hand_visible_bbox": [
+                630,
+                1305,
+                745,
+                1415
+              ],
+              "visible_hand_center": [
+                685,
+                1355
+              ],
+              "contact": {
+                "kind": "visible_knob_overlap_grasp_candidate",
+                "point": [
+                  680,
+                  1395
+                ],
+                "confidence": "medium"
+              },
+              "confidence": "medium"
+            },
+            "wheel_side": {
+              "elbow_bend_guide": null,
+              "wrist_cuff_center": [
+                850,
+                950
+              ],
+              "hand_visible_bbox": [
+                840,
+                915,
+                900,
+                980
+              ],
+              "visible_hand_center": [
+                875,
+                945
+              ],
+              "contact": {
+                "kind": "hand_rim_overlap",
+                "point": [
+                  890,
+                  945
+                ],
+                "confidence": "medium"
+              },
+              "confidence": "medium"
+            }
+          },
+          "cropped_or_occluded": [
+            "Wheel-side elbow has no clear visible bend; not measured.",
+            "Wheel hides part of the wheel-side fingers.",
+            "Subtitle crosses the lower forearm/upper cuff region.",
+            "Seat contact, hips and feet are not measured."
+          ],
+          "support_relationship": "Seated in front of the plaid driver seat; console-side hand at knob and opposite hand at wheel. Seat/body contact depths are hidden.",
+          "confidence": "medium",
+          "typical_manual_uncertainty_px": 20
+        },
+        {
+          "actor": "older_passenger",
+          "head_visible_bbox": [
+            0,
+            510,
+            310,
+            1090
+          ],
+          "head_crop_edges": [
+            "left"
+          ],
+          "neck_base_visible": [
+            75,
+            1145
+          ],
+          "shoulder_outline_guides": {
+            "console_side": [
+              270,
+              1195
+            ],
+            "outer_side": null
+          },
+          "arms": {
+            "console_side": {
+              "elbow_bend_guide": [
+                390,
+                1385
+              ],
+              "wrist_cuff_center": [
+                470,
+                1410
+              ],
+              "hand_visible_bbox": [
+                455,
+                1380,
+                565,
+                1445
+              ],
+              "visible_hand_center": [
+                515,
+                1415
+              ],
+              "contact": {
+                "kind": "hand_rest_along_center_armrest_top",
+                "point": [
+                  510,
+                  1435
+                ],
+                "confidence": "medium"
+              },
+              "confidence": "medium"
+            }
+          },
+          "cropped_or_occluded": [
+            "Head and outer shoulder continue beyond left crop.",
+            "Console-side shoulder guide is the visible garment outline, not a hidden joint center.",
+            "Lower body and outer arm are cropped."
+          ],
+          "support_relationship": "Seated passenger foreground; visible console-side forearm/hand rests along the center armrest. Hidden seat/back contact is not localized.",
+          "confidence": "medium",
+          "typical_manual_uncertainty_px": 20
+        }
+      ],
+      "other_actor_not_visible": []
+    },
+    {
+      "frame": 57,
+      "time_seconds": 2.3333333333333335,
+      "actors": [
+        {
+          "actor": "red_driver",
+          "head_visible_bbox": [
+            0,
+            530,
+            185,
+            1125
+          ],
+          "head_crop_edges": [
+            "left"
+          ],
+          "neck_base_visible": null,
+          "shoulder_outline_guides": {
+            "console_side": null,
+            "wheel_side": null
+          },
+          "arms": {
+            "console_side": {
+              "elbow_bend_guide": [
+                405,
+                1560
+              ],
+              "wrist_cuff_center": [
+                555,
+                1415
+              ],
+              "hand_visible_bbox": [
+                510,
+                1300,
+                610,
+                1435
+              ],
+              "visible_hand_center": [
+                560,
+                1375
+              ],
+              "contact": {
+                "kind": "open_hand_above_console_no_proven_knob_wrap",
+                "point": null,
+                "confidence": "high"
+              },
+              "confidence": "medium"
+            },
+            "wheel_side": {
+              "elbow_bend_guide": null,
+              "wrist_cuff_center": [
+                130,
+                1040
+              ],
+              "hand_visible_bbox": [
+                125,
+                995,
+                180,
+                1055
+              ],
+              "visible_hand_center": [
+                155,
+                1020
+              ],
+              "contact": {
+                "kind": "partial_hand_at_upper_left_rim",
+                "point": [
+                  160,
+                  1020
+                ],
+                "confidence": "medium"
+              },
+              "confidence": "medium"
+            }
+          },
+          "cropped_or_occluded": [
+            "Head/neck/shoulder centers are left-cropped or hidden in the hoodie; no points assigned.",
+            "Console elbow value is the broad visible sleeve-bend guide, uncertainty about 35 px.",
+            "Only a small wheel-side hand patch is visible beside head/rim.",
+            "Hips, feet and pedal contact are hidden."
+          ],
+          "support_relationship": "Rear-seat view of seated driver; console arm extends inward, open hand above controls; small opposite-hand patch at wheel.",
+          "confidence": "medium",
+          "typical_manual_uncertainty_px": 20
+        },
+        {
+          "actor": "older_passenger",
+          "head_visible_bbox": [
+            815,
+            345,
+            1080,
+            1045
+          ],
+          "head_crop_edges": [
+            "right"
+          ],
+          "neck_base_visible": null,
+          "shoulder_outline_guides": {
+            "console_side": null,
+            "outer_side": null
+          },
+          "arms": {},
+          "cropped_or_occluded": [
+            "Head continues through right crop.",
+            "Neck base and shoulders obscured by head/seatback.",
+            "A thin lower forearm/skin strip appears beside torso, but no reliable elbow, wrist or hand landmark."
+          ],
+          "support_relationship": "Passenger seated in front of the right seatback; no visible control contact.",
+          "confidence": "medium",
+          "typical_manual_uncertainty_px": 20
+        }
+      ],
+      "other_actor_not_visible": [],
+      "observation_note": "Observed open driver console hand. Do not infer a hold through F60: the exact F60 sample differs."
+    },
+    {
+      "frame": 60,
+      "time_seconds": 2.4583333333333335,
+      "actors": [
+        {
+          "actor": "red_driver",
+          "head_visible_bbox": [
+            0,
+            530,
+            185,
+            1125
+          ],
+          "head_crop_edges": [
+            "left"
+          ],
+          "neck_base_visible": null,
+          "shoulder_outline_guides": {
+            "console_side": null,
+            "wheel_side": null
+          },
+          "arms": {
+            "console_side": {
+              "elbow_bend_guide": [
+                405,
+                1545
+              ],
+              "wrist_cuff_center": [
+                535,
+                1385
+              ],
+              "hand_visible_bbox": [
+                510,
+                1350,
+                605,
+                1415
+              ],
+              "visible_hand_center": [
+                555,
+                1380
+              ],
+              "contact": {
+                "kind": "compact_curled_hand_over_console_contact_unresolved",
+                "point": null,
+                "confidence": "medium"
+              },
+              "confidence": "medium"
+            },
+            "wheel_side": {
+              "elbow_bend_guide": null,
+              "wrist_cuff_center": [
+                130,
+                1040
+              ],
+              "hand_visible_bbox": [
+                125,
+                995,
+                180,
+                1055
+              ],
+              "visible_hand_center": [
+                155,
+                1020
+              ],
+              "contact": {
+                "kind": "partial_hand_at_upper_left_rim",
+                "point": [
+                  160,
+                  1020
+                ],
+                "confidence": "medium"
+              },
+              "confidence": "medium"
+            }
+          },
+          "cropped_or_occluded": [
+            "Head/neck/shoulder centers are left-cropped or hidden.",
+            "Broad sleeve-bend guide has about 35 px uncertainty.",
+            "Knob/contact surface is obscured; curl alone does not prove a locked grip.",
+            "Hidden feet/hips not measured."
+          ],
+          "support_relationship": "Same seated driver relationship; console-side hand is compact/curled here, distinct from F57.",
+          "confidence": "medium",
+          "typical_manual_uncertainty_px": 20
+        },
+        {
+          "actor": "older_passenger",
+          "head_visible_bbox": [
+            790,
+            335,
+            1080,
+            1050
+          ],
+          "head_crop_edges": [
+            "right"
+          ],
+          "neck_base_visible": null,
+          "shoulder_outline_guides": {
+            "console_side": null,
+            "outer_side": null
+          },
+          "arms": {
+            "console_side": {
+              "elbow_bend_guide": null,
+              "wrist_cuff_center": [
+                700,
+                1395
+              ],
+              "hand_visible_bbox": [
+                635,
+                1260,
+                750,
+                1410
+              ],
+              "visible_hand_center": [
+                700,
+                1355
+              ],
+              "contact": {
+                "kind": "raised_open_hand_free_of_visible_control",
+                "point": null,
+                "confidence": "high"
+              },
+              "confidence": "medium"
+            }
+          },
+          "cropped_or_occluded": [
+            "Head continues through right crop.",
+            "Neck and shoulders are obscured by head/seatback.",
+            "Elbow is not sufficiently exposed; no elbow point inferred.",
+            "Visible forearm runs down from the raised hand beside the torso."
+          ],
+          "support_relationship": "Passenger remains seated; open console-side hand is raised beside the radio/center controls, with no visible grasp.",
+          "confidence": "medium",
+          "typical_manual_uncertainty_px": 20
+        }
+      ],
+      "other_actor_not_visible": [],
+      "observation_note": "Actual sampled distinction: passenger raised open hand is visible at F60, not at the F57 console position; driver hand also changes silhouette. Transition timing is not measured."
+    },
+    {
+      "frame": 66,
+      "time_seconds": 2.7083333333333335,
+      "actors": [
+        {
+          "actor": "red_driver",
+          "head_visible_bbox": [
+            380,
+            655,
+            715,
+            1130
+          ],
+          "head_crop_edges": [],
+          "neck_base_visible": [
+            540,
+            1130
+          ],
+          "shoulder_outline_guides": {
+            "screen_left": [
+              345,
+              1145
+            ],
+            "screen_right": [
+              705,
+              1145
+            ]
+          },
+          "arms": {
+            "screen_right": {
+              "elbow_bend_guide": null,
+              "wrist_cuff_center": [
+                965,
+                1425
+              ],
+              "hand_visible_bbox": [
+                950,
+                1360,
+                1080,
+                1455
+              ],
+              "visible_hand_center": [
+                995,
+                1410
+              ],
+              "contact": {
+                "kind": "partial_hand_behind_near_rim",
+                "point": [
+                  1020,
+                  1380
+                ],
+                "confidence": "medium"
+              },
+              "confidence": "medium"
+            },
+            "screen_left": {
+              "elbow_bend_guide": null,
+              "wrist_cuff_center": null,
+              "hand_visible_bbox": null,
+              "visible_hand_center": null,
+              "contact": null,
+              "confidence": "not_measurable"
+            }
+          },
+          "cropped_or_occluded": [
+            "Wheel arc hides central shoulders/upper arms and much of both forearms.",
+            "Screen-right hand is partly hidden by wheel and clipped near right edge.",
+            "Elbows and screen-left wrist/hand are not reliably visible.",
+            "Lower torso/hips/feet are hidden by wheel hub/dashboard."
+          ],
+          "support_relationship": "Head/upper torso directly in front of driver seat/headrest; large wheel arc lies in front of the actor. Do not place the actor in front of that arc.",
+          "confidence": "medium",
+          "typical_manual_uncertainty_px": 20
+        }
+      ],
+      "other_actor_not_visible": [
+        "older_passenger"
+      ]
+    },
+    {
+      "frame": 100,
+      "time_seconds": 4.125,
+      "actors": [
+        {
+          "actor": "older_passenger",
+          "head_visible_bbox": [
+            340,
+            600,
+            840,
+            1115
+          ],
+          "head_crop_edges": [],
+          "neck_base_visible": [
+            415,
+            1120
+          ],
+          "shoulder_outline_guides": {
+            "screen_left": [
+              165,
+              985
+            ],
+            "screen_right": [
+              595,
+              1240
+            ]
+          },
+          "arms": {},
+          "cropped_or_occluded": [
+            "Shoulder values are garment-outline guides in the rolled image, not hidden skeletal joint centers.",
+            "Hands/wrists/elbows are out of view.",
+            "Lower visible arm fragment reaches the bottom crop around x250..480; no joint assigned."
+          ],
+          "support_relationship": "Seated beside/in front of plaid passenger headrest/back. Image is rolled; retain its diagonal head/shoulder relationship.",
+          "confidence": "medium",
+          "typical_manual_uncertainty_px": 20
+        }
+      ],
+      "other_actor_not_visible": [
+        "red_driver"
+      ]
+    },
+    {
+      "frame": 144,
+      "time_seconds": 5.958333333333333,
+      "actors": [
+        {
+          "actor": "red_driver",
+          "head_visible_bbox": [
+            390,
+            675,
+            705,
+            1125
+          ],
+          "head_crop_edges": [],
+          "neck_base_visible": [
+            540,
+            1125
+          ],
+          "shoulder_outline_guides": {
+            "screen_left": [
+              345,
+              1145
+            ],
+            "screen_right": [
+              705,
+              1145
+            ]
+          },
+          "arms": {
+            "screen_right": {
+              "elbow_bend_guide": null,
+              "wrist_cuff_center": [
+                965,
+                1425
+              ],
+              "hand_visible_bbox": [
+                950,
+                1360,
+                1080,
+                1460
+              ],
+              "visible_hand_center": [
+                995,
+                1410
+              ],
+              "contact": {
+                "kind": "partial_hand_behind_near_rim",
+                "point": [
+                  1020,
+                  1380
+                ],
+                "confidence": "low"
+              },
+              "confidence": "medium"
+            },
+            "screen_left": {
+              "elbow_bend_guide": null,
+              "wrist_cuff_center": null,
+              "hand_visible_bbox": null,
+              "visible_hand_center": null,
+              "contact": null,
+              "confidence": "not_measurable"
+            }
+          },
+          "cropped_or_occluded": [
+            "Same near-wheel occlusion pattern as F66.",
+            "Screen-right hand/lower edges are blurred and partly cropped; use about 30 px uncertainty there.",
+            "Elbows and screen-left wrist/hand hidden.",
+            "Lower body behind hub/dashboard."
+          ],
+          "support_relationship": "Seated driver behind the wheel arc; face/hair drawing differs slightly from F66. No new body movement inferred.",
+          "confidence": "medium",
+          "typical_manual_uncertainty_px": 20
+        }
+      ],
+      "other_actor_not_visible": [
+        "older_passenger"
+      ]
+    },
+    {
+      "frame": 167,
+      "time_seconds": 6.916666666666667,
+      "actors": [
+        {
+          "actor": "red_driver",
+          "head_visible_bbox": null,
+          "head_crop_edges": [],
+          "neck_base_visible": null,
+          "shoulder_outline_guides": {
+            "screen_left": null,
+            "screen_right": null
+          },
+          "arms": {
+            "visible_wheel_hand": {
+              "elbow_bend_guide": null,
+              "wrist_cuff_center": [
+                495,
+                1145
+              ],
+              "hand_visible_bbox": [
+                425,
+                1055,
+                610,
+                1175
+              ],
+              "visible_hand_center": [
+                490,
+                1100
+              ],
+              "contact": {
+                "kind": "visible_hand_wrap_around_upper_left_rim",
+                "point": [
+                  550,
+                  1115
+                ],
+                "confidence": "high"
+              },
+              "confidence": "high"
+            }
+          },
+          "cropped_or_occluded": [
+            "Head, neck, shoulders and elbow are outside the POV crop; no hidden points measured.",
+            "Rim occludes the center of the hand; visible thumb patch lies around [585,1140].",
+            "Forearm continues down/left out of frame."
+          ],
+          "support_relationship": "One red-sleeved hand visibly wraps the upper-left wheel rim. The rim passes in front of part of the hand; retain this occlusion.",
+          "confidence": "medium",
+          "typical_manual_uncertainty_px": 15
+        }
+      ],
+      "other_actor_not_visible": [
+        "older_passenger"
+      ]
+    },
+    {
+      "frame": 320,
+      "time_seconds": 13.291666666666666,
+      "actors": [
+        {
+          "actor": "older_passenger",
+          "head_visible_bbox": [
+            305,
+            505,
+            990,
+            1125
+          ],
+          "head_crop_edges": [],
+          "neck_base_visible": [
+            510,
+            1135
+          ],
+          "shoulder_outline_guides": {
+            "screen_left": [
+              175,
+              1080
+            ],
+            "screen_right": [
+              655,
+              1205
+            ]
+          },
+          "arms": {},
+          "cropped_or_occluded": [
+            "Source is visibly blurred; all outline guides are approximate, around 30..35 px uncertainty.",
+            "Shoulder values are visible garment-boundary guides, not hidden joint centers.",
+            "No complete wrist/hand/elbow can be measured.",
+            "Small skin fragment at left crop around [0,1105,55,1215] is not identified as a joint/hand.",
+            "Lower skin/arm fragment is bottom-cropped."
+          ],
+          "support_relationship": "Seated passenger with head turned/rolled relative to frame and plaid seatback on screen right. Contact depth and hidden limbs remain unmeasured.",
+          "confidence": "low_to_medium",
+          "typical_manual_uncertainty_px": 35
+        }
+      ],
+      "other_actor_not_visible": [
+        "red_driver"
+      ]
+    }
+  ],
+  "gates": "Environment and Dream/Character Master gates unchanged; standalone placement references only"
+}

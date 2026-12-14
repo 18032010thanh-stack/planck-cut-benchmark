@@ -1,0 +1,52 @@
+{
+  "schema": "uphill.rear-u03-fragments/v1",
+  "status": "CANDIDATE_UNRENDERED_U03_ONLY",
+  "intended_frame_domain": [
+    57,
+    65
+  ],
+  "observed_frames": [
+    57,
+    60
+  ],
+  "source_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+  "source_times_seconds": [
+    2.3333333333333335,
+    2.4583333333333335
+  ],
+  "source_method": "video_view visible frames only",
+  "functions": [
+    "driver_rear_head_u03",
+    "driver_rear_hood_u03",
+    "passenger_rear_head_u03",
+    "passenger_rear_polo_u03"
+  ],
+  "views": "Source-cropped rear three-quarter fragments; no complete rear turnaround",
+  "unfinished_seams": {
+    "driver": {
+      "local_x": -0.13,
+      "required_visibility": "outside left frame"
+    },
+    "passenger": {
+      "local_x": 0.325,
+      "required_visibility": "outside right frame"
+    }
+  },
+  "occlusion_owner": "native seatback plus later posed sleeve geometry",
+  "automatic_timing": false,
+  "new_observation": {
+    "F57": "Driver console-side hand spread; passenger hand not raised at console.",
+    "F60": "Driver hand more curled; passenger inner hand raised/open at console.",
+    "implementation": "none; retain for later source-bound hand/arm binding"
+  },
+  "stage_gate": [
+    "environment freeze",
+    "Dream Master completion",
+    "scoped Uphill integration and actual visual review"
+  ],
+  "candidate_sha256": "2eec02dc5ede4e6c98557ae05da42d50403562d000d0e7be57cb55929a99b9af",
+  "render_performed": false,
+  "scene_objects_created": false,
+  "production_edits": false,
+  "visual_approval": false
+}

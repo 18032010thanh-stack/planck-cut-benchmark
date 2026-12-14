@@ -1,0 +1,34 @@
+{
+  "status": "EXACT_ARCHIVE_METADATA_CHECK_PASS_NOT_INVOKED_ON_FROZEN_MASTER",
+  "helper_sha256": "78f89c3ee8e907286abb766104c53ca63d278aa2d331513590edc61d98fe68c6",
+  "metadata_source": "/workspace/scratch/96cf9fbbbff1/results/e04/garage-correction/INTERACTION_TIMELINE.json",
+  "metadata_source_commit": "de132576e5d9accb91f938d215a4bcac277b630c",
+  "paired_old_blend_sha256": "ad1464eaac2177dd6a5ded9af5258316727f98bb9201aa2855c7e97b3fe6082c",
+  "current_source_commit": "0f4163051061b4f4a87b9392e634fa7c32dd4649",
+  "inspected_source_hashes": {
+    "uphill/cabin.py": "420a336477a78c7eeb0a885d397225118a14570f65b8c6e0a853377e3ec07e48",
+    "uphill/vehicles.py": "364ea6ea7983124e1f1cb020c2f6eee37faf164f265c0aca87b6e486742cdc5f",
+    "uphill/interaction_timeline.py": "0503f379f1692836bd14c4e44e32642e5677d0c661d8ab74f2b08500e7b64cb6",
+    "production/pending_uphill_actor/uphill_driving_candidate.py": "bc58a64fc09f8d1c6669e54c13b7a7312d81c634d09a17b1f0d93e1716880668"
+  },
+  "counts": {
+    "exact_object_names": 43,
+    "anchors": 38,
+    "real_empty_anchors": 30,
+    "pane_samples": 8,
+    "control_owners": 7
+  },
+  "checks": [
+    "All exact names/types/parents match the paired archived timeline inventory",
+    "No duplicate suffixed required names in archived inventory",
+    "Anchor owners and control roles match",
+    "Archived blend file hash matches timeline",
+    "No mutating Blender calls in helper"
+  ],
+  "not_checked": [
+    "Invocation on the future frozen master",
+    "snapshot_controls execution with the future master",
+    "Physical contact, visibility, collision or actor drawing"
+  ],
+  "gates": "Caller must wait for environment and Dream Master approval"
+}
