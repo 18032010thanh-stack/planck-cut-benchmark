@@ -1,6 +1,18 @@
-# CAR REFERENCES — R12W currency verification recovery and native canaries
+# CAR REFERENCES — R12X bounded native optics and radiance integration
 
-Updated14December2026, Asia/Bangkok. Parent V: `064b400bfd6acd8dbd4e21e1794c3c0df54df8a5`. Candidate/diagnostic evidence only. V01 environment remains OPEN; comprehensive current-video QA rounds0; V02 environment and final drawn characters not started. Targets623/1086 frames,1080×1920,24FPS and prescribed environment→actors→post order are unchanged. All Blender execution only GitHub Actions; no AI images/reference pixels in render assets.
+Updated14December2026, Asia/Bangkok. Parent W: `04d4b51599271cf09eeb7bd2e16c6c85f419ca27`. Candidate/diagnostic evidence only. V01 environment remains OPEN; comprehensive current-video QA rounds0; V02 environment and final drawn characters not started. Targets623/1086 frames,1080×1920,24FPS and prescribed environment→actors→post order are unchanged. All Blender execution only GitHub Actions; no AI images/reference pixels in render assets.
+
+## X newly integrated candidates
+
+Three independently owned packages were read and their frozen hashes verified. Root reran the pure front-face/optics check, recorded-native reflection graph contract and coastal photometric/bound audit. These do not establish native execution or visual quality.
+
+- Clean front optics:722 original triangles on four meshes; emitting fog cover becomes non-emitting thin sheet, existing recessed low bulbs emit, original projector/reflector surfaces regain grey metal. No newgeometry/camera/world; frame36 is an off-axis risk and52 a holdout.
+- S08/S15 reflection: one coherent non-camera weather field, lower dust and existing licensed cloud coverage, bounded neutral irradiance gain. Camera sky, explicit SUN, paint and scene geometry remain protected. Door/ground colour is a known risk. Hook is gated by actualshot8/15, so outgoingS07at147 cannot accidentally receive S08 weather.
+- S16 camera radiance: clear altitude, two positive angular halo lobes and lower-cloudRGBsource replace the old scalar camera transfer. Existing opacity/coordinates/transport, both native4Kfields, physical lights and threshold10 remain. Conservative bound9.7850899; frame316 is held out and329 keeps the exact old camera link. New frame-owned scene property is explicitly reset.
+
+X changes only the native construction request:36/52/147(outgoingS07)/181/195(protecteddirty)/290/300/309/316/329/343(cleanup). Same-build component API preparation/restoration is checked at181/290 with zero renders. W's already-dispatched nine beauty canaries continue on their immutable commit. New X beauty awaits native evidence. No current whole-video QA round is claimed.
+
+Actual U9PNG/receipt hashes and dimensions are checked. Root reviewed0/32/52/137 side by side: cloud structure is present, but body reflections, skyline/context, tree/pole detail, car registration and S07capture remain open. A native-only nine-frame board and compressed actual job receipts are preserved under`qa/native_r12u`. Five S23 frames remain static-only.
 
 ## W concrete scope
 
@@ -16,7 +28,7 @@ U beauty49193019428 completed all nine requested samples. All artifacts were dow
 
 Historical H607 + recovery16 cover all623frames, exact24FPS,25.958333s, with separately declared commits/plans. Root and independent reviewers inspected all historical frames at the frame grid. The published native-only diagnostic is not current-source whole-video acceptance. H559 flash starts early; plate/panel trajectories, wheel appearance, fragments/haze/layout remain open; retain proven R07 contact scopes. Sequential frame inspection is not wall-clock playback.
 
-S11 native images and private comparisons are reviewed. S07 physical20cm phone/one owner/contact improvements are retained; unified main/capture framing and outgoing dissolve remain open. Q AOVs identify pale hood reflection as predominantly WORLD glossy contribution before glare. Correct SUN alignment remains protected. Independent new reflection/front-optics/coastal candidates are frozen or being finalized, but **not included in W**.
+S11 native images and private comparisons are reviewed. S07 physical20cm phone/one owner/contact improvements are retained; unified main/capture framing and outgoing dissolve remain open. Q AOVs identify pale hood reflection as predominantly WORLD glossy contribution before glare. Correct SUN alignment remains protected. Independent reflection/front-optics/coastal candidates were not included in W; X now integrates their frozen source for build-only evaluation.
 
 ## Next gates
 

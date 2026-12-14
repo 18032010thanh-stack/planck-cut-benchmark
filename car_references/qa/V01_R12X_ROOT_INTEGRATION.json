@@ -1,0 +1,58 @@
+{
+  "schema": "R12X_ROOT_INTEGRATION_REVIEW_01",
+  "packages": [
+    {
+      "path": "car_references/qa/front_shape_r12/FROZEN_FILES.json",
+      "sha256": "a45062d51464b013641e281e70415274baa1bc62e31c92e347835d4c28b8a111",
+      "payload_count": 8
+    },
+    {
+      "path": "car_references/qa/clean_reflection_r12/FROZEN_FILES.json",
+      "sha256": "2527687743732df50e1c7fdf1a0416ed4fb0ca144c413e1d2a35361113e6f915",
+      "payload_count": 19
+    },
+    {
+      "path": "car_references/qa/coastal_radiance_r12/FROZEN_FILES.json",
+      "sha256": "926ac3baa4ea395915414a3682004c2353ddfed2192b309eea30e6840a1feb51",
+      "payload_count": 5
+    },
+    {
+      "path": "car_references/qa/dirty_winding_r12/ACTUAL_V_NATIVE_REVIEW_FROZEN_FILES.json",
+      "sha256": "8109c21d546a89c3501e3ec070118a6cfb68cf9b3ac98b114b80c626f6086ab5",
+      "payload_count": 3
+    }
+  ],
+  "native_request_frames": [
+    36,
+    52,
+    147,
+    181,
+    195,
+    290,
+    300,
+    309,
+    316,
+    329,
+    343
+  ],
+  "native_component_probe_frames": [
+    181,
+    290
+  ],
+  "outgoing_component_holdout": {
+    "frame": 147,
+    "actual_shot": 7,
+    "S08_reflection_must_be_absent": true
+  },
+  "protected_dirty_frame": 195,
+  "coastal_state_cleanup_holdout": 343,
+  "reflection_hook_uses_actual_shot_not_only_absolute_frame": true,
+  "new_scene_property_registered": "coastal_radiance_refinement_json",
+  "native_driver_inner_string_ast_checked": true,
+  "root_reproduced_pure_optical_reflection_and_coastal_probes": true,
+  "no_local_Blender": true,
+  "native_API_pass": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "full_current_video_QA_rounds": 0
+}

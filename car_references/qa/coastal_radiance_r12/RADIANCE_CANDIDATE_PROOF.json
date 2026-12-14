@@ -1,0 +1,621 @@
+{
+  "schema": "V01_R12_COASTAL_RADIANCE_CANDIDATE_PROOF_R01",
+  "status": "SPARSE_PHOTOMETRY_AND_CONSERVATIVE_BOUND_CHECKED_NATIVE_CANARIES_PENDING",
+  "module_sha256": "21394c47185d7ee02bb8282ca6d619099307b029fa5c33a3ee5c13549066df64",
+  "probe_sha256": "c9db4443be5494cd5ef5753ccdea20a9c4195406820e796c0f8034ecd9bc63bf",
+  "exact_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actual_Q_audit_sha256": "df28a05222df850106e0d0f572d09abffdf4dfdc5d18b18e55344088388906cc",
+  "OCIO_config_sha256": "6a072a5e34fb520a35ee858b3b46271504ddd325fc112d2a78a8be75ea333f56",
+  "frozen_input_modules_unchanged": {
+    "coastal_atmosphere.py": "fb30e1cbdfa77d430b09549c8c2e949cd9e501b109a0157e481e1f04c6de13bb",
+    "coastal_palette.py": "99cbd310397fc7b26be690181e16b6e7b6e960ddee21526f2cc91e18dc079298",
+    "layered_cloud_refinement.py": "e5af9f0f0216fff8c33c13ceda07bd0814d5d3faf8afa7ab0b0813b0a6711fa3",
+    "beach_camera_refinement.py": "ca9782cd56d428b4ed9fba3641403c52b49a5585684b2ed368b4f6730a0b7117",
+    "cloud_structure_refinement.py": "f450853cb22a61bffe0959e0f91bfd71020c1847e045de3129180a8e203c014d"
+  },
+  "source_witnesses": {
+    "300": {
+      "source_png_sha256": "ae0c3a5574e037673b5cd43c1928599a8d9de9a6e545e4e0eb5ba6ded0e3a7ea",
+      "native_Q_png_sha256": "c3ab20c86d026d391d2021682e948d0b91514378f3a457c7c131ed0580a1a3a2"
+    },
+    "309": {
+      "source_png_sha256": "bace45d8b832b6d5025c1831e090e847c3252789cc924295f71cef679f401e68",
+      "native_Q_png_sha256": "828496cbc35e074dcfde0cc8fa41af89f901e943eeb809510f8ad2520d4f32ef"
+    },
+    "329": {
+      "source_png_sha256": "54fa79d48d475553541d293b90aa51a0208fbf75ff0fbaa5eccc0046f64a9835",
+      "native_Q_png_sha256": "f5cd3f54dafdc7e63c5fedec82b88829a709b495ece137e681c4698ca5ed54ae"
+    }
+  },
+  "halo_profile_fits": [
+    {
+      "frame": 300,
+      "single_lobe_source_fit_samples": 86,
+      "single_lobe_central_exclusion_source_px": 19,
+      "fitted_clear_linear": [
+        5.521738932423598,
+        3.1911084787616586,
+        0.3730120950523701
+      ],
+      "fitted_halo_amplitude": [
+        2.436484827210265,
+        4.799004604622776,
+        2.933950307438079
+      ],
+      "sigma_radians": 0.023908830318591597,
+      "sigma_degrees": 1.369875070349722,
+      "single_lobe_fit_display_RMSE_RGB8": 1.793954212928938,
+      "selected_two_lobe_fit": {
+        "samples": 176,
+        "central_exclusion_source_px": 16,
+        "fixed_clear_linear": [
+          5.5217389324,
+          3.1911084788,
+          0.3730120951
+        ],
+        "wide_amplitude": [
+          0.9682611753960517,
+          2.5030939332251725,
+          0.9516517138476184
+        ],
+        "compact_amplitude": [
+          1.3027563119332932,
+          2.8569236819264887,
+          4.505162489647591
+        ],
+        "sigma_wide_radians": 0.03134812824143318,
+        "sigma_compact_radians": 0.014709136139738925,
+        "display_RMSE_RGB8": 1.33326429639362,
+        "coupled_high_transfer_peak_budget": 9.5,
+        "all_amplitudes_nonnegative": true
+      },
+      "fitted_row_peak_component_without_sun_geometry": 7.9901130833844345,
+      "frozen_module_clear_curve_plus_halo_annulus_display_RMSE": 1.3317531603700528,
+      "actual_Q_same_offsets_annulus_display_RMSE": 8.196772067557784,
+      "limits": "Pure zero-cloud background transfer excludes native sun sphere, Fog Glow, Monte Carlo and image sampling; this is not a rendered improvement score"
+    },
+    {
+      "frame": 309,
+      "single_lobe_source_fit_samples": 86,
+      "single_lobe_central_exclusion_source_px": 19,
+      "fitted_clear_linear": [
+        5.202420550736395,
+        2.706942121631232,
+        0.4205790394001374
+      ],
+      "fitted_halo_amplitude": [
+        2.7746233584307576,
+        3.890295603642243,
+        2.1318032349927805
+      ],
+      "sigma_radians": 0.025012511170306784,
+      "sigma_degrees": 1.4331113250824061,
+      "single_lobe_fit_display_RMSE_RGB8": 2.4003230458401896,
+      "selected_two_lobe_fit": {
+        "samples": 176,
+        "central_exclusion_source_px": 16,
+        "fixed_clear_linear": [
+          5.2024205507,
+          2.7069421216,
+          0.4205790394
+        ],
+        "wide_amplitude": [
+          1.7814338939554972,
+          2.6154841629376273,
+          1.2249241203643795
+        ],
+        "compact_amplitude": [
+          1.0993936553598849,
+          4.079094566781864,
+          6.534032462861096
+        ],
+        "sigma_wide_radians": 0.029509815359429054,
+        "sigma_compact_radians": 0.010100937729595092,
+        "display_RMSE_RGB8": 2.0291339067545575,
+        "coupled_high_transfer_peak_budget": 9.5,
+        "all_amplitudes_nonnegative": true
+      },
+      "fitted_row_peak_component_without_sun_geometry": 7.977043909167152,
+      "frozen_module_clear_curve_plus_halo_annulus_display_RMSE": 2.031019017170947,
+      "actual_Q_same_offsets_annulus_display_RMSE": 15.332164471139855,
+      "limits": "Pure zero-cloud background transfer excludes native sun sphere, Fog Glow, Monte Carlo and image sampling; this is not a rendered improvement score"
+    }
+  ],
+  "clear_altitude_overrides": [
+    {
+      "frame": 300,
+      "rectangles_source_px": [
+        [
+          280,
+          516,
+          330,
+          525
+        ],
+        [
+          630,
+          516,
+          680,
+          525
+        ]
+      ],
+      "target_median_RGB8": [
+        253.0,
+        233.0,
+        204.0
+      ],
+      "p10_p90_RGB8": [
+        [
+          252.0,
+          232.0,
+          203.0
+        ],
+        [
+          254.0,
+          234.0,
+          205.0
+        ]
+      ],
+      "scene_linear": [
+        5.4795908046,
+        2.9231731218,
+        0.3195324154
+      ],
+      "roundtrip_max_channel_error_RGB8": 5.948543547906748e-05,
+      "interpretation": "Sparse off-sun baseline; residual thin-cloud variation is retained in the uncertainty range, not converted into a texture"
+    },
+    {
+      "frame": 300,
+      "rectangles_source_px": [
+        [
+          280,
+          606,
+          330,
+          615
+        ],
+        [
+          630,
+          606,
+          680,
+          615
+        ]
+      ],
+      "target_median_RGB8": [
+        254.0,
+        236.0,
+        208.5
+      ],
+      "p10_p90_RGB8": [
+        [
+          253.0,
+          234.0,
+          203.0
+        ],
+        [
+          255.0,
+          240.0,
+          218.0
+        ]
+      ],
+      "scene_linear": [
+        5.8185920053,
+        3.3046712893,
+        0.3994377041
+      ],
+      "roundtrip_max_channel_error_RGB8": 4.6730041493026064e-05,
+      "interpretation": "Sparse off-sun baseline; residual thin-cloud variation is retained in the uncertainty range, not converted into a texture"
+    },
+    {
+      "frame": 309,
+      "rectangles_source_px": [
+        [
+          370,
+          606,
+          420,
+          615
+        ],
+        [
+          720,
+          606,
+          770,
+          615
+        ]
+      ],
+      "target_median_RGB8": [
+        251.0,
+        223.0,
+        189.0
+      ],
+      "p10_p90_RGB8": [
+        [
+          246.0,
+          218.0,
+          181.0
+        ],
+        [
+          254.0,
+          224.0,
+          191.0
+        ]
+      ],
+      "scene_linear": [
+        4.1240216441,
+        2.0265458732,
+        0.1910807132
+      ],
+      "roundtrip_max_channel_error_RGB8": 7.575750349542165e-05,
+      "interpretation": "Sparse off-sun baseline; residual thin-cloud variation is retained in the uncertainty range, not converted into a texture"
+    },
+    {
+      "frame": 309,
+      "rectangles_source_px": [
+        [
+          370,
+          776,
+          420,
+          785
+        ]
+      ],
+      "target_median_RGB8": [
+        254.0,
+        234.0,
+        205.0
+      ],
+      "p10_p90_RGB8": [
+        [
+          253.0,
+          233.0,
+          204.0
+        ],
+        [
+          254.0,
+          234.0,
+          207.0
+        ]
+      ],
+      "scene_linear": [
+        5.9334738253,
+        3.1001938472,
+        0.2776553864
+      ],
+      "roundtrip_max_channel_error_RGB8": 7.897615431962102e-05,
+      "interpretation": "Sparse off-sun baseline; residual thin-cloud variation is retained in the uncertainty range, not converted into a texture"
+    }
+  ],
+  "low_RGB_source_endpoints": [
+    {
+      "frame": 300,
+      "class": "bright",
+      "rectangle_source_px": [
+        421,
+        56,
+        430,
+        65
+      ],
+      "target_median_RGB8": [
+        230.0,
+        223.0,
+        218.0
+      ],
+      "fitted_nonnegative_source_ratio_RGB": [
+        1.956792104,
+        2.2516296806,
+        3.3603892763
+      ],
+      "calibration_alpha_only": 0.9,
+      "native_actual_alpha_unchanged": true,
+      "endpoint_forward_RGB8": [
+        229.9999862909317,
+        223.00000190734863,
+        218.00001740455627
+      ],
+      "endpoint_max_channel_error_RGB8": 1.7404556274414062e-05,
+      "old_bounded_scalar_best_max_channel_error_RGB8": 28.029968917369843,
+      "limits": "Source-function representability at a common measured altitude, not a pixel/shape match between the source cloud and licensed bank"
+    },
+    {
+      "frame": 300,
+      "class": "shadow",
+      "rectangle_source_px": [
+        558,
+        56,
+        567,
+        65
+      ],
+      "target_median_RGB8": [
+        191.0,
+        130.0,
+        51.0
+      ],
+      "fitted_nonnegative_source_ratio_RGB": [
+        0.4368912242,
+        0.2389827661,
+        0.0036967708
+      ],
+      "calibration_alpha_only": 0.9,
+      "native_actual_alpha_unchanged": true,
+      "endpoint_forward_RGB8": [
+        191.00009500980377,
+        130.00002264976501,
+        50.99992096424103
+      ],
+      "endpoint_max_channel_error_RGB8": 9.500980377197266e-05,
+      "old_bounded_scalar_best_max_channel_error_RGB8": 100.85558348894119,
+      "limits": "Source-function representability at a common measured altitude, not a pixel/shape match between the source cloud and licensed bank"
+    },
+    {
+      "frame": 309,
+      "class": "bright",
+      "rectangle_source_px": [
+        562,
+        116,
+        571,
+        125
+      ],
+      "target_median_RGB8": [
+        212.0,
+        196.0,
+        180.0
+      ],
+      "fitted_nonnegative_source_ratio_RGB": [
+        1.2048682498,
+        1.5609183413,
+        2.32328996
+      ],
+      "calibration_alpha_only": 0.9,
+      "native_actual_alpha_unchanged": true,
+      "endpoint_forward_RGB8": [
+        212.00010895729065,
+        196.00000351667404,
+        179.99997407197952
+      ],
+      "endpoint_max_channel_error_RGB8": 0.00010895729064941406,
+      "old_bounded_scalar_best_max_channel_error_RGB8": 18.110355734825134,
+      "limits": "Source-function representability at a common measured altitude, not a pixel/shape match between the source cloud and licensed bank"
+    },
+    {
+      "frame": 309,
+      "class": "shadow",
+      "rectangle_source_px": [
+        634,
+        116,
+        643,
+        125
+      ],
+      "target_median_RGB8": [
+        178.0,
+        103.0,
+        4.0
+      ],
+      "fitted_nonnegative_source_ratio_RGB": [
+        0.419508928,
+        0.2220094044,
+        0.000240084
+      ],
+      "calibration_alpha_only": 0.9,
+      "native_actual_alpha_unchanged": true,
+      "endpoint_forward_RGB8": [
+        178.00131171941757,
+        102.99104154109955,
+        4.02364494279027
+      ],
+      "endpoint_max_channel_error_RGB8": 0.02364494279026985,
+      "old_bounded_scalar_best_max_channel_error_RGB8": 109.01154464483261,
+      "limits": "Source-function representability at a common measured altitude, not a pixel/shape match between the source cloud and licensed bank"
+    }
+  ],
+  "matched_low_sky_protection": [
+    {
+      "frame": 300,
+      "source_pixel": [
+        540,
+        850.0
+      ],
+      "old_pure_RGB8": [
+        254.00006085634232,
+        240.00004649162292,
+        213.9999720454216
+      ],
+      "new_pure_RGB8": [
+        254.00006085634232,
+        240.00004649162292,
+        213.9999720454216
+      ],
+      "max_display_delta_RGB8": 0.0,
+      "cloud_free_transfer_only": true
+    },
+    {
+      "frame": 300,
+      "source_pixel": [
+        540,
+        900.0
+      ],
+      "old_pure_RGB8": [
+        252.9999241232872,
+        238.9999097585678,
+        213.00000250339508
+      ],
+      "new_pure_RGB8": [
+        252.9999241232872,
+        238.9999097585678,
+        213.00000250339508
+      ],
+      "max_display_delta_RGB8": 0.0,
+      "cloud_free_transfer_only": true
+    },
+    {
+      "frame": 309,
+      "source_pixel": [
+        540,
+        850.0
+      ],
+      "old_pure_RGB8": [
+        255.00069916248322,
+        238.00004661083221,
+        215.0000175833702
+      ],
+      "new_pure_RGB8": [
+        254.99375313520432,
+        238.0470272898674,
+        215.0828531384468
+      ],
+      "max_display_delta_RGB8": 0.08283555507659912,
+      "cloud_free_transfer_only": true
+    },
+    {
+      "frame": 309,
+      "source_pixel": [
+        540,
+        900.0
+      ],
+      "old_pure_RGB8": [
+        252.00003057718277,
+        235.00003159046173,
+        210.00003308057785
+      ],
+      "new_pure_RGB8": [
+        252.00012177228928,
+        235.00063955783844,
+        210.0013554096222
+      ],
+      "max_display_delta_RGB8": 0.001322329044342041,
+      "cloud_free_transfer_only": true
+    },
+    {
+      "frame": 329,
+      "source_pixel": [
+        540,
+        850.0
+      ],
+      "old_pure_RGB8": [
+        206.9999572634697,
+        56.00006505846977,
+        1.0000469628721476
+      ],
+      "new_pure_RGB8": [
+        206.9999572634697,
+        56.00006505846977,
+        1.0000469628721476
+      ],
+      "max_display_delta_RGB8": 0.0,
+      "cloud_free_transfer_only": true
+    },
+    {
+      "frame": 329,
+      "source_pixel": [
+        540,
+        900.0
+      ],
+      "old_pure_RGB8": [
+        174.9999439716339,
+        0.0,
+        64.00001138448715
+      ],
+      "new_pure_RGB8": [
+        174.9999439716339,
+        0.0,
+        64.00001138448715
+      ],
+      "max_display_delta_RGB8": 0.0,
+      "cloud_free_transfer_only": true
+    }
+  ],
+  "interval_bound_all_directions_frames": {
+    "schema": "S16_RGB_HALO_INTERVAL_BOUND_R01",
+    "camera_value_upper": 9.785089917607213,
+    "legacy_scalar_branch_upper": 9.777113640000001,
+    "threshold_preserved": 10.0,
+    "minimum_headroom": 0.21491008239278742,
+    "worst_candidate_interval": {
+      "time_interval": [
+        309.0,
+        309.25
+      ],
+      "world_z_interval": [
+        0.05768711921325181,
+        0.06
+      ],
+      "component_bounds": [
+        9.785089917607213,
+        4.860848864306884,
+        0.7278201934589712
+      ],
+      "low_alpha_upper": 1.6243662490608737e-35,
+      "clear_upper": [
+        7.2423064,
+        3.5919542,
+        0.5350634514212829
+      ],
+      "halo_upper": [
+        0.009338081101125016,
+        0.013710081139765422,
+        0.006420917900767989
+      ]
+    },
+    "time_intervals": 156,
+    "altitude_intervals": 211,
+    "high_transmission_at_multiplier_upper": 0.8541666666666666,
+    "covers_all_optical_channels_and_convex_interpolants": true,
+    "texture_coordinates_or_cloud_opacity_changed": false,
+    "lower_hemisphere_bound": "No clouds; altitude clamp at0 and halo no larger than Z0 interval while solar elevation positive, zero afterward",
+    "not_a_sampled_render_maximum": true
+  },
+  "independent_random_transfer_sanity": {
+    "samples": 5000,
+    "maximum": 9.252533949888607,
+    "witness": {
+      "frame": 309.30670353130733,
+      "world_direction": [
+        -0.9836559130734358,
+        -0.17256295657353957,
+        0.05141080328359027
+      ],
+      "RGB": [
+        9.252533949888607,
+        4.715621514434626,
+        0.7279535608980414
+      ]
+    },
+    "not_the_radiance_bound": true
+  },
+  "coefficient_key_continuity": [
+    {
+      "key": 300.0,
+      "max_linear_difference_across_2e_minus5_frames": 1.5669608867785456e-05
+    },
+    {
+      "key": 309.0,
+      "max_linear_difference_across_2e_minus5_frames": 7.000223150033236e-07
+    },
+    {
+      "key": 316.0,
+      "max_linear_difference_across_2e_minus5_frames": 3.211209076425803e-11
+    },
+    {
+      "key": 324.0,
+      "max_linear_difference_across_2e_minus5_frames": 3.373067394285556e-07
+    },
+    {
+      "key": 329.0,
+      "max_linear_difference_across_2e_minus5_frames": 2.7910007638354273e-11
+    }
+  ],
+  "protected_F329_F332_native_hook": "No graph nodes added and exact legacy camera link retained",
+  "licensed_cloud_resources_reused": "Exact existing CloudLayers4K plus persistent analytic high image, unchanged coordinates/support/advection/opacity",
+  "new_masks_textures_or_reference_pixels": false,
+  "physical_sun_ambient_camera_ground_edited": false,
+  "native_Blender_executed": false,
+  "native_graph_API_verified": false,
+  "actual_reopen_verified": false,
+  "visual_pass": false,
+  "required_canaries": [
+    300,
+    309,
+    316,
+    329
+  ],
+  "required_motion_frames_after_still_progress": [
+    293,
+    332
+  ],
+  "model_chart_sha256": "8ada66babdbb4a66e636816fe6a419cdfd787e75432320cc765cfe1ea87edb4c"
+}

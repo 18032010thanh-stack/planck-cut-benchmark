@@ -1,0 +1,59 @@
+{
+  "schema": "V01_R12_FRONT_OPTICAL_CANDIDATE_FROZEN_FILES_02",
+  "status": "CANDIDATE_FROZEN_FOR_NATIVE_GATES_NOT_A_VISUAL_PASS",
+  "supersedes_manifest_sha256": "71e2924e3426165d739a687e99a4a95261b45e9654b0690669ede3face5f7d1e",
+  "revision_reason": "Independent review P1: mark legacy optical material snapshot historical, publish current face/material counts and append native new fog-sheet metadata. No geometry or optical-recipe change.",
+  "scope": "New optical helper and new QA only; source/current front helpers/environment/camera/world unchanged",
+  "files": [
+    {
+      "path": "car_references/video01/clean_front_optical_refinement.py",
+      "bytes": 23690,
+      "sha256": "159bedc7bf4c20767608e249c57a9b1a16b34fc5ec5575c238ea56d340f71fc2"
+    },
+    {
+      "path": "car_references/qa/front_shape_r12/EVIDENCE_LOCKS.json",
+      "bytes": 14780,
+      "sha256": "46cd455bb529f1ae4e0b9400d1fa8362414a6dec7366d56147c27e26a6bf4548"
+    },
+    {
+      "path": "car_references/qa/front_shape_r12/INTEGRATION.md",
+      "bytes": 4008,
+      "sha256": "c01e0ab377268bf0f67cd3f4e1b5fdb17aef5613fe16c87ff160a1e82ceeff79"
+    },
+    {
+      "path": "car_references/qa/front_shape_r12/OPTICAL_OFFLINE_AUDIT.json",
+      "bytes": 11258,
+      "sha256": "7cff52e4430184a9362e244bfee1a4f9ea329cb6c07366e75836827e6cfa606b"
+    },
+    {
+      "path": "car_references/qa/front_shape_r12/ROOT_CAUSE_AND_SPEC.md",
+      "bytes": 13044,
+      "sha256": "c1d32e592bad6602c4403b4227a0f0618a3fa3ed33a55052f4a3c9d3652c90e5"
+    },
+    {
+      "path": "car_references/qa/front_shape_r12/SOURCE_OBSERVATIONS.json",
+      "bytes": 8341,
+      "sha256": "c983ae32ebcebd4e127944274e627717e649e40b5584a2b30a7d123fba264146"
+    },
+    {
+      "path": "car_references/qa/front_shape_r12/audit_optical_candidate.py",
+      "bytes": 13036,
+      "sha256": "dc8f29388e927d1f611ee72e58ebba8d30d2c27b37ca6a47f91c3173ac498c46"
+    },
+    {
+      "path": "car_references/qa/front_shape_r12/measure_intake_edges.py",
+      "bytes": 2844,
+      "sha256": "d6126847c3ab12f7b073591055116be2fee219725701fb0f0188dc5f690ffc90"
+    }
+  ],
+  "production_entry": "car_references.video01.clean_front_optical_refinement.refine_clean_front_optics(vehicle)",
+  "required_canaries": [
+    36,
+    181,
+    290
+  ],
+  "held_out_view": 52,
+  "native_build_pending": true,
+  "visual_pass": false,
+  "source_reference_pixels_in_repository": false
+}

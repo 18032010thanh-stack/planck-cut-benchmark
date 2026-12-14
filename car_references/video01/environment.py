@@ -99,6 +99,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'city_sale_geometry_status',
     'city_sale_sidewalk_top_z',
     'coastal_atmosphere_diagnostics_json',
+    'coastal_radiance_refinement_json',
     'currency_optical_layer_json',
     'currency_optical_capture_json',
     'currency_optical_composite_json',
@@ -664,6 +665,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
           'mall_lot':'overcast','sunset_road':'sunset','beach':'beach',
           'campus':'day','city_sale':'day'}.get(environment,'golden')
     common.setup_lighting(mode,progress=u if environment=='beach' else 0)
+    if shot==16:
+        from .coastal_radiance_refinement import refine_coastal_camera_radiance
+        receipt['coastal_radiance_refinement']=refine_coastal_camera_radiance(frame,scene.world)
     if scene.get('coastal_atmosphere_diagnostics_json'):
         receipt['coastal_atmosphere']=json.loads(scene['coastal_atmosphere_diagnostics_json'])
     if scene.get('golden_camera_sky_diagnostics_json'):
@@ -873,6 +877,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             receipt['clean_front_fascia_refinement']=refine_clean_front_fascia(vehicle)
             from .caliper_normal_refinement import refine_clean_caliper_normals
             receipt['clean_caliper_winding']=refine_clean_caliper_normals(vehicle)
+            from .clean_front_optical_refinement import refine_clean_front_optics
+            receipt['clean_front_optical_refinement']=refine_clean_front_optics(vehicle)
         if state=='dirty':
             from .dirty_paint_refinement import refine_dirty_paint
             receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)
@@ -941,6 +947,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['sunset_sky_refinement']=refine_sunset_sky(cam)
         from .sunset_physical_sky_alignment import refine_sunset_physical_sky
         receipt['sunset_physical_sky_alignment']=refine_sunset_physical_sky(frame)
+    # Actual component shot owns this hook.  F144--151 also build an outgoing
+    # S07 component; numeric frame range alone must not apply S08 weather there.
+    if shot in {8,15}:
+        from .clean_reflection_environment_refinement import refine_clean_reflection_environment
+        receipt['clean_reflection_environment']=refine_clean_reflection_environment(frame)
     if shot in {4,6}:
         from .lookout_phone_bundle import actor_guides
         if shot==6:

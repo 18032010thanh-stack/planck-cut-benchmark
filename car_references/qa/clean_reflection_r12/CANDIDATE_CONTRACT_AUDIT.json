@@ -1,0 +1,76 @@
+{
+  "schema": "V01_R12_CLEAN_REFLECTION_SOURCE_CONTRACT_R01",
+  "status": "PURE_SCOPE_AND_ACTUAL_GRAPH_CONTRACT_PASS_NATIVE_PENDING",
+  "script_sha256": "e2b25992a62867ca9c80eac888fcd1a68ae00ca43b425660e0e9a485d78927db",
+  "candidate_module_sha256": "e23e5116a8a623af89ca5f09907337b1bd238fe64f305d0e57438ae2ab249840",
+  "energy_audit_sha256": "fbd11bbfd7c8236c433465d24ff77b086c5197250d2ff0457103c79b0502d460",
+  "in_scope_frame_count": 54,
+  "no_op_frame_count_no_bpy_import": 569,
+  "exact_ranges": [
+    [
+      144,
+      185
+    ],
+    [
+      279,
+      290
+    ]
+  ],
+  "actual_Q_graph_bindings": [
+    {
+      "frame": 181,
+      "actual_Q_physics_sha256": "21afb3102dd55e0253454bd0baf0d5e7ded43e4fc825edc308364823f6d5017c",
+      "actual_cloud_binding": {
+        "mix": "Mix (Legacy).004",
+        "coverage": "Math",
+        "mask": "Map Range.001",
+        "horizon": "Map Range.002",
+        "environment": "Environment Texture.001",
+        "mapping": "Mapping.001"
+      },
+      "expected_single_link_replacement": [
+        "S08 physical Nishita aligned to actual SUN",
+        "Color",
+        "Low sunset sky lighting",
+        "Color"
+      ],
+      "baseline_graph_and_sun_parameters_match": true,
+      "coherent_float32_gain_relative_rounding": -3.029732975612376e-08,
+      "aerosol_only_float32_gain_relative_rounding": -1.7219160874937245e-08
+    },
+    {
+      "frame": 290,
+      "actual_Q_physics_sha256": "31723d4d6308b6caedeb1fbb04e62a2a276eca7ba4c769dce6aaec404522d896",
+      "actual_cloud_binding": {
+        "mix": "S15 sunlit cream clouds over clear atmosphere",
+        "coverage": "Math",
+        "mask": "S15 licensed low-saturation cloud coverage",
+        "horizon": "Map Range",
+        "environment": "S15 existing licensed cloud image",
+        "mapping": "S15 licensed cloud direction without camera anchoring"
+      },
+      "expected_single_link_replacement": [
+        "S15 bounded warm non-solar environment",
+        "Color",
+        "Day physical lighting without duplicated solar regions",
+        "Color"
+      ],
+      "baseline_graph_and_sun_parameters_match": true,
+      "coherent_float32_gain_relative_rounding": 6.548908082493199e-10,
+      "aerosol_only_float32_gain_relative_rounding": 5.5361066619852295e-08
+    }
+  ],
+  "lower_world_gate_exact_zero_below_horizon": true,
+  "finite_monotonic_continuous_transition": true,
+  "no_render_operator_or_glossy_only_condition_in_module": true,
+  "reference_pixels_used": false,
+  "native_API_executed": false,
+  "independent_peer_review": "Not performed; smoke agent explicitly unavailable, not a pass",
+  "remaining_gates": [
+    "Actual native graph/API construction",
+    "Packed/reopened resource and state checks",
+    "Beauty plus component passes",
+    "Door/glass/road/background holdouts",
+    "Temporal sequence"
+  ]
+}

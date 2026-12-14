@@ -45,9 +45,16 @@ def main():
     scoped_v_normal = request.get('request_id') == 'v01_r12v_native_dirty_fan_entry_and_actual_reopen'
     scoped_t_audit = scoped_v_normal or scoped_t_recovery or request.get('request_id') == 'v01_r12t_native_dirty_material_winding_and_lookout_sky'
     scoped_w_fx_recovery = request.get('request_id') == 'v01_r12w_native_currency_gate_and_json_recovery'
+    scoped_x_radiance = request.get('request_id') == 'v01_r12x_native_front_reflection_and_coastal_radiance'
     scoped_u_audit = scoped_w_fx_recovery or request.get('request_id') == 'v01_r12u_native_return_camera_currency_and_cabin'
-    diagnostic_extension = scoped_q_recovery or request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
-    if scoped_w_fx_recovery:
+    diagnostic_extension = scoped_x_radiance or scoped_q_recovery or request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
+    if scoped_x_radiance:
+        if (recovery or request.get('component_probe_frames') != [181,290]
+                or request.get('native_shot_overrides') != {'147':7}
+                or request.get('s23_pose_diagnostic_frames') or request.get('save_blend')):
+            raise RuntimeError('X construction requires the reviewed optical/radiance scopes and outgoing S07 holdout')
+        expected_frames = [36,52,147,181,195,290,300,309,316,329,343]
+    elif scoped_w_fx_recovery:
         if (request.get('component_probe_frames') or request.get('native_shot_overrides')
                 or request.get('s23_pose_diagnostic_frames') or not recovery
                 or recovery.get('run_id') != 49193019438
@@ -163,7 +170,7 @@ def main():
     failed_front = False
     for frame in frames:
         row = {'frame': frame, 'status': 'NOT_BUILT'}
-        if failed_front and not scoped_t_audit and frame != 226:
+        if failed_front and not scoped_t_audit and frame not in ({195,226} if scoped_x_radiance else {226}):
             row.update(status='BLOCKED_BY_SHARED_CLEAN_FRONT_BUILD_FAILURE',
                        detail='First native clean-car construction failed; retain independent garage audit and avoid repeating the same failed dependency.')
             summary['frames'].append(row)
@@ -171,13 +178,65 @@ def main():
             continue
         started = time.monotonic()
         try:
-            arguments = {'shot_override': 7} if (scoped_s07_audit or scoped_t_audit) and frame == 147 else {}
+            arguments = {'shot_override': 7} if (scoped_s07_audit or scoped_t_audit or scoped_x_radiance) and frame == 147 else {}
             receipt = build_scene(frame, request['width'], request['height'], request['samples'], **arguments)
             scene = bpy.context.scene
             if scene.frame_current != frame or receipt['frame'] != frame:
                 raise RuntimeError('Native construction frame mismatch')
             if receipt.get('characters_included') or scene.get('characters_included'):
                 raise RuntimeError('Construction audit must preserve environment-only phase')
+            if scoped_x_radiance:
+                optics = receipt.get('clean_front_optical_refinement')
+                if frame == 195:
+                    if optics:
+                        raise RuntimeError('X clean optical material refinement leaked into protected dirty state')
+                    from car_references.infra.dirty_winding_persistence import verify_scene
+                    receipt['X_protected_dirty_persistence'] = verify_scene(scene, required=True)
+                else:
+                    required = ('native_positions_topology_uv_normals_unchanged',
+                        'existing_material_graphs_unchanged', 'body_paint_mesh_and_assignments_unchanged',
+                        'object_transforms_camera_sun_and_world_unchanged',
+                        'thin_sheet_fresnel_inventory_updated', 'legacy_optical_material_snapshot_marked_historical')
+                    if (not optics or optics.get('native_guard_status') != 'PASSED_IN_THIS_NATIVE_BUILD'
+                            or optics.get('new_objects') != 0 or optics.get('new_lights') != 0
+                            or optics.get('new_materials') != 3
+                            or sum(r['selected_native_face_count'] for r in optics.get('roles', [])) != 722
+                            or not all(optics.get(k) for k in required)):
+                        raise RuntimeError('X native optical material scope/preservation guards did not execute')
+                reflection = receipt.get('clean_reflection_environment')
+                if frame in (181,290):
+                    if (not reflection or not reflection.get('applied') or reflection.get('mode') != 'coherent'
+                            or not reflection.get('SUN_geometry_materials_camera_compositor_exposure_preserved')
+                            or not reflection.get('all_non_camera_rays_share_one_environment')
+                            or reflection.get('glossy_only_routing')
+                            or reflection.get('camera_branch_sha256_before') != reflection.get('camera_branch_sha256_after')
+                            or reflection.get('new_images_objects_materials_lights') != 0
+                            or len(reflection.get('replaced_existing_links', [])) != 1):
+                        raise RuntimeError('X coherent physical reflection field lost its protected camera/SUN/material contract')
+                elif reflection or scene.world.get('clean_reflection_environment_diagnostics_json'):
+                    raise RuntimeError('X reflection field leaked into another actual component shot')
+                coastal = receipt.get('coastal_radiance_refinement')
+                if frame in (300,309,316,329):
+                    if (not coastal or not coastal.get('camera_ray_only')
+                            or not coastal.get('physical_lighting_camera_geometry_unchanged')
+                            or not coastal.get('field_coordinates_support_advection_opacity_unchanged')
+                            or coastal.get('new_images_or_reference_pixels')
+                            or coastal.get('glare_threshold_unchanged') != 10.
+                            or coastal.get('radiance_bound', {}).get('camera_value_upper', 11.) >= 9.99
+                            or json.loads(json.dumps(coastal)) != json.loads(scene.get('coastal_radiance_refinement_json','{}'))):
+                        raise RuntimeError('X coastal RGB/halo gate or original resource/state contract failed')
+                    if frame == 329:
+                        if coastal.get('applied') or not coastal.get('protected_exact_legacy_radiance') or coastal.get('added_nodes') != 0:
+                            raise RuntimeError('X protected late coastal frame changed its original camera graph')
+                    elif not coastal.get('applied') or not coastal.get('all_other_existing_world_links_exact'):
+                        raise RuntimeError('X coastal RGB/halo changed an unrelated pre-existing link')
+                    from car_references.infra.generated_image_resources import inspect_generated_image_resources
+                    receipt['X_coastal_build_only_resources'] = inspect_generated_image_resources(
+                        expected_names=coastal['expected_native_generated_images'])
+                elif coastal or scene.get('coastal_radiance_refinement_json'):
+                    raise RuntimeError('X coastal frame-owned state leaked into an unrelated scene')
+                if frame == 147 and receipt.get('shot_id') != 'V01_S07':
+                    raise RuntimeError('X outgoing-phone holdout did not use its actual component shot')
             if scoped_u_audit:
                 from car_references.video01 import currency_optical_layer as fx
                 if 343 <= frame <= 392:

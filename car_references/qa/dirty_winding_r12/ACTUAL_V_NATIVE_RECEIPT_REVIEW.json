@@ -1,0 +1,165 @@
+{
+  "schema": "V01_R12V_INDEPENDENT_NATIVE_RECEIPT_REVIEW_R01",
+  "status": "ACTUAL_NATIVE_CONSTRUCTION_AND_REOPEN_GUARDS_VERIFIED_NOT_VISUAL_OR_MOTION_PASS",
+  "run_id": "49194462374",
+  "attempt": 1,
+  "source_commit": "064b400bfd6acd8dbd4e21e1794c3c0df54df8a5",
+  "blender_version": "4.3.2",
+  "probe_sha256": "b5bad434b6ec64dcd76bdd84862f549d180286d5a81fd6befcf2481ef8d9821b",
+  "archive_sha256": "decb609389015ba3bf4dfc3ee2790b5e95fdc5cfbc98b2187072416529345290",
+  "archive_bytes": 22031122,
+  "archive_CRC_rechecked": true,
+  "github_digest_and_size_match_in_download_receipt": true,
+  "all_extracted_members_match_archive_and_recorded_hashes": [
+    {
+      "file": "car_native_audit/assets/retained_asset_evidence.json",
+      "sha256": "7f71db0e29d9ed1971ddc8bbdfb05c2b97f64f099f0cd1d2c9d721741ab0ee2b",
+      "bytes": 1208
+    },
+    {
+      "file": "car_native_audit/receipts/native_audit_summary.json",
+      "sha256": "19f96f55b28bd68c072f3bbf38b8f3638044d4744999bbb479cfb872bbd90eb0",
+      "bytes": 1137
+    },
+    {
+      "file": "car_native_audit/receipts/native_F000195.json",
+      "sha256": "881ed621b0346325f6b5b76bb874fa86f1b435f6caa6af9b2566cd599497622a",
+      "bytes": 2139954
+    },
+    {
+      "file": "car_native_audit/scenes/V01_F000195_DIRTY_FAN_ENTRY.blend",
+      "sha256": "46b45c840e4a7ea891e055276ae1e23d002220e1523ddcee98045bd408c64da5",
+      "bytes": 19766867
+    },
+    {
+      "file": "car_render_plan.json",
+      "sha256": "52513a843f7906e43d4708eb9b40b99cf4bcc7e5c0877261c994bad3d92e85f4",
+      "bytes": 96099
+    },
+    {
+      "file": "car_output/receipts/asset_preparation.json",
+      "sha256": "6863e5558da1d9fb4714783971122fdde47a0b8e02fa89717a7dc69cf513d61a",
+      "bytes": 24749
+    }
+  ],
+  "receipt_sha256": "881ed621b0346325f6b5b76bb874fa86f1b435f6caa6af9b2566cd599497622a",
+  "source_modules_checked_at_pinned_git_commit": [
+    {
+      "path": "car_references/video01/dirty_kidney_winding_refinement.py",
+      "sha256": "9bfe6af56be32b64ea609e1ec47a9807d3b12bda19f4223989c7c55c0ad66d34"
+    },
+    {
+      "path": "car_references/infra/dirty_winding_persistence.py",
+      "sha256": "a86771059cd584ffddb63ecc74a7bc0c08819527d54ed1a6a27b0b3738874b91"
+    },
+    {
+      "path": "car_references/infra/native_structure_audit.py",
+      "sha256": "9140f41780d0e1451b81234a7800b413021cd6b07789c560dfcd29099b268dcb"
+    }
+  ],
+  "map_proof": {
+    "raw_source_faces": 16128,
+    "native_unique_faces": 16124,
+    "corners": 48372,
+    "raw_to_native_before_sha256": "83a893b115cf5c59ed73742706a243144884e7ee58a4ac9eefa005428e6682de",
+    "raw_to_native_after_sha256": "a69b6fc9f4a66b8e682405e6f79c7632522c301c908809b63386ce4908ad1f1c",
+    "permutation_sha256": "9513b64c0633d5b6ab644356cf567369e59367de1013d4ad46478cf8953ee958",
+    "changed_native_records": [
+      9243,
+      9244
+    ],
+    "changed_raw_source_faces": [
+      9243,
+      9244
+    ],
+    "changed_first_incidence_vertices": [
+      11642
+    ],
+    "swapped_source_faces": [
+      {
+        "raw_source_face": 9243,
+        "source_cycle": [
+          11640,
+          11641,
+          11642
+        ],
+        "source_triangle_key": [
+          11640,
+          11641,
+          11642
+        ],
+        "native_polygon_before": 9243,
+        "native_polygon_after": 9244
+      },
+      {
+        "raw_source_face": 9244,
+        "source_cycle": [
+          11643,
+          11642,
+          11644
+        ],
+        "source_triangle_key": [
+          11642,
+          11643,
+          11644
+        ],
+        "native_polygon_before": 9244,
+        "native_polygon_after": 9243
+      }
+    ],
+    "unselected_records_exact_identity": 13706,
+    "source_corner_fingerprint_matches_complete_post_mapping": true,
+    "preceding_material_receipt_hash_and_prephase_binding_verified": true
+  },
+  "native_measurements": {
+    "normal_max_vector_error": 0.004188361072478765,
+    "normal_limit": 0.008,
+    "source_attachment_position_max_error_m": 1.1911834052469317e-07,
+    "position_limit_m": 1e-06,
+    "zero_sharp_edges": true,
+    "twenty_closed_positive_volume_shells": true,
+    "reversed_triangles": 2418,
+    "preserved_positive_shells": 10,
+    "production_UV_layers": 0,
+    "remaining_authored_opposed_faces": {
+      "opposed_count": 9,
+      "opposed_faces": [
+        7465,
+        7487,
+        8140,
+        8599,
+        8750,
+        9553,
+        9880,
+        10159,
+        10267
+      ],
+      "opposed_area_fraction": 0.0005430267655899641,
+      "total_area_m2": 0.09434457793145157,
+      "area_weighted_dot": 0.9753898743925307
+    },
+    "remaining_anomalies_equal_predicted_native_list": true,
+    "near_threshold_cases": [],
+    "corner_normals_for_the_six_pivot_corners_not_separately_reported_on_success": true
+  },
+  "actual_save_reopen": {
+    "performed_by_pinned_native_driver": true,
+    "before_after_receipts_equal": true,
+    "exact_post_native_fingerprint_verified_both_stages": true,
+    "blend_sha256": "46b45c840e4a7ea891e055276ae1e23d002220e1523ddcee98045bd408c64da5",
+    "blend_bytes": 19766867
+  },
+  "beauty_renders": 0,
+  "auxiliary_renders": 0,
+  "local_Blender_executed_by_this_audit": false,
+  "independent_blend_mesh_reevaluation_performed_by_this_audit": false,
+  "limits": "This audit verifies actual receipt/source consistency and artifact bytes. Native mesh measurements are from the pinned GitHub guards, not an independent local Blender evaluation.",
+  "visual_pass": false,
+  "motion_pass": false,
+  "whole_environment_pass": false,
+  "remaining_beauty_canaries": [
+    195,
+    210,
+    226
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "schema": "V01_R12_FRONT_SHAPE_APPEARANCE_OBSERVATIONS_01",
+  "status": "DIAGNOSTIC_MEASUREMENTS_NOT_A_MESH_OR_CAMERA_FIT",
+  "pixel_space": [
+    1080,
+    1920
+  ],
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_named_pins": [
+    {
+      "frame": 36,
+      "id": "inner_halo_negative_x",
+      "source_xy": [
+        686,
+        1236
+      ],
+      "uncertainty_px": 4,
+      "visibility": "Visible narrow annulus; subtitle blocks lower housing, not center.",
+      "use": "diagnostic_only_not_camera_fit"
+    },
+    {
+      "frame": 181,
+      "id": "inner_halo_positive_x",
+      "source_xy": [
+        568,
+        1112
+      ],
+      "uncertainty_px": 4,
+      "visibility": "Circle center bounded by visible arc; upper rim cropped by bonnet.",
+      "use": "diagnostic_only_not_camera_fit"
+    },
+    {
+      "frame": 181,
+      "id": "outer_halo_positive_x",
+      "source_xy": [
+        625,
+        1110
+      ],
+      "uncertainty_px": 4,
+      "visibility": "Concentric lit rings visible; bloom widens ring.",
+      "use": "diagnostic_only_not_camera_fit"
+    },
+    {
+      "frame": 290,
+      "id": "inner_halo_positive_x",
+      "source_xy": [
+        385,
+        1145
+      ],
+      "uncertainty_px": 4,
+      "visibility": "Visible grey reflector bounded by partial halo.",
+      "use": "diagnostic_only_not_camera_fit"
+    },
+    {
+      "frame": 290,
+      "id": "outer_halo_positive_x",
+      "source_xy": [
+        449,
+        1145
+      ],
+      "uncertainty_px": 4,
+      "visibility": "Visible concentric rings with glare.",
+      "use": "diagnostic_only_not_camera_fit"
+    },
+    {
+      "frame": 290,
+      "id": "outer_halo_negative_x",
+      "source_xy": [
+        130,
+        1088
+      ],
+      "uncertainty_px": 5,
+      "visibility": "Far outboard annulus visible; other far annulus occluded.",
+      "use": "diagnostic_only_not_camera_fit"
+    }
+  ],
+  "aperture_edge_probe": {
+    "method": "Original source at1080 and actual PNG Lanczos normalization to1080. Red channel averaged over5 columns then3-row box. Strongest negative upper / positive lower derivative in explicitly restricted windows. These are visible appearance boundaries, not asserted corresponding physical vertices.",
+    "source_upper_uncertainty_px": 3,
+    "source_lower_uncertainty_px": 5,
+    "native_edge_uncertainty_px": 3,
+    "rows": [
+      {
+        "frame": 181,
+        "kind": "source",
+        "path": "evidence/r12g/preview/source_000181.png",
+        "sha256": "3c04592ba1ffc2d153fff842613a5148049a51c0b7e6b2d6335558de9ef1bd22",
+        "rows": [
+          {
+            "x": 380,
+            "upper_red_gradient_y": 1224.5,
+            "lower_red_gradient_y": 1276.5,
+            "height": 52,
+            "gradients": [
+              -33.133333333333354,
+              15.933333333333323
+            ]
+          },
+          {
+            "x": 400,
+            "upper_red_gradient_y": 1224.5,
+            "lower_red_gradient_y": 1278.5,
+            "height": 54,
+            "gradients": [
+              -33.866666666666674,
+              17.0
+            ]
+          },
+          {
+            "x": 420,
+            "upper_red_gradient_y": 1224.5,
+            "lower_red_gradient_y": 1278.5,
+            "height": 54,
+            "gradients": [
+              -34.866666666666674,
+              17.19999999999999
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 181,
+        "kind": "actual",
+        "path": "evidence/r12q/car-frames-49183610489-1-v01-002-000181-000181/frame_000181.png",
+        "sha256": "ff894c4ae67f9499487685f9596c51cd9408e4649c234397ccf486acdd578a86",
+        "rows": [
+          {
+            "x": 380,
+            "upper_red_gradient_y": 1219.5,
+            "lower_red_gradient_y": 1283.5,
+            "height": 64,
+            "gradients": [
+              -23.533333333333335,
+              15.666666666666657
+            ]
+          },
+          {
+            "x": 400,
+            "upper_red_gradient_y": 1219.5,
+            "lower_red_gradient_y": 1283.5,
+            "height": 64,
+            "gradients": [
+              -24.0,
+              17.599999999999994
+            ]
+          },
+          {
+            "x": 420,
+            "upper_red_gradient_y": 1219.5,
+            "lower_red_gradient_y": 1283.5,
+            "height": 64,
+            "gradients": [
+              -23.599999999999998,
+              17.866666666666674
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 290,
+        "kind": "source",
+        "path": "evidence/r12f/preview/source_000290.png",
+        "sha256": "8e467a3d43f451b8895e15c7dec280463a3f24f12b394c7a9c95df1edec3ef2c",
+        "rows": [
+          {
+            "x": 220,
+            "upper_red_gradient_y": 1234.5,
+            "lower_red_gradient_y": 1258.5,
+            "height": 24,
+            "gradients": [
+              -30.866666666666674,
+              10.93333333333333
+            ]
+          },
+          {
+            "x": 240,
+            "upper_red_gradient_y": 1240.5,
+            "lower_red_gradient_y": 1266.5,
+            "height": 26,
+            "gradients": [
+              -26.53333333333333,
+              11.400000000000006
+            ]
+          },
+          {
+            "x": 260,
+            "upper_red_gradient_y": 1247.5,
+            "lower_red_gradient_y": 1272.5,
+            "height": 25,
+            "gradients": [
+              -32.400000000000006,
+              10.599999999999994
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 290,
+        "kind": "actual",
+        "path": "evidence/r12q/car-frames-49183610489-1-v01-005-000290-000290/frame_000290.png",
+        "sha256": "5fe7e30d0188f01d0aa70c264df7cca8f3f9f8b3ca3bc476c05be6f68dab4359",
+        "rows": [
+          {
+            "x": 220,
+            "upper_red_gradient_y": 1203.5,
+            "lower_red_gradient_y": 1274.5,
+            "height": 71,
+            "gradients": [
+              -37.66666666666667,
+              24.933333333333337
+            ]
+          },
+          {
+            "x": 240,
+            "upper_red_gradient_y": 1209.5,
+            "lower_red_gradient_y": 1281.5,
+            "height": 72,
+            "gradients": [
+              -39.266666666666666,
+              28.40000000000002
+            ]
+          },
+          {
+            "x": 260,
+            "upper_red_gradient_y": 1216.5,
+            "lower_red_gradient_y": 1288.5,
+            "height": 72,
+            "gradients": [
+              -35.79999999999999,
+              24.600000000000023
+            ]
+          }
+        ]
+      }
+    ],
+    "interpretation": "F181 visible mouth median54px versus native64px; F290 median25px versus72px. A single global height factor cannot reconcile both under the current cameras. No geometry change is authorized from these ratios alone."
+  },
+  "fog_bright_region_observations": [
+    {
+      "frame": 36,
+      "region": "near negative-X fog",
+      "source_bright_core_center_approx": [
+        707,
+        1407
+      ],
+      "uncertainty_px": 5,
+      "visible_cue": "Pale and grey sectors coexist inside visible cover; brightest region is a subset of the optic.",
+      "physical_lens_outline_verified": false
+    },
+    {
+      "frame": 181,
+      "region": "near positive-X fog",
+      "visible_cue": "Bright core heavily bloomed; complete clear-cover edge cannot be measured reliably.",
+      "physical_lens_outline_verified": false
+    },
+    {
+      "frame": 290,
+      "region": "near positive-X fog",
+      "source_bright_core_center_approx": [
+        458,
+        1275
+      ],
+      "uncertainty_px": 5,
+      "visible_cue": "Bright oval above a visible grey optical region. Opaque native cover reads as a nearly uniformly bright disk.",
+      "physical_lens_outline_verified": false
+    }
+  ],
+  "low_view_outer_projector_identity": "Bright patch in sourceF36 is not sufficient to establish the outer-ring center/depth. No projector shift or physical ellipse fit is made.",
+  "shape_residuals_deferred": [
+    "Central aperture height/depth/camera coupling",
+    "Splitter visible deck and curvature",
+    "Source badge/detail missing from native nose",
+    "Housing/lamp absolute positions at campus"
+  ],
+  "source_pixels_in_repository": false,
+  "visual_pass": false
+}

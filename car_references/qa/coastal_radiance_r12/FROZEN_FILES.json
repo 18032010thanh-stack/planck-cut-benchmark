@@ -1,0 +1,54 @@
+{
+  "schema": "V01_R12_S16_RADIANCE_CANDIDATE_FROZEN_R01",
+  "status": "FROZEN_FOR_ROOT_REVIEW_AND_GITHUB_CANARIES",
+  "production_scope": [
+    "car_references/video01/coastal_radiance_refinement.py"
+  ],
+  "integration_api": "refine_coastal_camera_radiance(frame, world), immediately after existing setup_coastal_atmosphere",
+  "required_native_canaries": [
+    300,
+    309,
+    316,
+    329
+  ],
+  "continuous_motion_after_still_progress": [
+    293,
+    332
+  ],
+  "glare_threshold_unchanged": 10.0,
+  "conservative_camera_radiance_bound": 9.785089917607213,
+  "old_coastal_world_layer_palette_camera_files_unchanged": true,
+  "new_images_or_source_frame_textures": false,
+  "physical_lighting_camera_ground_unchanged": true,
+  "high_cloud_layout_deferred": true,
+  "local_Blender_run": false,
+  "native_API_or_visual_pass": false,
+  "git_written": false,
+  "files": [
+    {
+      "path": "car_references/video01/coastal_radiance_refinement.py",
+      "sha256": "21394c47185d7ee02bb8282ca6d619099307b029fa5c33a3ee5c13549066df64",
+      "bytes": 24089
+    },
+    {
+      "path": "car_references/qa/coastal_radiance_r12/audit_coastal_radiance_candidate.py",
+      "sha256": "c9db4443be5494cd5ef5753ccdea20a9c4195406820e796c0f8034ecd9bc63bf",
+      "bytes": 15350
+    },
+    {
+      "path": "car_references/qa/coastal_radiance_r12/RADIANCE_CANDIDATE_PROOF.json",
+      "sha256": "7196c8780d3727638cd221b861c4bb945c5cc01022e3e524dee6b3a7ba35d2c7",
+      "bytes": 17167
+    },
+    {
+      "path": "car_references/qa/coastal_radiance_r12/RADIANCE_CANDIDATE.md",
+      "sha256": "30ca9dc282bd56031a448de5f49d68686ff8c0d2ec47e8c9f3be3342faf276c2",
+      "bytes": 12927
+    },
+    {
+      "path": "car_references/qa/coastal_radiance_r12/HALO_PROFILE_MODEL.png",
+      "sha256": "8ada66babdbb4a66e636816fe6a419cdfd787e75432320cc765cfe1ea87edb4c",
+      "bytes": 137371
+    }
+  ]
+}

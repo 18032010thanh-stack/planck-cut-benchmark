@@ -1,0 +1,20 @@
+CAR REFERENCES R12 — clean reflection environment research
+
+The unmodified Blender v4.3.2 files in upstream/ retain their individual
+SPDX copyright and Apache-2.0 notices. See upstream/Apache-2.0.txt for the
+complete license. Exact upstream URLs and SHA-256 identities are listed in
+PRIMARY_SOURCE_INDEX.json.
+
+angular_environment_audit.py is an independently instrumented Python/NumPy
+adaptation of the atmospheric equations and spectral constants in
+intern/sky/source/sky_nishita.cpp. Changes include vectorized evaluation,
+float64 calculation, sampled upper-hemisphere energy diagnostics, measured
+native ray directions, and removal of solar-disc/image-rendering paths.
+It is a mathematical analysis tool, not a Blender render or exact native LUT.
+The relevant numeric adaptation is distributed under Apache-2.0.
+
+The scene helper does not redistribute source-video pixels, create reference
+textures, or synthesize images. It reuses the project's existing CC0-1.0
+Cloud Layers HDRI by Greg Zaal / Poly Haven, with its existing fixed-world
+coverage shader. The existing Kloofendal HDRI retains its CC0-1.0 identity.
+Resource URLs, hashes and licenses are listed in RESOURCE_LICENSE_INDEX.json.

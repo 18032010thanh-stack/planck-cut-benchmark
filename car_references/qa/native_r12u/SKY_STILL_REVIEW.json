@@ -1,0 +1,63 @@
+{
+  "schema": "R12U_ACTUAL_SKY_STILL_REVIEW_01",
+  "run_id": 49193019428,
+  "source_sha": "d72aa1185fa60848e5827e0f866268893887559b",
+  "plan_id": "9ecf0830444c0fc21a87fd702966c1becc5280a23b588d7304ac03033b981b63",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "review_method": "Four actual same-frame source/native pairs at equal540x960 panel scale; static image review, not playback",
+  "frames": [
+    {
+      "frame": 0,
+      "timestamp_seconds": 0.0,
+      "private_pair_sha256": "8596cacfe290b9aef8532e26ff52ca6ef6e7a63cd28bdca72e62dcf7560d9f5f",
+      "native_png_sha256": "e8c19123457d60cf6816075361450b2a185e5e7c25eac9748f055d175a92ea70",
+      "findings": [
+        "Sky has a stable warm-left/cool-right field and small cloud structure; no giant procedural vertical band visible in this sample. Exact cloud coverage not matched.",
+        "Roof/A-pillar and upper door show much broader pale/orange reflections than source. Existing Q proves the mechanism only in other physical sky profiles; do not blindly roll their coefficients here.",
+        "City building profiles/window patterns and low-building density remain mismatched; source has richer road/intersection depth.",
+        "Door/mirror/seats remain native asset derivatives. Geometry/perspective/material differences remain open; actor/voice absence is expected environment stage."
+      ]
+    },
+    {
+      "frame": 32,
+      "timestamp_seconds": 1.3333333333333333,
+      "private_pair_sha256": "c95ab520d4a23eb53ae205f62005a409d2d6d1f9517c9563ee4816f8fbb696a2",
+      "native_png_sha256": "669627ee2ca8df4eaf6c459d8ff9eb45b158b417f2b39f650ab22dffa4962549",
+      "findings": [
+        "Camera sky colour/altitude is broadly closer than old plain gradient, but cloud distribution and silhouette differ.",
+        "Source trunk has a localized solar glint; native rear/side highlights are broad pale/orange. Rear-light optical role/colour differs.",
+        "Rear car pose, size and foreground ground alignment remain residuals requiring paired motion, not a still pass.",
+        "Mountain profile, vegetation, sign detail, curb/parking context and fine ground texture differ."
+      ]
+    },
+    {
+      "frame": 52,
+      "timestamp_seconds": 2.1666666666666665,
+      "private_pair_sha256": "295d3f2c26cfbd15b72a414ef0bf1e22cba3b5e9e3196eab20c68abbb497f5f6",
+      "native_png_sha256": "1944763b4bed08ae97d37df6f878284259a6e861e7fe71a081e28bf08904ac33",
+      "findings": [
+        "Low-angle front wheel/car outline is near the intended composition but residual displacement remains; the licensed front asset is not automatically an exact shape match.",
+        "New lookout sky has soft clumps; large source left cloud and top wisps differ in position/profile.",
+        "Main headlamp and fog cover still show the old optical recipe; forthcoming front-optics candidate is not present in this U image.",
+        "Source tree canopy/trunk/foliage distribution is richer and differently placed; utility pole hardware, parking-line and ground-detail residuals remain."
+      ]
+    },
+    {
+      "frame": 137,
+      "timestamp_seconds": 5.708333333333333,
+      "private_pair_sha256": "80d7d6ad74d1759d6ef8266eb55fa8fa1af449406159928850166a9522400f7f",
+      "native_png_sha256": "cc472946cc3c9d8498940d95ce9f33662ba21d2da0e545b47afb63b0769a7424",
+      "findings": [
+        "Rigid handset has the intended overall silhouette but inner-bezel spacing and corner profile still differ from source.",
+        "Source photo/capture car is higher/larger relative to its UI and native capture looks blurrier. Shared-main-camera implementation is a hypothesis being independently tested.",
+        "Main/capture city geometry profiles and registration differ substantially. No phone warp or UI crop should conceal this.",
+        "Native upper cloud field is retained; sharp UI/text/icon spacing and outgoing dissolve need their own affected span review."
+      ]
+    }
+  ],
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false,
+  "full_current_video_QA_rounds": 0,
+  "actors_absent_as_required": true
+}
