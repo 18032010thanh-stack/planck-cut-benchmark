@@ -15,48 +15,16 @@ jobs:
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 2
       matrix:
         include:
-          - id: s12-final29-rest-01
+          - id: s12-final29-rest-11
             scene: S12
-            frames: [263, 264]
+            frames: [304, 305]
             mode: integrated
-          - id: s12-final29-rest-02
+          - id: s12-final29-rest-13
             scene: S12
-            frames: [265, 266]
-            mode: integrated
-          - id: s12-final29-rest-03
-            scene: S12
-            frames: [267, 268]
-            mode: integrated
-          - id: s12-final29-rest-04
-            scene: S12
-            frames: [269, 270]
-            mode: integrated
-          - id: s12-final29-rest-05
-            scene: S12
-            frames: [271, 272]
-            mode: integrated
-          - id: s12-final29-rest-06
-            scene: S12
-            frames: [273, 274]
-            mode: integrated
-          - id: s12-final29-rest-07
-            scene: S12
-            frames: [275, 276]
-            mode: integrated
-          - id: s12-final29-rest-08
-            scene: S12
-            frames: [277, 278]
-            mode: integrated
-          - id: s12-final29-rest-09
-            scene: S12
-            frames: [279, 280]
-            mode: integrated
-          - id: s12-final29-rest-10
-            scene: S12
-            frames: [282, 283]
+            frames: [321]
             mode: integrated
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -71,12 +39,12 @@ jobs:
             audio
             fonts
             credits
-      - name: Validate authorized garment20 request and exact matrix row
+      - name: Validate authorized contact3 request and exact matrix row
         id: plan
         env:
-          EXPECTED_JOBS_SHA256: 3ed4266e52ea4cb5481d402150407cbc1fc210b1ec94408d29621a1b7f94f76a
-          EXPECTED_REQUEST_SHA256: 060600027c9f71e5483f5ae49c588ee1c10ad3f2d7bc3132a315cca8ec773cba
-          EXPECTED_REVIEW_SHA256: 1b2f6cafbbec6bf28ca7ddb938dbe120e748bb6ca8792acd9c3575cb66601ee8
+          EXPECTED_JOBS_SHA256: 2543c68705046a9d39ef6fbde4067180dc7bc9003f01fef44360c5026b0342b1
+          EXPECTED_REQUEST_SHA256: 40022640abb03610178248441453504c78ebb99ffa72e6edb3d9ee322ea1e82f
+          EXPECTED_REVIEW_SHA256: 17ba28490a81ee015020d58b6a72fc9f27e21be32b8817ad13cab88959701064
           CURRENT_MATRIX_JSON: ${{ toJSON(matrix) }}
           MATRIX_JOB_INDEX: ${{ strategy.job-index }}
           MATRIX_JOB_TOTAL: ${{ strategy.job-total }}
@@ -90,14 +58,14 @@ jobs:
           assert hashlib.sha256(Path(request['canary_evidence']['review_file']).read_bytes()).hexdigest()==os.environ['EXPECTED_REVIEW_SHA256']
           jobs=request['jobs']
           actual=hashlib.sha256(json.dumps(jobs,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-          assert actual==os.environ['EXPECTED_JOBS_SHA256'], 'Garment jobs differ from the exact 10-row matrix'
-          assert request['stage']=='production' and len(jobs)==int(os.environ['MATRIX_JOB_TOTAL'])==10
-          assert request['parallel']==10, 'Request must authorize the fixed 10-worker garment scope'
-          assert sum(len(j['frames']) for j in jobs)==20
+          assert actual==os.environ['EXPECTED_JOBS_SHA256'], 'Contact jobs differ from the exact 2-row matrix'
+          assert request['stage']=='production' and len(jobs)==int(os.environ['MATRIX_JOB_TOTAL'])==2
+          assert request['parallel']==2, 'Request must authorize the fixed 2-worker contact scope'
+          assert sum(len(j['frames']) for j in jobs)==3
           assert json.loads(os.environ['CURRENT_MATRIX_JSON'])==jobs[int(os.environ['MATRIX_JOB_INDEX'])]
           PY
       - name: Preserve the validated production lock once
-        if: matrix.id == 's12-final29-rest-01'
+        if: matrix.id == 's12-final29-rest-11'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: production-lock-${{ github.run_id }}-${{ github.run_attempt }}

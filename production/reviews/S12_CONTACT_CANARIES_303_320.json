@@ -1,0 +1,81 @@
+{
+  "schema": "dream.scoped-canary-production-gate/v1",
+  "status": "PASS_FOR_SCOPED_PUSH_AND_KNEEL_CONTACT_REPAIRS",
+  "reviewer": "Pip / root",
+  "reviewed_at_utc": "2026-12-14T15:35:08.289777+00:00",
+  "scope": {
+    "scene": "S12",
+    "pass": "integrated",
+    "observed_frames": [
+      303,
+      320
+    ],
+    "authorized_render_frames": [
+      304,
+      305,
+      321
+    ],
+    "whole_four_canary_batch_approved": false,
+    "unrendered_positions_visually_approved": false,
+    "final_motion_or_master_approved": false
+  },
+  "actual_root_observations": [
+    {
+      "frame": 303,
+      "status": "PASS_FOR_SCOPED_PUSH_CONTACT_REPAIR",
+      "reviewer": "Pip / root",
+      "reviewed_at_utc": "2026-12-14T15:34:47.094685+00:00",
+      "artifact_id": 16773696517,
+      "png_sha256": "90245d52cac08b258e7d5719850ecf28fd8e578caab5e541818fbab517c899f2",
+      "dependency_sha256": "b43ff7a9b2e2d62398e5ca67b669c9e517767efaba443048e930eb1df07d0cf1",
+      "proof_sha256": "e71fc322bfce3493f1fd7ae6a961bfae928bb20f607fc7b9fe97ee10c775efcd",
+      "reference_frame": 303,
+      "reference_source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+      "findings": [
+        "The actual native pose leans toward the car, with bent elbows and hands meeting the visible upper body surface.",
+        "Two trouser legs and feet remain distinct; the cropped left arm/car contact is coherent in the actual render.",
+        "No new blocking scoped contact defect observed. Native car/warehouse asset differences remain; F304–305 and continuous motion are not yet visually approved."
+      ],
+      "blocking_defects": [],
+      "receipt_sha256": "a8e87c12c0914b63c8283a0ad0794a651d8c0b2c9285788fc58325e56a3441b7",
+      "job_sha256": "0fbd50d231a169d073184697f3496267312b8c1aa12474cfc3d28254d0c2c6d7"
+    },
+    {
+      "frame": 320,
+      "status": "PASS_FOR_SCOPED_KNEELING_HAND_REPAIR",
+      "reviewer": "Pip / root",
+      "reviewed_at_utc": "2026-12-14T15:27:36.795804+00:00",
+      "artifact_id": 16774560441,
+      "png_sha256": "e9afd906c88654b01eeb8af053adc140390937347df5bed8eeb5f0b524c15cf4",
+      "dependency_sha256": "b91eef7a9e9bb290784a6c1a7643bb24272052c0b661572b86fb6d68872326f8",
+      "proof_sha256": "6e90fd7e0219b3c184849291cf082b6f9af2e716292a86e0ded7a3da299c3aab",
+      "reference_frame": 320,
+      "reference_source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+      "findings": [
+        "Kneeling silhouette keeps the rear shoe and the small forward sole distinct against the floor.",
+        "The near forearm/hand terminates at the machine with the intended foreground occlusion; no visibly protruding duplicate hand in this native sample.",
+        "No new blocking scoped defect observed. Full motion and the remaining frame321 still require actual final-film review; inherited environment differences are retained."
+      ],
+      "blocking_defects": [],
+      "receipt_sha256": "0c584337427c83549caa333788013af59fcf4561d577206b161d2e5e0c9727bd",
+      "job_sha256": "1ed29c267552f7b94b863a16b60eda47bec9c96d4d80c5e289e28d4a7cb5077b"
+    }
+  ],
+  "producer": {
+    "repository": "18032010thanh-stack/planck-cut-benchmark",
+    "source_commit": "eacc498836f3259daf9699e6765f6344336ea7cd",
+    "run_id": 49316198809,
+    "run_attempt": 1,
+    "request_sha256": "c253ef1ca7ada00248f5ec7b667f6580ef22b6588b44ab6609efc8fd9195acf0",
+    "manifest_sha256": "5ea588f4862c4ea9c7dd3d0e595c5846c15a0316a7787b8752a6457ada67a5a0"
+  },
+  "known_failed_exclusion": {
+    "frames": [
+      312,
+      313,
+      314
+    ],
+    "status": "F312_FAIL_FOR_SQUAT_SILHOUETTE",
+    "repair_required": true
+  }
+}
