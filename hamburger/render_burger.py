@@ -332,6 +332,11 @@ class BurgerFilm(base.Film):
         original_pose=base.apply_fragment_pose
         base.apply_fragment_pose=lambda parent,film,count,frame: False if count<=LAST_BUN_ASSET_CUT else original_pose(parent,film,count,frame)
         self.init_fruit_planes()
+        # Count9..12 are labeled tissue but still physically cut the licensed
+        # bun. Film.update also updates the hidden tissue material handle,
+        # including previous-fragment history on independent random seeks.
+        # Allocate this handle without changing the visible asset geometry.
+        self.source('tissue')
     def source(self,stage):
         if stage in self.sources:return self.sources[stage]
         if stage=='fruit':
@@ -468,9 +473,17 @@ def main():
     p.add_argument('--output',required=True,type=Path);p.add_argument('--start',type=int,default=0)
     p.add_argument('--end',type=int,default=0);p.add_argument('--frames',default='')
     p.add_argument('--validate-only',action='store_true');p.add_argument('--save-blend',action='store_true')
+    p.add_argument('--all-cut-states',action='store_true',help='Preflight every cut boundary plus selected samples without rendering')
     a=p.parse_args(argv);a.engine='cycles';a.samples=16;a.resolution_percentage=100;a.film='watermelon'
     lock=json.loads(a.lock.read_text());assert digest(a.asset)==lock['sha256']
     frames=[int(x) for x in a.frames.split(',')] if a.frames else list(range(a.start,a.end+1))
+    if a.all_cut_states:
+        assert a.validate_only,'Full cut-state check must not start a redundant render'
+        steps=BurgerTimeline().steps
+        edges={x['frame'] for x in steps}
+        # Exercise incoming/outgoing ownership before and after every cut.
+        # Boundary-minus-one deduplicates the fast one-frame late cuts.
+        frames=sorted(set(frames)|edges|{f-1 for f in edges if f>0}|{FINAL_GEOMETRY-1,FINAL_GEOMETRY,FRAMES-1})
     assert frames and min(frames)>=0 and max(frames)<FRAMES
     a.output.mkdir(parents=True,exist_ok=True)
     film=BurgerFilm(a,a.asset);scene=bpy.context.scene
@@ -478,18 +491,37 @@ def main():
              'native_geometry':True,'reference_raster_playback':False,'asset':film.sources['fruit']['asset_report'],
              'cut_plan':film.burger_cut_report,'frames':[]}
     start=time.monotonic()
-    for i,f in enumerate(frames):
-        ts=time.monotonic();state=film.update(f)
-        if not a.validate_only:
-            scene.render.filepath=str((a.output/f'frame_{f:06d}.png').resolve());bpy.ops.render.render(write_still=True)
-        state['seconds']=round(time.monotonic()-ts,3);state['vertices']=sum(len(o.data.vertices) for o in film.slices if o.type=='MESH')
-        receipt['frames'].append(state)
-        print('FRAME_RECEIPT '+json.dumps(state),flush=True)
-        if a.save_blend and i==0:
-            bpy.ops.file.pack_all()
-            bpy.ops.wm.save_as_mainfile(filepath=str((a.output/'hamburger_imported_native.blend').resolve()))
-    receipt['total_seconds']=round(time.monotonic()-start,3)
     receipt['validation_only']=a.validate_only
-    (a.output/'native_render_receipt.json').write_text(json.dumps(receipt,indent=2))
+    receipt['expected_frame_count']=len(frames)
+    receipt['status']='STARTED'
+    receipt_path=a.output/'native_render_receipt.json'
+    # Preserve completed state evidence even when a subsequent state fails.
+    try:
+        with (a.output/'state_receipts.jsonl').open('w',buffering=1) as evidence:
+            for i,f in enumerate(frames):
+                ts=time.monotonic();state=film.update(f)
+                expected_count=film.timeline.state(f)[0]
+                assert state['count']==expected_count,(f,state['count'],expected_count)
+                assert state['burger_source_geometry_active']==(expected_count<=LAST_BUN_ASSET_CUT),(f,state['burger_source_geometry_active'])
+                assert state['native_burger_asset_parts']==8
+                assert state['objects']>0 and all(math.isfinite(v) for v in scene.camera.location),('Invalid native frame',f)
+                if not a.validate_only:
+                    scene.render.filepath=str((a.output/f'frame_{f:06d}.png').resolve());bpy.ops.render.render(write_still=True)
+                state['seconds']=round(time.monotonic()-ts,3);state['vertices']=sum(len(o.data.vertices) for o in film.slices if o.type=='MESH')
+                receipt['frames'].append(state)
+                line=json.dumps(state);evidence.write(line+'\n')
+                print('FRAME_RECEIPT '+line,flush=True)
+                if a.save_blend and i==0:
+                    bpy.ops.file.pack_all()
+                    bpy.ops.wm.save_as_mainfile(filepath=str((a.output/'hamburger_imported_native.blend').resolve()))
+        receipt['status']='TECHNICAL_PASS'
+    except Exception as exc:
+        receipt['status']='FAILED'
+        receipt['error']=str(exc)
+        receipt['failed_frame']=frames[len(receipt['frames'])] if len(receipt['frames'])<len(frames) else None
+        raise
+    finally:
+        receipt['total_seconds']=round(time.monotonic()-start,3)
+        receipt_path.write_text(json.dumps(receipt,indent=2))
     print('RENDER_COMPLETE '+json.dumps({'frames':len(frames),'validation_only':a.validate_only}),flush=True)
 if __name__=='__main__':main()
