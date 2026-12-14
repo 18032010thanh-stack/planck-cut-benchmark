@@ -31,27 +31,32 @@ def field(m,attr,stage,tag):
     n.inputs['Detail'].default_value=2.8;n.inputs['Roughness'].default_value=.65
     link(m,coord,n.inputs['Vector'])
     v=node(m,'ShaderNodeVectorMath',tag+'_OFFSET');v.operation='SCALE'
-    v.inputs['Scale'].default_value=.10;link(m,n.outputs['Color'],v.inputs[0])
+    v.inputs['Scale'].default_value=.035 if stage=='crystal' else .075;link(m,n.outputs['Color'],v.inputs[0])
     a=node(m,'ShaderNodeVectorMath',tag+'_DOMAIN');a.operation='ADD'
     link(m,coord,a.inputs[0]);link(m,v.outputs['Vector'],a.inputs[1])
     t=node(m,'ShaderNodeTexVoronoi',tag+'_GRAIN');t.feature='F1' if stage!='crystal' else 'DISTANCE_TO_EDGE'
-    t.inputs['Scale'].default_value={'solid':5.7,'granules':4.8,'crystal':3.6}[stage]
+    t.inputs['Scale'].default_value={'solid':7.0,'granules':7.2,'crystal':4.8}[stage]
     link(m,a.outputs['Vector'],t.inputs['Vector'])
     g=node(m,'ShaderNodeTexNoise',tag+'_FINE');g.inputs['Scale'].default_value=32.;g.inputs['Detail'].default_value=3.
     link(m,coord,g.inputs['Vector'])
-    q=mathn(m,'ADD',t.outputs['Distance'],mathn(m,'MULTIPLY',g.outputs['Fac'],.16,tag+'_NOISE'),tag+'_FIELD')
+    q=mathn(m,'ADD',t.outputs['Distance'],mathn(m,'MULTIPLY',g.outputs['Fac'],.045 if stage=='crystal' else .085,tag+'_NOISE'),tag+'_FIELD')
     palettes={
       'solid':[(.08,(.28,.15,.057)),(.26,(.19,.087,.028)),(.39,(.09,.028,.009)),(.82,(.13,.041,.013))],
-      'granules':[(.08,(.71,.53,.25)),(.21,(.48,.30,.11)),(.36,(.19,.078,.024)),(.75,(.085,.025,.007))],
-      'crystal':[(0.,(.18,.12,.055)),(.075,(.38,.28,.15)),(.18,(.70,.61,.40)),(.45,(.88,.82,.66))]}
+      'granules':[(.055,(.52,.36,.16)),(.15,(.49,.32,.125)),(.23,(.31,.17,.058)),(.30,(.19,.083,.026)),(.52,(.105,.042,.015)),(.90,(.13,.055,.018))],
+      'crystal':[(0.,(.24,.19,.12)),(.035,(.36,.29,.19)),(.085,(.48,.42,.31)),(.18,(.56,.50,.39)),(.45,(.60,.54,.43))]}
     color=ramp(m,q,palettes[stage],tag+'_PALETTE')
     p=node(m,'ShaderNodeBsdfPrincipled',tag+'_SURFACE')
-    p.inputs['Roughness'].default_value={'solid':.55,'granules':.46,'crystal':.34}[stage]
-    p.inputs['Specular IOR Level'].default_value=.27;p.inputs['Coat Weight'].default_value=.035
+    p.inputs['Roughness'].default_value={'solid':.59,'granules':.60,'crystal':.57}[stage]
+    p.inputs['Specular IOR Level'].default_value=.18 if stage=='crystal' else .21
+    p.inputs['Coat Weight'].default_value=.008
     link(m,color,p.inputs['Base Color'])
-    bump=node(m,'ShaderNodeBump',tag+'_RELIEF');bump.inputs['Strength'].default_value=.30
-    bump.inputs['Distance'].default_value=.009
-    link(m,mathn(m,'ADD',q,mathn(m,'MULTIPLY',g.outputs['Fac'],.24,tag+'_FINE_HEIGHT'),tag+'_HEIGHT'),bump.inputs['Height'])
+    bump=node(m,'ShaderNodeBump',tag+'_RELIEF');bump.inputs['Strength'].default_value=.36 if stage=='crystal' else .40
+    bump.inputs['Distance'].default_value=.008 if stage=='crystal' else .012
+    if stage=='crystal':
+        height=mathn(m,'MINIMUM',1.,mathn(m,'DIVIDE',q,.085,tag+'_FACET_SLOPE'),tag+'_FACET_LIMIT')
+    else:
+        height=mathn(m,'MINIMUM',1.,mathn(m,'DIVIDE',q,.34,tag+'_GRAIN_SLOPE'),tag+'_GRAIN_LIMIT')
+    link(m,mathn(m,'ADD',height,mathn(m,'MULTIPLY',g.outputs['Fac'],.07,tag+'_FINE_HEIGHT'),tag+'_HEIGHT'),bump.inputs['Height'])
     link(m,bump.outputs['Normal'],p.inputs['Normal'])
     return p.outputs[0]
 def material_for(anchor,previous,macro_cap):
@@ -178,9 +183,14 @@ class ChocolateFood(ChocolateMacro):
         pos[sw]=edge+.5*span
         self.knife.location=pos;self.knife.rotation_euler=Matrix((long,sweep,normal)).transposed().to_euler()
         self.knife.scale=(length/8.,span/.88,1.);self.knife.hide_render=False
+        # Same calibrated brushed-steel response as the verified macro path.
+        steel=self.knife.data.materials[0].node_tree.nodes
+        steel['BRUSHED_AMBIENT_STRENGTH'].outputs[0].default_value=.28 if axis==2 else .58
         return {'visible':True,'owner':owner,'axis':axis,'plane_world':pos[axis]}
     def update(self,frame):
         if frame<FIRST:
+            self.keylight.data.energy=650.;self.fill.data.energy=400.
+            self.front.data.energy=12.;self.rim.data.energy=140.
             self.food_hero.hide_render=True
             for ob in self.food_reject.values():ob.hide_render=True
             for ob in self.environment:
@@ -188,6 +198,12 @@ class ChocolateFood(ChocolateMacro):
             self.hero.hide_render=False
             return super().update(frame)
         st=state(frame);c=st['count'];phase=st['phase'];assert START<=c<STOP
+        # Absolute values on each frame (no accumulated dimming on seeks).
+        # Keep the F451 macro seam identical; roll off light only at crystals.
+        crystal=smooth((c+phase-57.)/12.)
+        self.keylight.data.energy=650.*(1.-.20*crystal)
+        self.fill.data.energy=400.*(1.-.12*crystal)
+        self.front.data.energy=12.;self.rim.data.energy=140.*(1.-.40*crystal)
         self.hero.hide_render=True
         center,k,s,z,origin=self.parent_motion(c,phase)
         hero_loc=origin+center*(1.-k)*s
