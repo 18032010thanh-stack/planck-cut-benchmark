@@ -1,0 +1,314 @@
+--- a/.github/workflows/car-references.yml
++++ b/.github/workflows/car-references.yml
+@@ -14,11 +14,21 @@
+   group: car-references-${{ github.ref }}-${{ github.sha }}
+   cancel-in-progress: false
+ 
++env:
++  DEBIAN_FRONTEND: noninteractive
++  CAR_OPENVDB_PYTHON: /usr/bin/python3
++  CAR_CONTAINER_IMAGE: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
++
+ jobs:
+   # One runner validates the request and warms/checks selected assets.
+   # Removes a separate hosted-runner queue without weakening asset verification.
+   plan:
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-22.04
++    container:
++      image: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
++    defaults:
++      run:
++        shell: bash
+     timeout-minutes: 20
+     outputs:
+       matrix: ${{ steps.plan.outputs.matrix }}
+@@ -28,10 +38,54 @@
+       has_assets: ${{ steps.plan.outputs.has_assets }}
+       plan_artifact_name: ${{ steps.plan.outputs.plan_artifact_name }}
+     steps:
++      - name: Bootstrap only required Noble asset-preparation tools
++        run: |
++          set -euo pipefail
++          test "${GITHUB_ACTIONS:-}" = true
++          test "$(id -u)" = 0
++          test -f /.dockerenv
++          . /etc/os-release
++          test "$ID" = ubuntu
++          test "$VERSION_ID" = 24.04
++          test "$VERSION_CODENAME" = noble
++          test "$(dpkg --print-architecture)" = amd64
++          test -f /usr/share/keyrings/ubuntu-archive-keyring.gpg
++          car_noble_sources=$(mktemp /tmp/car-noble-bootstrap.XXXXXX.sources)
++          trap 'rm -f -- "$car_noble_sources"' EXIT
++          # The minimal image has no CA bundle yet. These public HTTP archive
++          # indexes/packages retain mandatory Ubuntu GPG signature checks.
++          # Existing setup_dependencies then uses its unchanged HTTPS sources.
++          cat > "$car_noble_sources" <<'SOURCES'
++          Types: deb
++          URIs: http://archive.ubuntu.com/ubuntu
++          Suites: noble noble-updates
++          Components: main universe
++          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
++
++          Types: deb
++          URIs: http://security.ubuntu.com/ubuntu
++          Suites: noble-security
++          Components: main universe
++          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
++          SOURCES
++          car_apt_options=(-o "Dir::Etc::sourcelist=$car_noble_sources" -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
++          apt-get "${car_apt_options[@]}" update -qq
++          apt-get "${car_apt_options[@]}" install -y --no-install-recommends \
++            ca-certificates curl git sudo python3 python-is-python3 nodejs xz-utils zstd
++          /usr/bin/python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
++          node --version
++          git --version
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+         with:
+           ref: ${{ github.sha }}
+           persist-credentials: false
++      - name: Trust only the explicit checked-out repository for the root container
++        run: |
++          set -euo pipefail
++          test "$PWD" = "$GITHUB_WORKSPACE"
++          test -d "$GITHUB_WORKSPACE/.git"
++          git config --global --add safe.directory "$GITHUB_WORKSPACE"
++          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+       - id: plan
+         run: python car_references/infra/plan.py
+       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+@@ -79,7 +133,12 @@
+ 
+   render:
+     needs: [plan]
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-22.04
++    container:
++      image: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
++    defaults:
++      run:
++        shell: bash
+     timeout-minutes: ${{ matrix.timeout_minutes }}
+     strategy:
+       fail-fast: false
+@@ -88,10 +147,59 @@
+     steps:
+       - name: Start the render job deadline clock
+         run: echo "CAR_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
++      - name: Bootstrap the pinned Noble render container
++        run: |
++          set -euo pipefail
++          test "${GITHUB_ACTIONS:-}" = true
++          test "$(id -u)" = 0
++          test -f /.dockerenv
++          . /etc/os-release
++          test "$ID" = ubuntu
++          test "$VERSION_ID" = 24.04
++          test "$VERSION_CODENAME" = noble
++          test "$(dpkg --print-architecture)" = amd64
++          test -f /usr/share/keyrings/ubuntu-archive-keyring.gpg
++          car_noble_sources=$(mktemp /tmp/car-noble-bootstrap.XXXXXX.sources)
++          trap 'rm -f -- "$car_noble_sources"' EXIT
++          # The minimal image has no CA bundle yet. These public HTTP archive
++          # indexes/packages retain mandatory Ubuntu GPG signature checks.
++          # Existing setup_dependencies then uses its unchanged HTTPS sources.
++          cat > "$car_noble_sources" <<'SOURCES'
++          Types: deb
++          URIs: http://archive.ubuntu.com/ubuntu
++          Suites: noble noble-updates
++          Components: main universe
++          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
++
++          Types: deb
++          URIs: http://security.ubuntu.com/ubuntu
++          Suites: noble-security
++          Components: main universe
++          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
++          SOURCES
++          car_apt_options=(-o "Dir::Etc::sourcelist=$car_noble_sources" -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
++          apt-get "${car_apt_options[@]}" update -qq
++          apt-get "${car_apt_options[@]}" install -y --no-install-recommends \
++            ca-certificates curl git sudo python3 python-is-python3 nodejs xz-utils zstd \
++            libx11-6 libxext6 libxxf86vm1 libxfixes3 libxi6 libxrender1 \
++            libxrandr2 libxcursor1 libxinerama1 libsm6 libice6 libxkbcommon0 \
++            libwayland-client0 libwayland-cursor0 libdecor-0-0 \
++            libfontconfig1 libfreetype6 libglib2.0-0t64 libdbus-1-3 \
++            libegl-mesa0 libgl1-mesa-dri libglx-mesa0 libgl1 libgomp1
++          /usr/bin/python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
++          node --version
++          git --version
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+         with:
+           ref: ${{ github.sha }}
+           persist-credentials: false
++      - name: Trust only the explicit checked-out repository for the root container
++        run: |
++          set -euo pipefail
++          test "$PWD" = "$GITHUB_WORKSPACE"
++          test -d "$GITHUB_WORKSPACE/.git"
++          git config --global --add safe.directory "$GITHUB_WORKSPACE"
++          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+         with:
+           name: ${{ needs.plan.outputs.plan_artifact_name }}
+@@ -127,12 +235,158 @@
+             car_references/assets/**/*.conversion.json
+       - name: Verify asset cache or recover selected missing inputs
+         run: python car_references/infra/prepare_assets.py --plan car_render_plan.json --workers 4
+-      - name: Render explicit frame chunk and verify saved scene
++      - name: Verify and record the actual Noble render runtime
++        env:
++          CAR_JOB_ID: ${{ matrix.id }}
++          CAR_EVENT_WORKFLOW_SHA: ${{ github.workflow_sha }}
++          CAR_JOB_CONTAINER_ID: ${{ job.container.id }}
++        run: |
++          /usr/bin/python3 - <<'PY'
++          import ctypes, datetime, hashlib, json, os, platform, shutil, subprocess, sys, sysconfig
++          from pathlib import Path
++          from car_references.infra.render_job import verify_plan
++          from car_references.infra.setup_dependencies import requires_openvdb, requires_asset_codecs, available
++
++          def require(ok, message):
++              if not ok:
++                  raise RuntimeError(message)
++
++          def sha(path):
++              result = hashlib.sha256()
++              with Path(path).open('rb') as stream:
++                  for block in iter(lambda: stream.read(1024 * 1024), b''):
++                      result.update(block)
++              return result.hexdigest()
++
++          def run(command):
++              return subprocess.check_output(command, text=True, stderr=subprocess.STDOUT, timeout=60).strip()
++
++          require(os.environ.get('GITHUB_ACTIONS') == 'true', 'Runtime evidence is GitHub-only')
++          require(Path('/.dockerenv').is_file(), 'Expected the Noble job container')
++          release = {key: value.strip('"') for key, value in
++                     (line.split('=', 1) for line in Path('/etc/os-release').read_text().splitlines() if '=' in line)}
++          require((release.get('ID'), release.get('VERSION_ID'), release.get('VERSION_CODENAME'))
++                  == ('ubuntu', '24.04', 'noble'), 'Noble userspace required')
++          require(sys.version_info[:2] == (3, 12) and
++                  Path(sys.executable).resolve() == Path('/usr/bin/python3').resolve(), 'Ubuntu CPython3.12 required')
++          require(platform.machine() == 'x86_64', 'Expected amd64 image')
++          source = run(['git', 'rev-parse', 'HEAD'])
++          require(source == os.environ['GITHUB_SHA'] == os.environ['CAR_EVENT_WORKFLOW_SHA'], 'Source/workflow/event mismatch')
++          workflow = Path('.github/workflows/car-references.yml')
++          require(sha(workflow) == hashlib.sha256(subprocess.check_output(['git', 'show', source + ':' + str(workflow)])).hexdigest(),
++                  'Workflow changed after checkout')
++          plan = json.loads(Path('car_render_plan.json').read_text())
++          verify_plan(plan)
++          job_id = os.environ['CAR_JOB_ID']
++          jobs = [job for job in plan['jobs'] if job['id'] == job_id]
++          require(len(jobs) == 1, 'Job identity missing from immutable plan')
++          needs_vdb = requires_openvdb(job_id=job_id)
++          needs_codecs = requires_asset_codecs()
++          dependencies = available(needs_vdb, needs_codecs, True)
++          require(all(dependencies.values()), 'A selected production dependency is unavailable')
++          require(os.environ['CAR_OPENVDB_PYTHON'] == '/usr/bin/python3', 'System OpenVDB interpreter changed')
++          blender = Path(shutil.which('blender') or '/missing-blender').resolve()
++          require(blender == (Path.home() / '.cache/dreamhouse/blender-4.3.2-linux-x64/blender').resolve(), 'Blender setup path changed')
++          version = run([str(blender), '--version'])
++          require(version.splitlines()[0] == 'Blender 4.3.2' and '32f5fdce0a0a' in version, 'Pinned Blender build changed')
++          linked = run(['ldd', str(blender)])
++          require('not found' not in linked, 'Blender dynamic library missing')
++          vdb = None
++          if needs_vdb:
++              import numpy, pyopenvdb
++              extension = Path(pyopenvdb.__file__).resolve()
++              require(extension.is_relative_to(Path('/usr/lib/python3/dist-packages')) and 'cpython-312' in extension.name,
++                      'OpenVDB extension is outside Ubuntu CPython3.12 ABI')
++              vdb_linked = run(['ldd', str(extension)])
++              require('not found' not in vdb_linked, 'OpenVDB dynamic library missing')
++              vdb = {'extension': str(extension), 'sha256': sha(extension), 'ldd': vdb_linked, 'numpy_version': numpy.__version__}
++          receipt = {
++              'schema': 'CAR_NOBLE_PRODUCTION_RUNTIME_V1',
++              'status': 'NOBLE_RUNTIME_READY_NATIVE_RESULT_PENDING',
++              'git_sha': source, 'workflow_sha256': sha(workflow),
++              'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
++              'job_id': job_id, 'plan_id': plan['plan_id'], 'plan_file_sha256': sha('car_render_plan.json'),
++              'request_sha256': plan['request_sha256'], 'expected_frames': jobs[0]['frames'],
++              'created_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
++              'requested_host_label': 'ubuntu-22.04', 'container_image': os.environ['CAR_CONTAINER_IMAGE'],
++              'job_container_id': os.environ.get('CAR_JOB_CONTAINER_ID'),
++              'userspace': release, 'kernel': platform.release(), 'architecture': platform.machine(),
++              'python': sys.version, 'python_soabi': sysconfig.get_config_var('SOABI'),
++              'dependencies': dependencies, 'openvdb_required': needs_vdb, 'openvdb': vdb,
++              'blender_version': version, 'blender_binary_sha256': sha(blender), 'blender_ldd': linked,
++              'blender_archive_sha256': '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6',
++              'node_version': run(['node', '--version']), 'ffmpeg_version': run(['ffmpeg', '-version']).splitlines()[0],
++              'package_versions': run(['dpkg-query', '-W', '-f=${Package}\t${Version}\t${Architecture}\n']),
++              'quality': {key: plan['request'][key] for key in ('width', 'height', 'samples', 'threads', 'save_blend')},
++              'visual_pass': False, 'motion_pass': False, 'hosted24_pixel_equivalence_claimed': False,
++          }
++          destination = Path('car_output/receipts/noble_runtime.json')
++          destination.parent.mkdir(parents=True, exist_ok=True)
++          destination.write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
++          print(json.dumps({'status': receipt['status'], 'sha256': sha(destination)}))
++          PY
++      - id: native_render
++        name: Render explicit frame chunk and verify saved scene
+         env:
+           CAR_JOB_ID: ${{ matrix.id }}
+           LIBGL_ALWAYS_SOFTWARE: '1'
+           MESA_GL_VERSION_OVERRIDE: '4.5'
+         run: python car_references/infra/render_job.py --job "$CAR_JOB_ID"
++      - name: Bind runtime metadata to the unchanged native receipts
++        if: always()
++        env:
++          CAR_JOB_ID: ${{ matrix.id }}
++          CAR_NATIVE_STEP_OUTCOME: ${{ steps.native_render.outcome }}
++        run: |
++          /usr/bin/python3 - <<'PY'
++          import hashlib, json, os
++          from pathlib import Path
++          from car_references.infra.render_job import verify_plan
++
++          def sha(path):
++              result = hashlib.sha256()
++              with Path(path).open('rb') as stream:
++                  for block in iter(lambda: stream.read(1024 * 1024), b''):
++                      result.update(block)
++              return result.hexdigest()
++
++          def require(ok, message):
++              if not ok:
++                  raise RuntimeError(message)
++
++          result = {'schema': 'CAR_NOBLE_PRODUCTION_BINDING_V1', 'visual_pass': False, 'motion_pass': False,
++                    'git_sha': os.environ['GITHUB_SHA'], 'run_id': os.environ['GITHUB_RUN_ID'],
++                    'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'job_id': os.environ['CAR_JOB_ID'],
++                    'native_step_outcome': os.environ['CAR_NATIVE_STEP_OUTCOME']}
++          destination = Path('car_output/receipts/noble_runtime_binding.json')
++          destination.parent.mkdir(parents=True, exist_ok=True)
++          try:
++              plan = json.loads(Path('car_render_plan.json').read_text())
++              verify_plan(plan)
++              runtime_path = Path('car_output/receipts/noble_runtime.json')
++              job_path = Path('car_output/receipts/job_receipt.json')
++              records_path = Path('car_output/receipts/frame_records.json')
++              runtime, native = json.loads(runtime_path.read_text()), json.loads(job_path.read_text())
++              for key in ('git_sha', 'run_id', 'run_attempt'):
++                  require(runtime[key] == native[key] == result[key], 'Runtime/native identity mismatch: ' + key)
++              require(runtime['job_id'] == native['id'] == result['job_id'] and
++                      runtime['plan_id'] == native['plan_id'] == plan['plan_id'], 'Runtime/native plan or job mismatch')
++              require(runtime['status'] == 'NOBLE_RUNTIME_READY_NATIVE_RESULT_PENDING', 'Runtime was not verified')
++              require(runtime['plan_file_sha256'] == sha('car_render_plan.json'), 'Plan bytes changed')
++              require(result['native_step_outcome'] == 'success' and
++                      native['status'] == 'TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED' and
++                      native['blender_exit_code'] == 0 and native['missing_frames'] == [] and
++                      native['expected_frames'] == runtime['expected_frames'], 'Native render did not technically pass')
++              result.update(status='NATIVE_TECHNICAL_PASS_RUNTIME_BOUND_NOT_VISUAL_OR_MOTION_PASS',
++                            plan_id=plan['plan_id'], runtime_sha256=sha(runtime_path),
++                            job_receipt_sha256=sha(job_path), frame_records_sha256=sha(records_path))
++          except Exception as error:
++              result.update(status='FAILED_CLOSED_NO_NATIVE_SUCCESS_CLAIM', error=repr(error))
++              destination.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
++              raise
++          destination.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
++          print(json.dumps({'status': result['status'], 'sha256': sha(destination)}))
++          PY
+       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         if: always()
+         with:

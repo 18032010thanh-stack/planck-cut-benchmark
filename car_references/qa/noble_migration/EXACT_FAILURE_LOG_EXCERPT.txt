@@ -1,0 +1,45 @@
+2026-12-14T06:49:49.2463774Z git version 2.43.0
+2026-12-14T06:49:49.2488863Z ##[endgroup]
+2026-12-14T06:49:49.2506098Z Temporarily overriding HOME='/__w/_temp/26302d1e-2f10-4f33-87f8-d5248b07465f' before making global git config changes
+2026-12-14T06:49:49.2507863Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:49:49.2512035Z [command]/usr/bin/git config --global --add safe.directory /__w/planck-cut-benchmark/planck-cut-benchmark
+2026-12-14T06:49:49.2567061Z Deleting the contents of '/__w/planck-cut-benchmark/planck-cut-benchmark'
+2026-12-14T06:49:49.2584589Z ##[group]Initializing the repository
+2026-12-14T06:49:49.2585531Z [command]/usr/bin/git init /__w/planck-cut-benchmark/planck-cut-benchmark
+2026-12-14T06:49:53.0514618Z   CAR_JOB_STARTED_EPOCH: 1797230974
+2026-12-14T06:49:53.0515109Z ##[endgroup]
+2026-12-14T06:49:53.1788104Z fatal: detected dubious ownership in repository at '/__w/planck-cut-benchmark/planck-cut-benchmark'
+2026-12-14T06:49:53.1788819Z To add an exception for this directory, call:
+2026-12-14T06:49:53.1789054Z 
+2026-12-14T06:49:53.1789365Z 	git config --global --add safe.directory /__w/planck-cut-benchmark/planck-cut-benchmark
+2026-12-14T06:49:53.1797440Z Traceback (most recent call last):
+2026-12-14T06:49:53.1798376Z   File "/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/plan.py", line 221, in <module>
+2026-12-14T06:49:53.1799270Z     main()
+2026-12-14T06:49:53.1801992Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-14T06:49:53.1802908Z   File "/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/plan.py", line 153, in make_plan
+2026-12-14T06:49:53.1804121Z     git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+2026-12-14T06:49:53.1805172Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-14T06:49:53.1805911Z   File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+2026-12-14T06:49:53.1806714Z     return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+2026-12-14T06:49:53.1807377Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-14T06:49:53.1808005Z   File "/usr/lib/python3.12/subprocess.py", line 571, in run
+2026-12-14T06:49:53.1808687Z     raise CalledProcessError(retcode, process.args,
+2026-12-14T06:49:53.1809585Z subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+2026-12-14T06:49:53.1926227Z ##[error]Process completed with exit code 1.
+2026-12-14T06:49:53.2021126Z ##[group]Run /usr/bin/python3 car_references/infra/noble_container_canary.py post
+2026-12-14T06:49:53.2021749Z [36;1m/usr/bin/python3 car_references/infra/noble_container_canary.py post[0m
+2026-12-14T06:49:53.3133770Z     return io.open(self, mode, buffering, encoding, errors, newline)
+2026-12-14T06:49:53.3134376Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-14T06:49:53.3135608Z FileNotFoundError: [Errno 2] No such file or directory: '/__w/planck-cut-benchmark/planck-cut-benchmark/car_render_plan.json'
+2026-12-14T06:49:53.3226376Z ##[error]Process completed with exit code 1.
+2026-12-14T06:49:53.3307070Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T06:49:53.3307512Z with:
+2026-12-14T06:49:55.0821409Z [command]/usr/bin/git version
+2026-12-14T06:49:55.0893454Z git version 2.43.0
+2026-12-14T06:49:55.0952397Z Temporarily overriding HOME='/__w/_temp/c5781b6e-bdce-49c1-abfd-f6a2b099e0c9' before making global git config changes
+2026-12-14T06:49:55.0954478Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:49:55.0961614Z [command]/usr/bin/git config --global --add safe.directory /__w/planck-cut-benchmark/planck-cut-benchmark
+2026-12-14T06:49:55.1025448Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:49:55.1083448Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:49:55.1428059Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+

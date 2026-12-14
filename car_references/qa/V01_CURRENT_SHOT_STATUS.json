@@ -1,0 +1,537 @@
+{
+  "schema": "CAR_V01_CURRENT_SHOT_STATUS_R13H_01",
+  "as_of_source_commit": "5453cc18fdd7be5b8ad6d4b20147009c14060f2e",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "frame_index": "zero_based",
+  "fps": 24,
+  "total_frames": 623,
+  "stage": "V01_ENV_OPEN",
+  "full_current_video_qa_rounds": 0,
+  "native_runtime_canary_run": 49230601521,
+  "canary_not_a_visual_pass": true,
+  "supersedes_status_summary": "qa/V01_R12_SHOT_STATUS.json; detailed old receipts remain valid only for their stated source/frame scope",
+  "retained_title_measurement": {
+    "source_frame": 515,
+    "reference_yellow_bounds_px1080": [
+      142,
+      282,
+      940,
+      372
+    ],
+    "R13C_native_yellow_bounds_px720": [
+      94,
+      188,
+      627,
+      249
+    ],
+    "measured_method": "RGB yellow threshold in header region; approximate codec/antialias bounds",
+    "action": "retain existing calibrated title geometry; no speculative font/size edit",
+    "source_absolute_difference_after_resolution_scaling_px": [
+      1,
+      0,
+      0.5,
+      1.5
+    ]
+  },
+  "shots": [
+    {
+      "id": "V01_S01",
+      "range_zero_based": [
+        0,
+        14
+      ],
+      "name": "Giới thiệu bên cửa lái",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "R12C native0/7/14 verified; coupled background/sky improves; clouds too weak and roof reflection clipped.",
+        "last_verified_commit": "748de6502c99b92815a83b824f599c10f28b01de",
+        "required_review": "0–14; F0/7/14; board 01"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "R12C native0/7/14 verified; coupled background/sky improves; clouds too weak and roof reflection clipped."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S02",
+      "range_zero_based": [
+        15,
+        35
+      ],
+      "name": "Xe đỗ, góc sau",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "R12D native15/24/35 confirms grounded sampled wheels and source steering; F15 rear angle and reflection/world residuals remain.",
+        "last_verified_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
+        "required_review": "15–35; F15/25/35; board 01"
+      },
+      "current_revision_evidence": "R13B actual F32 retained",
+      "current_open_scope": "Rear lamp-cover/retainer direction partly improved; full shot motion and reflection/context remain open.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S03",
+      "range_zero_based": [
+        36,
+        69
+      ],
+      "name": "Chủ xe xuất hiện cạnh mũi",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "O actual native52 confirms unique source grille topology and evaluated body/grille UV/position/normal preservation. Corrected-front appearance still needs P52 beauty; K old immutable guard is superseded.",
+        "last_verified_commit": "53cba86b5f1e12f71c0412df697f2fd89f4ce9f5",
+        "required_review": "36–69; 62–70; F36/52/69"
+      },
+      "current_revision_evidence": "R13D actual F52 retained",
+      "current_open_scope": "Only base dielectric changed against B. Do not repeat coat/IOR reductions without new evidence.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S04",
+      "range_zero_based": [
+        70,
+        94
+      ],
+      "name": "Phone cạnh fender",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "R09 đã sửa dải nền xám; scoped proof không phải shot pass.",
+        "last_verified_commit": null,
+        "required_review": "70–94; F70/82/94"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "Latest20cm phone/shared-world candidate must be checked over70–94 for hood occlusion and depth; do not reuse R07 failure as latest proof."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S05",
+      "range_zero_based": [
+        95,
+        107
+      ],
+      "name": "Cúi chụp xe",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "R08 phone screen native đã chứng minh từng mốc.",
+        "last_verified_commit": null,
+        "required_review": "95–107; 93–97; F95/101/107"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "Preserve physical native capture; all95–107 and transition93–97 need independent native review."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S06",
+      "range_zero_based": [
+        108,
+        124
+      ],
+      "name": "Cận mặt hồi tưởng",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "R07 motion proof cũ; R09 đã sửa nền phone tại F114.",
+        "last_verified_commit": null,
+        "required_review": "108–124; 106–110; F108/116/124"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "Preserve shot-specific camera and phone; world/sky/occlusion need full108–124 review."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S07",
+      "range_zero_based": [
+        125,
+        143
+      ],
+      "name": "Màn hình chụp",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "H dense80–159 review found Photo glyph flicker (coplanar foreground text/button) and static native phone versus source growth/downward motion. Q depth fix first, rigid phone trajectory remains open; native125/129 pending.",
+        "last_verified_commit": null,
+        "required_review": "125–143 và 143–152; F125/137/143"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "H dense80–159 review found Photo glyph flicker (coplanar foreground text/button) and static native phone versus source growth/downward motion. Q depth fix first, rigid phone trajectory remains open; native125/129 pending."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S08",
+      "range_zero_based": [
+        144,
+        185
+      ],
+      "name": "Hồi ức lái xe hoàng hôn",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "H160–185 continuous24FPS inspected: approach and transition remain continuous, but cloud morphology, warm road, skyline and broad white paint sheen differ. S08 physical sky alignment publishedO; native AOV181 preparation pendingP.",
+        "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+        "required_review": "144–185; 156–181; F149/166/179/185"
+      },
+      "current_revision_evidence": "R13D F181 actual; F camera156/166/181 and G shared sky181 pending",
+      "current_open_scope": "Same-render component analysis identifies grazing WORLD glossy contribution. Whole-frame sky-energy consequences and early-camera holdouts remain open.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S09",
+      "range_zero_based": [
+        188,
+        200
+      ],
+      "name": "Mua xe cũ",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "H193–200 byte-identical despite measurable source zoom. Q physical lens/shift-only candidate188–200 preserves F195 exactly; L195 retained pending, Q188/200 native pending.",
+        "last_verified_commit": null,
+        "required_review": "188–200; F192/195/198; board 03"
+      },
+      "current_revision_evidence": "R13B actual F195 retained",
+      "current_open_scope": "Wear area reduced and red gaps restored; geometry/winding/protected optics retained. Still improvement only.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S10",
+      "range_zero_based": [
+        202,
+        217
+      ],
+      "name": "Chiêm ngưỡng hood hỏng",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "H202–207 cut timing inspected, native worn front and parking appearance differ. L candidate not yet represented in H.",
+        "last_verified_commit": null,
+        "required_review": "202–217; F203/211/217"
+      },
+      "current_revision_evidence": "R13B actual F210 retained",
+      "current_open_scope": "Wear improvement retained; phone/mall/context and complete movement still require current motion.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S11",
+      "range_zero_based": [
+        219,
+        232
+      ],
+      "name": "Quỳ sửa phía trước",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "R12D native219/226/232 improves fixture geometry and bounded camera; windshield/hood reflection P1 persists. R12J analytic-light contribution probe queued.",
+        "last_verified_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
+        "required_review": "219–232; F220/226/232"
+      },
+      "current_revision_evidence": "R13B actual F226 retained",
+      "current_open_scope": "Wear improvement retained; garage movement and actor contact remain separate pending gates.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S12",
+      "range_zero_based": [
+        234,
+        246
+      ],
+      "name": "Lăn bánh rời",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "R12B/D detached wheel sampled contact and fixture correction verified; real-speed motion and final hand contact remain unapproved.",
+        "last_verified_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
+        "required_review": "234–246; F237/242/246"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "R12B/D detached wheel sampled contact and fixture correction verified; real-speed motion and final hand contact remain unapproved."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S13",
+      "range_zero_based": [
+        249,
+        261
+      ],
+      "name": "Cầu đêm",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "R12D253/256/258 improves moon/glass/smoke ordering but road too dark and left facade too low; R12I bridge correction queued.",
+        "last_verified_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
+        "required_review": "249–261; F250/254/258/261"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "R12D253/256/258 improves moon/glass/smoke ordering but road too dark and left facade too low; R12I bridge correction queued."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S14",
+      "range_zero_based": [
+        264,
+        276
+      ],
+      "name": "Đi chơi buổi tối",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "Chưa độc lập nghiệm thu toàn cảnh mới.",
+        "last_verified_commit": null,
+        "required_review": "264–276; F267/273/276"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "Neon lighting/bokeh and windshield depth must be reviewed264–276; no current whole-shot pass."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S15",
+      "range_zero_based": [
+        279,
+        290
+      ],
+      "name": "Tốt nghiệp",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "R10 lạnh, thiếu nắng ấm, camera/windshield lệch; R11 không retest.",
+        "last_verified_commit": null,
+        "required_review": "279–290; F279/285/288/290; board 09"
+      },
+      "current_revision_evidence": "R13D actual F290 retained",
+      "current_open_scope": "Packed native component proof retained. Pale paint/reflection and full relative-camera motion remain open.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S16",
+      "range_zero_based": [
+        293,
+        332
+      ],
+      "name": "Ngồi bên xe tại biển",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "P300 actual native4K layered cloud construction/resources/glare guards pass. Q300/309/329 beauty canaries pending; cloud appearance, motion and lower-layer spectral residual remain open.",
+        "last_verified_commit": "eacd003392f800e54ec8855c2fa7242089518d54",
+        "required_review": "293–332; F299/311/323/329"
+      },
+      "current_revision_evidence": "R13C actual F300/316/329; H finite-cloud native pending",
+      "current_open_scope": "Old optical model matches native samples but fails cloud support. H replaces lower macro density; native endpoints and contiguous293–332 are required.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S17",
+      "range_zero_based": [
+        335,
+        357
+      ],
+      "name": "Trở lại bãi chụp xe",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "P356/390 construction and Scene-lifetime correction verified. P383/387 exposed a separate verification-coordinate cancellation; Q optical-basis guard retains factor/thresholds. Transition motion/retained photograph still requires actual render.",
+        "last_verified_commit": "748de6502c99b92815a83b824f599c10f28b01de",
+        "required_review": "335–357; F342/350/357; 354–359"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "P356/390 construction and Scene-lifetime correction verified. P383/387 exposed a separate verification-coordinate cancellation; Q optical-basis guard retains factor/thresholds. Transition motion/retained photograph still requires actual render."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S18",
+      "range_zero_based": [
+        358,
+        392
+      ],
+      "name": "Chụp/bán và tiền bay",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "O383/387/390 revealed stale auxiliary/layering Scene ID metadata across direct builds. No producer guard weakened. P tests356→383→387→390 in one process; native full paper pair and title layering still need beauty/motion.",
+        "last_verified_commit": "53cba86b5f1e12f71c0412df697f2fd89f4ce9f5",
+        "required_review": "358–402; F358/369/382/386/390/396/399; board 10"
+      },
+      "current_revision_evidence": "R13C actual F387; E2 display-white native pending",
+      "current_open_scope": "Native FX proof preserved. Currency distribution/pose and phone appearance remain open; semantic two-note candidate is separate and not integrated.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S19",
+      "range_zero_based": [
+        393,
+        422
+      ],
+      "name": "Chủ mới trong cabin",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "G410 actual reviewed: dark source-derived inner roof trim improves, but overhead support form and external beige-wall appearance still differ. Whole393–422 and future seating/hand depth remain open.",
+        "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+        "required_review": "393–422; F393/400/410/422; board 02"
+      },
+      "current_revision_evidence": "R13C actual F393; E2 white393–395 and F camera401/410/422 pending",
+      "current_open_scope": "Cabin camera candidate preserves real wheel geometry. Housing/pillar residuals, white edit and actual transition motion are unresolved.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S20",
+      "range_zero_based": [
+        423,
+        455
+      ],
+      "name": "Đối thoại qua cửa xe",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "R11 F432 sáng hơn; phố/vật liệu còn khác.",
+        "last_verified_commit": null,
+        "required_review": "423–455; F423/432/438/455; board 02"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "Preserve seller cash position and independent owner ground support; whole423–455 context/occlusion pending."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S21",
+      "range_zero_based": [
+        456,
+        474
+      ],
+      "name": "Cận cabin đối thoại",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "G456 actual reviewed: upper red band addressed by dark inner trim; accessory support morphology/world and full456–474 remain open.",
+        "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+        "required_review": "456–474; F456/466/474; board 02"
+      },
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_open_scope": [
+        "G456 actual reviewed: upper red band addressed by dark inner trim; accessory support morphology/world and full456–474 remain open."
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S22",
+      "range_zero_based": [
+        475,
+        499
+      ],
+      "name": "Tựa cửa, xe chuẩn bị đi",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "Native vehicle/van fit có trong checkpoint; chưa full-motion pass.",
+        "last_verified_commit": null,
+        "required_review": "475–499; F475/483/492/499"
+      },
+      "current_revision_evidence": "R13C actual F499; F every492–499 pending; H city475 pending",
+      "current_open_scope": "Actual past launch now drives smoke pre-roll. Release/trajectory physics and boundary movement require the contiguous F clip.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S23",
+      "range_zero_based": [
+        500,
+        533
+      ],
+      "name": "Xe rời đi và khói",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "G515/522/530 actual reviewed: plume treatment improves but overall native field remains broad/pale. Some selected clear-road witnesses already have near-zero tau; ground/shadow and rigid heading are separate causes. New persistent trail corrects history, not car trajectory. Full500–533 pending.",
+        "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+        "required_review": "500–533; 509–533; F500/512/515/522/530/533; boards 04/07/12"
+      },
+      "current_revision_evidence": "R13C actual500/515/522/530; F every500–533 pending; H500 container canary dispatched",
+      "current_open_scope": "Native wheel/contact/VDB history is verified in C stills, not no-slip or realistic acceleration. New static context/surface candidate pending. Far street, ground palms and traffic require one coherent world model.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    },
+    {
+      "id": "V01_S24",
+      "range_zero_based": [
+        534,
+        622
+      ],
+      "name": "Phản ứng và hiệu ứng cuối",
+      "status": "OPEN_CURRENT_SOURCE_COMPLETE_MOTION_REVIEW_REQUIRED",
+      "prior_record": {
+        "known_evidence": "G all seven selected native frames inspected. Source534–559 also has very soft connected smoke and demonstrable attenuation in front of face; do not convert to obvious puff balls or globally thin to compensate ground. Independent26source-frame depth/morphology audit saved. Iworld and continuous motion pending.",
+        "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+        "required_review": "534–559; 558–606; 574–622; F534/546/558/560/572/578/582/588/590/596/606/622; boards 05/06/08/11/13"
+      },
+      "current_revision_evidence": "Historical H534–622 only; H onset gate/native559/560/576/594/622 pending",
+      "current_open_scope": "Camera/debris/post-impact atmosphere source matches historical H; those old defects are still relevant. New gate suppresses early warm dust before560 and leaves post560 values exact. New city surface/palms are not yet reviewed.",
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false
+    }
+  ],
+  "native_runtime_job_status": "ACTUAL_NATIVE_COMPATIBILITY_PASS_PNG_AND_RECEIPTS_VERIFIED_NOT_VISUAL_PASS",
+  "native_runtime_original_failure_run": 49229662421,
+  "candidate_after_H2": "R13I source with semantic2-note integration, no active FX frames dispatched yet",
+  "next_native_frames": [
+    258,
+    273,
+    300,
+    316,
+    329,
+    356,
+    401,
+    466,
+    475,
+    515,
+    530,
+    559,
+    560,
+    576,
+    594,
+    622
+  ]
+}

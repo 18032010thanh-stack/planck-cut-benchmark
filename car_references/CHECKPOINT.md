@@ -1,4 +1,4 @@
-# CAR REFERENCES — R13H source checkpoint
+# CAR REFERENCES — R13I production checkpoint
 
 ## Current authorization and acceptance
 
@@ -54,3 +54,21 @@ The proposed H holdout request is saved at `qa/r13h_integration/NATIVE_REQUEST.j
 ## Container runtime recovery H2
 
 Initial H canary run49229662421 bootstrapped Noble and completed checkout, but the planner failed at git rev-parse HEAD because the root container did not retain checkout's temporary-HOME safe.directory setting. No Blender invocation or frame was produced. H2 trusts only the exact GITHUB_WORKSPACE repository after checkout and immediately checks HEAD equals the untouched GITHUB_SHA. No wildcard trust, source/plan verifier change, quality change or renderer change is made. The F500 request identity changes only to trigger this bounded recovery.
+
+## Currency C/E source integration, native pending
+
+The bounded semantic stage now executes after all existing parent/support generation and the pair2/16 stage. It changes only note IDs9/10; every other36 evaluated world XYZ, UV, topology and projection is exact. Source association is strong for C390/392/393, partial for E392/393 and uncertain at later exits. Actual native386/390/393/398 is required after E2 white proof, then383–402 contiguous24fps. C/E are authored cards in the separate FX camera, with uniform scale and preserved unit aspect; physical dollar size or 3D flight is explicitly not recovered. The nearest notes can alter coverage of preserved2/16. Fixed studio key and materials are unchanged, and E lighting remains open. No native gate is passed by the numerical fit.
+
+## R13I — actual Noble runtime proven, scoped world holdouts dispatched
+
+H2 run49230601521/source950d1c4 completed actual native F500:720x1280/CyclesCPU32, Blender4.3.2 build32f5fdce0a0a, UbuntuNoble/Python3.12/OpenVDB. Both downloaded ZIP digests and CRC pass; PNG0d205f74… matches frame/job/runtime records. Native VDB has9431 active voxels, exact round-trip0 and contact gap0; volume-bundled scene was saved/reopened. Render64.349s and job134.853s do not include every external queue delay. This is compatibility, not container pixel equality or visual/motion acceptance. Reference/C/current500 imagery shows improved road detail and revised architecture but remaining street/palm/traffic and lighting/composition errors.
+
+The production workflow now uses hosted22 plus the exact pinned Noble container in both plan/render. The original renderer, request/schema, all source/asset/native/reopen guards, caches, artifact contract, CPU/settings and deadline clock remain. Only exact workspace Git trust is added; runtime metadata is separately bound to unchanged native receipts. H2 initial failure remains documented. No remaining current image is accepted because a workflow succeeds.
+
+The new explicit native request contains258/273/300/316/329/356/401/466/475/515/530/559/560/576/594/622:16 single-frame jobs,720x1280/32samples, max12parallel. Additional258/273/356/466 cover changed clean paint in bridge/neon/photo-return/S21. Active currency frames are excluded until E2 white proof; candidate C/E stays unaccepted. All current623 frames still require complete24fps coverage before V01 environment lock.
+
+E2/F/G immutable replay templates are preserved under qa/noble_replay. A replay child may only add its one workflow on a temporary branch; all old tree blobs/modes and raw source/event SHA guards stay intact. Dedupe defers active or partial old jobs and skips completed native work. Mixed-plan assembly still requires explicit provenance validation; no old receipt is relabeled. See qa/noble_migration for actual runtime proof and workflow migration checks.
+
+## Actual E2 failure and bounded OCIO path correction
+
+E2 completed with native386/396/401 retained;387 and393 stopped before white rendering because the OCIO identity guard received no config file. Blender system_resource path denotes a subdirectory, while the old call incorrectly supplied colormanagement/config.ocio as that directory. The correction resolves colormanagement first, requires a nonempty directory and then joins config.ocio. Exact config SHA6a072a5e… and AgX/exposure/gamma/export guards stay unchanged. This is not a changed color transform. White/currency native recovery remains pending; failed old E2 chunks must not be blindly replayed.

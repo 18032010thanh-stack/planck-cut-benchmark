@@ -251,7 +251,9 @@ def evaluate_money_tracks(frame):
                        'opacity':opacity,'pose_frame':pose_frame,
                        'status':'AUTHORED_CANDIDATE_PENDING_GITHUB_FRAME_AND_MOTION_QA'})
     from .currency_hero_wave import override_tracks
-    return override_tracks(result)
+    result=override_tracks(result)
+    from .currency_semantic_tracks_r13 import override_tracks as override_semantic_tracks
+    return override_semantic_tracks(result)
 
 
 def _unit_paper(curl, phase, twist, profile='soft_curve'):

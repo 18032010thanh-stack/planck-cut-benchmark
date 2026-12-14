@@ -164,7 +164,11 @@ def _links(tree):
 
 def _view(scene):
     import bpy
-    config=Path(bpy.utils.system_resource('DATAFILES',path='colormanagement/config.ocio'))
+    # Blender resolves resource subdirectories, not individual file paths.
+    directory=bpy.utils.system_resource('DATAFILES',path='colormanagement')
+    if not directory:
+        raise RuntimeError('Native white edit cannot locate Blender colormanagement directory')
+    config=Path(directory)/'config.ocio'
     if not config.is_file() or sha(config)!=PINNED_OCIO_SHA256:
         raise RuntimeError('Native white edit does not use the exact audited Blender OCIO config')
     view={'display_device':scene.display_settings.display_device,'view_transform':scene.view_settings.view_transform,

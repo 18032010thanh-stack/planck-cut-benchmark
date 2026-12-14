@@ -1,42 +1,200 @@
 {
-  "request_id": "v01_r13g_single_shared_angular_radiance_causal_canary",
+  "request_id": "v01_r13i_world_holdouts_noble_native_pool",
   "stage": "env_canary",
   "frames": [
-    181
-  ],
-  "component_probe_frames": [
-    181
+    258,
+    273,
+    300,
+    316,
+    329,
+    356,
+    401,
+    466,
+    475,
+    515,
+    530,
+    559,
+    560,
+    576,
+    594,
+    622
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 1,
+  "max_parallel": 12,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
-  "render_timeout_minutes": 30,
+  "render_timeout_minutes": 35,
   "chunks": [
     {
       "frames": [
-        181
+        258
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
         1000
+      ]
+    },
+    {
+      "frames": [
+        273
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        300
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        316
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        329
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        356
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        401
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        466
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        475
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        515
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        530
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        559
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        560
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        576
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        594
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        622
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1200
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
   "quality_scope": {
-    "new_factor": "one shared upper-sky RGB radiance for all ray families",
-    "baseline_render_commit": "9071eb2e8446868e9f75761c3f078b081e809a13",
-    "baseline_camera_lens_mm": 21.500909575982764,
-    "SUN_and_paint_unchanged": true,
-    "no_irradiance_or_exposure_compensation": true,
-    "ground_front_side_and_glazing_risk_open": true,
-    "full_video_qa_rounds": 0,
+    "purpose": "bounded actual native appearance review; not contiguous motion",
+    "frame500_separate_container_canary": "must verify actual source/plan/render evidence before reuse",
+    "coast_full_motion_pending": [
+      293,
+      332
+    ],
+    "S24_onset_559_560_required": true,
+    "complete_video_qa_rounds": 0,
     "visual_pass": false,
-    "motion_pass": false
+    "motion_pass": false,
+    "extra_risk_views": [
+      258,
+      273,
+      356,
+      466
+    ],
+    "native_compatibility_run": 49230601521,
+    "native_compatibility_source": "950d1c4de586c3c38f8cf5af14f69d5bba840e8f",
+    "frame500_separate_canary_png_sha256": "0d205f74b7bbe9dcb8d42f687649688b3f8bd3b76b0aadd6b80053f3ee4ead3f",
+    "currency_active_frames_not_in_this_request": true
   }
 }
