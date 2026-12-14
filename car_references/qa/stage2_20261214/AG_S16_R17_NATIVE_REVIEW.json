@@ -1,0 +1,71 @@
+{
+  "schema": "V01_AG_S16_INCIDENT_SOURCE_NATIVE_REVIEW_R01",
+  "reviewed_on_client_date": "2026-12-14",
+  "run_id": "49333627989",
+  "frame": 309,
+  "commit_sha": "fba4ff7b453e4604f2c372abe46a6f7bafd4c513",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "scope": "S16 bounded cloud-source correction, returned native F309 still. Intentionally absent actors are excluded from the environment grade.",
+  "evidence": {
+    "actual_png": "/workspace/scratch/92a2104432fa/evidence/AG/cloud309/car-frames-49333627989-1-v01-001-000309-000309/frame_000309.png",
+    "native_png_sha256": "1dfeb3073abdcb527a065fed74c102f388ee1243c0afc6740e128b60f8d9521f",
+    "PNG_matches_frame_record": true,
+    "verified_artifacts_manifest": "/workspace/scratch/92a2104432fa/evidence/AG/cloud309/VERIFIED_RECEIPTS.json",
+    "private_source_AE_AG_comparison": "/workspace/scratch/92a2104432fa/evidence/AG/AG_S16_F309_SOURCE_AE_AG_PRIVATE.jpg",
+    "source_frame": 309,
+    "source_timestamp_seconds": 12.875,
+    "method": "Direct visual inspection of source F309 and actual AE/AG PNGs at matching frame/aspect. The source-radiance decision is visual; numeric guards alone do not establish image quality.",
+    "source_pixels_in_repo": false
+  },
+  "visual_findings": [
+    "The AE grey/beige low cloud cells that nearly merged into clear sky now read clearly as bright whitish connected patches and branches.",
+    "Warm open gaps remain visible between white regions. The bounded transfer correction resolves the absent-white-source failure without adding density or moving the cloud field.",
+    "Native cells are still coarser and more even/flat inside than the source, whose edges and internal shading are finer. This is a documented P2 residual, not a claim of matched cloud detail.",
+    "No new obvious solar-glare clipping, car/camera displacement or altered ground geometry appears between AE and AG. Existing palm/ground/car optical differences remain outside this bounded gate."
+  ],
+  "native_guards": {
+    "module_sha256": "a426c9ee1bbeb1bdcf31c8bbe057e8786e830fd2ca131e72ebc1285013dc9fe5",
+    "applied": true,
+    "source_independent_of_view_direction": true,
+    "source_uses_existing_same_density_direct_plus_diffuse_moment": true,
+    "new_time_keys_or_density_fit": false,
+    "existing_dusk_transition_and_exact_late_branch_retained": true,
+    "glare_threshold": 10.0,
+    "conservative_camera_radiance_upper": 9.785089917607213,
+    "retained_density_sha256": "bac64bf79f0103a8aa605aac8057b57ae76df30284c60d155992c65ace4428a2",
+    "all_other_existing_world_links_exact": true,
+    "physical_lights_camera_objects_images_unchanged": true,
+    "density_depth_opacity_seed_path_weather_and_source_moment_unchanged": true,
+    "native_low_source_socket_verified": true
+  },
+  "actual_runtime": {
+    "render_seconds": 30.76,
+    "total_seconds": 67.987,
+    "wrapper_seconds": 68.545,
+    "interpretation": "No material new cost versus AE. The planned three fourteen-frame chunks at130s reserve/frame and45min timeout remain conservative."
+  },
+  "priority_decision": {
+    "P1_resolved": "Low-cloud incident source was coupled to amber view-sky radiance and failed to read white. Actual F309 now visibly supplies white branching regions and warm clear gaps.",
+    "P1_remaining_before_starting_continuous": [],
+    "P2_closed_for_this_gate": [
+      "Exact microcell location/size and fine branch edges differ.",
+      "Within-cell shading is flatter than the source.",
+      "No new density, seed, camera or per-frame fitting is authorized by this scoped decision."
+    ]
+  },
+  "decision": "SCOPED_R17_NATIVE_STILL_PASS_WITH_DOCUMENTED_P2",
+  "ready_for_continuous_293_334": true,
+  "native_still_scope_pass": true,
+  "motion_pass": false,
+  "full_environment_gate_pass": false,
+  "full_video_qa_rounds_completed": 0,
+  "next_gate": {
+    "required": "Actual continuous S16 review, including F316 holdout and the retained dusk/late branch at329--332 plus black dip333--334.",
+    "reject_if": [
+      "White branch structure disappears before the intended source transition.",
+      "Temporal atlas/material popping, unstable cloud motion or a camera-dependent boundary becomes visible.",
+      "Transition to retained late state produces a discontinuity."
+    ],
+    "no_extra_still_or_density_sweep_required_before_continuous": true
+  }
+}

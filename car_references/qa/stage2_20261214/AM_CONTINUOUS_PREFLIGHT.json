@@ -1,0 +1,161 @@
+{
+  "schema": "CAR_AM_CONTINUOUS_PREFLIGHT_V1",
+  "status": "PURE_PLAN_PASS_NATIVE_PENDING",
+  "request_sha256": "d8a7692279335944657da4f5247f3abb09e2a4885f0dbb36e0a22dd74a17f978",
+  "workflow_sha256": "2a0a1ed33426bada9067f218e67ff8418bda47adf5ceab112119c5b6e5a7b616",
+  "frames": 76,
+  "jobs": [
+    {
+      "job": "v01-000-000293-000306",
+      "count": 14,
+      "range": [
+        293,
+        306
+      ],
+      "timeout_minutes": 45,
+      "reserve_seconds": 1820,
+      "headroom_seconds": 880
+    },
+    {
+      "job": "v01-001-000307-000320",
+      "count": 14,
+      "range": [
+        307,
+        320
+      ],
+      "timeout_minutes": 45,
+      "reserve_seconds": 1820,
+      "headroom_seconds": 880
+    },
+    {
+      "job": "v01-002-000321-000334",
+      "count": 14,
+      "range": [
+        321,
+        334
+      ],
+      "timeout_minutes": 40,
+      "reserve_seconds": 1620,
+      "headroom_seconds": 780
+    },
+    {
+      "job": "v01-003-000500-000505",
+      "count": 6,
+      "range": [
+        500,
+        505
+      ],
+      "timeout_minutes": 40,
+      "reserve_seconds": 1800,
+      "headroom_seconds": 600
+    },
+    {
+      "job": "v01-004-000506-000511",
+      "count": 6,
+      "range": [
+        506,
+        511
+      ],
+      "timeout_minutes": 40,
+      "reserve_seconds": 1800,
+      "headroom_seconds": 600
+    },
+    {
+      "job": "v01-005-000512-000517",
+      "count": 6,
+      "range": [
+        512,
+        517
+      ],
+      "timeout_minutes": 40,
+      "reserve_seconds": 1800,
+      "headroom_seconds": 600
+    },
+    {
+      "job": "v01-006-000518-000523",
+      "count": 6,
+      "range": [
+        518,
+        523
+      ],
+      "timeout_minutes": 40,
+      "reserve_seconds": 1800,
+      "headroom_seconds": 600
+    },
+    {
+      "job": "v01-007-000524-000528",
+      "count": 5,
+      "range": [
+        524,
+        528
+      ],
+      "timeout_minutes": 35,
+      "reserve_seconds": 1500,
+      "headroom_seconds": 600
+    },
+    {
+      "job": "v01-008-000529-000533",
+      "count": 5,
+      "range": [
+        529,
+        533
+      ],
+      "timeout_minutes": 35,
+      "reserve_seconds": 1500,
+      "headroom_seconds": 600
+    }
+  ],
+  "matrix": {
+    "include": [
+      {
+        "id": "v01-000-000293-000306",
+        "timeout_minutes": 45,
+        "runner_host": "ubuntu-24.04"
+      },
+      {
+        "id": "v01-001-000307-000320",
+        "timeout_minutes": 45,
+        "runner_host": "ubuntu-24.04"
+      },
+      {
+        "id": "v01-002-000321-000334",
+        "timeout_minutes": 40,
+        "runner_host": "ubuntu-24.04"
+      },
+      {
+        "id": "v01-003-000500-000505",
+        "timeout_minutes": 40,
+        "runner_host": "ubuntu-24.04"
+      },
+      {
+        "id": "v01-004-000506-000511",
+        "timeout_minutes": 40,
+        "runner_host": "ubuntu-24.04"
+      },
+      {
+        "id": "v01-005-000512-000517",
+        "timeout_minutes": 40,
+        "runner_host": "ubuntu-24.04"
+      },
+      {
+        "id": "v01-006-000518-000523",
+        "timeout_minutes": 40,
+        "runner_host": "ubuntu-24.04"
+      },
+      {
+        "id": "v01-007-000524-000528",
+        "timeout_minutes": 35,
+        "runner_host": "ubuntu-24.04"
+      },
+      {
+        "id": "v01-008-000529-000533",
+        "timeout_minutes": 35,
+        "runner_host": "ubuntu-24.04"
+      }
+    ]
+  },
+  "diagnostic_flags": [],
+  "ordinary_environment_only": true,
+  "Blender_local_used": false,
+  "full_video_qa_rounds": 0
+}

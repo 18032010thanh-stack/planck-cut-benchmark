@@ -1,0 +1,81 @@
+{
+  "schema": "CAR_AG309_APT_DOWNLOAD_TIMING_AUDIT_V1",
+  "run_id": 49333627989,
+  "job_id": 151809293711,
+  "commit": "fba4ff7b453e4604f2c372abe46a6f7bafd4c513",
+  "public_job_url": "https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49333627989/job/151809293711",
+  "decoded_job_log_sha256": "8d171f36a1c95336e1a13ac95d77215fd6959797c806cd1b1f531e49deb917ab",
+  "step_api_seconds": 409,
+  "observed_pre_download_including_probe_update_and_package_resolution_seconds": 2.225371,
+  "observed_download_window_seconds": 401.821245,
+  "post_download_unpack_configure_and_probe_seconds": 4.71186,
+  "download_summary_line": "2026-12-14T17:08:26.6099908Z Fetched 73.1 MB in 6min 42s (182 kB/s)",
+  "largest_between_download_log_gaps": [
+    {
+      "seconds": 95.838706,
+      "from": "2026-12-14T17:05:56.1912388Z Get:93 https://archive.ubuntu.com/ubuntu noble/universe amd64 libflite1 amd64 2.2-6build3 [13.6 MB]",
+      "to": "2026-12-14T17:07:32.0299441Z Get:94 https://archive.ubuntu.com/ubuntu noble/universe amd64 libserd-0-0 amd64 0.32.2-1 [43.6 kB]"
+    },
+    {
+      "seconds": 49.145381,
+      "from": "2026-12-14T17:02:09.4027723Z Get:21 https://archive.ubuntu.com/ubuntu noble/universe amd64 libcodec2-1.2 amd64 1.2.0-2build1 [8998 kB]",
+      "to": "2026-12-14T17:02:58.5481531Z Get:22 https://archive.ubuntu.com/ubuntu noble/universe amd64 libdav1d7 amd64 1.4.1-1build1 [604 kB]"
+    },
+    {
+      "seconds": 43.640755,
+      "from": "2026-12-14T17:04:34.7039689Z Get:67 https://archive.ubuntu.com/ubuntu noble/universe amd64 libavcodec60 amd64 7:6.1.1-3ubuntu5 [5851 kB]",
+      "to": "2026-12-14T17:05:18.3447235Z Get:68 https://archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]"
+    }
+  ],
+  "visible_apt_errors_or_retry_lines": [],
+  "same_job_bootstrap_comparison": {
+    "transport": "HTTP official archive.ubuntu.com and security.ubuntu.com",
+    "downloaded_MB": 101,
+    "apt_summary_seconds": 3,
+    "apt_summary_MB_s": 39.6,
+    "all_bootstrap_step_seconds": 11
+  },
+  "setup_dependencies_comparison": {
+    "transport": "HTTPS same official hosts",
+    "downloaded_MB": 73.1,
+    "apt_summary_seconds": 402,
+    "apt_summary_kB_s": 182,
+    "new_packages": 139,
+    "direct_requested_packages": [
+      "libegl1",
+      "libopengl0",
+      "ffmpeg",
+      "python3-pil"
+    ],
+    "openvdb_required": false
+  },
+  "cache_evidence": {
+    "blender_cache_hit": true,
+    "asset_cache_hit": true,
+    "pinned_Blender_build": "32f5fdce0a0a",
+    "Blender_setup_uses_restored_cache": true
+  },
+  "conclusion": "Observed delay is package download, not apt-update metadata, dpkg configuration, Blender cache or native render. Transport/CDN path is the bounded candidate cause, not a proven universal HTTPS performance rule.",
+  "future_minimal_proposal": {
+    "change": "Align setup_dependencies.py job-local official Ubuntu source URIs with the HTTP URIs already used by the pinned-container bootstrap; record update/install/probe phase timings.",
+    "preserve": [
+      "same official archive hosts",
+      "same Noble suites/components",
+      "same explicit Ubuntu archive Signed-By keyring",
+      "APT signature and package-hash checks enabled",
+      "same package selection and after-install probes",
+      "same base image/action/Blender/version/hash pins",
+      "unchanged native runtime receipt and source binding"
+    ],
+    "verification": "Observe the next already-needed native batch. No timing-only job. No guaranteed speedup before actual.",
+    "not_proposed": [
+      "disable signature checks",
+      "trusted=yes",
+      "allow-unauthenticated",
+      "remove required libraries",
+      "change frozen AL workflow"
+    ]
+  },
+  "script_or_workflow_changed": false,
+  "extra_job_dispatched": false
+}

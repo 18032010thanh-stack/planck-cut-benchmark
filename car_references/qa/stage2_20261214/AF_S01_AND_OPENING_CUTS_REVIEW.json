@@ -1,0 +1,98 @@
+{
+  "schema": "CAR_V01_SCOPED_NATIVE_SEQUENCE_REVIEW_V1",
+  "scope": {
+    "video": "V01",
+    "shot": "S01_AND_OPENING_CUTS",
+    "new_frames": [
+      0,
+      14
+    ],
+    "frame_count": 15,
+    "joins": [
+      [
+        14,
+        15
+      ],
+      [
+        35,
+        36
+      ]
+    ],
+    "cumulative_opening_environment_review": [
+      0,
+      69
+    ],
+    "fps": 24
+  },
+  "source": {
+    "git_sha": "29f6435a464c969b4042f7630fb6db7248093f17",
+    "plan_id": "b0e907c0664d374a85c5e43bd6c8cd3fd67d8b134d552e951f07831bfc866fb1",
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "job_sources": [
+      {
+        "job_id": "v01-000-000000-000014",
+        "run_id": "49329540064",
+        "run_attempt": 1,
+        "receipt_sha256": "3b6467757263a5b8bc610a408cfa58bbd6105759b8bc4d171c32feba6579e693"
+      },
+      {
+        "job_id": "v01-001-000015-000035",
+        "run_id": "49329540064",
+        "run_attempt": 1,
+        "receipt_sha256": "097424de1f6a4998f80aa64879d6d5c3d606972aa6ddb4165c794b3be7c44279"
+      },
+      {
+        "job_id": "v01-002-000036-000052",
+        "run_id": "49329540064",
+        "run_attempt": 1,
+        "receipt_sha256": "c138d62dce48eac707ee8d1e2757a1c8fd62969cbb78cfd3f97a1ebcacdc4a11"
+      },
+      {
+        "job_id": "v01-003-000053-000069",
+        "run_id": "49329540064",
+        "run_attempt": 1,
+        "receipt_sha256": "4bbe563ad72b6fcea9a291106e1775a41f109d07726fd439db7481b9bbb319c1"
+      }
+    ],
+    "outputs": [
+      {
+        "file": "AF_F0000_F0069_NATIVE_24FPS.mp4",
+        "sha256": "0896f962e9af3c788d0fcb2b56d584b8861c56f50e4eb7f27c5979221e9b50ee",
+        "bytes": 1397523,
+        "frames": 70,
+        "fps": 24,
+        "dimensions": [
+          720,
+          1280
+        ],
+        "duration_seconds": 2.9166666666666665
+      },
+      {
+        "file": "AF_F0000_F0069_NATIVE_24FPS_COMPARISON.mp4",
+        "sha256": "a967555cc1758f0444bb1eeccbe162a2200af847ca0adb4c5155b06ce37b1194",
+        "bytes": 3268669,
+        "frames": 70,
+        "fps": 24,
+        "dimensions": [
+          1440,
+          1280
+        ],
+        "duration_seconds": 2.9166666666666665
+      }
+    ]
+  },
+  "inspection": "All15 source/native frames0--14 viewed in three ordered five-pair boards, plus exact14/15 and35/36 cut pairs.15--35 and36--69 have their own complete chronological reviews.",
+  "camera_environment_continuity": "SCOPED_PASS_WITH_P2: lateral car/window and skyline progression coherent; the frame15 rear exterior cut and frame36 low-front cut occur on the same source frame numbers. No unexpected intermediate frame, environment jump or obvious material flicker within0--14.",
+  "cabin_actor_limits": "No actor in this environment batch. Actual wheel grip, facial silhouette under the roof and source window occlusion remain native actor gates.",
+  "residual_P2": [
+    "Native roof edge glare remains stronger/whiter than the source in parts of0--14; car body remains readable.",
+    "Native licensed car door contour/paint and skyline/palms/building detail differ; window and road registration are approximate.",
+    "Reduced background foliage and flatter facade detail remain visible differences."
+  ],
+  "audio_reviewed": false,
+  "complete_environment_gate": false,
+  "actor_visual_pass": false,
+  "actor_motion_pass": false,
+  "whole_video_qa_rounds_completed": 0,
+  "status": "OPENING_0_69_ENVIRONMENT_SEQUENCE_REVIEWED_WITH_DOCUMENTED_P2_ACTOR_QA_PENDING"
+}

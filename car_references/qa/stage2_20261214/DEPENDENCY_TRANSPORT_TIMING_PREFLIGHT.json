@@ -1,0 +1,24 @@
+{
+  "schema": "CAR_DEPENDENCY_TRANSPORT_TIMING_PREFLIGHT_V1",
+  "module": "car_references/infra/setup_dependencies.py",
+  "module_sha256": "1d33558abd4cb2d504b41c35c3a6e68ce73b690ac6b315361977270791823c08",
+  "actual_native_evidence": "car_references/qa/stage2_20261214/AG309_APT_DOWNLOAD_AUDIT.json",
+  "changes": [
+    "Only two official Ubuntu archive transport URIs aligned to the already-used bootstrap HTTP paths.",
+    "Added monotonic initial/final availability probes and apt_update/apt_install timing with flushed phase events; failures still propagate."
+  ],
+  "checks": {
+    "syntax": true,
+    "dependency_selection_and_available_probes_AST_identical": true,
+    "package_option_and_keyring_assignments_AST_identical": true,
+    "same_explicit_Signed_By_twice": true,
+    "no_signature_trust_bypass": true,
+    "mocked_success_keeps_exact_command_check_true": true,
+    "mocked_failure_propagates_status100": true,
+    "local_install_restriction_preserved": true,
+    "published_AL_request_workflow_SHA_unchanged": true
+  },
+  "local_APT_or_Blender_executed": false,
+  "speedup_measured_after_change": false,
+  "next_validation": "Read phase timings and unchanged runtime proof in the next already-needed native batch; no timing-only job."
+}

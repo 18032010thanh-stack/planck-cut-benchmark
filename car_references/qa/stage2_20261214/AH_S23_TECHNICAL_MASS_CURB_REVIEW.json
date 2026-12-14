@@ -1,0 +1,118 @@
+{
+  "schema": "CAR_AH515_NATIVE_MASS_CURB_TECHNICAL_REVIEW_V1",
+  "run_id": 49335129456,
+  "commit": "2303359071b88145b1cf95068b0d60f91bc0f2e0",
+  "frame": 515,
+  "png_sha256": "4fc99fe09399f7dce2a58bf354d10e2bdc7a7b6e6c9ece1430bdcdae3fd5a2e6",
+  "receipt_manifest": "/workspace/scratch/92a2104432fa/evidence/AH/S23/VERIFIED_RECEIPTS.json",
+  "source_verification": {
+    "source_frame_zero_based": 515,
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "source_png": "/workspace/scratch/92a2104432fa/evidence/source/frame_000515.png",
+    "source_png_sha256": "251ee83e501cdae1f28472a7ff3b1319f88519f28c0315619aaa4c5485f0cbee",
+    "decoded_RGB_matches_reference_frame_exactly": true,
+    "RGB_sha256": "3be8bb50571e72f99e915571fc2c8ec029b54a2e358e2a570b4ebb8e37f6818d",
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "private_comparison_board": "/workspace/scratch/92a2104432fa/evidence/AH/S23/AH_F515_SOURCE_AE_AH_PRIVATE.jpg",
+  "comparison_method": "Exact source F515 decoded RGB verified against reference; source/AE/AH equal-aspect display scaling only. No image warp or source pixels in production.",
+  "native_total_seconds": 179.009,
+  "native_render_seconds": 102.665,
+  "actual_snapshot": {
+    "file": "VIDEO_01_ENV_V01_S23_F000515.blend",
+    "sha256": "d29d8b2b71535e1c0a223452645a2092c2a3e3048e0f87fb8043ae3b139aafd1",
+    "state_sha256": "17edfe32f709cea1e8b3ed304ee63feab69553662c6790d2bbc43e55727b427c",
+    "status": "PACKED_AND_BUNDLED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF"
+  },
+  "mass_guard": {
+    "AE_density_volume_integral_m2": 7.011901436313953,
+    "AH_density_volume_integral_m2": 7.011463388671492,
+    "AH_over_AE": 0.9999375279806142,
+    "change_percent": -0.006247201938580638,
+    "same_birth_history_sha256": "0eb03f82ea6a6e0d13a4eb3cba41cb988d82ac085b5faaaf772562f10415c1ef",
+    "same_world_grid_shape_origin_voxel_and_gain": true,
+    "AE_active_voxels": 157352,
+    "AH_active_voxels": 101716,
+    "AE_peak_density_per_m": 2.8966307640075684,
+    "AH_peak_density_per_m": 6.517009258270264,
+    "interpretation": "Native field keeps integrated optical mass within0.01percent while creating fewer denser filament voxels. This does not prove source opacity or temporal motion."
+  },
+  "native_volume_reopen": {
+    "same_packed_and_sidecar_hash_before_after": true,
+    "sha256": "114a8a91285036706e0ea1278b9c5a4626a16fd2e16d482f18e9f7de9305d464",
+    "bytes": 504580,
+    "grids_loaded_after_reopen": true,
+    "relative_path_after_reopen": true,
+    "actual_density_field_xyz_sha256": "2244af0685b8bbbf8a592cf61eba358955878ccce9806a376b30ee52e5d1faeb",
+    "camera_density": 0.0,
+    "emission_strength": 0.0,
+    "declared_volume_setting": {
+      "volume_bounces_before": 0,
+      "volume_bounces_after": 2,
+      "scope": "S23 only; samples, resolution, device, camera, color management and volume step preserved",
+      "reason": "Actual AE plumes remained grey and smooth. Permit one more physical volume interaction together with the fixed filament field; no emission or shadow disable"
+    }
+  },
+  "curb_join": {
+    "old_coplanar_overlap_x_m": [
+      1.15,
+      1.25
+    ],
+    "new_walk_x_m": [
+      1.25,
+      5.35
+    ],
+    "curb_center_width_top_m": [
+      1.15,
+      0.2,
+      0.14
+    ],
+    "walk_top_m": 0.14,
+    "combined_support_footprint_unchanged": true,
+    "road_curb_and_existing_object_poses_unchanged": true,
+    "status": "CANDIDATE_ACTUAL_SEAM_REVIEW_REQUIRED"
+  },
+  "native_ground_contact": {
+    "ground_sha256": "a13ed4cf6630aa12e8e8106ada8b29efa1a7c821c5ba56e6620cbe19305a22a3",
+    "evaluated_surfaces": [
+      "Sale road continuous surface",
+      "Sale sidewalk slab",
+      "Sale near curb",
+      "Sale near concrete gutter",
+      "Sale opposite sidewalk",
+      "Sale opposite curb",
+      "Sale cross street"
+    ],
+    "all4_hero_wheels_contact_candidate": true,
+    "unsupported_samples": 0,
+    "penetration_samples_beyond2mm": 0,
+    "minimum_gaps_m": {
+      "front_left": 0.000530928373336792,
+      "front_right": 0.0020726118236780167,
+      "rear_left": 3.107357770204544e-05,
+      "rear_right": 1.5638768672943115e-05
+    },
+    "closest_surfaces": {
+      "front_left": "Sale road continuous surface",
+      "front_right": "Sale road continuous surface",
+      "rear_left": "Sale road continuous surface",
+      "rear_right": "Sale road continuous surface"
+    },
+    "traffic_wheels_checked": false,
+    "scene_transforms_unchanged": true
+  },
+  "actually_viewed_findings": [
+    "The former solid black curb-walk seam visible in AE has disappeared in AH F515; the pale curb and walk meet coherently in this view.",
+    "Smoke has visible holes and smaller separated wisps compared with the smooth AE streams; the actual source still has different white wisps, placement and ground contrast.",
+    "No missing hero vehicle, ground discontinuity or new background pose change is visible in this still. Actor absence is expected for environment-only footage."
+  ],
+  "recommendation": "Admit500-533to continuous native verification with actual522/530and all joins; parent owns final scope admission. No further isolated smoke still is indicated by this F515 alone.",
+  "still_only_scoped_improvement": true,
+  "motion_pass": false,
+  "source_opacity_match_pass": false,
+  "whole_environment_pass": false,
+  "complete_video_QA_rounds": 0
+}

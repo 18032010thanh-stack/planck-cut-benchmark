@@ -1,0 +1,67 @@
+{
+  "schema": "CAR_V01_SCOPED_NATIVE_SEQUENCE_REVIEW_V1",
+  "scope": {
+    "video": "V01",
+    "shot": "S02",
+    "frames": [
+      15,
+      35
+    ],
+    "frame_count": 21,
+    "fps": 24
+  },
+  "source": {
+    "git_sha": "29f6435a464c969b4042f7630fb6db7248093f17",
+    "plan_id": "b0e907c0664d374a85c5e43bd6c8cd3fd67d8b134d552e951f07831bfc866fb1",
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "job_sources": [
+      {
+        "job_id": "v01-001-000015-000035",
+        "run_id": "49329540064",
+        "run_attempt": 1,
+        "receipt_sha256": "097424de1f6a4998f80aa64879d6d5c3d606972aa6ddb4165c794b3be7c44279"
+      }
+    ],
+    "outputs": [
+      {
+        "file": "AF_F0015_F0035_NATIVE_24FPS.mp4",
+        "sha256": "b0b8acd461caef721146fc948f4690e65fc96305ca2c5e03dcaebc02884b97f2",
+        "bytes": 384643,
+        "frames": 21,
+        "fps": 24,
+        "dimensions": [
+          720,
+          1280
+        ],
+        "duration_seconds": 0.875
+      },
+      {
+        "file": "AF_F0015_F0035_NATIVE_24FPS_COMPARISON.mp4",
+        "sha256": "e9aa9978b05f1ab6231480da77cd553f53794cddb4ee9205a5235b2326f5d702",
+        "bytes": 813279,
+        "frames": 21,
+        "fps": 24,
+        "dimensions": [
+          1440,
+          1280
+        ],
+        "duration_seconds": 0.875
+      }
+    ]
+  },
+  "inspection": "All21 exact source/native pairs viewed chronologically in three full-frame boards; frame sequence is preserved at24fps,0.875seconds. No image alignment or retiming.",
+  "environment_camera_continuity": "SCOPED_PASS_WITH_P2: rear exterior car and camera progression are coherent across15--35; no sudden framing jump, reversed movement, missing geometry or obvious material flicker observed.",
+  "vehicle_ground": "Car/wheels maintain coherent apparent support through the sequence; this visual scope does not prove the future cabin actor contacts.",
+  "residual_P2": [
+    "Source strong moving roof/boot glare is reduced; source/native paint, rear lamp and bumper optics differ.",
+    "Source and licensed vehicle details and apparent wheel steering differ; no exact model match claimed.",
+    "Ground colour/texture density and landscape/sky/tree details remain different."
+  ],
+  "actors": "Cabin actor not graded; environment-only render.",
+  "audio_reviewed": false,
+  "complete_environment_gate": false,
+  "actor_visual_pass": false,
+  "actor_motion_pass": false,
+  "whole_video_qa_rounds_completed": 0,
+  "status": "COMPLETE_S02_ENVIRONMENT_CONTINUITY_REVIEWED_ACTOR_AND_FINAL_QA_PENDING"
+}
