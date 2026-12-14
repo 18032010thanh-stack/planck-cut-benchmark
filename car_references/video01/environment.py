@@ -97,7 +97,9 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'city_sale_curb_x',
     'city_sale_geometry_status',
     'city_sale_sidewalk_top_z',
+    'city_surface_r13_json',
     'coastal_atmosphere_diagnostics_json',
+    'coastal_finishing_json',
     'coastal_radiance_refinement_json',
     'currency_optical_layer_json',
     'currency_optical_capture_json',
@@ -461,7 +463,9 @@ def _crash_atmosphere(cam, frame, reaction):
     """
     dust_keys=((534,(0.,)),(558,(0.,)),(560,(.30,)),(564,(.26,)),
                (570,(.18,)),(582,(.08,)),(598,(.025,)),(622,(.005,)))
-    density=sample_street_motion(dust_keys,frame)[0]
+    # Impact begins at F560; pre-impact white haze has its own world medium.
+    # Keep all post-impact samples exactly; suppress interpolated warm dust at F559.x.
+    density=sample_street_motion(dust_keys,frame)[0] if frame>=560 else 0.
     flash_opacity=sample_street_motion(((534,(0.,)),(559,(0.,)),(560,(.91,)),
         (562,(.72,)),(566,(.20,)),(570,(0.,)),(622,(0.,))),frame)[0]
     if flash_opacity>0:
@@ -649,6 +653,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['garage_refinement']=location_data['garage_refinement_diagnostics']
         receipt['garage_reference_locators']=[{'object_id':ob.get('object_id',name),'role':ob.get('role'),'world_metres':list(ob.location),'frame_range':[start,end]} for name,ob in location_data['garage_reference_locators'].items()]
     if environment=='city_sale':
+        receipt['city_surface_r13']=location_data['city_surface_r13']
         from .van_glass_refinement import refine_scene_vans
         receipt['van_glazing']=refine_scene_vans(frame)
         from .city_distance_refinement import build_city_distance_refinement

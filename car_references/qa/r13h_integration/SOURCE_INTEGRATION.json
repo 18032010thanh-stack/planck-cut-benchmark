@@ -1,0 +1,21 @@
+{
+  "schema": "V01_R13H_SOURCE_INTEGRATION_01",
+  "module_count": 107,
+  "owned_scene_fields": 102,
+  "uncovered_module_scene_fields": [],
+  "new_owned_fields": [
+    "city_surface_r13_json",
+    "coastal_finishing_json"
+  ],
+  "notes": "The existing active coastal_finishing writer was missing from the ownership registry; this only clears its previous-frame receipt, not its output. All live module Scene assignments were checked, including literal named constants. Native render-driver properties are retained from the existing registry.",
+  "caller_metadata_preserved": true,
+  "environment_sha256": "a7e57e66c1a1edd46a0a1cb4ce67505986e1864415b7cdaab3ac4dfc5e2d2a6f",
+  "city_pure_checks": 14,
+  "city_pure_checks_pass": true,
+  "coast_pure_guards_pass": true,
+  "native_visual_pass": false,
+  "motion_pass": false,
+  "s24_density_preimpact_samples": 209,
+  "s24_density_postimpact_samples": 497,
+  "s24_max_postimpact_change": 0.0
+}

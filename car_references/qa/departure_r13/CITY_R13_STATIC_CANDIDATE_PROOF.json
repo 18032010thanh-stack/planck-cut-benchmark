@@ -1,0 +1,394 @@
+{
+  "schema": "V01_R13_BOUNDED_CITY_STATIC_CANDIDATE_01",
+  "status": "NUMERIC_SOURCE_CHECKS_ONLY_PENDING_NATIVE_CANARIES",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_baseline_run": 49223444001,
+  "native_baseline_commit": "40329f3cf9b72c92e68cf6056b5bc34881186468",
+  "checks": {
+    "measured_linear_median_matches_runtime_constant": true,
+    "source_texture_relative_variation_restored": true,
+    "albedo_finite_bounded_and_nonnegative": true,
+    "F515_two_measured_base_corners_match": true,
+    "F500_F530_base_corner_holdout_within_8px": true,
+    "closed_frontage_stays_behind_existing_opposite_road_edge": true,
+    "window_floors_metric_horizontal_and_depth_prior_kept": true,
+    "cream_closed_volume_grounded_outside_carriageway": true,
+    "palm_roots_above_ground_outside_carriageway": true,
+    "all_city_caster_roots_inside_original_owner_walk": true,
+    "S23_exterior_inactive_outside_shot": true,
+    "all_existing_road_walk_curbs_and_lane_box_geometry_unchanged": true,
+    "all_existing_city_palm_calls_unchanged": true,
+    "frozen_launch_path_and_smoke_history_bytes_unchanged": true
+  },
+  "all_numeric_checks_pass": true,
+  "material_map": {
+    "source_sha256": "882e8034e0cdce5127ddf7f58c6ad5652872f914eb35895e2b7d9a148184228f",
+    "source_median_linear_rec709": 0.10595958617437265,
+    "source_std_over_mean": 0.16860822257636493,
+    "old_mapped_std_over_mean": 0.03376545177899809,
+    "new_mapped_std_over_mean": 0.16859159003607793,
+    "old_median_linear_rgb": [
+      0.23071769871417652,
+      0.2261935099681569,
+      0.2155382740356324
+    ],
+    "new_median_linear_rgb": [
+      0.215,
+      0.187,
+      0.175
+    ],
+    "new_clamped_channel_fraction": 2.2252400716145835e-06,
+    "native_shading_and_display_colour_prediction": false
+  },
+  "facade_world_layout": {
+    "front_width_m": 33.912551515443774,
+    "front_axis": [
+      0.03355562440144633,
+      0.9994368514673797,
+      0.0
+    ],
+    "outward_normal": [
+      0.9994368514673797,
+      -0.03355562440144633,
+      0.0
+    ],
+    "depth_m": 22.0,
+    "front_a": [
+      -22.007121355853958,
+      -87.2943781696359,
+      6.2
+    ],
+    "front_b": [
+      -20.869164514707027,
+      -53.400924457815464,
+      6.2
+    ],
+    "top_z": 56.14,
+    "fascia_top_z": 8.35,
+    "wall": {
+      "x": -18.1,
+      "y_min": -175.0,
+      "y_max": -22.5,
+      "width": 0.35,
+      "top_z": 2.0
+    }
+  },
+  "facade_holdout_projections": {
+    "500": {
+      "observed_px1080": [
+        [
+          525.0,
+          650.0
+        ],
+        [
+          812.0,
+          602.0
+        ]
+      ],
+      "observed_manual_bound_px": 5,
+      "projected_px1080": [
+        [
+          527.3241011039303,
+          648.9699765996927
+        ],
+        [
+          816.5265818119913,
+          597.3051499453137
+        ]
+      ],
+      "error_px": [
+        [
+          2.324101103930275,
+          -1.0300234003073
+        ],
+        [
+          4.526581811991264,
+          -4.694850054686299
+        ]
+      ]
+    },
+    "515": {
+      "observed_px1080": [
+        [
+          584.0,
+          685.0
+        ],
+        [
+          874.0,
+          633.0
+        ]
+      ],
+      "observed_manual_bound_px": 5,
+      "projected_px1080": [
+        [
+          584.0000000000001,
+          685.0
+        ],
+        [
+          873.9999999999998,
+          633.0
+        ]
+      ],
+      "error_px": [
+        [
+          1.1368683772161603e-13,
+          0.0
+        ],
+        [
+          -2.2737367544323206e-13,
+          0.0
+        ]
+      ]
+    },
+    "530": {
+      "observed_px1080": [
+        [
+          641.0,
+          721.0
+        ],
+        [
+          937.0,
+          667.0
+        ]
+      ],
+      "observed_manual_bound_px": 5,
+      "projected_px1080": [
+        [
+          640.4687444988006,
+          720.8093865904078
+        ],
+        [
+          931.6195546912711,
+          668.420604285524
+        ]
+      ],
+      "error_px": [
+        [
+          -0.5312555011994391,
+          -0.19061340959217432
+        ],
+        [
+          -5.380445308728895,
+          1.4206042855239502
+        ]
+      ]
+    }
+  },
+  "cream_tower_world": {
+    "front_y": -173.0,
+    "x_min": -48.1974,
+    "x_max": -19.1897,
+    "depth_m": 20.0,
+    "top_z": 112.444,
+    "window_base_z": 6.8,
+    "floor_m": 3.8
+  },
+  "distant_grid_fixed_transform": {
+    "old_origin": [
+      -27.0,
+      -205.0,
+      0.14
+    ],
+    "new_origin": [
+      -34.0,
+      -500.0,
+      0.14
+    ],
+    "axis_scale": [
+      2.0,
+      1.5,
+      1.3
+    ]
+  },
+  "complete_shadow_casters_all_city_shots": [
+    {
+      "id": "midground",
+      "root": [
+        4.5,
+        -14.0,
+        0.14
+      ],
+      "height": 12.0,
+      "yaw": 0.7
+    },
+    {
+      "id": "foreground",
+      "root": [
+        4.5,
+        -3.0,
+        0.14
+      ],
+      "height": 11.0,
+      "yaw": 0.8
+    }
+  ],
+  "ground_foot_observations": {
+    "500": {
+      "near": {
+        "source_foot_pixel1080": [
+          748.0,
+          925.0
+        ],
+        "manual_pixel_bound": 5,
+        "ground_world_m": [
+          -8.203658697368457,
+          -23.259635396883976,
+          0.14000000000000012
+        ]
+      },
+      "middle": {
+        "source_foot_pixel1080": [
+          401.0,
+          897.0
+        ],
+        "manual_pixel_bound": 5,
+        "ground_world_m": [
+          -5.127565466503176,
+          -29.95342963105181,
+          0.14000000000000012
+        ]
+      },
+      "far": {
+        "source_foot_pixel1080": [
+          181.0,
+          878.0
+        ],
+        "manual_pixel_bound": 5,
+        "ground_world_m": [
+          -2.549601571342997,
+          -36.050975848722565,
+          0.14000000000000012
+        ]
+      }
+    },
+    "515": {
+      "near": {
+        "source_foot_pixel1080": [
+          815.0,
+          960.0
+        ],
+        "manual_pixel_bound": 5,
+        "ground_world_m": [
+          -8.403510220404549,
+          -23.472974983224862,
+          0.14000000000000012
+        ]
+      },
+      "middle": {
+        "source_foot_pixel1080": [
+          461.0,
+          933.0
+        ],
+        "manual_pixel_bound": 5,
+        "ground_world_m": [
+          -5.167943386082679,
+          -29.886649456287646,
+          0.14000000000000012
+        ]
+      },
+      "far": {
+        "source_foot_pixel1080": [
+          236.0,
+          913.0
+        ],
+        "manual_pixel_bound": 5,
+        "ground_world_m": [
+          -2.530733770916261,
+          -36.19586621606645,
+          0.14000000000000012
+        ]
+      }
+    },
+    "530": {
+      "near": {
+        "source_foot_pixel1080": [
+          881.0,
+          998.0
+        ],
+        "manual_pixel_bound": 5,
+        "ground_world_m": [
+          -8.41466908777955,
+          -23.221424881359884,
+          0.14000000000000012
+        ]
+      }
+    }
+  },
+  "two_axis_street_hypothesis": {
+    "tangent_xy": [
+      0.41295427134231383,
+      -0.9107517607889313
+    ],
+    "normal_xy": [
+      0.9107517607889313,
+      0.41295427134231383
+    ],
+    "foot_line_normal_offset_m": -17.16673931767047,
+    "feet_grounded_z_m": 0.14,
+    "mean_ground_points": {
+      "near": [
+        -8.340612668517519,
+        -23.318011753822905,
+        0.14000000000000012
+      ],
+      "middle": [
+        -5.147754426292927,
+        -29.92003954366973,
+        0.14000000000000012
+      ],
+      "far": [
+        -2.540167671129629,
+        -36.1234210323945,
+        0.14000000000000012
+      ]
+    },
+    "maximum_cross_frame_world_spread_m": 0.167241455686278,
+    "hypothesis": "Two street axes / corner or flared parking edge; parallel curbs are not assumed.",
+    "geometry_implemented": false,
+    "reason": "Complete junction requires coherent opposite curb, roadside plants and van paths. A partial curb shift could cut through native traffic or positive-Y architecture.",
+    "camera_error_claimed": false,
+    "topology_or_ground_world_acceptance": false
+  },
+  "scope": {
+    "exterior_geometry_frames": [
+      500,
+      533
+    ],
+    "shared_surface_and_full_caster_frames": [
+      393,
+      622
+    ],
+    "road_mesh_support_curbs_and_existing_traffic_changed": false,
+    "camera_path_smoke_lights_changed": false,
+    "no_reference_raster_or_AI_material": true
+  },
+  "native_canary_request": {
+    "frames": [
+      401,
+      475,
+      500,
+      515,
+      530
+    ],
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "same_source_timestamps": true,
+    "no_static_motion_opt_out": true
+  },
+  "open": [
+    "Opposite ground-world / junction topology and moving van need a coherent separate implementation.",
+    "The present wall crest and old front-row palms retain ground-registration residuals; do not mark the full environment accepted.",
+    "Crown occlusion, floor rhythm, cool wall colour and road caster coverage need native evidence.",
+    "Shared road and two real sidewalk palms require cabin401 and side-view475 holdouts.",
+    "New mapped texture contrast is an albedo measurement, not a rendered source similarity score."
+  ],
+  "file_sha256": {
+    "car_references/video01/city_surface_r13.py": "b407cebae9d0534ffb1f93750462e83ce20a5055d14f1813708952d8f493416f",
+    "car_references/video01/city_facade_refinement.py": "115296fcf92b98aa62de4b3624a4379a0d4f4371a0bccde5b460d58746f602dc",
+    "car_references/video01/location_city.py": "f531cf3159ff6145285c83878008b2604436bc045cfb84962020cea8f5494592"
+  },
+  "production_visual_pass": false,
+  "production_motion_pass": false,
+  "ground_world_pass": false
+}

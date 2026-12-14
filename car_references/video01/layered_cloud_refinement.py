@@ -152,18 +152,19 @@ def recipe_contract():
         "high_channels": {"R": "optical depth / 0.8",
                           "G": "sunlit optical-depth moment / 0.8",
                           "B": "0", "A": "1"},
-        "low_channels": {"R": "licensed HDR cloud coverage",
-                         "G": "local log-luminance source-function fraction",
+        "low_channels": {"R": "finite-mass effective optical depth/(1+depth)",
+                         "G": "sunlit fraction plus bounded licensed internal detail",
                          "B": "0", "A": "1"},
         "high_source_ratio_range": HIGH_SOURCE_RATIO_RANGE,
         "low_source_ratio_range": LOW_SOURCE_RATIO_RANGE,
         "radiance_multiplier_range": MULTIPLIER_RANGE,
         "coordinate_axes_world_XY": [WORLD_RIGHT_XY, WORLD_FORWARD_XY],
-        "low_image_method": "CloudLayers saturation coverage and local log-luminance residual; no video pixels",
+        "low_image_method": "R13 finite semantic world masses with licensed internal optical detail; no video pixels",
+        "low_weather_evolution": "Continuous drying-front optical-depth ODE; no frame-image crossfade",
         "low_saturation_range": [.22, .57],
         "low_local_log_luminance_sigma_degrees_xy": [4., 3.],
         "low_source_fraction_log_full_range": .75,
-        "low_source_hemisphere_gate_degrees": [12., 20.],
+        "low_source_hemisphere": "Finite upper world field; photographed horizon is not macro support",
         "filament_tail_support_half_lengths": 1.65,
         "high_source_function_structure": "Broad sunlit core plus shared-flow bright/dark fall-streak fibres; no cross-section razor edge",
         "high_branch_base_separation_over_H": .025,
@@ -179,6 +180,7 @@ def cloud_state(frame):
     if not math.isfinite(frame) or not FRAME_RANGE[0] <= frame <= FRAME_RANGE[1]:
         raise ValueError("Layered S16 clouds require finite F293--332, including subframes")
     from .beach_camera_refinement import camera_basis
+    from .coastal_cloud_masses_r13 import weather_state
     origin = tuple(map(float, camera_basis(frame)["origin"]))
     return {
         "schema": SCHEMA, "frame_zero_based": frame, "frame_range": FRAME_RANGE,
@@ -195,10 +197,12 @@ def cloud_state(frame):
                                            for v in LOW_DISPLACEMENT_OVER_HEIGHT_PER_FRAME),
                 "bank_center_RF": LOW_BANK_CENTER_RF,
                 "bank_half_width_RF": LOW_BANK_HALF_WIDTH_RF,
-                "texture_rotation_z_radians": LOW_TEXTURE_ROTATION_Z},
+                "texture_rotation_z_radians": LOW_TEXTURE_ROTATION_Z,
+                "weather": weather_state(frame)},
         "time_scale": "Compressed observed sky time lapse, per output frame; real weather duration and m/s unmeasured",
         "height_and_source_function_are_inferred": True,
-        "camera_motion_removed": True, "frame_fade_or_spawn": False,
+        "camera_motion_removed": True, "frame_image_crossfade_or_spawn": False,
+        "low_optical_depth_evolves_with_weather_clock": True,
         "recipe_sha256": RECIPE_SHA256,
     }
 
@@ -421,54 +425,9 @@ def _cloud_source_contract(source_contract):
 
 
 def build_low_image(asset_root, source_contract=None):
-    """Derive cloud-only scalar channels from the hash-locked licensed HDR."""
-    bpy = _native_only()
-    source_contract = _cloud_source_contract(source_contract)
-    signature = _canonical_hash({"recipe_sha256": RECIPE_SHA256, "source": source_contract})
-    existing = _cached_image(LOW_IMAGE_NAME, signature, source_contract["dimensions"])
-    if existing:
-        return existing
-    path = Path(asset_root)/source_contract["path"]
-    if path.stat().st_size != source_contract["bytes"] or hashlib.sha256(path.read_bytes()).hexdigest() != source_contract["sha256"]:
-        raise RuntimeError("Licensed CloudLayers source identity differs from its asset lock")
-    source = bpy.data.images.load(str(path), check_existing=True)
-    width, height = map(int, source.size)
-    if [width, height] != list(source_contract["dimensions"]):
-        raise RuntimeError("Licensed CloudLayers native dimensions differ from asset lock")
-    pixels = np.empty(width*height*4, dtype=np.float32)
-    source.pixels.foreach_get(pixels)
-    rgb = pixels.reshape(height, width, 4)[..., :3]
-    if not np.isfinite(rgb).all() or rgb.min() < 0.:
-        raise RuntimeError("Licensed CloudLayers must contain finite nonnegative linear HDR RGB")
-    maximum, minimum = rgb.max(axis=-1), rgb.min(axis=-1)
-    saturation = (maximum-minimum)/np.maximum(maximum, 1e-8)
-    coverage = np.clip((.57-saturation)/(.57-.22), 0., 1.)
-    logarithm = np.log(np.maximum(rgb@np.array((.2126, .7152, .0722), dtype=np.float32), 1e-4))
-    # Native Blender pixels are bottom-up. Latitude mirrors; longitude wraps.
-    extended = np.concatenate((logarithm, logarithm[::-1]), axis=0)
-    ky = np.fft.fftfreq(extended.shape[0])[:, None]
-    kx = np.fft.rfftfreq(extended.shape[1])[None, :]
-    sigma_x, sigma_y = width*4./360., height*3./180.
-    kernel = np.exp(-2.*np.pi*np.pi*((sigma_y*ky)**2+(sigma_x*kx)**2))
-    broad = np.fft.irfft2(np.fft.rfft2(extended)*kernel, s=extended.shape)[:height]
-    source_fraction = np.clip(.5+(logarithm-broad)/.75, 0., 1.)
-    z = np.sin(((np.arange(height)+.5)/height-.5)*np.pi)
-    h = np.clip((z-math.sin(math.radians(12.)))/(math.sin(math.radians(20.))-math.sin(math.radians(12.))), 0., 1.)
-    coverage *= (h*h*(3.-2.*h))[:, None]
-    encoded = np.zeros((height, width, 4), dtype=np.uint8)
-    encoded[..., 0] = np.rint(coverage*255.).astype(np.uint8)
-    encoded[..., 1] = np.rint(source_fraction*255.).astype(np.uint8)
-    encoded[..., 3] = 255
-    proof = {"schema": SCHEMA, "contract_sha256": signature,
-             "source": source_contract, "source_image": source.name,
-             "source_native_colorspace": source.colorspace_settings.name,
-             "source_native_is_float": bool(source.is_float),
-             "recipe_sha256": RECIPE_SHA256,
-             "method": "Licensed CloudLayers saturation coverage plus local log-luminance source fraction",
-             "source_hemisphere_gate_degrees": [12., 20.],
-             "finite_world_bank_not_temporal_fade": True,
-             "photographed_horizon_or_land_used": False}
-    return _pack_image(LOW_IMAGE_NAME, encoded, proof)
+    """Build the finite-mass low field with the same native licensed identity gate."""
+    from .coastal_cloud_masses_r13 import build_low_image as build_mass_field
+    return build_mass_field(asset_root, source_contract)
 
 
 def build_layer_nodes(nodes, links, world_direction_socket, frame, asset_root, source_contract=None):
@@ -586,7 +545,20 @@ def build_layer_nodes(nodes, links, world_direction_socket, frame, asset_root, s
     low_channels = new("ShaderNodeSeparateColor", "low optical channels")
     low_channels.mode = "RGB"
     links.new(low_texture.outputs["Color"], low_channels.inputs["Color"])
-    low_alpha = scalar("MULTIPLY", scalar("MULTIPLY", low_channels.outputs["Red"], bank),
+    # R13: decode the static rational optical-depth field before applying
+    # a continuous drying-front clock.  The finite outer bank and the .9
+    # ceiling stay unchanged, so the existing radiance interval remains valid.
+    low_denominator = scalar("MAXIMUM", scalar("SUBTRACT", 1., low_channels.outputs["Red"]),
+                             1./255., "invertible low depth denominator")
+    low_material_depth = scalar("DIVIDE", low_channels.outputs["Red"], low_denominator,
+                                "finite mass material optical depth")
+    low_weather_depth = scalar("MULTIPLY", low_material_depth,
+                               state["low"]["weather"]["remaining_low_optical_depth_fraction"],
+                               "weather evolved material optical depth")
+    low_material_t = scalar("EXPONENT", scalar("MULTIPLY", low_weather_depth, -1.),
+                            label="weather evolved material transmission")
+    low_coverage = scalar("SUBTRACT", 1., low_material_t, "finite mass coverage")
+    low_alpha = scalar("MULTIPLY", scalar("MULTIPLY", low_coverage, bank),
                        LOW_OPACITY_MAX, "low cloud opacity")
     low_alpha = scalar("MULTIPLY", low_alpha, above, "low upper-hemisphere opacity")
     low_t = scalar("SUBTRACT", 1., low_alpha, "low transmission")
@@ -595,8 +567,11 @@ def build_layer_nodes(nodes, links, world_direction_socket, frame, asset_root, s
     combined = scalar("ADD", scalar("MULTIPLY", high_m, low_t),
                       scalar("MULTIPLY", low_alpha, sl.outputs["Result"]), "two slab radiance")
     radiance = remap(combined, *MULTIPLIER_RANGE, *MULTIPLIER_RANGE, "audited scalar multiplier")
+    from .coastal_cloud_masses_r13 import validate_native_low_chain
+    low_binding = validate_native_low_chain(nodes, frame, low_image, low_proof)
     proof = {
         "schema": SCHEMA, "state": state, "recipe_sha256": RECIPE_SHA256,
+        "finite_cloud_native_binding": low_binding,
         "module_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "high_image": high_proof, "low_image": low_proof,
         "expected_native_generated_images": [HIGH_IMAGE_NAME, LOW_IMAGE_NAME],

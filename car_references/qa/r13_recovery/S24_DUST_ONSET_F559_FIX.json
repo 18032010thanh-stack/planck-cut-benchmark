@@ -1,0 +1,98 @@
+{
+  "Blender_loaded_or_rendered": false,
+  "H_and_current_identical_module_git_blobs": {
+    "crash_atmosphere_refinement.py": "14684c4f318e43fbe00f6ca77ba88450083a4c7d",
+    "crash_debris.py": "4bc3dc3c111598bb32a8159b0bad81139fba189b",
+    "crash_preimpact_smoke.py": "2c46c0a7ab38dddd04a5403d1d506b9488c6d835",
+    "day_light_refinement.py": "af3ad86cba61fba46b073426a01e5fe6914f7421",
+    "reaction_context_refinement.py": "b3381f4d63ff651c25e35f386a5ef6549c5c8f84"
+  },
+  "camera_dust_debris_preimpact_daylight_were_already_in_H": true,
+  "candidate_environment_sha256": "a7e57e66c1a1edd46a0a1cb4ce67505986e1864415b7cdaab3ac4dfc5e2d2a6f",
+  "density_witnesses": [
+    {
+      "H_and_pre_gate_density": 0.0,
+      "candidate_density": 0.0,
+      "frame": 558.0
+    },
+    {
+      "H_and_pre_gate_density": 0.15,
+      "candidate_density": 0.0,
+      "frame": 559.0
+    },
+    {
+      "H_and_pre_gate_density": 0.253125,
+      "candidate_density": 0.0,
+      "frame": 559.5
+    },
+    {
+      "H_and_pre_gate_density": 0.29999999999977506,
+      "candidate_density": 0.0,
+      "frame": 559.999999
+    },
+    {
+      "H_and_pre_gate_density": 0.3,
+      "candidate_density": 0.3,
+      "frame": 560.0
+    },
+    {
+      "H_and_pre_gate_density": 0.2989003537735849,
+      "candidate_density": 0.2989003537735849,
+      "frame": 560.5
+    },
+    {
+      "H_and_pre_gate_density": 0.26,
+      "candidate_density": 0.26,
+      "frame": 564.0
+    },
+    {
+      "H_and_pre_gate_density": 0.12165893560211795,
+      "candidate_density": 0.12165893560211795,
+      "frame": 576.0
+    },
+    {
+      "H_and_pre_gate_density": 0.03301573179751374,
+      "candidate_density": 0.03301573179751374,
+      "frame": 594.0
+    },
+    {
+      "H_and_pre_gate_density": 0.016324544883866917,
+      "candidate_density": 0.016324544883866917,
+      "frame": 606.0
+    },
+    {
+      "H_and_pre_gate_density": 0.005,
+      "candidate_density": 0.005,
+      "frame": 622.0
+    }
+  ],
+  "exact_change": "Density is zero for all frame<560; same original sampler and keys otherwise",
+  "flash_vignette_and_all_other_crash_function_AST_unchanged": true,
+  "historical_H_environment_git_blob": "0a31dfa69674816f6f8b34e0bca4205f6e9b7429",
+  "historical_H_source": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+  "maximum_post560_density_difference": 0.0,
+  "motion_pass": false,
+  "native_canaries": [
+    559,
+    560,
+    576,
+    594,
+    622
+  ],
+  "native_visual_pass": false,
+  "normalized_crash_function_AST_sha256": "367a40ac84469f234962276bfac0bb89754676af3e9ad60bbbe58ab52fbc9d09",
+  "not_an_assembly_or_timestamp_diagnosis": true,
+  "pre_gate_crash_function_AST_identical_to_H": true,
+  "reason": "The legacy warm volume was constructed at F559 because interpolation558->560 yields density .15. The post-impact replacement starts560, and the pre-impact helper only retires rear-tire puffs.",
+  "remaining_risks": [
+    "Flash shape/energy at560",
+    "Early plate/panel rigid orientation at576",
+    "Hood/wheel/plate flight at594",
+    "Support/layout and haze at622",
+    "Actor depth, contact and source-fps motion remain open"
+  ],
+  "schema": "V01_R13_S24_DUST_ONSET_F559_GATE_R01",
+  "status": "PURE_SCOPE_AND_SAMPLING_PASS_PENDING_NATIVE_559_560",
+  "tested_postimpact_fractional_samples": 497,
+  "tested_preimpact_fractional_samples": 209
+}

@@ -1,8 +1,10 @@
-"""S16 camera-radiance decomposition; physical world and cloud fields stay fixed.
+"""S16 camera-radiance decomposition; physical illumination stays fixed.
 
 Actual Q established a baked altitude halo and the scalar cloud-colour limit.
 This candidate replaces only the camera-background transfer. Existing native
-CloudLayers4K/analytic-cirrus images, their coordinates and transport are reused.
+CloudLayers4K internal detail/analytic-cirrus images and input fields are reused.
+The separate R13 finite-mass producer owns low-field depth/weather evolution;
+this radiance helper leaves those input optical fields and bindings unchanged.
 RGB coefficients are sparse numeric observations, never reference-image pixels.
 No native or visual pass is implied by the pure coefficient/bound calculations.
 """
@@ -21,7 +23,8 @@ REFERENCE_SHA256='f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af
 FROZEN_INPUT_SHA256={
     'coastal_atmosphere.py':'fb30e1cbdfa77d430b09549c8c2e949cd9e501b109a0157e481e1f04c6de13bb',
     'coastal_palette.py':'99cbd310397fc7b26be690181e16b6e7b6e960ddee21526f2cc91e18dc079298',
-    'layered_cloud_refinement.py':'1047cd3fd72785f7c95def1842ef4b939f7e78ddabd37dce3e39f5c93d4829b7',
+    'layered_cloud_refinement.py':'6b782881814f575287ccedfd5738369fc6a88698b7325ca9c2b8f4f2f87320fb',
+    'coastal_cloud_masses_r13.py':'16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f',
     'beach_camera_refinement.py':'ca9782cd56d428b4ed9fba3641403c52b49a5585684b2ed368b4f6730a0b7117',
     'cloud_structure_refinement.py':'f450853cb22a61bffe0959e0f91bfd71020c1847e045de3129180a8e203c014d',
 }
@@ -246,7 +249,7 @@ def radiance_bound():
         'time_intervals':len(times)-1,'altitude_intervals':len(zvalues)-1,
         'high_transmission_at_multiplier_upper':transmission_at_upper,
         'covers_all_optical_channels_and_convex_interpolants':True,
-        'texture_coordinates_or_cloud_opacity_changed':False,
+        'bound_uses_same_optical_channel_ranges_and_bank':True,
         'lower_hemisphere_bound':'No clouds; altitude clamp at0 and halo no larger than Z0 interval while solar elevation positive, zero afterward',
         'not_a_sampled_render_maximum':True}
 
@@ -293,6 +296,9 @@ def refine_coastal_camera_radiance(frame,world=None):
     high_m=required('S16 LAYERED high slab radiance','ShaderNodeMath')
     alpha=required('S16 LAYERED low upper-hemisphere opacity','ShaderNodeMath')
     low_channels=required('S16 LAYERED low optical channels','ShaderNodeSeparateColor')
+    from .coastal_cloud_masses_r13 import validate_native_low_chain
+    finite_binding=validate_native_low_chain(n,frame,bpy.data.images.get(LOW_IMAGE_NAME),
+                                             old['cloud_layer_provenance']['low_image'])
     direction_node=required('S16 LAYERED world ray','ShaderNodeSeparateXYZ')
     if len(camera.inputs['Color'].links)!=1 or camera.inputs['Strength'].default_value!=1.:
         raise RuntimeError('S16 camera background strength/input changed')
@@ -323,6 +329,8 @@ def refine_coastal_camera_radiance(frame,world=None):
         'input_image_provenance':{key:old['cloud_layer_provenance'][key] for key in ('high_image','low_image')},
         'new_images_or_reference_pixels':False,'camera_ray_only':True,'physical_lighting_camera_geometry_unchanged':True,
         'field_coordinates_support_advection_opacity_unchanged':True,'high_cloud_layout_and_scalar_transfer_retained':True,
+        'field_preservation_scope':'This radiance helper preserves its incoming R13 finite-mass optical field',
+        'finite_cloud_native_binding':finite_binding,
         'early_RGB_cloud_endpoint_alpha_for_calibration_only':.9,
         'post309_halo_strength_is_timing_inference':True,'glare_threshold_unchanged':GLARE_THRESHOLD,
         'status':'CANDIDATE_PENDING_NATIVE_300_309_HOLDOUT316_PROTECTED329_AND_FULL_MOTION',

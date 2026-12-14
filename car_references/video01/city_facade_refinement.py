@@ -15,31 +15,43 @@ import math
 from pathlib import Path
 
 
-VERSION='V01_S23_FINE_FACADE_DIAGONAL_PALMS_R01'
+VERSION='V01_S23_R13_FIXED_WORLD_FACADE_REGISTRATION_01'
 OFFICE_SHA256='d097adfb71480ac1d730a8eb02afe7368643e6453c056004b7aaa29ec723a33e'
 APARTMENT_SHA256='34d3349f42b7f38dba31de58ff65a139bb7ed1ab9180783bff1b825b74a565e2'
-APARTMENT_DEPTH_SCALE=1.60
-FIXED_F515_CAMERA=(2.65,3.45,2.30)
 PALM_SHA256='28175de1f330404e3c1875267f4685839d467badb1ae859f569a5a89947638df'
-FRONT_A=(-18.403796901744638,-46.39800137898932,7.5)
-FRONT_B=(-19.86472614085948,-32.0323802665952,7.5)
+FRONT_A=(-22.007121355853958,-87.2943781696359,6.2)
+FRONT_B=(-20.869164514707027,-53.400924457815464,6.2)
 DEPTH_M=22.
 TOP_Z=56.14
-FASCIA_TOP_Z=9.0
-FLOOR_M=2.75
-WHITE_BAND_M=.58
-PANE_TARGET_M=.62
-TEAL_STRIP_M=1.55
-WALL={'x':-18.1,'y_min':-112.,'y_max':-22.5,'width':.35,'top_z':3.82}
+FASCIA_TOP_Z=8.35
+FLOOR_M=3.8
+WHITE_BAND_M=.80
+PANE_TARGET_M=1.35
+TEAL_STRIP_M=8.20
+WALL={'x':-18.1,'y_min':-175.,'y_max':-22.5,'width':.35,'top_z':2.0}
+CREAM_TOWER={'front_y':-173.,'x_min':-48.1974,'x_max':-19.1897,
+             'depth_m':20.,'top_z':112.444,'window_base_z':6.8,'floor_m':3.8}
+# Source exterior strip positions, expressed as fixed metre intervals on a
+# closed Y-facing volume. They are never computed from a live render camera.
+CREAM_WINDOW_STRIPS=(
+ (-28.4936,-26.3898,'plain'),(-31.6710,-29.7765,'teal'),
+ (-34.2624,-32.4313,'purple'),(-37.8735,-36.9483,'plain'),
+ (-42.3763,-40.6622,'purple'),(-44.3332,-42.9000,'plain'),
+ (-46.1400,-44.6000,'teal'),
+)
+GRID_REGISTRATION={'old_origin':(-27.,-205.,.14),'new_origin':(-34.,-500.,.14),
+                   'axis_scale':(2.,1.5,1.3)}
 PALMS=(
  {'name':'Source left arch','crown_native_height':20.,'curve':(
-  (-19.147,-93.,.14),(-19.147,-93.,4.507),(-18.841,-93.,8.471),
-  (-17.410,-93.,13.592),(-15.223,-93.,18.575),(-12.251,-93.,22.026),
-  (-7.655,-93.,23.960)),
+  (-19.2969978629,-160.,.14),(-19.2969978629,-160.,.3478829976),
+  (-18.9241699638,-160.,5.1230184199),(-17.2044126034,-160.,11.3449101968),
+  (-14.5598626429,-160.,17.4820543250),(-10.9332360387,-160.,21.8533765680),
+  (-5.2429615095,-160.,24.5176064702)),
   'source_F515_visible_trunk_px':[(278,812),(272,742),(246,650),(206,558),(151,491),(64,448)]},
  {'name':'Source right diagonal','crown_native_height':20.,'curve':(
-  (-19.560,-93.,.14),(-19.560,-93.,5.251),(-23.85,-93.,9.20),
-  (-28.275,-93.,13.297),(-31.645,-93.,16.839)),
+  (-19.7849689083,-160.,.14),(-19.7849689083,-160.,1.2357088210),
+  (-24.8560767445,-160.,5.9243319033),(-29.9271845807,-160.,10.6129549856),
+  (-33.7581100836,-160.,14.6608724501)),
   'source_F515_visible_trunk_px':[(285,799),(430,663),(484,605)]},
 )
 
@@ -134,11 +146,99 @@ def _make_frontage():
         ob=C.box('S23 raised office front column',point,(1.10,1.02,FRONT_A[2]),white,rotation=yaw);columns.append(ob.name)
     point=b-n*8.-u*.62;point.z=FRONT_A[2]*.5
     columns.append(C.box('S23 raised office return column',point,(1.02,1.10,FRONT_A[2]),white,rotation=yaw).name)
-    for obj in (shell,windows):obj['construction_inference']='Source exterior proportions fitted under frozen S23 camera; physical dimensions not measured'
+    for obj in (shell,windows):obj['construction_inference']='Fixed R13 world registration: about34m frontage,22m depth,6.2m pilotis,3.8m floors; physical dimensions inferred'
     return {'layout':layout,'window_cells':cells,'native_window_quads':len(faces),
             'pane_columns_target_m':PANE_TARGET_M,'floor_spacing_m':FLOOR_M,
             'source_style':'Fine light grid and gray panes; no lit cells or visible interiors',
             'columns':columns,'source_asset_shell_meshes_superseded_only_in_S23':True}
+
+
+def _make_cream_strip_tower():
+    """A closed exterior with narrow vertical window/coloured-spandrel strips."""
+    from . import common as C
+    s=CREAM_TOWER;left,right=s['x_min'],s['x_max'];width=right-left;front=s['front_y']
+    cream=C.mat('S23 cream vertical tower plaster',(.52,.50,.43),.83)
+    trim=C.mat('S23 cream strip narrow frames',(.60,.60,.54),.76)
+    glass=C.mat('S23 cream strip recessed grey glass',(.13,.16,.16),.53,.035)
+    teal=C.mat('S23 cream tower turquoise spandrels',(.085,.255,.255),.78)
+    purple=C.mat('S23 cream tower violet spandrels',(.070,.055,.16),.78)
+    stone=C.mat('S23 cream tower warm podium belt',(.46,.34,.22),.84)
+    mass=C.box('S23 closed cream strip tower',((left+right)/2,front-s['depth_m']/2,(.14+s['top_z'])/2),
+               (width,s['depth_m'],s['top_z']-.14),cream)
+    C.box('S23 cream tower podium edge',((left+right)/2,front+.08,6.4),(width+.12,.25,.60),stone)
+    C.box('S23 cream tower left coloured edge',(right-.65,front+.025,(6.8+s['top_z'])/2),
+          (1.30,.05,s['top_z']-6.8),teal)
+    materials=[glass,teal,purple,trim];vertices=[];faces=[];indices=[];cells=0
+    def quad(x0,x1,z0,z1,material):
+        i=len(vertices);y=front+.045
+        vertices.extend(((x0,y,z0),(x0,y,z1),(x1,y,z1),(x1,y,z0)))
+        faces.append((i,i+1,i+2,i+3));indices.append(material)
+    for x0,x1,kind in CREAM_WINDOW_STRIPS:
+        low,high=min(x0,x1),max(x0,x1);z=s['window_base_z']
+        while z+s['floor_m']<=s['top_z']+.001:
+            band=1.12 if kind!='plain' else .40
+            quad(low+.06,high-.06,z+.035,z+band,1 if kind=='teal' else 2 if kind=='purple' else 3)
+            middle=(low+high)/2
+            for a,b in ((low+.06,middle-.035),(middle+.035,high-.06)):
+                if b>a:
+                    quad(a,b,z+band+.055,z+s['floor_m']-.09,0)
+            cells+=1;z+=s['floor_m']
+    window=_combined_mesh('S23 native coloured vertical window strips',vertices,faces,materials,indices)
+    mass['city_facade_refinement']=VERSION
+    mass['construction_inference']='Grounded closed exterior, inferred width/depth; source vertical strip rhythm replaces coarse apartment panes'
+    return {'world_layout':s,'window_strips_world_x_m':CREAM_WINDOW_STRIPS,
+            'closed_volume':mass.name,'window_mesh':window.name,'floor_strip_cells':cells,
+            'source_style':'Cream piers, narrow grey windows, repeated turquoise and violet spandrels',
+            'source_apartment_visible_meshes_superseded_only_in_S23':True}
+
+
+def _register_distant_grid(objects):
+    """One fixed architectural placement; preserve the existing window mesh count."""
+    from mathutils import Vector
+    from . import common as C
+    origin=Vector(GRID_REGISTRATION['old_origin']);target=Vector(GRID_REGISTRATION['new_origin'])
+    scale=Vector(GRID_REGISTRATION['axis_scale'])
+    before=[]
+    for obj in objects:
+        if obj.parent is not None or any(abs(v)>1e-8 for v in obj.rotation_euler):
+            raise RuntimeError('Expected unparented, axis-aligned native distant grid parts')
+        before.append({'name':obj.name,'location':list(obj.location),'scale':list(obj.scale)})
+        delta=obj.location-origin
+        obj.location=target+Vector(tuple(delta[i]*scale[i] for i in range(3)))
+        obj.scale=tuple(obj.scale[i]*scale[i] for i in range(3))
+        obj['S23_fixed_grid_registration']=VERSION
+    soil=C.mat('S23 distant foundation mineral ground',(.20,.19,.15),.93)
+    C.box('S23 distant grid physical foundation',(-34.,-500.,.015),(32.,24.,.25),soil)
+    C.box('S23 garden fixed ground behind frontage',(-43.,-110.,.015),(44.2,170.,.25),soil)
+    return {'fixed_transform':GRID_REGISTRATION,'before':before,
+            'closed_mass_dimensions_m':[28.,18.,65.],
+            'grounded_base_z_m':.14,'same_transform_all_S23_frames':True}
+
+
+def _wall_material():
+    """Source-like mineral wall with native water staining near its foot."""
+    from . import common as C
+    material=C.mat('S23 weathered cool grey boundary plaster',(.46,.50,.56),.91)
+    nodes,links=material.node_tree.nodes,material.node_tree.links
+    shader=nodes.get('Principled BSDF')
+    geometry=nodes.new('ShaderNodeNewGeometry');separate=nodes.new('ShaderNodeSeparateXYZ')
+    links.new(geometry.outputs['Position'],separate.inputs[0])
+    height=nodes.new('ShaderNodeMapRange');height.clamp=True
+    height.inputs['From Min'].default_value=.03;height.inputs['From Max'].default_value=.70
+    height.inputs['To Min'].default_value=.50;height.inputs['To Max'].default_value=0.
+    links.new(separate.outputs['Z'],height.inputs['Value'])
+    stretch=nodes.new('ShaderNodeVectorMath');stretch.operation='MULTIPLY';stretch.inputs[1].default_value=(2.,3.,.4)
+    links.new(geometry.outputs['Position'],stretch.inputs[0])
+    noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=3.2;noise.inputs['Detail'].default_value=2.4
+    links.new(stretch.outputs['Vector'],noise.inputs['Vector'])
+    amount=nodes.new('ShaderNodeMath');amount.operation='MULTIPLY'
+    links.new(height.outputs['Result'],amount.inputs[0]);links.new(noise.outputs['Fac'],amount.inputs[1])
+    tint=nodes.new('ShaderNodeMixRGB');tint.blend_type='MIX'
+    tint.inputs[1].default_value=(.46,.50,.56,1.);tint.inputs[2].default_value=(.17,.22,.24,1.)
+    links.new(amount.outputs[0],tint.inputs[0]);links.new(tint.outputs['Color'],shader.inputs['Base Color'])
+    bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.16;bump.inputs['Distance'].default_value=.004
+    links.new(noise.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],shader.inputs['Normal'])
+    return material
 
 
 def _uv_hash(mesh):
@@ -219,23 +319,26 @@ def refine_city_facade(camera, frame):
     apartments=[o for o in scene.objects if o.name.startswith('Sale departure distant vertical apartment tower') and o.get('asset_id')=='korean-apartment-tower']
     if len(apartments)!=1:raise RuntimeError('Expected the identified S23 background apartment root')
     apartment=apartments[0];apartment_objects=_subtree(apartment)
-    allowed=set(retired+[wall]+apartment_objects);bpy.context.view_layer.update()
+    retired.extend(obj for obj in apartment_objects if obj.type=='MESH')
+    grid=[obj for obj in scene.objects if obj.name.startswith('City distance departure_grid ')]
+    grid_bodies=[obj for obj in grid if obj.name=='City distance departure_grid closed mass']
+    if len(grid_bodies)!=1 or len(grid)!=227:
+        raise RuntimeError('Expected the original closed distant grid and its227 native parts')
+    allowed=set(retired+[wall]+apartment_objects+grid);bpy.context.view_layer.update()
     preserved=[(o,tuple(v for row in o.matrix_world for v in row),o.hide_render) for o in scene.objects if o not in allowed]
     apartment_before={'location':list(apartment.location),'scale':list(apartment.scale)}
-    centre=Vector(FIXED_F515_CAMERA)
-    apartment.location=centre+(apartment.location-centre)*APARTMENT_DEPTH_SCALE
-    apartment.scale=tuple(v*APARTMENT_DEPTH_SCALE for v in apartment.scale)
-    apartment['S23_inferred_depth_refinement']=VERSION
-    apartment_depth={'uniform_factor':APARTMENT_DEPTH_SCALE,'fixed_camera_centre':FIXED_F515_CAMERA,
+    apartment_depth={'source_root_transform_preserved':True,
         'before':apartment_before,'after':{'location':list(apartment.location),'scale':list(apartment.scale)},
-        'purpose':'Move the previously inferred background behind the observed diagonal palm, preserving F515 projection.',
-        'foundation':'The concealed base extends slightly below road; no floating base or disabled occlusion.',
+        'purpose':'Replace only the coarse visible exterior with a fixed grounded cream-strip tower; no camera-centred scaling.',
         'source_sha256':APARTMENT_SHA256,'other_shots_changed':False}
     for obj in retired:obj.hide_render=True
     wall.location=(WALL['x'],(WALL['y_min']+WALL['y_max'])*.5,WALL['top_z']*.5)
     wall.dimensions=(WALL['width'],WALL['y_max']-WALL['y_min'],WALL['top_z'])
     wall['S23_crest_extent_refinement']=VERSION
-    facade=_make_frontage();palms=[_make_diagonal_palm(spec) for spec in PALMS]
+    wall.data.materials.clear();wall.data.materials.append(_wall_material())
+    facade=_make_frontage();cream=_make_cream_strip_tower()
+    distant_grid=_register_distant_grid(grid)
+    palms=[_make_diagonal_palm(spec) for spec in PALMS]
     bpy.context.view_layer.update()
     for obj,matrix,visibility in preserved:
         if tuple(v for row in obj.matrix_world for v in row)!=matrix or obj.hide_render!=visibility:
@@ -250,12 +353,15 @@ def refine_city_facade(camera, frame):
         'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'frame':int(frame),'source_office_root':roots[0].name,'source_office_sha256':OFFICE_SHA256,
         'superseded_visible_objects':[o.name for o in retired],'facade':facade,'palms':palms,
+        'cream_strip_tower':cream,'distant_grid_registration':distant_grid,
         'boundary_wall_world':WALL,'background_apartment_depth':apartment_depth,
         'projected_anchors_px1080_and_camera_depth_m':projection,
         'unchanged_existing_object_count':len(preserved),'camera_and_main_vehicle_unchanged':True,
         'reference_images_or_ai_textures_used':False,'fixed_world_geometry':True,
         'limits':['Source pixel landmarks are observed; architecture dimensions, depth and concealed roots are inferred.',
-                  'Only S23 is changed; other sale/reaction shots remain untouched.',
+                  'This exterior candidate changes only S23; the separate road material/full sidewalk casters are shared across the city.',
+                  'Road/opposite-side ground registration and two-axis junction topology remain open; this is not a ground-world acceptance.',
+                  'Wall crest and lower hidden palm shaft may retain source residuals under the current fixed road geometry.',
                   'A native still and moving camera comparison are required before visual acceptance.']}
     roots[0]['S23_exterior_refinement_json']=json.dumps(receipt,sort_keys=True)
     return receipt

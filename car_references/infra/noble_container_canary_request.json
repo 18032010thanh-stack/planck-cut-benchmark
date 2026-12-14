@@ -1,0 +1,24 @@
+{
+  "request_id": "v01_r13_noble_container_f500_native_abi_canary",
+  "stage": "env_canary",
+  "frames": [500],
+  "frame_count": 623,
+  "width": 720,
+  "height": 1280,
+  "samples": 32,
+  "max_parallel": 1,
+  "threads": 4,
+  "chunk_size": 1,
+  "save_blend": true,
+  "render_timeout_minutes": 35,
+  "chunks": [{"frames": [500], "timeout_minutes": 35, "frame_reservation_seconds": [1000]}],
+  "asset_manifest": "car_references/assets/manifest.json",
+  "quality_scope": {
+    "purpose": "Actual F500 native smoke/contact/wheel/render/reopen compatibility in Noble userspace on hosted Ubuntu22",
+    "renderer_and_native_guards_unchanged": true,
+    "static_pose_diagnostic_optout": false,
+    "visual_pass": false,
+    "motion_pass": false,
+    "bit_identical_hosted24_output_claimed": false
+  }
+}

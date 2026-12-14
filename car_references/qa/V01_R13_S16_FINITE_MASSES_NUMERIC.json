@@ -1,0 +1,436 @@
+{
+  "analytical_R8_channel_upper": 252,
+  "analytical_depth_upper": 66.75679044576624,
+  "analytical_detailed_depth_upper": 90.12166710178444,
+  "analytical_encoded_depth_upper": 0.9890256617135529,
+  "bpy_loaded": false,
+  "candidate_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+  "candidate_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+  "current_layer_module_sha256": "6b782881814f575287ccedfd5738369fc6a88698b7325ca9c2b8f4f2f87320fb",
+  "high_cirrus_preserved_constants_functions_and_sample_states": true,
+  "high_cirrus_semantic_contract_sha256": "0f43f5e963db0a4ecb7e9fa1f1c728bdaa80156b1ef9394f71fd49e0fb4b4204",
+  "licensed_source_contract": {
+    "author": "Greg Zaal",
+    "bytes": 27763254,
+    "dimensions": [
+      4096,
+      2048
+    ],
+    "license": "CC0-1.0",
+    "official_MD5": "c93c30e5984e723157c411f32fc9c3e5",
+    "path": "sky/cloud_layers_4k.hdr",
+    "redistribution": true,
+    "sha256": "1c2433a73ea245e376f0f57471938c3f2a713c3a6101ef962fa6022389ee7e6f",
+    "source_page": "https://polyhaven.com/a/cloud_layers",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/cloud_layers_4k.hdr",
+    "verification_run_id": "49179572027"
+  },
+  "motion_pass": false,
+  "native_visual_pass": false,
+  "open_gates": [
+    "Native low-image packing and saved-scene reopen; graph R8 decode and weather coefficient binding",
+    "Exact actual native canaries F300/F316/F329 against source at n/24",
+    "F293--F332 contiguous source-fps clip; fixed advection of macro support is an inference, not a recovered identity track",
+    "F316 color endpoint limitation is separate; no endpoint/clear-palette/lighting change in this candidate",
+    "F316(500,120) lit mass may be too strong; sparse support/neutral-detail probes are not image matching",
+    "Full cloud shape/detail and source conformity remain unaccepted until actual native review"
+  ],
+  "optical_channel_extrema": [
+    {
+      "encoded_depth_min_max": [
+        0.0,
+        0.7704835757458318
+      ],
+      "licensed_density": 0.0,
+      "licensed_source": 0.0,
+      "source_fraction_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "encoded_depth_min_max": [
+        0.0,
+        0.7704835757458318
+      ],
+      "licensed_density": 0.0,
+      "licensed_source": 0.5,
+      "source_fraction_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "encoded_depth_min_max": [
+        0.0,
+        0.7704835757458318
+      ],
+      "licensed_density": 0.0,
+      "licensed_source": 1.0,
+      "source_fraction_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "encoded_depth_min_max": [
+        0.0,
+        0.8377833383903037
+      ],
+      "licensed_density": 0.5,
+      "licensed_source": 0.0,
+      "source_fraction_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "encoded_depth_min_max": [
+        0.0,
+        0.8377833383903037
+      ],
+      "licensed_density": 0.5,
+      "licensed_source": 0.5,
+      "source_fraction_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "encoded_depth_min_max": [
+        0.0,
+        0.8377833383903037
+      ],
+      "licensed_density": 0.5,
+      "licensed_source": 1.0,
+      "source_fraction_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "encoded_depth_min_max": [
+        0.0,
+        0.8745641586595139
+      ],
+      "licensed_density": 1.0,
+      "licensed_source": 0.0,
+      "source_fraction_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "encoded_depth_min_max": [
+        0.0,
+        0.8745641586595139
+      ],
+      "licensed_density": 1.0,
+      "licensed_source": 0.5,
+      "source_fraction_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "encoded_depth_min_max": [
+        0.0,
+        0.8745641586595139
+      ],
+      "licensed_density": 1.0,
+      "licensed_source": 1.0,
+      "source_fraction_min_max": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "protected_horizon_sample_alpha_max": 0.0,
+  "pure_numeric_guards_passed": true,
+  "radiance_proof_applicability": "Same bank and low opacity <=.9; low source fraction in[0,1]; all-channel interval remains conservative.",
+  "retained_radiance_interval_bound": {
+    "altitude_intervals": 211,
+    "bound_uses_same_optical_channel_ranges_and_bank": true,
+    "camera_value_upper": 9.785089917607213,
+    "covers_all_optical_channels_and_convex_interpolants": true,
+    "high_transmission_at_multiplier_upper": 0.8541666666666666,
+    "legacy_scalar_branch_upper": 9.777113640000001,
+    "lower_hemisphere_bound": "No clouds; altitude clamp at0 and halo no larger than Z0 interval while solar elevation positive, zero afterward",
+    "minimum_headroom": 0.21491008239278742,
+    "not_a_sampled_render_maximum": true,
+    "schema": "S16_RGB_HALO_INTERVAL_BOUND_R01",
+    "threshold_preserved": 10.0,
+    "time_intervals": 156,
+    "worst_candidate_interval": {
+      "clear_upper": [
+        7.2423064,
+        3.5919542,
+        0.5350634514212829
+      ],
+      "component_bounds": [
+        9.785089917607213,
+        4.860848864306884,
+        0.7278201934589712
+      ],
+      "halo_upper": [
+        0.009338081101125016,
+        0.013710081139765422,
+        0.006420917900767989
+      ],
+      "low_alpha_upper": 1.6243662490608737e-35,
+      "time_interval": [
+        309.0,
+        309.25
+      ],
+      "world_z_interval": [
+        0.05768711921325181,
+        0.06
+      ]
+    }
+  },
+  "sample_raw_depth_max": 5.164594870076073,
+  "schema": "V01_R13_S16_FINITE_MASSES_NUMERIC_R01",
+  "semantic_body_pairs": 14,
+  "sky_grid": {
+    "frames_inclusive": [
+      293,
+      332
+    ],
+    "licensed_density_and_source_neutral": 0.5,
+    "minimum_sample_alpha_ceiling_margin": 1.6243662490608735e-35,
+    "rows": [
+      {
+        "frame": 293,
+        "remaining_low_depth": 1.0,
+        "sample_alpha_above_point2_fraction": 0.05303488606573906,
+        "sample_alpha_max": 0.8938368329925597,
+        "sample_alpha_p90": 0.0
+      },
+      {
+        "frame": 300,
+        "remaining_low_depth": 1.0,
+        "sample_alpha_above_point2_fraction": 0.08408953418027829,
+        "sample_alpha_max": 0.8944900942738214,
+        "sample_alpha_p90": 0.07429126090442822
+      },
+      {
+        "frame": 309,
+        "remaining_low_depth": 1.0,
+        "sample_alpha_above_point2_fraction": 0.09719701552732406,
+        "sample_alpha_max": 0.895799795705247,
+        "sample_alpha_p90": 0.17645964583432314
+      },
+      {
+        "frame": 316,
+        "remaining_low_depth": 1.0,
+        "sample_alpha_above_point2_fraction": 0.0852994555353902,
+        "sample_alpha_max": 0.89454072592606,
+        "sample_alpha_p90": 0.10212978124899412
+      },
+      {
+        "frame": 320,
+        "remaining_low_depth": 0.8277567757662238,
+        "sample_alpha_above_point2_fraction": 0.06856221012300867,
+        "sample_alpha_max": 0.883778091587238,
+        "sample_alpha_p90": 0.01332529797285095
+      },
+      {
+        "frame": 324,
+        "remaining_low_depth": 0.18244194768891162,
+        "sample_alpha_above_point2_fraction": 0.01653559185319621,
+        "sample_alpha_max": 0.4994490883106806,
+        "sample_alpha_p90": 0.0
+      },
+      {
+        "frame": 326,
+        "remaining_low_depth": 0.04857847880043184,
+        "sample_alpha_above_point2_fraction": 0.0,
+        "sample_alpha_max": 0.16733952201794794,
+        "sample_alpha_p90": 0.0
+      },
+      {
+        "frame": 329,
+        "remaining_low_depth": 0.003285171294594102,
+        "sample_alpha_above_point2_fraction": 0.0,
+        "sample_alpha_max": 0.010973645405999124,
+        "sample_alpha_p90": 0.0
+      },
+      {
+        "frame": 332,
+        "remaining_low_depth": 9.489306571701992e-05,
+        "sample_alpha_above_point2_fraction": 0.0,
+        "sample_alpha_max": 3.370561680296442e-09,
+        "sample_alpha_p90": 0.0
+      }
+    ],
+    "sample_maximum_alpha": 0.895799795705247,
+    "x_pixels": [
+      24,
+      1060,
+      12
+    ],
+    "y_pixels": [
+      24,
+      700,
+      12
+    ]
+  },
+  "source_coarse_contrast_observations": {
+    "frame_numbers_are_zero_based": true,
+    "interpretation": "Observed coarse contrast rises to F316/320, then declines to persistent cirrus floor. Exact humidity and elapsed weather time were not measured. The drying-front timing is a bounded inference, not a recovered physical measurement.",
+    "method": "log Rec709 display-luma Gaussian sigma8 minus sigma32; excludes caption, bright low sun and palms; late cirrus remains a nonzero floor",
+    "public_contains_source_images": false,
+    "region": [
+      40,
+      12,
+      1040,
+      268
+    ],
+    "rows": [
+      {
+        "coarse_log_luma_abs_p90": 0.04635108775690283,
+        "coarse_log_luma_rms_sigma8_32": 0.033300223990848137,
+        "frame": 300,
+        "source_luma_median": 0.782596862745098
+      },
+      {
+        "coarse_log_luma_abs_p90": 0.039168505533278636,
+        "coarse_log_luma_rms_sigma8_32": 0.02746200755932209,
+        "frame": 303,
+        "source_luma_median": 0.7551929411764706
+      },
+      {
+        "coarse_log_luma_abs_p90": 0.05453682824856954,
+        "coarse_log_luma_rms_sigma8_32": 0.03465992081256969,
+        "frame": 306,
+        "source_luma_median": 0.7080870588235293
+      },
+      {
+        "coarse_log_luma_abs_p90": 0.07364819601763838,
+        "coarse_log_luma_rms_sigma8_32": 0.044243238928488984,
+        "frame": 309,
+        "source_luma_median": 0.6540094117647057
+      },
+      {
+        "coarse_log_luma_abs_p90": 0.09706617274298243,
+        "coarse_log_luma_rms_sigma8_32": 0.0559725376297673,
+        "frame": 312,
+        "source_luma_median": 0.5861474509803921
+      },
+      {
+        "coarse_log_luma_abs_p90": 0.1122112379191819,
+        "coarse_log_luma_rms_sigma8_32": 0.07064920317994253,
+        "frame": 316,
+        "source_luma_median": 0.56156
+      },
+      {
+        "coarse_log_luma_abs_p90": 0.09605217300559504,
+        "coarse_log_luma_rms_sigma8_32": 0.06640783662780621,
+        "frame": 320,
+        "source_luma_median": 0.5476847058823529
+      },
+      {
+        "coarse_log_luma_abs_p90": 0.05447987347255721,
+        "coarse_log_luma_rms_sigma8_32": 0.03315744155123676,
+        "frame": 324,
+        "source_luma_median": 0.530590588235294
+      },
+      {
+        "coarse_log_luma_abs_p90": 0.034151033743465335,
+        "coarse_log_luma_rms_sigma8_32": 0.030956573687091562,
+        "frame": 326,
+        "source_luma_median": 0.5264007843137255
+      },
+      {
+        "coarse_log_luma_abs_p90": 0.03033533363842599,
+        "coarse_log_luma_rms_sigma8_32": 0.020643951592070935,
+        "frame": 329,
+        "source_luma_median": 0.4468713725490196
+      }
+    ],
+    "scope": "Exact source upper sky scalar coarse-contrast evidence only; no production image/mask",
+    "source_fps": 24,
+    "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "source_size": [
+      1080,
+      1920
+    ]
+  },
+  "source_pixels_or_candidate_images_written": false,
+  "source_support_witnesses": [
+    {
+      "frame": 300,
+      "low_alpha": 0.8900084378268452,
+      "pixel_1080x1920": [
+        425,
+        60
+      ],
+      "sunlit_fraction": 1.0
+    },
+    {
+      "frame": 300,
+      "low_alpha": 0.8906068405311441,
+      "pixel_1080x1920": [
+        562,
+        60
+      ],
+      "sunlit_fraction": 0.0
+    },
+    {
+      "frame": 309,
+      "low_alpha": 0.8873751597455362,
+      "pixel_1080x1920": [
+        566,
+        120
+      ],
+      "sunlit_fraction": 1.0
+    },
+    {
+      "frame": 309,
+      "low_alpha": 0.8958012406170862,
+      "pixel_1080x1920": [
+        638,
+        120
+      ],
+      "sunlit_fraction": 0.0
+    },
+    {
+      "frame": 316,
+      "low_alpha": 0.78289323068118,
+      "pixel_1080x1920": [
+        700,
+        60
+      ],
+      "sunlit_fraction": 0.015007461046974504
+    },
+    {
+      "frame": 316,
+      "low_alpha": 0.7214565324416605,
+      "pixel_1080x1920": [
+        500,
+        120
+      ],
+      "sunlit_fraction": 1.0
+    },
+    {
+      "frame": 329,
+      "low_alpha": 0.0033990930261803445,
+      "pixel_1080x1920": [
+        1000,
+        100
+      ],
+      "sunlit_fraction": 1.0
+    }
+  ],
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "status": "CANDIDATE_PENDING_NATIVE_F300_F316_F329_AND_F293_F332_MOTION",
+  "transport_material_point_max_RF_error": 4.440892098500626e-16,
+  "weather_ODE": {
+    "front_scale_output_frames": 4.6,
+    "front_start_output_frame": 318.0,
+    "law": "d(tau)/dw=-2*max(0,w-w0)/scale^2*tau; no negative density or new cloud births",
+    "real_weather_time_and_humidity_unmeasured": true
+  },
+  "weather_elapsed_real_time_and_humidity_measured": false,
+  "weather_positive_monotone_and_C1_at_front": true
+}

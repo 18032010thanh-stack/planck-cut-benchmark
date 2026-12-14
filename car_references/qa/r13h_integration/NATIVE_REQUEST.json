@@ -1,0 +1,150 @@
+{
+  "request_id": "v01_r13h_finite_clouds_city_context_crash_onset_holdouts",
+  "stage": "env_canary",
+  "frames": [
+    300,
+    316,
+    329,
+    401,
+    475,
+    515,
+    530,
+    559,
+    560,
+    576,
+    594,
+    622
+  ],
+  "frame_count": 623,
+  "width": 720,
+  "height": 1280,
+  "samples": 32,
+  "max_parallel": 12,
+  "threads": 4,
+  "chunk_size": 1,
+  "save_blend": true,
+  "render_timeout_minutes": 35,
+  "chunks": [
+    {
+      "frames": [
+        300
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        316
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        329
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        401
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        475
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        515
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        530
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1000
+      ]
+    },
+    {
+      "frames": [
+        559
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        560
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        576
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        594
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        622
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    }
+  ],
+  "asset_manifest": "car_references/assets/manifest.json",
+  "quality_scope": {
+    "purpose": "bounded actual native appearance review; not contiguous motion",
+    "frame500_separate_container_canary": "must verify actual source/plan/render evidence before reuse",
+    "coast_full_motion_pending": [
+      293,
+      332
+    ],
+    "S24_onset_559_560_required": true,
+    "complete_video_qa_rounds": 0,
+    "visual_pass": false,
+    "motion_pass": false
+  }
+}

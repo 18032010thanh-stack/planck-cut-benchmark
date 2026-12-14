@@ -13,6 +13,7 @@ simulation.  New asset source/hash locks are in CITY_ADDITIONAL_ASSETS.json.
 """
 import math
 import random
+import json
 
 import bpy
 
@@ -107,6 +108,8 @@ def _photo_surface(asset, name, low, high, tile):
 def _road_and_walk():
     road = _photo_surface('damaged_concrete_floor_03', 'Sale pale weathered asphalt',
                           (.19,.19,.185), (.37,.35,.32), 5.5)
+    from .city_surface_r13 import refine_road_material
+    road_diagnostics = refine_road_material(road)
     pavement = _photo_surface('concrete_floor_02', 'Sale pinkish concrete walk',
                               (.32,.27,.23), (.57,.48,.41), 3.5)
     curb = _stucco('Sale light beige curb', (.59,.56,.45), 45, .006)
@@ -130,6 +133,7 @@ def _road_and_walk():
     for x in range(-13,3,2):
         C.box('Sale distant pedestrian crossing', (x,24.6,.007), (1.0,2.0,.010),
               C.mat('Sale worn white road paint', (.66,.65,.58), .88))
+    return road_diagnostics
 
 
 def _facade_window(x, y, z, width, height, frame, glass, name):
@@ -301,6 +305,8 @@ def _palms_and_garden():
     C.rod('Sale right sidewalk light',(4.1,18.6,.14),(4.1,18.6,3.8),.075,steel)
     C.rod('Sale right light angled arm',(4.1,18.6,3.8),(4.9,18.6,4.7),.07,steel)
     C.box('Sale right light head',(4.92,18.6,4.72),(.48,.21,.10),steel,.025)
+    from .city_surface_r13 import add_complete_shadow_palms
+    return add_complete_shadow_palms()
 
 
 def _traffic(frame):
@@ -358,15 +364,19 @@ def _traffic(frame):
 
 def build_city_sale():
     frame=int(bpy.context.scene.frame_current)
-    _road_and_walk()
+    road_diagnostics = _road_and_walk()
     _pink_facade()
     _near_wall()
     reaction_tower=_tower_exteriors()
-    _palms_and_garden()
+    shadow_casters = _palms_and_garden()
     traffic=_traffic(frame)
     bpy.context.scene['city_sale_geometry_status']='CANDIDATE_PENDING_GITHUB_CAMERA_QA'
     bpy.context.scene['city_sale_curb_x']=CURB_X
     bpy.context.scene['city_sale_sidewalk_top_z']=SIDEWALK_Z
+    surface_diagnostics = {'road': road_diagnostics, 'complete_native_shadow_casters': shadow_casters,
+                           'affected_shots': [19,20,21,22,23,24],
+                           'shared_world_changed': True, 'native_holdouts_required': [401,475,500,515,530]}
+    bpy.context.scene['city_surface_r13_json'] = json.dumps(surface_diagnostics,sort_keys=True)
     return {
         'seller_stand':SELLER_STAND,
         'seller_cash':(1.72,-.05,1.24),
@@ -377,6 +387,7 @@ def build_city_sale():
         'sidewalk_top_z':SIDEWALK_Z,
         'traffic_objects':traffic,
         'reaction_tower_diagnostics':reaction_tower,
+        'city_surface_r13':surface_diagnostics,
         'reference_evidence_frames':[410,438,475,483,515,534,598],
         'quality_status':'CANDIDATE_PENDING_GITHUB_CAMERA_QA',
     }
