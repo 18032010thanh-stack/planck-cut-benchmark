@@ -802,6 +802,27 @@ def crossfade_recipe(result, frame):
 def render_native_scene(scene, result, frame, png, transition=None, shot_override=None):
     """Render one complete, title-free scene, including its current phone view."""
     start = time.monotonic()
+    metric_r17 = frame in request.get('s24_metric_camera_diagnostic_frames', [])
+    if result.get('s24_metric_camera_r17') or scene.get('s24_metric_camera_r17_json'):
+        raise RuntimeError('R17 research must not leak from an ordinary environment build')
+    if metric_r17:
+        if (request['stage'] != 'env_canary' or type(frame) is not int
+                or frame not in (606, 614, 622) or transition or shot_override is not None
+                or config['builder_module'] != 'car_references.video01.environment'
+                or request.get('save_blend') is not True or config.get('character_activation')
+                or request.get('audit_mode') or request.get('native_shot_overrides')
+                or frame in request.get('component_probe_frames', [])
+                or any(frame in request.get(key, []) for key in request
+                       if key.endswith('_diagnostic_frames') and key not in
+                       ('s24_metric_camera_diagnostic_frames', 'character_method_diagnostic_frames'))):
+            raise RuntimeError('R17 absolute-camera research cannot replace ordinary production, transition or motion frames')
+        from car_references.video01.s24_metric_camera_r17 import apply_canary as apply_metric_r17
+        from car_references.video01.s24_metric_camera_r17 import verify_scene as verify_metric_r17
+        # Build existing cash/environment first, then re-register its depth;
+        # the authored method actor must consume this new camera/stand below.
+        apply_metric_r17(scene, result, frame)
+        if result.get('pose_diagnostic_only') is not True:
+            raise RuntimeError('R17 research must retain its assembly exclusion')
     if config.get('character_activation'):
         from car_references.infra.character_activation import ACTOR_STAGES, verify_frame_actor_record
         from car_references.characters.production_r03 import build_actors
@@ -822,6 +843,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         if result.get('pose_diagnostic_only') is not True:
             raise RuntimeError('Character method canary must retain its explicit assembly exclusion')
         scene['quality_gate'] = 'CHARACTER_METHOD_DIAGNOSTIC_NOT_PRODUCTION_ACCEPTANCE'
+    if metric_r17:
+        scene['quality_gate'] = 'S24_R17_RESEARCH_CONTEXT_GATE_OPEN_NOT_PRODUCTION_ACCEPTANCE'
     if frame in request.get('s23_pose_diagnostic_frames', []):
         if request['stage'] != 'env_canary' or transition or shot_override is not None:
             raise RuntimeError('Static S23 optics diagnostics cannot replace production or transition frames')
@@ -924,6 +947,10 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     # Keep both variants independently reopenable when batching nearby work.
     snapshot_key = shot + ('__character_method' if metadata.get('character_method_canary')
                            else '__actors' if metadata.get('actor_stage_processed') else '')
+    if metric_r17:
+        # Every calibrated/holdout frame requires its own actual reopen,
+        # including a second ordinary S24 frame in the same chunk.
+        snapshot_key += '__metric_camera_r17__f%06d' % frame
     if request['save_blend'] and snapshot_key not in saved_keys:
         # The snapshot is the actual scene at this requested frame. It does
         # not certify full animation unless the builder itself has baked it.
@@ -934,6 +961,9 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         resource_evidence.mkdir(parents=True, exist_ok=True)
         resource_prefix = resource_evidence / ('F%06d_' % frame + shot)
         resource_prefix.with_suffix('.before.json').write_text(json.dumps(packed_before, indent=2, allow_nan=False) + '\n')
+        metric_r17_before = verify_metric_r17(scene, required=True) if metric_r17 else None
+        if metric_r17:
+            metadata['s24_metric_camera_r17_before_save'] = metric_r17_before
         before = state_signature(scene)
         target = output / 'scenes' / ('VIDEO_01_ENV_' + shot + '_F%06d.blend' % frame)
         # Blender 4.3.2 retains packed VDB bytes, but its grid reader still
@@ -960,6 +990,16 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         after = state_signature(scene)
         if before != after:
             raise RuntimeError('Scene transforms/camera/profile changed after save/reopen')
+        if metric_r17:
+            metric_r17_after = verify_metric_r17(scene, required=True)
+            if metric_r17_before != metric_r17_after:
+                raise RuntimeError('R17 actual camera, ground, geometry or contact proof changed after native save/reopen')
+            metadata['s24_metric_camera_r17_persistence'] = {
+                'actual_native_save_reopen_performed': True, 'snapshot_key': snapshot_key,
+                'before': metric_r17_before, 'after': metric_r17_after,
+                'native_visual_pass': False, 'source_motion_pass': False,
+                'whole_environment_pass': False,
+            }
         if s24_surface_before is not None:
             s24_surface_after = {
                 'tread': tire_surface_r15.verify_scene(scene, required=True),
@@ -1013,6 +1053,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                                       if occlusion_setup and occlusion_setup['enabled'] else 'Native display RGB fade when declared, then native title overlay and FFmpeg RGB composition required'
                                       if title_record['visible'] else 'No title overlay declared')}
         saved_keys.add(snapshot_key)
+    if metric_r17 and not metadata.get('s24_metric_camera_r17_persistence', {}).get('actual_native_save_reopen_performed'):
+        raise RuntimeError('Every R17 research frame requires its own actual packed/reopened scene')
     if dirty_winding_before is not None and 'dirty_winding_persistence' not in metadata:
         dirty_winding_after = verify_dirty_winding(scene, required=True)
         if dirty_winding_before != dirty_winding_after:

@@ -145,6 +145,21 @@ def validate_request(request: dict) -> dict:
                 or request.get("audit_mode") or request.get("native_shot_overrides")
                 or set(front).intersection(request.get("component_probe_frames", []))):
             raise ValueError("R04 front-shell diagnostics require saved explicit supported stills, not production or motion")
+    if "s24_metric_camera_diagnostic_frames" in request:
+        metric = request["s24_metric_camera_diagnostic_frames"]
+        if (not isinstance(metric, list) or not metric
+                or any(type(v) is not int for v in metric)
+                or metric != sorted(set(metric))
+                or not set(metric).issubset({606, 614, 622})
+                or not set(metric).issubset(frames)
+                or request["stage"] != "env_canary"
+                or request.get("save_blend") is not True
+                or request.get("audit_mode") or request.get("native_shot_overrides")
+                or set(metric).intersection(request.get("component_probe_frames", []))
+                or any(set(metric).intersection(request.get(key, [])) for key in request
+                       if key.endswith("_diagnostic_frames")
+                       and key not in {"s24_metric_camera_diagnostic_frames", "character_method_diagnostic_frames"})):
+            raise ValueError("R17 metric camera research requires saved F606/F614/F622 canaries without other same-frame diagnostics, audit, override or production/motion activation")
     integer(request.get("width"), "width", 16, 7680)
     integer(request.get("height"), "height", 16, 7680)
     integer(request.get("samples"), "samples", 1, 4096)

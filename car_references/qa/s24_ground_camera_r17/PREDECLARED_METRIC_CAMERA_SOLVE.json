@@ -1,0 +1,139 @@
+{
+  "schema": "S24_FIXED_GROUND_CAMERA_METRIC_ONE_SOLVE",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "curb_source_observations_720": {
+    "592": [
+      [
+        127,
+        1050
+      ],
+      [
+        107,
+        1100
+      ],
+      [
+        86,
+        1150
+      ],
+      [
+        65,
+        1200
+      ],
+      [
+        44,
+        1250
+      ]
+    ],
+    "606": [
+      [
+        126,
+        1050
+      ],
+      [
+        105,
+        1100
+      ],
+      [
+        85,
+        1150
+      ],
+      [
+        64,
+        1200
+      ],
+      [
+        44,
+        1250
+      ]
+    ],
+    "622": [
+      [
+        125,
+        1050
+      ],
+      [
+        104,
+        1100
+      ],
+      [
+        84,
+        1150
+      ],
+      [
+        63,
+        1200
+      ],
+      [
+        43,
+        1250
+      ]
+    ]
+  },
+  "curb_manual_uncertainty_px720": 6,
+  "curb_edge_world_hypothesis": "existing outer crown X1.05,Z.14; road and all buildings fixed",
+  "camera_y_fixed_m": -3.55,
+  "lens_and_pitch_fixed": true,
+  "curb_plane_linear_solve_unknowns": [
+    "tan(camera_yaw_change)",
+    "curb_plane_ratio/cos(yaw)"
+  ],
+  "tire_training_boxes720": {
+    "606": [
+      110,
+      762,
+      164,
+      866
+    ],
+    "622": [
+      153,
+      717,
+      189,
+      789
+    ]
+  },
+  "tire_heldout_boxes720": {
+    "614": [
+      135,
+      736,
+      178,
+      820
+    ]
+  },
+  "frame592_ground_contact_not_assumed": true,
+  "tire_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "tire_radius_m": 0.320331991,
+  "unknowns": [
+    "camera_height",
+    "wheel606X",
+    "wheel606Y",
+    "wheel622X",
+    "wheel622Y"
+  ],
+  "late_motion_model": "one straight constant-velocity606..622 path, heading from path, original metric tire, spin from distance/radius",
+  "max_nfev": 96,
+  "initial": [
+    1.65,
+    0.64,
+    5.7,
+    0.4,
+    10.0
+  ],
+  "bounds": [
+    [
+      1.3,
+      -0.25,
+      3.0,
+      -0.8,
+      8.0
+    ],
+    [
+      1.85,
+      1.1,
+      10.0,
+      1.1,
+      18.0
+    ]
+  ],
+  "production_activated": false,
+  "no_local_Blender": true
+}

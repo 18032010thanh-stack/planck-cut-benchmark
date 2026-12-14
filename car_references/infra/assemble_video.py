@@ -61,6 +61,8 @@ def load_plan(path: Path) -> dict:
         raise ValueError("Physical-clock diagnostics cannot enter whole-video assembly")
     if request.get("s24_front_shell_diagnostic_frames"):
         raise ValueError("R04 front-shell diagnostics cannot enter whole-video assembly")
+    if request.get("s24_metric_camera_diagnostic_frames"):
+        raise ValueError("R17 metric camera research has an open context gate and cannot enter whole-video assembly")
     if request["frames"] != list(range(FRAME_COUNT)):
         raise ValueError("Video 1 assembly requires the explicit complete frame list 0..622")
     if request["width"] % 2 or request["height"] % 2:
@@ -115,6 +117,8 @@ def verify_inputs(plan: dict, receipts: list[Path], directory: Path) -> tuple[li
             verify_assembly_frame_actor(entry, activation, frame)
             if entry.get("pose_diagnostic_only") or entry.get("builder_metadata", {}).get("pose_diagnostic_only"):
                 raise ValueError("Diagnostic-only native snapshots cannot enter whole-video assembly")
+            if "s24_metric_camera_r17" in entry or "s24_metric_camera_r17" in entry.get("builder_metadata", {}):
+                raise ValueError("R17 metric camera research metadata cannot enter whole-video assembly")
             if frame in records:
                 raise ValueError(f"Ambiguous multiple receipts for frame {frame}; select one verified attempt")
             if frame not in expected:

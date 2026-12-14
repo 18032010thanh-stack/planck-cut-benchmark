@@ -1,26 +1,39 @@
 {
-  "request_id": "v01_r14ah_ordinary_departure_filaments_curb_join",
+  "request_id": "v01_r14ai_s24_metric_camera_road_contact_canary",
   "stage": "env_canary",
   "frames": [
-    515
+    606,
+    614,
+    622
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 1,
+  "max_parallel": 2,
   "threads": 4,
-  "chunk_size": 1,
+  "chunk_size": 2,
   "save_blend": true,
   "render_timeout_minutes": 35,
   "chunks": [
     {
       "frames": [
-        515
+        606,
+        614
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        900
+        450,
+        450
+      ]
+    },
+    {
+      "frames": [
+        622
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        600
       ]
     }
   ],
@@ -29,12 +42,22 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "purpose": "One ordinary S23 native515 for bounded plume filament/scattering correction and removal of0.10m coplanar curb/walk overlap.",
-    "preserved": "Original hero path, smoke birth histories/support, road and curb coordinates, combined walk support footprint, camera and lighting.",
-    "infrastructure": "Source-bound actor production and assembly guards are installed but inactive; no environment acceptance record is created and no actor render is authorized by this request.",
-    "parallel_runs": "AF0..143 and AG181270309622 continue independently.",
+    "purpose": "Isolated native S24 camera/true-road wheel research at606/614/622, including actual per-frame save/reopen and method actor/cash at622.",
+    "fit_holdout": "606/622 supplied wheel/curb metric observations;614 is an unfitted held-out wheel silhouette.",
+    "known_open_context": "Fixed common world projects differently under this camera. Signal/mast/context holdouts remain failed, so no ordinary camera or motion activation is made.",
+    "declared_seller_change": "Only seller depth guide and cash use a grounded uniform+5.263665% metric similarity to retain image registration; it is not a recovered skeleton or invisible-foot contact proof.",
+    "preserved": "Unchanged licensed wheel geometry, UVs, shader, metric radius; road/curb/world stayfixed. The AH curb/walk overlap trim remains.",
+    "exclusion": "All three frames remain diagnostic-only and both assemblers reject the request and any leaked metric-camera metadata. Actor production remains inactive.",
     "complete_current_video_QA_rounds": 0,
     "visual_pass": false,
     "motion_pass": false
-  }
+  },
+  "s24_metric_camera_diagnostic_frames": [
+    606,
+    614,
+    622
+  ],
+  "character_method_diagnostic_frames": [
+    622
+  ]
 }

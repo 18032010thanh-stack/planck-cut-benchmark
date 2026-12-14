@@ -1,0 +1,88 @@
+{
+  "schema": "S24_R17_INACTIVE_CANARY_PURE_PREFLIGHT",
+  "native_execution_performed": false,
+  "production_activation": false,
+  "module_sha256": "8f5d240bc3623227e21c9d45f4c0cb38aa2fddcc235f442074b2a76b74eddcf1",
+  "provenance": {
+    "video01/reaction_context_refinement.py": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647",
+    "qa/s24_ground_camera_r17/PREDECLARED_METRIC_CAMERA_SOLVE.json": "f59d05f3b2395f5528ed8fd32c3981c2d9c81d130cbe56ae69e08a42bf0c97cd",
+    "qa/s24_ground_camera_r17/METRIC_CAMERA_SOLVE_RESULT.json": "2d5cbf625a49d4cfb0ef5adc7a4a9428e193c3325d7ba2729e7633ef6c431602",
+    "qa/s24_ground_camera_r17/CONTEXT_AND_SUPPORT_HOLDOUT.json": "aacd3854b2cb56deb733a84e1bbadc3ca9dc064ec31836b5d93c3476d5ecf353"
+  },
+  "similarity_uniform_metric_scale": 1.0526366507782237,
+  "similarity_metric_change_percent": 5.263665077822366,
+  "matrix_determinant_rotation": 0.9999999999999999,
+  "frames": [
+    {
+      "frame": 606,
+      "screen_similarity_error_px1080": 2.3437142008433856e-13,
+      "grounded_plane_max_error_m": 1.1102230246251565e-16,
+      "source_fit_status": "FITTED_WHEEL_SILHOUETTE",
+      "route": {
+        "world_xy_m": [
+          0.5967547107344835,
+          5.774261210526848
+        ],
+        "rotation_xyz_radians": [
+          -18.6507625579834,
+          0.0,
+          0.045993715839669845
+        ],
+        "nominal_source_radius_m": 0.320331991,
+        "distance_from_606_m": 0.0,
+        "speed_m_s": 4.899798122473589,
+        "vertical_pose": "ACTUAL_EVALUATED_ROAD_SUPPORT_NOT_HARDCODED_Z",
+        "unfitted_holdout": false
+      }
+    },
+    {
+      "frame": 614,
+      "screen_similarity_error_px1080": 4.547473508864641e-13,
+      "grounded_plane_max_error_m": 1.1102230246251565e-16,
+      "source_fit_status": "UNFITTED_HOLDOUT",
+      "route": {
+        "world_xy_m": [
+          0.5216612188340445,
+          7.405800032493653
+        ],
+        "rotation_xyz_radians": [
+          -23.749429212306193,
+          0.0,
+          0.045993715839669845
+        ],
+        "nominal_source_radius_m": 0.320331991,
+        "distance_from_606_m": 1.6332660408245299,
+        "speed_m_s": 4.899798122473589,
+        "vertical_pose": "ACTUAL_EVALUATED_ROAD_SUPPORT_NOT_HARDCODED_Z",
+        "unfitted_holdout": true
+      }
+    },
+    {
+      "frame": 622,
+      "screen_similarity_error_px1080": 2.5421149729252077e-13,
+      "grounded_plane_max_error_m": 1.1102230246251565e-16,
+      "source_fit_status": "FITTED_WHEEL_SILHOUETTE",
+      "route": {
+        "world_xy_m": [
+          0.44656772693360547,
+          9.03733885446046
+        ],
+        "rotation_xyz_radians": [
+          -28.848095866628988,
+          0.0,
+          0.045993715839669845
+        ],
+        "nominal_source_radius_m": 0.320331991,
+        "distance_from_606_m": 3.2665320816490597,
+        "speed_m_s": 4.899798122473589,
+        "vertical_pose": "ACTUAL_EVALUATED_ROAD_SUPPORT_NOT_HARDCODED_Z",
+        "unfitted_holdout": false
+      }
+    }
+  ],
+  "native_contact_pass": false,
+  "native_visual_pass": false,
+  "source_context_pass": false,
+  "remaining_gate": "GitHub Blender actual 606/614/622, native geometry rays, saved scene reopen, wheel/contact-shadow/source-context and seller/cash review",
+  "calibrated_native_wheel_geometry_pin": "034e07eb5f270d9f8854467fd2dadfe2c4e749bc11565442c716db8f0a9ad1de"
+}

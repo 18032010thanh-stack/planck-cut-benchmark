@@ -102,6 +102,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'city_ground_registration_r15_json',
     's23_joint_native_candidate_json',
     's23_physical_clock_native_json',
+    's24_metric_camera_r17_json',
     'pose_diagnostic_only',
     'coastal_atmosphere_diagnostics_json',
     'coastal_finishing_json',

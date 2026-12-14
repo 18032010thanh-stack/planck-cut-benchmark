@@ -1,4 +1,4 @@
-# CAR REFERENCES — R14AH current production checkpoint
+# CAR REFERENCES — R14AI current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -7,6 +7,12 @@ The user reconfirmed Stage 2 on 14 December 2026 (Asia/Bangkok) and superseded t
 **Current gate: V01_ENV_OPEN. Complete current-video QA rounds: 0. No 90 percent similarity, complete visual/motion or final acceptance.** V01 contains 623 frames (0–622); V02 contains 1086 (0–1085); both are 24 fps, final target 1080×1920. Preserve successful ranges and rerender only affected scopes. Source video/audio and source-containing comparisons remain private; public files contain code, licensed derivatives and numeric research. Preserve original AAC packets/tails. Audio listening has not been claimed.
 
 Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-v1v2-20261213`. Recovered inputs, 37 locked assets, latest source and actual evidence are accessible. Do not redownload all history. Original V01 SHA256 is `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`; V02 SHA256 is `e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6`.
+
+## AI bounded late-wheel metric research
+
+AH is published at `2303359071b88145b1cf95068b0d60f91bc0f2e0`, run `49335129456`, for ordinary515. AI requests diagnostic606/614/622 in two jobs; all three save/reopen their actual scene independently. A single camera/true-road wheel hypothesis retains the common city and licensed wheel metric geometry. F614 is a held-out silhouette, not a fitted key. Seller depth guide and cash use a declared+5.263665% uniform metric similarity to retain their screen registration;622 includes the method actor to remeasure its actual grip depth.
+
+Background signal/mast context holdouts remain failed. The candidate is consequently isolated from ordinary environment/motion/final assembly; no helper enters the environment builder. The native evidence will decide whether this metric explanation is useful. No hidden support plane, moved background, scaled wheel or accepted early landing is implied. Both before-save and after-reopen proofs must preserve exact geometry, current ground and protected-world matrices. Existing tread/dust guards remain.
 
 ## AH ordinary departure correction and inactive actor infrastructure
 
