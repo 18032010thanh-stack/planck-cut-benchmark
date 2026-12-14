@@ -1,0 +1,44 @@
+name: Uphill | Preserve reviewed environment master
+on:
+  push:
+    branches: [pip-uphill-environment-20261214]
+    paths: [production/e09_environment_repair/ENVIRONMENT_MASTER_RELEASE.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: uphill-freeze-environment-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  preserve:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            production/environment_freeze
+            production/e09_environment_repair
+            uphill
+      - name: Install the existing freeze tool's video verifier
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Verify pinned assembly and recreate the reviewed master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u production/e09_environment_repair/preserve_master.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: UPHILL-ENVIRONMENT-MASTER-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            environment-master-preservation/release/ENVIRONMENT_MASTER.zip
+            environment-master-preservation/release/ENVIRONMENT_MASTER.zip.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90

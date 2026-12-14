@@ -1,0 +1,73 @@
+{
+  "schema": "uphill.environment-whole-film-review/v1",
+  "status": "PASS",
+  "source_commit": "d1cad7106243ae25606a1ffa852cb0f2e9599568",
+  "run_id": 49307678505,
+  "run_attempt": 1,
+  "request_id": "uphill-e08-environment-production-454",
+  "candidate_sha256": "80449c4173480d236920633b8123193f32170083886697417c4a2fb62aeec0cb",
+  "source_zip_sha256": "db8bc06b025ea76d5617605db01780e3c5ac6b5f54437e87f6d6218bbea4f96f",
+  "source_files_sha256": "52d871c41ba358a8351fa5d881725e96113f1411458a3cb2a4d547a362348377",
+  "assembled_sha256": "d5fe48656d4de5fc1834cf85a38411ce6ca71a03abf95f7b07f1092741c43abb",
+  "video_sha256": "ad4fc8e2a1e70fc257df1b0a4fa4c74852cdcb737af93381ac114720e316bec7",
+  "scene_sha256": "483ba6bb60ebdbd0cedd70cd6acb8b43db636df2faca803a3596030d8b4e59c9",
+  "interaction_timeline_sha256": "4354121c1211db8d55ba1a56277b97f28e0262c324165987ce64789e57c2427f",
+  "run_identity_role": "camera_replacement_collector",
+  "collector_workflow_commit": "21717537308282a37b3dd1223736bb2a514d6bd8",
+  "producer_provenance_sha256": "857634beb4ea82541097254ab14f3053ac3cbface7874cf6a823d746729d2e86",
+  "camera_replacement_proof_sha256": "8ddae742f1c43a05e7cdb965b6adced10aeafa0b0e98db2b9a44b377d3fe27c3",
+  "baseline_source_commit": "ded5aa7f4ed2be0068571355abf961dcfb0b6ff0",
+  "parent_request_sha256": "06e653d558863c5e7f7128e8962a9e503af329031fbd76bfad72f94d97ebfc92",
+  "replacement_request_sha256": "318aa27156c8eb1ed6a3091348881faee8d35b8095b414f053a0737a4a05522e",
+  "review_type": "ACTUAL_WHOLE_FILM",
+  "whole_film_viewed": true,
+  "reviewed_frame_range": [
+    1,
+    454
+  ],
+  "actor_free_confirmed": true,
+  "reviewer": "Pip / root, actual Video Tool review",
+  "reviewed_at_utc": "2026-12-14T14:49:10.329779+00:00",
+  "notes": "Actor-free environment release only. The coordinated actual E08 whole-film review inspected all24 shots with144 distinct samples and identified U18/U19 camera framing defects. E09 preserves419 baseline outputs and replaces35 outputs with two checked native camera representatives. Root then viewed the actual E09 MP4 across its full duration at2fps (38 samples), the repaired window F335-F379 at6fps (12 samples), plus exact F66 and F454:52 distinct decoded movie samples. U18 now shows the offset windshield/hood close view without grille/plate; U19 shows the wheel at right, gear low left and clear head space. Repair cuts and holds are stable in the inspected samples; no new blocking environment defect was observed. This is sampled whole-duration visual review, not an every-frame or audio audition claim. Previously recorded facade/curb exposure and pickup proportion limitations remain; no exact-replica or numeric similarity claim. The authored graphic impact/exhaust overlays F394-F397 remain REQUIRED_FINAL_COMPOSITING_FIX for the later actor/final film; they are not approved as completed by this environment freeze. Audio is supplied but not auditioned.",
+  "blocking_defects": [],
+  "audio_auditioned": false,
+  "coverage": {
+    "source_ref": "sediment://file_0000000039f88211a088dc165af16af5",
+    "overview": {
+      "start_seconds": 0,
+      "end_seconds": 18.916666666666668,
+      "fps": 2,
+      "resolution": 270,
+      "samples": 38
+    },
+    "repair_window": {
+      "start_seconds": 13.916666666666666,
+      "end_seconds": 15.833333333333334,
+      "fps": 6,
+      "resolution": 540,
+      "samples": 12
+    },
+    "exact_frames": [
+      66,
+      454
+    ],
+    "distinct_movie_samples": 52,
+    "every_frame_viewed": false,
+    "prior_review": "production/e08_environment_repair/whole_film_review/WHOLE_FILM_REVIEW.json",
+    "prior_status": "CHANGES_REQUIRED",
+    "prior_camera_defects_resolved": [
+      "U18 F336-F360 framing",
+      "U19 F361-F370 framing"
+    ]
+  },
+  "remaining_final_compositing_work": [
+    {
+      "frames": [
+        394,
+        397
+      ],
+      "status": "REQUIRED_FINAL_COMPOSITING_FIX",
+      "description": "Authored spiky impact/exhaust silhouettes F394-F396 and departure speed wedges F397; overlay after monochrome/inversion, before titles/subtitles."
+    }
+  ]
+}
