@@ -1,5 +1,5 @@
 {
-  "schema": "CAR_V01_CURRENT_SHOT_STATUS_R13L_01",
+  "schema": "CAR_V01_CURRENT_SHOT_STATUS_R13M_01",
   "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
   "frame_index": "zero_based",
   "fps": 24,
@@ -210,7 +210,7 @@
         "last_verified_commit": null,
         "required_review": "188–200; F192/195/198; board 03"
       },
-      "current_revision_evidence": "R13B actual F195 retained",
+      "current_revision_evidence": "R13B actual F195 retained M requests every188–246 frame at24fps, preserving L production code and prior retained dirty-paint/camera/repair work; actual motion pending.",
       "current_open_scope": "Wear area reduced and red gaps restored; geometry/winding/protected optics retained. Still improvement only.",
       "visual_pass": false,
       "motion_pass": false,
@@ -229,7 +229,7 @@
         "last_verified_commit": null,
         "required_review": "202–217; F203/211/217"
       },
-      "current_revision_evidence": "R13B actual F210 retained",
+      "current_revision_evidence": "R13B actual F210 retained M requests every188–246 frame at24fps, preserving L production code and prior retained dirty-paint/camera/repair work; actual motion pending.",
       "current_open_scope": "Wear improvement retained; phone/mall/context and complete movement still require current motion.",
       "visual_pass": false,
       "motion_pass": false,
@@ -248,7 +248,7 @@
         "last_verified_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
         "required_review": "219–232; F220/226/232"
       },
-      "current_revision_evidence": "R13B actual F226 retained",
+      "current_revision_evidence": "R13B actual F226 retained M requests every188–246 frame at24fps, preserving L production code and prior retained dirty-paint/camera/repair work; actual motion pending.",
       "current_open_scope": "Wear improvement retained; garage movement and actor contact remain separate pending gates.",
       "visual_pass": false,
       "motion_pass": false,
@@ -267,7 +267,7 @@
         "last_verified_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
         "required_review": "234–246; F237/242/246"
       },
-      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation.",
+      "current_revision_evidence": "Prior evidence retained; no new current-source complete-motion acceptance in this continuation. M requests every188–246 frame at24fps, preserving L production code and prior retained dirty-paint/camera/repair work; actual motion pending.",
       "current_open_scope": [
         "R12B/D detached wheel sampled contact and fixture correction verified; real-speed motion and final hand contact remain unapproved."
       ],
@@ -522,6 +522,93 @@
   "native_runtime_original_failure_run": 49229662421,
   "candidate_after_H2": "L adds bounded S15 world, clean rear privacy-glass candidate and early rigid plate candidate; I/J/K remain immutable active requests.",
   "next_native_frames": [
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246
+  ],
+  "candidate_render_request_id": "v01_r13m_retained_dirty_purchase_repair_contiguous_motion",
+  "active_world_holdout_run": 49232095757,
+  "active_original_replay_runs": {
+    "F": 49232113702,
+    "G": 49232110720
+  },
+  "next_active_FX_frames": [
+    386,
+    387,
+    388,
+    390,
+    393,
+    394,
+    395,
+    398
+  ],
+  "current_candidate_revision": "R13M_SOURCE_EXACT_L_PLUS_MOTION_REQUEST",
+  "production_parent_commit": "09eb41dea3cf7898c94769bb95dac40ebeed34a1",
+  "active_FX_holdout_run": 49232568446,
+  "next_sunset_canary_frames": [
+    156,
+    166,
+    181
+  ],
+  "active_sunset_holdout_run": 49236129621,
+  "active_L_canary_run": 49240592650,
+  "active_L_canary_frames": [
     32,
     125,
     143,
@@ -538,30 +625,5 @@
     582,
     588,
     590
-  ],
-  "candidate_render_request_id": "v01_r13l_campus_shared_sky_rear_glass_plate_and_phone_holdouts",
-  "active_world_holdout_run": 49232095757,
-  "active_original_replay_runs": {
-    "F": 49232113702,
-    "G": 49232110720
-  },
-  "next_active_FX_frames": [
-    386,
-    387,
-    388,
-    390,
-    393,
-    394,
-    395,
-    398
-  ],
-  "current_candidate_revision": "R13L",
-  "production_parent_commit": "947b0721642c9a1c419a65a53c230f2a27ae153a",
-  "active_FX_holdout_run": 49232568446,
-  "next_sunset_canary_frames": [
-    156,
-    166,
-    181
-  ],
-  "active_sunset_holdout_run": 49236129621
+  ]
 }

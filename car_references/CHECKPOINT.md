@@ -1,4 +1,4 @@
-# CAR REFERENCES — R13L production checkpoint
+# CAR REFERENCES — R13M motion coverage / R13L production checkpoint
 
 ## Authorization and acceptance
 
@@ -60,3 +60,7 @@ Read-only metric evidence exposes camera/depth ambiguity: at500 the old van is a
 Use actual K/I/J/L and remaining F evidence at identical reference n/24 timestamps. Fix causes, preserve valid parts and render continuous affected spans; establish complete current623-frame environment coverage before V02 environment. Follow the remaining ordered stages to both final videos and at least three full QA rounds. A successful render is not completion.
 
 Preserve original AAC packets and audio tail according to `spec/VIDEO_01_AUDIO_CAPTION_REGISTRY.json`; no silent trimming/normalization or invented transcript. This model's video tool explicitly reported unsupported audio input when queried, so subjective listening is unverified. Exact packet/timing validation remains available. Source-containing media stays private.
+
+## Parallel M motion coverage
+
+L source`09eb41dea3cf7898c94769bb95dac40ebeed34a1`, run49240592650, is published with16 native canaries. M changes only the render request and status documents; every production module/data/asset stays exactly L. It requests **every188–246 frame**,59 frames at24fps,720×1280/32samples,17 scene-bounded jobs with up to12 parallel runners. This covers complete dirty-car S09/S10/S11/S12 and exact black cut frames201/218/233. Existing B195/210/226 and prior native repair/UV/ground evidence justify complete-motion review; they do not grant acceptance. Clean-state rear-glass and S15/plate hooks do not affect these dirty shots. No new material, camera, motion method or actor is introduced. Obtain exact PNG/receipts, assemble contiguous188–246, compare at source n/24, and resolve visible/motion/contact defects before retaining any shot.
