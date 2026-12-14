@@ -301,7 +301,12 @@ class SteelKnifeController:
         profile_count=len(ob.data.vertices)//2
         back=.0135
         front=-.0135
-        micro=stage in ('cellulose','chains_transition')
+        # R25 source S1014/S1068 and W1116/W1160 already show the
+        # extruded brushed heel before the cellulose stage. Preserve all
+        # earlier macro profiles and the previously calibrated fiber cutter.
+        wall_micro=(stage=='cell_wall' or
+                    (stage=='cell_wall_early' and owner >= (43 if self.film=='strawberry' else 52)))
+        micro=stage in ('cellulose','chains_transition') or wall_micro
         if micro:
             # The source shows a visible dark extruded heel at microscopic scale.
             # Keep one face on the cut plane: the lower Z thickness and the
@@ -314,8 +319,15 @@ class SteelKnifeController:
                 # left a huge diagonal strip below the cube. Fit a physical
                 # heel corner to sparse, phase-normalized optical anchors.
                 p=st['progress']
-                xx=curve_value(((.25,-1600.),(.625,-430.),(.82,360.),(1.,945.),(1.18,1830.),(1.35,3200.)),p)
-                yy=curve_value(((.25,1510.),(.625,1510.),(.82,1385.),(1.,1300.),(1.18,1100.),(1.35,950.)),p)
+                if wall_micro:
+                    # S1068 (owner 48 at p=.875) exposes the upper heel
+                    # near x890/y1320; S1070/71 continue toward the right.
+                    # Use a continuous physical heel sweep, not a thin sheet.
+                    xx=curve_value(((.25,-1600.),(.625,-430.),(.82,550.),(.875,890.),(.9375,1070.),(1.,1260.),(1.18,1830.),(1.35,3200.)),p)
+                    yy=curve_value(((.25,1510.),(.625,1510.),(.82,1385.),(.875,1320.),(1.,1300.),(1.18,1100.),(1.35,950.)),p)
+                else:
+                    xx=curve_value(((.25,-1600.),(.625,-430.),(.82,360.),(1.,945.),(1.18,1830.),(1.35,3200.)),p)
+                    yy=curve_value(((.25,1510.),(.625,1510.),(.82,1385.),(1.,1300.),(1.18,1100.),(1.35,950.)),p)
                 rotation=basis@Matrix.Rotation(roll,3,'Z')
                 ray=camrot@Vector(((xx-540.)/focal,(960.-yy)/focal,-1.))
                 if abs(ray[axis])>1e-7:

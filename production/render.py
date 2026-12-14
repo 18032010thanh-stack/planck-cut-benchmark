@@ -674,6 +674,8 @@ class Film:
    lo,hi=append_cell_cut_planes(self.fruit_planes,lambda i,axis:fruit_keep_negative(self.film,i,axis));self.fruit_cell_bounds=(lo,hi)
    self.fruit_cell_extent=Vector(tuple((display_plane(i,hi[i],168)-display_plane(i,lo[i],168))*8 for i in range(3)))
  def update(self,frame):
+  from nucleon_pose_calibration import restore as restore_r25_nucleon_pose
+  restore_r25_nucleon_pose(self)
   output_frame=frame
   # The supplied teaser repeats the later native scene at source frame1520.
   # Evaluate its geometry, cutter, camera and old fragments at that time too.
@@ -898,8 +900,12 @@ class Film:
   for ob in self.slices:
    if ob.get('secondary_nucleon'):
     q=count-(129 if self.film=='strawberry' else 138)
-    delta=Vector((-.378241991,.385789615,.944523035+.4*(phase-.5294117647)+max(0,q)*2.5))
+    # R25: preserve a finite 3D upper sphere until its measured owner exit.
+    # The former +2.5 per cut launched it beyond the image at S2108/W2153.
+    delta=Vector((-.378241991,.385789615,.944523035+.4*(phase-.5294117647)+max(0,q)*.10))
     ob.location=delta/self.retain.scale.x
+  from nucleon_pose_calibration import apply as apply_r25_nucleon_pose
+  apply_r25_nucleon_pose(self,stage,count,frame)
   # Position the whole cut system above the tabletop without contact float.
   if macro:
    # The upper retained slice starts at the existing whole-object height,

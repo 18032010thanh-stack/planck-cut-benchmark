@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R24-recovery-five-missing-frames-on-R23-native-source",
+  "request_id": "R25-source-verified-native-wall-steel-nucleon-continuity-integrated-QA",
   "fps": 60,
   "size": [
     1080,
@@ -25,6 +25,7 @@
         240,
         306,
         360,
+        480,
         660,
         820,
         900,
@@ -108,6 +109,9 @@
         2107,
         2108,
         2109,
+        2113,
+        2114,
+        2115,
         2116,
         2124,
         2139,
@@ -156,6 +160,7 @@
         158,
         190,
         222,
+        300,
         480,
         780,
         1116,
@@ -233,6 +238,9 @@
         2152,
         2153,
         2154,
+        2158,
+        2159,
+        2160,
         2161,
         2169,
         2183,
@@ -286,7 +294,7 @@
   },
   "limits": {
     "max_parallel": 20,
-    "max_qa_jobs": 2,
+    "max_qa_jobs": 20,
     "chunk_frames": 4,
     "chunk_timeout_seconds": 6300
   },
@@ -297,17 +305,96 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "Operational recovery only: retain R23 native renderer, scene geometry, animation, quality, pinned Blender archive and motion gate. R20 and R21 each lost one job to an unrelated packages.microsoft.com apt index HTTP 403. Use Ubuntu-only signed dependency indexes; render only the five missing frame numbers on the current source. New dependency identity; never mix old revisions as final evidence. No visual acceptance or full production.",
-  "canary_batch_frames": 2,
+  "notes": "R24 recovered all five missing frames and both original MP4s were restored. Actual source comparisons S1014/S1068/W1116/W1160 show thick steel before cellulose; extend existing native cutter mesh and calibrate Z heel. Source vs R23 median side ROI S1070=134/124/94 vs127/130/105, W1140=134/113/80 vs117/115/91: correct diffuse wall pigment only. Actual S2072-2114/W2119-2159 nucleon circle landmarks constrain existing mesh positions continuously; upper exit exact S2115/W2160. R25 keeps source geometry and original runtime; no raster or AI images. Integrated full-timeline sampled canary with native motion at wall cut, particle separation, companion handoff/exit and proton-to-quarks. Visual and temporal acceptance remains pending.",
+  "canary_batch_frames": 5,
   "canary_priority_frames": {
     "strawberry": [
+      2,
+      60,
+      240,
+      480,
+      660,
+      900,
+      1014,
+      1033,
+      1068,
+      1069,
+      1070,
+      1071,
+      1092,
+      1120,
+      1150,
+      1176,
+      1198,
+      1324,
+      1547,
+      1636,
+      1800,
+      1950,
+      2090,
+      2091,
+      2092,
       2107,
       2108,
-      2109
+      2109,
+      2113,
+      2114,
+      2115,
+      2116,
+      2139,
+      2140,
+      2141,
+      2142,
+      2254,
+      2500,
+      2640,
+      2874,
+      3120,
+      3245
     ],
     "watermelon": [
+      0,
+      59,
+      149,
+      300,
+      480,
+      780,
+      1116,
+      1130,
+      1138,
+      1139,
+      1140,
+      1141,
+      1160,
+      1180,
+      1200,
+      1230,
+      1264,
+      1285,
+      1405,
+      1617,
+      1702,
+      1800,
       1995,
-      2294
+      2136,
+      2137,
+      2138,
+      2152,
+      2153,
+      2154,
+      2158,
+      2159,
+      2160,
+      2161,
+      2183,
+      2184,
+      2185,
+      2186,
+      2294,
+      2500,
+      2700,
+      2888,
+      3223
     ]
   },
   "paired_benchmarks": false,
@@ -318,66 +405,294 @@
   },
   "canary_frames": {
     "strawberry": [
+      2,
+      60,
+      240,
+      480,
+      660,
+      900,
+      1014,
+      1033,
+      1068,
+      1069,
+      1070,
+      1071,
+      1092,
+      1120,
+      1150,
+      1176,
+      1198,
+      1324,
+      1547,
+      1636,
+      1800,
+      1950,
+      2090,
+      2091,
+      2092,
       2107,
       2108,
-      2109
+      2109,
+      2113,
+      2114,
+      2115,
+      2116,
+      2139,
+      2140,
+      2141,
+      2142,
+      2254,
+      2500,
+      2640,
+      2874,
+      3120,
+      3245
     ],
     "watermelon": [
+      0,
+      59,
+      149,
+      300,
+      480,
+      780,
+      1116,
+      1130,
+      1138,
+      1139,
+      1140,
+      1141,
+      1160,
+      1180,
+      1200,
+      1230,
+      1264,
+      1285,
+      1405,
+      1617,
+      1702,
+      1800,
       1995,
-      2294
+      2136,
+      2137,
+      2138,
+      2152,
+      2153,
+      2154,
+      2158,
+      2159,
+      2160,
+      2161,
+      2183,
+      2184,
+      2185,
+      2186,
+      2294,
+      2500,
+      2700,
+      2888,
+      3223
     ]
   },
   "motion_ranges": {
     "strawberry": [
       [
+        1068,
+        1071
+      ],
+      [
+        2090,
+        2092
+      ],
+      [
         2107,
         2109
+      ],
+      [
+        2113,
+        2116
+      ],
+      [
+        2139,
+        2142
       ]
     ],
-    "watermelon": []
+    "watermelon": [
+      [
+        1138,
+        1141
+      ],
+      [
+        2136,
+        2138
+      ],
+      [
+        2152,
+        2154
+      ],
+      [
+        2158,
+        2161
+      ],
+      [
+        2183,
+        2186
+      ]
+    ]
   },
   "review_scope": {
     "reference_runs": [
-      49168421247,
+      49171184283,
+      49217668212,
       49170293633,
-      49171184283
+      49168421247
     ],
-    "expected_unique_native_frames": 5,
-    "expected_jobs": 2,
-    "motion_native_frames": 3,
+    "expected_unique_native_frames": 84,
+    "expected_jobs": 20,
+    "motion_native_frames": 36,
     "native_motion_windows": {
       "strawberry": [
         [
+          1068,
+          1071
+        ],
+        [
+          2090,
+          2092
+        ],
+        [
           2107,
           2109
+        ],
+        [
+          2113,
+          2116
+        ],
+        [
+          2139,
+          2142
         ]
       ],
-      "watermelon": []
-    },
-    "missing_from_earlier_runs": {
       "watermelon": [
-        1995,
-        2294
-      ],
-      "strawberry": [
-        2107,
-        2108,
-        2109
+        [
+          1138,
+          1141
+        ],
+        [
+          2136,
+          2138
+        ],
+        [
+          2152,
+          2154
+        ],
+        [
+          2158,
+          2161
+        ],
+        [
+          2183,
+          2186
+        ]
       ]
     },
+    "source_observations": [
+      "Source MP4s restored and directly frame-index verified",
+      "S1070 and W1140 side ROI color gain; retain bright native top specular",
+      "Late wall thick steel native physical bevel and heel",
+      "Two bright peach spheres have observed trajectories and exact upper exit S2115/W2160"
+    ],
     "new_identity_required": true,
     "no_full_production_authorization": true
   },
-  "qa_motion_chunk_frames": 3,
+  "qa_motion_chunk_frames": 4,
   "qa_measured_frame_seconds": {
     "strawberry": {
-      "2107": 21,
-      "2108": 21,
-      "2109": 21
+      "2": 90,
+      "60": 90,
+      "240": 90,
+      "480": 95,
+      "660": 65,
+      "900": 45,
+      "1014": 45,
+      "1033": 74,
+      "1068": 74,
+      "1069": 74,
+      "1070": 74,
+      "1071": 74,
+      "1092": 74,
+      "1120": 74,
+      "1150": 74,
+      "1176": 90,
+      "1198": 90,
+      "1324": 90,
+      "1547": 95,
+      "1636": 95,
+      "1800": 85,
+      "1950": 82,
+      "2090": 18,
+      "2091": 18,
+      "2092": 18,
+      "2107": 18,
+      "2108": 18,
+      "2109": 18,
+      "2113": 18,
+      "2114": 18,
+      "2115": 18,
+      "2116": 18,
+      "2139": 18,
+      "2140": 18,
+      "2141": 130,
+      "2142": 130,
+      "2254": 130,
+      "2500": 120,
+      "2640": 120,
+      "2874": 100,
+      "3120": 100,
+      "3245": 100
     },
     "watermelon": {
-      "1995": 165,
-      "2294": 165
+      "0": 90,
+      "59": 90,
+      "149": 90,
+      "300": 95,
+      "480": 65,
+      "780": 65,
+      "1116": 45,
+      "1130": 74,
+      "1138": 74,
+      "1139": 74,
+      "1140": 74,
+      "1141": 74,
+      "1160": 74,
+      "1180": 74,
+      "1200": 74,
+      "1230": 74,
+      "1264": 90,
+      "1285": 90,
+      "1405": 90,
+      "1617": 95,
+      "1702": 95,
+      "1800": 85,
+      "1995": 82,
+      "2136": 18,
+      "2137": 18,
+      "2138": 18,
+      "2152": 18,
+      "2153": 18,
+      "2154": 18,
+      "2158": 18,
+      "2159": 18,
+      "2160": 18,
+      "2161": 18,
+      "2183": 18,
+      "2184": 18,
+      "2185": 130,
+      "2186": 130,
+      "2294": 130,
+      "2500": 120,
+      "2700": 120,
+      "2888": 100,
+      "3223": 100
     }
   },
   "qa_balance_stills": true,

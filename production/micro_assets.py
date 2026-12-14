@@ -588,6 +588,14 @@ def _wall_material(stage, film):
             palette=_node(ns,'ShaderNodeMixRGB',name)
             ls.new(patch,palette.inputs[0]);palette.inputs[1].default_value=a;palette.inputs[2].default_value=b
             ls.new(palette.outputs[0],mix.inputs[slot])
+        # R23 matched source ROIs: S1070 RGB134/124/94 vs127/130/105;
+        # W1140 RGB134/113/80 vs117/115/91. Correct only diffuse pigment
+        # in the native wall field; the source itself has bright top-face
+        # steel reflections, so do not globally dim the lights or coat.
+        wall_gain=_node(ns,'ShaderNodeMixRGB','R25_MEASURED_WALL_PIGMENT_GAIN')
+        wall_gain.blend_type='MULTIPLY';wall_gain.inputs[0].default_value=1.
+        wall_gain.inputs[2].default_value=(1.13,.95,.80,1) if film=='strawberry' else (1.27,.97,.78,1)
+        ls.new(pigment,wall_gain.inputs[1]);pigment=wall_gain.outputs[0]
     if stage == 'cellulose':
         small = _node(ns, 'ShaderNodeTexVoronoi', 'SUBFIBRIL_PORES')
         small.voronoi_dimensions='2D'
