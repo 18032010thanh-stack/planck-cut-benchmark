@@ -1,0 +1,142 @@
+"""Shot-aware visible actor requirements for all623 V01 source frames.
+
+This is a resolver, not a claim that all drawings exist. Missing library
+states remain explicit work items. In the native F144--151 transition,
+S07 owns the outgoing phone hand and S08 owns the incoming driver. Each
+component is built in its actual native shot; the existing transition
+driver owns alpha, so this module never adds a second fade.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+import json
+from pathlib import Path
+
+from .owner_pose_library_r03 import s01_expression_at,s04_expression_at
+
+SOURCE_FRAME_COUNT = 623
+BLACK_FRAMES = frozenset((186,187,201,218,233,247,248,262,263,277,278,291,292,333,334))
+_SHEET = None
+
+
+def _sheet():
+    global _SHEET
+    if _SHEET is None:
+        _SHEET = json.loads(Path(__file__).with_name("V01_EXPOSURE_R01.json").read_text())
+    return _SHEET
+
+
+def _frame(frame):
+    if isinstance(frame,bool) or int(frame)!=frame or not 0<=frame<SOURCE_FRAME_COUNT:
+        raise ValueError("Expected a zero-based V01 source frame0--622")
+    return int(frame)
+
+
+def source_shot(frame):
+    frame = _frame(frame)
+    if frame in BLACK_FRAMES:
+        return None
+    for shot in _sheet()["shots"]:
+        if shot["frame_start"]<=frame<=shot["frame_end_inclusive"]:
+            return shot["shot_id"]
+    raise RuntimeError("Source exposure sheet has a frame gap")
+
+
+_FAMILIES = {
+    (1,"owner"):"owner_s01_driver_profile",
+    (2,"owner"):"owner_s02_cabin_fragments",
+    (3,"owner"):"owner_s03_walk_and_phone",
+    (4,"owner"):"owner_s04_standing_phone",
+    (5,"owner"):"owner_s05_rear_photo_crouch",
+    (6,"owner"):"owner_s06_worried_phone",
+    (7,"owner"):"owner_s07_phone_pov_hand",
+    (8,"owner"):"owner_s08_front_driver",
+    (10,"owner"):"owner_s10_heart_eyes_temple_hands",
+    (11,"owner"):"owner_s11_drill_kneel",
+    (12,"owner"):"owner_s12_detached_wheel_bend",
+    (13,"owner"):"owner_s13_cabin_turn",
+    (14,"owner"):"owner_s14_driver_turn",
+    (14,"companion"):"companion_s14_passenger",
+    (15,"owner"):"owner_s15_airborne_graduate",
+    (16,"owner"):"owner_s16_rear_seated_touch",
+    (17,"owner"):"owner_s17_phone_hand_entry",
+    (18,"owner"):"owner_s18_phone_pov_hand",
+    (19,"buyer"):"buyer_s19_driver_gesture",
+    (19,"owner"):"owner_front_cash_listener",
+    (20,"buyer"):"buyer_s20_window_gesture",
+    (20,"owner"):"owner_s20_rear_cash_listener",
+    (21,"buyer"):"buyer_s21_close_profile",
+    (21,"owner"):"owner_front_cash_listener",
+    (22,"buyer"):"buyer_s22_side_gesture",
+    (23,"owner"):"owner_s23_rear_departure",
+    (23,"buyer"):"buyer_s23_departing_cabin_fragments",
+    (24,"owner"):"owner_s24_front_deadpan",
+}
+
+
+def resolve_visible_roles(frame, shot_id=None):
+    """Return exact source role requirements or an evidenced empty interval."""
+    frame = _frame(frame)
+    if frame in BLACK_FRAMES:
+        return {"frame":frame,"shot_id":shot_id,"roles":[],
+                "intentional_actor_absence":True,"absence_reason":"SOURCE_TITLE_ONLY_BLACK_DIP",
+                "transition_alpha_owner":"EXISTING_NATIVE_DRIVER"}
+    default = source_shot(frame)
+    shot_id = default if shot_id is None else shot_id
+    outgoing_transition = shot_id=="V01_S07" and 144<=frame<=151
+    if shot_id!=default and not outgoing_transition:
+        raise ValueError("Actor shot/frame mismatch: "+str(shot_id)+" F"+str(frame))
+    shot = next(s for s in _sheet()["shots"] if s["shot_id"]==shot_id)
+    number = int(shot_id.rsplit("S",1)[1])
+    if number==9 or (number==17 and frame<=357):
+        return {"frame":frame,"shot_id":shot_id,"roles":[],
+                "intentional_actor_absence":True,
+                "absence_reason":"SOURCE_EMPTY_CAR_ESTABLISHING" if number==9 else "SOURCE_PHONE_HAND_OUTSIDE_FRAME",
+                "transition_alpha_owner":"EXISTING_NATIVE_DRIVER"}
+    layers = deepcopy(shot["layers"])
+    if number==8:
+        # The source sheet records both transition layers, but the native
+        # S08 component contains only the incoming cabin. S07 builds the hand.
+        layers = [layer for layer in layers if layer["part"]=="seated driver"]
+    roles = []
+    for layer in layers:
+        actor = layer["actor"]
+        role = {"actor_id":actor,"drawing_family":_FAMILIES[(number,actor)],
+                "visible_part_scope":layer["part"],"view":layer["view"],
+                "source_dependencies":layer["native_contact_dependencies"],
+                "source_frames_inspected":shot["source_frames_inspected"],
+                "expression_state":None,"source_state_precision":"SEE_EXPOSURE_EVIDENCE",
+                "native_visual_pass":False,"native_motion_pass":False}
+        if number==1:
+            role["expression_state"] = s01_expression_at(frame)
+            role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED_BODY_PLACEMENT_STILL_SEPARATE"
+        elif number==4:
+            role["expression_state"] = s04_expression_at(frame)
+            role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED_BODY_PLACEMENT_STILL_SEPARATE"
+        elif number==6:
+            role["expression_state"] = {"face":"worried","upper_lids":"early" if frame<116 else "late"}
+            role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED_UPPER_LID_REPLACEMENT_AT_116"
+        elif number==21 and actor=="buyer":
+            role["expression_state"] = {"mouth":"small_open" if frame<=459 else "wide_toothy" if frame<=464 else "closed_smile"}
+            role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED"
+        elif number==22:
+            role["expression_state"] = {"gesture":"low_point" if frame<=476 else "raised_point" if frame<=478 else "peace" if frame<=489 else "turn_and_lower" if frame<=495 else "return_to_wheel"}
+            role["source_state_precision"] = "GESTURE_EVERY_FRAME_OBSERVED_MOUTH_SEPARATE"
+        elif number==24:
+            role["expression_state"] = {"face":"deadpan_heavy_lids","body":"held_stand_no_recoil"}
+        roles.append(role)
+    return {"frame":frame,"shot_id":shot_id,"roles":roles,
+            "intentional_actor_absence":False,
+            "transition_component":"OUTGOING_PHONE_HAND" if outgoing_transition else "INCOMING_CABIN" if number==8 and frame<=151 else None,
+            "transition_alpha_owner":"EXISTING_NATIVE_DRIVER",
+            "status":"SOURCE_ROLE_CONTRACT_NOT_NATIVE_ACCEPTANCE"}
+
+
+def expected_full_timeline():
+    """Coverage manifest; includes both native components during the dissolve."""
+    result = []
+    for frame in range(SOURCE_FRAME_COUNT):
+        result.append(resolve_visible_roles(frame))
+        if 144<=frame<=151:
+            result.append(resolve_visible_roles(frame,"V01_S07"))
+    return result

@@ -23,11 +23,12 @@ from . import departure_smoke_refinement as history_source
 from . import departure_smoke_eddies as eddy_source
 
 
-VERSION = 'V01_S23_ANALYTIC_SPARSE_VDB_R12_COHORT_DILUTION_R02'
+VERSION = 'V01_S23_ANALYTIC_SPARSE_VDB_R18_COHERENT_FILAMENTS'
 VOXEL_SIZE_M = .040
 DENSITY_GAIN = 3.2
 CLEAR_DENSITY_BELOW = 1e-4  # Only numerical storage cleanup, not morphology.
-S23_MINIMUM_VOLUME_BOUNCES = 1
+S23_MINIMUM_VOLUME_BOUNCES = 2
+FILAMENT_MASS_SCALE = 2.25
 SMOKE_COLOR = (.94, .95, .96, 1.)
 MAX_DENSE_VOXELS = 12000000
 CONVERTER_TIMEOUT_SECONDS = 180
@@ -77,12 +78,18 @@ def field_state_from_history(state):
             'age_growth_advection_and_fade': True,
             'undiluted_age_seconds': eddy_source.UNDILUTED_AGE_SECONDS,
             'mature_cohort_dilution': 'Maturity ellipsoid-volume product / current product; young cores unchanged',
-            'new_air_masks_or_changed_noise': False},
+            'new_air_masks_or_changed_noise': True},
         noise_recipe={
             'kind': 'Coherent world 3D air channels plus finer boundary structure',
             'coarse_scale_per_m': 1.15, 'fine_scale_per_m': 3.80,
             'coarse_weight': .76, 'fine_weight': .24,
             'density_modulation': 'smoothstep(.36,.68,mix); zero floor',
+            'filament_recipe': 'Multiply coherent world-space two-scale filaments; fixed2.25 mean-mass compensation',
+            'filament_scales_per_m': [5.2,8.0],
+            'filament_vertical_multipliers': [1.6,1.25],
+            'filament_weights': [.7,.3],
+            'filament_smooth_interval': [.44,.62],
+            'filament_mass_scale': FILAMENT_MASS_SCALE,
             'world_drift_m_per_second': [.13, -.035, .07],
             'shader_4D_equivalence_claimed': False},
         density_topology_filter={
@@ -90,7 +97,7 @@ def field_state_from_history(state):
             'absolute_density_gate_removed': True,
             'positive_noise_floor_removed': True,
             'camera_space_mask_used': False},
-        status='CANDIDATE_PENDING_NATIVE_R12_COHORT_DILUTION_AND_CONTINUOUS_MOTION')
+        status='CANDIDATE_PENDING_NATIVE_R18_FILAMENTS_AND_CONTINUOUS_MOTION')
     return result
 
 
@@ -127,7 +134,15 @@ def _modulation(x, y, z, state):
     elapsed = (state['frame']-500)/24.
     x, y, z = x-.13*elapsed, y+.035*elapsed, z-.07*elapsed
     mix = .76*_value_noise(x, y, z, 1.15, 10723)+.24*_value_noise(x, y, z, 3.8, 64891)
-    return _smooth((mix-.36)/.32)
+    coarse = _smooth((mix-.36)/.32)
+    # The smallest lattice spacing has2.5 samples in the0.040m native grid;
+    # native temporal aliasing still requires actual review. Both use the same world
+    # advection as the large channels; no random seed or key changes perframe.
+    # A single fixed compensation preserves near-original integrated mass;
+    # there is no frame-dependent exposure, density fit or camera mask.
+    fine = (.7*_value_noise(x,y,z*1.6,5.2,3917)
+            +.3*_value_noise(x,y,z*1.25,8.0,9167))
+    return coarse*_smooth((fine-.44)/.18)*FILAMENT_MASS_SCALE
 
 
 def density_at_points(points, state, gain=None):
@@ -188,7 +203,7 @@ def bake_density(state, gain=None):
         'eddy_count': len(state['eddies']), 'clear_below_per_m': CLEAR_DENSITY_BELOW,
         'density_topology_filter': copy.deepcopy(state['density_topology_filter']),
         'density_calibration': {
-            'basis': 'R12 cohort dilution: preserve finite supports, coherent air channels and young dense smoke; dilute detached eddy extinction after0.40s as its volume grows. No source alpha or visual match claimed from numeric probes.',
+            'basis': 'R18 coherent filaments retain R12 birth histories, support and age dilution. One fixed2.25 mass compensation is calibrated against the actual515 baseline field and independently checked over the shot; no source alpha or visual match is inferred.',
             'fixed_global_gain': DENSITY_GAIN,
             'production_field_camera_dependent': False,
             'native_canary_frames': [515, 522, 530]},
@@ -396,7 +411,7 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
     camera_density = float(density_at_points([camera_world], state)[0])
     if camera_density != 0.:
         raise RuntimeError('S23 wake unexpectedly contains the camera')
-    receipt = {'schema': VERSION, 'status': 'CANDIDATE_COHORT_DILUTION_PENDING_NATIVE_515_522_530_AND_FULL_MOTION',
+    receipt = {'schema': VERSION, 'status': 'CANDIDATE_FILAMENTS_PENDING_NATIVE_515_AND_FULL_MOTION',
         'module_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'converter_sha256': hashlib.sha256(converter.read_bytes()).hexdigest(),
         'state': state, 'field': field_proof, 'conversion': conversion,
@@ -422,7 +437,7 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
             'volume_bounces_before': settings_before['volume_bounces'],
             'volume_bounces_after': expected_settings['volume_bounces'],
             'scope': 'S23 only; samples, resolution, device, camera, color management and volume step preserved',
-            'reason': 'R07 white-albedo cores appeared gray under single scattering; bounded physical scattering, no emission or shadow disable'},
+            'reason': 'Actual AE plumes remained grey and smooth. Permit one more physical volume interaction together with the fixed filament field; no emission or shadow disable'},
         'camera_world_m': camera_world, 'camera_density': camera_density,
         'smoke_color_linear': list(SMOKE_COLOR), 'emission_strength': 0.,
         'build_convert_import_pack_seconds': round(time.perf_counter()-started, 4),

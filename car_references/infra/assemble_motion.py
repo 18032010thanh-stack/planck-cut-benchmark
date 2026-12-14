@@ -16,6 +16,7 @@ import re
 import tempfile
 
 from assemble_video import command, png_info, probe, receipt_paths, sha, video_stream
+from character_activation import verify_assembly_actor_mode, verify_assembly_frame_actor
 
 FPS = 24
 REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
@@ -28,6 +29,7 @@ def inputs(plan_path, receipt_inputs, frame_directory, start, end):
     digest = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     if digest != wanted_id:
         raise ValueError('Plan bytes do not match the immutable identity')
+    activation = verify_assembly_actor_mode(plan)
     if not 0 <= start <= end < 623:
         raise ValueError('Video1 clip must lie within absolute reference frames0..622')
     needed = set(range(start, end+1))
@@ -70,6 +72,7 @@ def inputs(plan_path, receipt_inputs, frame_directory, start, end):
             frame = row['frame_zero_based']
             if frame not in needed:
                 continue
+            verify_assembly_frame_actor(row, activation, frame)
             if row.get('pose_diagnostic_only') or row.get('builder_metadata', {}).get('pose_diagnostic_only'):
                 raise ValueError('Diagnostic-only native snapshots cannot enter motion assembly')
             if frame in records:

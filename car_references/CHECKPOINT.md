@@ -1,4 +1,4 @@
-# CAR REFERENCES — R14AG current production checkpoint
+# CAR REFERENCES — R14AH current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -7,6 +7,12 @@ The user reconfirmed Stage 2 on 14 December 2026 (Asia/Bangkok) and superseded t
 **Current gate: V01_ENV_OPEN. Complete current-video QA rounds: 0. No 90 percent similarity, complete visual/motion or final acceptance.** V01 contains 623 frames (0–622); V02 contains 1086 (0–1085); both are 24 fps, final target 1080×1920. Preserve successful ranges and rerender only affected scopes. Source video/audio and source-containing comparisons remain private; public files contain code, licensed derivatives and numeric research. Preserve original AAC packets/tails. Audio listening has not been claimed.
 
 Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-v1v2-20261213`. Recovered inputs, 37 locked assets, latest source and actual evidence are accessible. Do not redownload all history. Original V01 SHA256 is `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`; V02 SHA256 is `e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6`.
+
+## AH ordinary departure correction and inactive actor infrastructure
+
+AG is published at `fba4ff7b453e4604f2c372abe46a6f7bafd4c513`, run `49333627989`, for181/270/309/622. AF opening144frames continues. AH requests one ordinary F515 to check the actual AE plume/curb defects: remove a0.10m coplanar walk overlap without moving the curb or changing combined support; add coherent world-space filaments with a single fixed mean-mass compensation and one additional volume scattering interaction. Existing car path, smoke births/support, camera and lights remain. Pure field mass is0.8905–1.0105 of baseline across34frames; this is not native visual/motion acceptance.
+
+The separate actor production stage and assembly guards are installed inactive. They require a real reviewed environment record and per-frame actor coverage; environment-only frames or method diagnostics cannot be relabelled as final actor output. No PASS environment record exists. Owner source libraries include initial canonical driver/photo/phone poses and measured S06/S24 placement; all new native contacts and motion remain pending. The two diagnostic method images do not establish full actor coverage.
 
 ## AG bounded recovery request and current evidence
 

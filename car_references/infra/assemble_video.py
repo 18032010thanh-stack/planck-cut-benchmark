@@ -23,6 +23,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from render_job import png_info
+from character_activation import verify_assembly_actor_mode, verify_assembly_frame_actor
 
 FRAME_COUNT = 623
 FPS = 24
@@ -83,6 +84,7 @@ def receipt_paths(inputs: list[Path]) -> list[Path]:
 
 def verify_inputs(plan: dict, receipts: list[Path], directory: Path) -> tuple[list[dict], list[dict], dict[int, Path]]:
     request = plan["request"]
+    activation = verify_assembly_actor_mode(plan)
     expected = set(range(FRAME_COUNT))
     planned_jobs = {job["id"]: job for job in plan["jobs"]}
     records, job_sources = {}, []
@@ -110,6 +112,7 @@ def verify_inputs(plan: dict, receipts: list[Path], directory: Path) -> tuple[li
         job_sources.append(source)
         for entry in receipt["frames"]:
             frame = entry["frame_zero_based"]
+            verify_assembly_frame_actor(entry, activation, frame)
             if entry.get("pose_diagnostic_only") or entry.get("builder_metadata", {}).get("pose_diagnostic_only"):
                 raise ValueError("Diagnostic-only native snapshots cannot enter whole-video assembly")
             if frame in records:
@@ -334,6 +337,9 @@ def main() -> None:
     try:
         plan = load_plan(args.plan)
         request = plan["request"]
+        verify_assembly_actor_mode(plan, args.kind)
+        if args.kind == 'final' and args.audio is None:
+            raise ValueError('Final Video1 requires the original audio source for lossless packet-copy muxing')
         records, sources, images = verify_inputs(plan, receipt_paths(args.receipts), args.frames)
         report.update(plan_id=plan["plan_id"], plan_file_sha256=sha(args.plan), git_sha=plan["git_sha"],
                       request_id=request["request_id"], width=request["width"], height=request["height"],

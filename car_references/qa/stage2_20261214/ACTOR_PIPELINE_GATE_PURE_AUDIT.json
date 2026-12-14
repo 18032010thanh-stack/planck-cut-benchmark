@@ -1,0 +1,31 @@
+{
+  "scope": "Pure actor pipeline exclusion and syntax checks",
+  "valid_intentional_absence_frames_checked": [
+    186
+  ],
+  "negative_cases_rejected": [
+    "upscaled_final",
+    "mixed_diagnostic",
+    "shot_override",
+    "no_gate_declaration",
+    "missing_real_environment_gate",
+    "motion_plan_mislabeled_final",
+    "actor_plan_mislabeled_environment",
+    "empty_required_actor_frame",
+    "incomplete_role_coverage",
+    "diagnostic_receipt_as_actor",
+    "environment_image_mislabeled_actor_final"
+  ],
+  "syntax_files": [
+    "plan.py",
+    "render_job.py",
+    "character_activation.py",
+    "assemble_video.py",
+    "assemble_motion.py",
+    "GENERATED_GITHUB_BLENDER_DRIVER"
+  ],
+  "native_execution": false,
+  "production_actors_activated": false,
+  "actual_environment_gate_created": false,
+  "visual_or_motion_pass": false
+}

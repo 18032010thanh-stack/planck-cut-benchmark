@@ -802,6 +802,15 @@ def crossfade_recipe(result, frame):
 def render_native_scene(scene, result, frame, png, transition=None, shot_override=None):
     """Render one complete, title-free scene, including its current phone view."""
     start = time.monotonic()
+    if config.get('character_activation'):
+        from car_references.infra.character_activation import ACTOR_STAGES, verify_frame_actor_record
+        from car_references.characters.production_r03 import build_actors
+        if request['stage'] not in ACTOR_STAGES or result.get('pose_diagnostic_only'):
+            raise RuntimeError('Production actors require their own verified stage and environment')
+        result['character_activation'] = dict(config['character_activation'])
+        actor_receipt = build_actors(scene, result, frame)
+        verify_frame_actor_record(actor_receipt, config['character_activation'], frame)
+        scene['quality_gate'] = 'ACTOR_RENDER_PENDING_ACTUAL_IMAGE_MOTION_AND_FULL_FILM_QA'
     if frame in request.get('character_method_diagnostic_frames', []):
         if (request['stage'] != 'env_canary' or frame not in (116, 622)
                 or transition or shot_override is not None
@@ -913,7 +922,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     # A method actor changes the serialized scene even when an ordinary
     # environment frame of the same shot was already saved in this chunk.
     # Keep both variants independently reopenable when batching nearby work.
-    snapshot_key = shot + ('__character_method' if metadata.get('character_method_canary') else '')
+    snapshot_key = shot + ('__character_method' if metadata.get('character_method_canary')
+                           else '__actors' if metadata.get('actor_stage_processed') else '')
     if request['save_blend'] and snapshot_key not in saved_keys:
         # The snapshot is the actual scene at this requested frame. It does
         # not certify full animation unless the builder itself has baked it.
@@ -1259,6 +1269,10 @@ def main() -> None:
     log_path = output / "receipts" / "blender_tail.log"
     try:
         verify_plan(plan)
+        from car_references.infra.character_activation import load_verified_activation
+        current_activation = load_verified_activation(ROOT, request)
+        if current_activation != plan.get('character_activation'):
+            raise ValueError('Actor activation differs from the bound environment acceptance record')
         deadline = job_render_deadline(job, request)
         receipt['deadline'] = deadline
         manifest_path = ROOT / request["asset_manifest"]
@@ -1292,6 +1306,8 @@ def main() -> None:
                   "request": request, "frames": job["frames"], "plan_id": plan["plan_id"], "git_sha": plan["git_sha"],
                   "render_deadline_epoch": deadline['render_deadline_epoch'],
                   "frame_reservation_seconds": job.get('frame_reservation_seconds')}
+        if current_activation:
+            config['character_activation'] = current_activation
         config_path = output / "receipts" / "driver_config.json"
         config_path.write_text(json.dumps(config, indent=2) + "\n")
         driver_path = output / "receipts" / "blender_driver.py"
@@ -1516,11 +1532,23 @@ def main() -> None:
                         "colorspace": auxiliary["colorspace"], "color_pipeline": auxiliary["color_pipeline"],
                         "packed_file_sha256": auxiliary["packed_file_sha256"],
                         "preview": {"file": preview["file"], **preview_info, "texture_input": False}})
+                actor_receipt = record.get('builder_metadata', {}).get('character_production')
+                if plan.get('character_activation'):
+                    from car_references.infra.character_activation import verify_frame_actor_record
+                    verify_frame_actor_record(actor_receipt, plan['character_activation'], frame)
+                    for component in (record.get('transition') or {}).get('components', []):
+                        verify_frame_actor_record(component.get('builder_metadata', {}).get('character_production'),
+                                                  plan['character_activation'], frame)
+                elif actor_receipt is not None:
+                    raise ValueError('Environment receipt unexpectedly contains production actors')
                 # A frame enters the valid set only after all native inputs
                 # and finishing evidence have passed identity/PNG checks.
                 receipt["frames"].append({"frame_zero_based": frame, "file": path.name, **info,
                                           "render_seconds": record["render_seconds"], "samples": record["samples"],
                                           "fps": record["fps"], "shot": record["shot"],
+                                          "character_production": actor_receipt,
+                                          "actor_stage_processed": bool(actor_receipt),
+                                          "actor_content_included": bool(actor_receipt and actor_receipt.get('actors')),
                                           "auxiliary_render_seconds": record.get("auxiliary_render_seconds", 0),
                                           "currency_fx_render_seconds": record.get("currency_fx_render_seconds", 0),
                                           "currency_fx_additional_scene_renders": record.get("currency_fx_additional_scene_renders", 0),

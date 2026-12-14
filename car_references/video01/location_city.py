@@ -117,7 +117,13 @@ def _road_and_walk():
     gutter = C.mat('Sale weathered gutter', (.35,.34,.30), .94)
     stripe = C.mat('Sale faded yellow road paint', (.63,.49,.15), .87)
     C.box('Sale road continuous surface', (-8,0,-.10), (18.3,180,.20), road)
-    C.box('Sale sidewalk slab', (3.25,0,.035), (4.2,180,.21), pavement)
+    # The original slab started at1.15 while the curb ended at1.25. Their
+    # coplanar top faces overlapped by0.10m and produced a dark render seam.
+    # Join the closed solids at the real back edge of the unchanged curb;
+    # retain the far walk edge, height and combined structural footprint.
+    walk_near, walk_far = CURB_X+.10, 5.35
+    C.box('Sale sidewalk slab', ((walk_near+walk_far)/2,0,.035),
+          (walk_far-walk_near,180,.21), pavement)
     C.box('Sale near curb', (CURB_X,0,.055), (.20,180,.17), curb, .012)
     C.box('Sale near concrete gutter', (.92,0,-.002), (.27,180,.018), gutter)
     C.box('Sale opposite sidewalk', (-19,0,.035), (3.8,180,.21), pavement)
@@ -133,6 +139,13 @@ def _road_and_walk():
     for x in range(-13,3,2):
         C.box('Sale distant pedestrian crossing', (x,24.6,.007), (1.0,2.0,.010),
               C.mat('Sale worn white road paint', (.66,.65,.58), .88))
+    road_diagnostics['curb_walk_join_r18'] = {
+        'old_coplanar_overlap_x_m':[1.15,1.25],
+        'new_walk_x_m':[walk_near,walk_far],
+        'curb_center_width_top_m':[CURB_X,.20,.14],
+        'walk_top_m':.14,'combined_support_footprint_unchanged':True,
+        'road_curb_and_existing_object_poses_unchanged':True,
+        'status':'CANDIDATE_ACTUAL_SEAM_REVIEW_REQUIRED'}
     return road_diagnostics
 
 

@@ -1,47 +1,24 @@
 {
-  "request_id": "v01_r14ag_recovery_cash_paint_incident_cloud",
+  "request_id": "v01_r14ah_ordinary_departure_filaments_curb_join",
   "stage": "env_canary",
   "frames": [
-    181,
-    270,
-    309,
-    622
+    515
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 3,
+  "max_parallel": 1,
   "threads": 4,
-  "chunk_size": 2,
+  "chunk_size": 1,
   "save_blend": true,
-  "render_timeout_minutes": 40,
+  "render_timeout_minutes": 35,
   "chunks": [
     {
       "frames": [
-        181,
-        270
+        515
       ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        300,
-        600
-      ]
-    },
-    {
-      "frames": [
-        309
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        622
-      ],
-      "timeout_minutes": 40,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
         900
       ]
@@ -52,19 +29,12 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "purpose": "Recover native evidence for AE integration failures at181 and622, the unexecuted270 depth candidate, and one bounded cloud incident-source candidate309. F116 already has usable native R02 evidence and is not rerendered.",
-    "integration_repairs": {
-      "sunset181": "Apply the derived paint after inherited clean coat and late intake materials exist.",
-      "cash622": "Resolve the actual seller structural guide by interaction_id and update its matrix before reading depth.",
-      "neon270": "Unchanged depth helper from AE; prior mixed job failed before executing it.",
-      "cloud309": "Keep R16 density/time/opacity and substitute one bounded neutral incident source instead of clear-sky-coloured cloud radiance."
-    },
-    "excluded": "No actor production, S24 camera/debris repair or V02 activation. Only622 carries explicit diagnostic-only method artwork. AF ordinary frames0..143 continue independently.",
+    "purpose": "One ordinary S23 native515 for bounded plume filament/scattering correction and removal of0.10m coplanar curb/walk overlap.",
+    "preserved": "Original hero path, smoke birth histories/support, road and curb coordinates, combined walk support footprint, camera and lighting.",
+    "infrastructure": "Source-bound actor production and assembly guards are installed but inactive; no environment acceptance record is created and no actor render is authorized by this request.",
+    "parallel_runs": "AF0..143 and AG181270309622 continue independently.",
     "complete_current_video_QA_rounds": 0,
     "visual_pass": false,
     "motion_pass": false
-  },
-  "character_method_diagnostic_frames": [
-    622
-  ]
+  }
 }

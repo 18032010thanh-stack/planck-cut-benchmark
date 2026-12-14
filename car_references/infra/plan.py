@@ -11,8 +11,13 @@ from pathlib import Path
 import re
 import subprocess
 
+if __package__:
+    from .character_activation import validate_declaration, load_verified_activation
+else:
+    from character_activation import validate_declaration, load_verified_activation
+
 ROOT = Path(__file__).resolve().parents[2]
-STAGES = {"env_canary", "env_motion", "env_full"}
+STAGES = {"env_canary", "env_motion", "env_full", "actor_canary", "actor_motion", "final"}
 
 
 def sha256(path: Path) -> str:
@@ -53,6 +58,7 @@ def validate_request(request: dict) -> dict:
         integer(frame, "frame", 0, 999999)
     if frames != sorted(set(frames)):
         raise ValueError("frames must be unique and sorted; requests never silently reorder or deduplicate")
+    validate_declaration(request)
     if "character_method_diagnostic_frames" in request:
         method = request["character_method_diagnostic_frames"]
         if (not isinstance(method, list) or not method
@@ -149,10 +155,10 @@ def validate_request(request: dict) -> dict:
     request["render_timeout_minutes"] = integer(
         request.get("render_timeout_minutes", 40), "render_timeout_minutes", 10, 350
     )
-    if request["stage"] == "env_full" and "chunk_size" not in request:
-        raise ValueError("env_full requires an explicitly calibrated chunk_size")
-    limit = 8 if request["stage"] == "env_canary" else 32 if request["stage"] == "env_motion" else 256
-    default = 6 if request["stage"] == "env_canary" else 8
+    if request["stage"] in {"env_full", "final"} and "chunk_size" not in request:
+        raise ValueError("Full production requires an explicitly calibrated chunk_size")
+    limit = 8 if request["stage"] in {"env_canary", "actor_canary"} else 32 if request["stage"] in {"env_motion", "actor_motion"} else 256
+    default = 6 if request["stage"] in {"env_canary", "actor_canary"} else 8
     request["chunk_size"] = integer(request.get("chunk_size", default), "chunk_size", 1, limit)
     if "frame_count" in request:
         integer(request["frame_count"], "frame_count", 1, 1000000)
@@ -215,6 +221,7 @@ def make_jobs(request: dict) -> list[dict]:
 
 def make_plan(request_path: Path) -> dict:
     request = validate_request(json.loads(request_path.read_text()))
+    character_activation = load_verified_activation(ROOT, request)
     manifest_path = relative_path(request["asset_manifest"], "car_references/assets")
     manifest = json.loads(manifest_path.read_text())
     from prepare_assets import validate_manifest
@@ -230,7 +237,7 @@ def make_plan(request_path: Path) -> dict:
     source_paths += [ROOT / "car_references/infra/setup_blender.sh", ROOT / "shared/tools/render_profile.py", manifest_path,
                     ROOT / "shared/fonts/FONT_MANIFEST.json", ROOT / "shared/fonts/LuckiestGuy-Regular.ttf",
                     ROOT / "shared/fonts/Montserrat_700Bold.ttf"]
-    if request.get("character_method_diagnostic_frames"):
+    if request.get("character_method_diagnostic_frames") or character_activation:
         source_paths.append(ROOT / "V2/foundation/art_v3/drawing.py")
     source_hashes = {str(path.relative_to(ROOT)): sha256(path) for path in sorted(set(source_paths))}
     decoder_paths = [ROOT / "shared/tools/decode_glb.cjs", ROOT / "car_references/infra/prepare_assets.py"]
@@ -252,6 +259,8 @@ def make_plan(request_path: Path) -> dict:
         "builder_module": "car_references.video01.environment",
         "quality_gate": "EXPLICIT_RENDER_REQUEST_ONLY_NO_VISUAL_ACCEPTANCE",
     }
+    if character_activation:
+        plan['character_activation'] = character_activation
     plan["plan_id"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return plan
 
