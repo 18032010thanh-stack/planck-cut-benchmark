@@ -1,6 +1,6 @@
 {
   "schema": "dream-house.optical-probe/v1",
-  "id": "dream-house-optical-native-foreground-smear-07",
+  "id": "dream-house-optical-flash-native-parts-08",
   "authorized": true,
   "scope": "SCOPED_CANARY_NOT_FINAL",
   "project": "dream-house",
@@ -10,24 +10,13 @@
     1080,
     1920
   ],
-  "frame_count": 6,
+  "frame_count": 2,
   "sources": [
     {
-      "id": "native_16705437694",
-      "artifact_id": 16705437694,
-      "artifact_name": "native-master-49181922946-s05-clean-p4-1",
-      "zip_sha256": "40910a2ec042cbd8f23523b1f2c247265b21ec9f60ba62d574d59a1932babf45",
-      "run_id": 49181922946,
-      "run_attempt": 1,
-      "source_commit": "a38b5a536590f7885f9463cba93df85c68d1ba41",
-      "receipt_format": "native-v1",
-      "receipts": "metadata/receipts.json"
-    },
-    {
-      "id": "native_16708058512",
-      "artifact_id": 16708058512,
-      "artifact_name": "native-master-49186620729-s05-shutter-clean-r6d-1-1",
-      "zip_sha256": "7d3484dd2f58960e8d60c48b2b440b230ab08fc38371296f6e0c523730b4d32e",
+      "id": "native_16708791806",
+      "artifact_id": 16708791806,
+      "artifact_name": "native-master-49186620729-s23-active-arm-r6d-1",
+      "zip_sha256": "70e2bd02565e9c67617575cdbd7f2901ed9e0f225e9bf3e4fbf9972d51c8d749",
       "run_id": 49186620729,
       "run_attempt": 1,
       "source_commit": "730ad0e7375f233f5cb7bbff4524a9239a399354",
@@ -35,161 +24,105 @@
       "receipts": "metadata/receipts.json"
     },
     {
-      "id": "native_16708965748",
-      "artifact_id": 16708965748,
-      "artifact_name": "native-master-49186620729-s05-shutter-clean-r6d-2-1",
-      "zip_sha256": "9e74153410d083b47499586a832f6f7b716ad3cad92964b7f57106a4d2f4b414",
-      "run_id": 49186620729,
+      "id": "native_16710604519",
+      "artifact_id": 16710604519,
+      "artifact_name": "native-master-49198915482-s23-v3-matte-r6o-1-1",
+      "zip_sha256": "07990209dc30625ad56cabe2d4275e52b626c692e79caec358169b3e161ef8d9",
+      "run_id": 49198915482,
       "run_attempt": 1,
-      "source_commit": "730ad0e7375f233f5cb7bbff4524a9239a399354",
+      "source_commit": "5155bbbd0d9a40fc81a34506bb7c24b64ce06b21",
       "receipt_format": "native-v1",
       "receipts": "metadata/receipts.json"
     },
     {
-      "id": "native_16709470939",
-      "artifact_id": 16709470939,
-      "artifact_name": "native-master-49189870723-s05-rear-profile-r6f-1",
-      "zip_sha256": "a238f8ecdc13a64c25c3ea5f1462a728acda925490d0bed5052b166092cef144",
-      "run_id": 49189870723,
+      "id": "native_16711029240",
+      "artifact_id": 16711029240,
+      "artifact_name": "native-master-49198915482-s23-native-parts-r6o-1-1",
+      "zip_sha256": "96407833b590e5133f807f5f0f8cd2164840cd08f45d86b79f78bcb63e390968",
+      "run_id": 49198915482,
       "run_attempt": 1,
-      "source_commit": "fbf98065b41596d054b684b3d1e63aa8681d25c6",
+      "source_commit": "5155bbbd0d9a40fc81a34506bb7c24b64ce06b21",
+      "receipt_format": "native-v1",
+      "receipts": "metadata/receipts.json"
+    },
+    {
+      "id": "native_16711596556",
+      "artifact_id": 16711596556,
+      "artifact_name": "native-master-49198915482-s23-native-parts-r6o-2-1",
+      "zip_sha256": "649f42e5f1ca16d2f387ca4441c1f095c68ac12835d22ab311c4e048516f6bde",
+      "run_id": 49198915482,
+      "run_attempt": 1,
+      "source_commit": "5155bbbd0d9a40fc81a34506bb7c24b64ce06b21",
+      "receipt_format": "native-v1",
+      "receipts": "metadata/receipts.json"
+    },
+    {
+      "id": "native_16711691799",
+      "artifact_id": 16711691799,
+      "artifact_name": "native-master-49198915482-s23-v3-matte-r6o-3-1",
+      "zip_sha256": "7c27f554f6064ebde761e66f52cc036703f941fd953d8b8b6281bab8fdc064e0",
+      "run_id": 49198915482,
+      "run_attempt": 1,
+      "source_commit": "5155bbbd0d9a40fc81a34506bb7c24b64ce06b21",
       "receipt_format": "native-v1",
       "receipts": "metadata/receipts.json"
     }
   ],
   "frames": [
     {
-      "frame": 70,
-      "recipe": "layers",
-      "background": {
-        "source": "native_16708058512",
-        "scene": "S05",
-        "frame": 70,
-        "pass": "background",
-        "png_sha256": "9722ee877ce706e129c48c189748a55731c59c6d4f387b02579f4fcccb79ffb6",
-        "dependency_sha256": "d4d09ff025a9bdc3acbe71e8c19c3bc3d955d3222cc88ec941ffe65f6f1b202f"
+      "frame": 589,
+      "recipe": "integrated",
+      "native": {
+        "source": "native_16708791806",
+        "scene": "S23",
+        "frame": 589,
+        "pass": "integrated",
+        "png_sha256": "e96bc0437c3f70b7dd89d0d98967cf4c10da67627ff1981546cd39bc863aa02b",
+        "dependency_sha256": "b398552324fc47dcb5c5d7777e0ad5d1fb10d04adffd68e7b59c76c5d25a35a2"
       },
-      "foreground": {
-        "source": "native_16709470939",
-        "scene": "S05",
-        "frame": 70,
+      "matte": {
+        "source": "native_16710604519",
+        "scene": "S23",
+        "frame": 589,
+        "pass": "matte",
+        "png_sha256": "78bf33e56d53db9491f13ec0c44f80b8e653d5e1d1f07e422496415a74f129f6",
+        "dependency_sha256": "99bfe18c0e8345c266189986d0852f0474217d82f0642b6cdfd879afff7162e6"
+      },
+      "actor_restore": {
+        "source": "native_16711029240",
+        "scene": "S23",
+        "frame": 589,
         "pass": "foreground",
-        "png_sha256": "ab8becacfdb37d87305d44db0dffb1456d33f06c481b88c1e22ac0c271a482a9",
-        "dependency_sha256": "f72d0168962b1c7108e6da4f420a13bc5ac1d5065fce3106249ae199e82ecee8"
+        "png_sha256": "bb1a2acc11f7599af70c6806f4aa3d67095ed9ac0f06d416b61a0b925ade069a",
+        "dependency_sha256": "eac0121b96e971fe92093aa6ecbad0874b6958db20d41fa5014dbbc30f54a431"
       }
     },
     {
-      "frame": 71,
-      "recipe": "layers",
-      "background": {
-        "source": "native_16708058512",
-        "scene": "S05",
-        "frame": 71,
-        "pass": "background",
-        "png_sha256": "5a984f6ae0493b8ec1eff1ea3c19994ab268ca121c981fa3f97e234d78136733",
-        "dependency_sha256": "a0249083e93f5a3e06f4205b40d2c001a4e44cb2a900c742e04880962dbd1806"
+      "frame": 596,
+      "recipe": "integrated",
+      "native": {
+        "source": "native_16708791806",
+        "scene": "S23",
+        "frame": 596,
+        "pass": "integrated",
+        "png_sha256": "5dcce48c3bb196337251e18b3bedc86e1ef71e408630cfd37c43465db93ada0e",
+        "dependency_sha256": "99ac72521c3985e5d1f784f9647a89e596a887e584aa792221e03b04a27edb56"
       },
-      "foreground": {
-        "source": "native_16709470939",
-        "scene": "S05",
-        "frame": 71,
+      "matte": {
+        "source": "native_16711691799",
+        "scene": "S23",
+        "frame": 596,
+        "pass": "matte",
+        "png_sha256": "7357048d7143a8c989fcef9db7b4b1cbef92d2e488d4a3128456105925ec8299",
+        "dependency_sha256": "97cbf5d63414467fd37bcfe40235fcdfb34ab2d988b1d4cfbde6004d52970ace"
+      },
+      "actor_restore": {
+        "source": "native_16711596556",
+        "scene": "S23",
+        "frame": 596,
         "pass": "foreground",
-        "png_sha256": "68e35f154bcdd6c5fa69487d2d220f742595b25b536cdf1141265584959e0f6c",
-        "dependency_sha256": "e9a979d89f88df8b51e1542951e71119b1d0ed8560308c0bf88bf3ca2313fd0f"
-      },
-      "blur": {
-        "type": "directional",
-        "amount": 0.037747885303227556,
-        "angle": 0,
-        "iterations": 4
-      },
-      "foreground_smear": "s05-turn-smear-v1"
-    },
-    {
-      "frame": 72,
-      "recipe": "layers",
-      "background": {
-        "source": "native_16705437694",
-        "scene": "S05",
-        "frame": 72,
-        "pass": "background",
-        "png_sha256": "e5a06bb972ab39cd29db3c61a200144c08b7d099b40a5e4d977bd5ea311b8145",
-        "dependency_sha256": "9f17e2cd54d2478a5a50a8fd5da3bd686cdf3b17e980945edec310179925caeb"
-      },
-      "foreground": {
-        "source": "native_16709470939",
-        "scene": "S05",
-        "frame": 72,
-        "pass": "foreground",
-        "png_sha256": "2608fec8003cadbec619aefb21717475d93c8e39f1672f8df881411523730618",
-        "dependency_sha256": "9dff7e15ea78377fbf9c40c1ef0f11b5d725f32bd6af9ed411d01b5e54e82a22"
-      },
-      "blur": {
-        "type": "directional",
-        "amount": 0.06801933897471858,
-        "angle": 0,
-        "iterations": 4
-      }
-    },
-    {
-      "frame": 78,
-      "recipe": "layers",
-      "background": {
-        "source": "native_16708965748",
-        "scene": "S05",
-        "frame": 78,
-        "pass": "background",
-        "png_sha256": "083e45a1ced412e832e174fc54946b8edd688a220d8a6dc0530b406d0fab90d0",
-        "dependency_sha256": "bc8670f1f5e92434bfb7e4c9f72983979e8bf5c7a20048af89404093e946880e"
-      },
-      "foreground": {
-        "source": "native_16709470939",
-        "scene": "S05",
-        "frame": 78,
-        "pass": "foreground",
-        "png_sha256": "908ad0ce3bd9afe719a65b121790f18a67b8a9f0314edb2d3dba7c8e40de5c4d",
-        "dependency_sha256": "1eaa128c1774372d5f95e47a0769ac4dbccdce944c35677ddf979ae614db519c"
-      }
-    },
-    {
-      "frame": 79,
-      "recipe": "layers",
-      "background": {
-        "source": "native_16708965748",
-        "scene": "S05",
-        "frame": 79,
-        "pass": "background",
-        "png_sha256": "51d75be4dc66bc2e43224d8458cbfb698ee3b786ecad32f0ed632c7ff7004f18",
-        "dependency_sha256": "bc8670f1f5e92434bfb7e4c9f72983979e8bf5c7a20048af89404093e946880e"
-      },
-      "foreground": {
-        "source": "native_16709470939",
-        "scene": "S05",
-        "frame": 79,
-        "pass": "foreground",
-        "png_sha256": "c9cdf6822dafbc197b6fd7eb3f3f1092393ed59c7cde1f77ba534c854d511016",
-        "dependency_sha256": "fa198c66ff2a24078c13acff0d5e8fb9e3e259931d8db3f3ffe13e88e08c78a1"
-      },
-      "foreground_smear": "s05-turn-smear-v1"
-    },
-    {
-      "frame": 80,
-      "recipe": "layers",
-      "background": {
-        "source": "native_16705437694",
-        "scene": "S05",
-        "frame": 80,
-        "pass": "background",
-        "png_sha256": "6373057e06931132029334a0991981ec5452650d5d8a7f2c1ba5297e4d799700",
-        "dependency_sha256": "3082fd3879b10f366056752ebcf58b517b076c9451177d4347a7a1554ff8dded"
-      },
-      "foreground": {
-        "source": "native_16709470939",
-        "scene": "S05",
-        "frame": 80,
-        "pass": "foreground",
-        "png_sha256": "740cf1ef9e299ad10b748a6e9f5f58fa2b5a03cc67521e74796cd378ba73a186",
-        "dependency_sha256": "407f8c404461a0de0f26ad78fbcb3c6cd28e2fd689f743dd962e7de90fc59a9b"
+        "png_sha256": "bed6d256bb7ebb036dc539bd1460f11b5bed8f83a1795feb368075e332d0ec1c",
+        "dependency_sha256": "5f6a41ad9b4c46e40df59d5715d934e90db3cdb3b5cdbba5e2dd2d8eb8927207"
       }
     }
   ],
@@ -453,36 +386,48 @@
             ]
           ],
           "preserve_actor": true,
-          "preserve_regions": [
+          "actor_restore_regions": [
             [
-              190,
-              429,
-              305,
-              495
+              225,
+              447,
+              275,
+              494
             ],
             [
-              374,
-              483,
-              422,
-              540
+              249,
+              431,
+              290,
+              472
             ],
             [
-              132,
-              637,
-              269,
-              696
+              377,
+              477,
+              425,
+              545
             ],
             [
-              316,
-              679,
-              388,
-              725
+              125,
+              678,
+              188,
+              710
             ],
             [
-              375,
-              660,
-              413,
-              704
+              181,
+              673,
+              244,
+              705
+            ],
+            [
+              367,
+              678,
+              430,
+              710
+            ],
+            [
+              296,
+              678,
+              359,
+              710
             ]
           ]
         },
@@ -630,30 +575,42 @@
             ]
           ],
           "preserve_actor": true,
-          "preserve_regions": [
+          "actor_restore_regions": [
             [
-              192,
-              435,
-              312,
-              508
+              233,
+              450,
+              277,
+              500
             ],
             [
-              364,
-              506,
-              399,
-              552
+              251,
+              434,
+              292,
+              475
             ],
             [
-              172,
-              651,
-              268,
-              702
+              365,
+              486,
+              419,
+              556
             ],
             [
-              302,
-              680,
-              391,
-              727
+              125,
+              678,
+              188,
+              710
+            ],
+            [
+              222,
+              673,
+              285,
+              705
+            ],
+            [
+              408,
+              678,
+              430,
+              710
             ]
           ]
         },
@@ -829,30 +786,30 @@
             ]
           ],
           "preserve_actor": true,
-          "preserve_regions": [
+          "actor_restore_regions": [
             [
-              270,
-              436,
-              307,
-              469
+              251,
+              434,
+              292,
+              475
             ],
             [
-              364,
-              506,
-              399,
-              552
+              365,
+              486,
+              419,
+              556
             ],
             [
-              172,
-              654,
-              244,
-              700
+              125,
+              678,
+              188,
+              710
             ],
             [
-              362,
-              683,
-              391,
-              720
+              408,
+              678,
+              430,
+              710
             ]
           ]
         },
@@ -928,30 +885,36 @@
             ]
           ],
           "preserve_actor": true,
-          "preserve_regions": [
-            [
-              253,
-              436,
-              307,
-              486
-            ],
+          "actor_restore_regions": [
             [
               234,
-              474,
-              249,
-              492
+              453,
+              296,
+              501
             ],
             [
-              364,
-              489,
-              415,
-              552
+              270,
+              437,
+              311,
+              478
             ],
             [
-              309,
-              666,
               367,
-              729
+              485,
+              418,
+              556
+            ],
+            [
+              365,
+              676,
+              428,
+              708
+            ],
+            [
+              281,
+              695,
+              344,
+              727
             ]
           ]
         },
@@ -1006,7 +969,8 @@
         }
       ],
       "evidence_status": "CANDIDATE_REQUIRES_VISUAL_QA",
-      "semantic_matte": true
+      "semantic_matte": true,
+      "semantic_contract": "s23-impact-parts-v3"
     },
     "s07_color_ramp": {
       "scene": "S07",
