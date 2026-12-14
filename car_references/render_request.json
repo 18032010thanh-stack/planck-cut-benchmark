@@ -1,10 +1,15 @@
 {
-  "request_id": "v01_r13d_clean_paint_base_dielectric_single_factor",
+  "request_id": "v01_r13e_measured_display_white_native_branch_and_boundary_holdouts",
   "stage": "env_canary",
   "frames": [
-    52,
-    181,
-    290
+    386,
+    387,
+    388,
+    393,
+    394,
+    395,
+    396,
+    401
   ],
   "frame_count": 623,
   "width": 720,
@@ -18,47 +23,62 @@
   "chunks": [
     {
       "frames": [
-        52
+        386,
+        387,
+        388
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        900
+        350,
+        500,
+        350
       ]
     },
     {
       "frames": [
-        181
+        393,
+        394,
+        395
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        900
+        400,
+        400,
+        400
       ]
     },
     {
       "frames": [
-        290
+        396,
+        401
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        900
+        400,
+        350
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
   "quality_scope": {
-    "single_new_shader_factor_since_R13B": "Specular IOR Level .5 to .25",
-    "retained_coat_weight": 0.12,
-    "camera_world_geometry_unchanged": true,
-    "risk_holdouts": [
-      52,
-      181,
-      290
+    "measured_display_white": [
+      387,
+      393,
+      394
     ],
+    "measured_clear": [
+      395
+    ],
+    "boundary_holdouts": [
+      386,
+      388,
+      396,
+      401
+    ],
+    "existing_FX_capture_and_AlphaOver_proof_unchanged": true,
+    "additional_scene_renders_from_white_method": 0,
     "full_video_qa_rounds": 0,
     "visual_pass": false,
     "motion_pass": false
-  },
-  "component_probe_frames": [
-    181
-  ]
+  }
 }

@@ -28,7 +28,6 @@ REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1
 # Dense source review: F143 remains clean S07, faint outgoing silhouettes
 # persist through151, and152 is clean S08. These are visual alpha estimates.
 PHONE_ROAD_BLEND_WEIGHTS = {144:.10,145:.24,146:.43,147:.64,148:.80,149:.90,150:.96,151:.99}
-WHITE_CABIN_OPACITY = {393:.55,394:.20,395:.035}
 TITLE_OCCLUDER_PASS_INDEX = 1901
 BLACK_FRAMES = {186,187,201,218,233,247,248,262,263,277,278,291,292,333,334}
 DEPARTURE_POSE_KEYS = (
@@ -103,6 +102,8 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'currency_optical_layer_json',
     'currency_optical_capture_json',
     'currency_optical_composite_json',
+    'currency_display_wipe_json',
+    'currency_display_wipe_native_branch_json',
     'day_light_refinement_json',
     'environment_status',
     'garage_emitter_contribution_json',
@@ -1244,9 +1245,15 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
                 'status':'REQUIRES_NATIVE_INDEX_MASK_CONSUMPTION',
             }
             receipt['pending_quality_items'].append('currency_occludes_title_mask_qa')
-        if frame == 387:
-            _camera_plane(cam,'Money transition white field',.51,(1,1,1),1,.60)
-            receipt['phone_to_white_onset']={'frame':387,'opacity_candidate':.60,'source':'R06 continuous money visual audit','status':'PENDING_NATIVE_MOTION_QA'}
+        from ..infra.currency_display_wipe import declare as declare_display_white
+        white_edit = declare_display_white(scene,frame)
+        if white_edit is not None:
+            # The source edit mixes displayed RGB. A translucent linear
+            # plane changes colour through AgX and cannot reproduce it.
+            # The GitHub driver preserves the native FX proof and finishes
+            # this measured edit from same-render native image branches.
+            receipt['currency_display_wipe']=white_edit
+            receipt['pending_quality_items'].append('measured_display_white_and_currency_boundary_motion_qa')
         elif 388 <= frame <= 392:
             # Emission1 becomes mid-gray under AgX; source uncovered pixels
             # are near253.  Raise only the opaque flash field, never the
@@ -1259,21 +1266,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
                 'range':[388,392],'emission_strength_candidate':16,
                 'reference_uncovered_median_rgb':[253,253,253],
                 'camera_rays_only':True,'currency_in_front':True,
-                'transparent_cabin_field_emission_unchanged':1,
                 'status':'CANDIDATE_PENDING_DISPLAY_TRANSFORM_QA'}
-        elif frame in WHITE_CABIN_OPACITY:
-            opacity=WHITE_CABIN_OPACITY[frame]
-            _camera_plane(cam,'Money transition white field',.51,(1,1,1),1,opacity)
-            receipt['white_to_cabin_native_field']={
-                'range':[393,395],'opacity':opacity,
-                'opacity_by_frame':{str(k):v for k,v in WHITE_CABIN_OPACITY.items()},
-                'weight_status':'CANDIDATE_PENDING_REFERENCE_QA',
-                'distance_from_camera_m':.51,
-                'camera_rays_only':True,'currency_in_front':True,
-                'clear_from_reference_frame':396,
-                'requires_final_composite':False,
-            }
-            receipt['pending_quality_items'].append('white_field_display_transform_and_fade_qa')
         if scene.get('auxiliary_exclude_prefixes'):
             prefixes=json.loads(scene['auxiliary_exclude_prefixes'])
             scene['auxiliary_exclude_prefixes']=json.dumps(prefixes+['Money'])

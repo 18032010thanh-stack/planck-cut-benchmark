@@ -84,3 +84,12 @@ Before dispatch, reviewed launch bridge and per-wheel implementation are now int
 All seven R13B noncoastal PNGs and native receipts are retrieved and hash-verified. F181's fixed same-pixel pale selection gives median pre-glare Y .608885→.501980 (-17.56%) but encoded PNG median only .736198→.697189 (-5.30%). Remaining measured glossy contribution96.62% and WORLD87.02% do not distinguish base/metal/coat energy. R13D retains coat .12 and changes only Specular IOR Level .5→.25 against R13B. Metal .36, pigment, roughness, geometry, normals, current camera and world remain fixed. Dielectric F0 .04→.02 stays nonzero; this is a material hypothesis, not recovered original chemistry. Native52/181/290, with same-render181 component outputs, must decide. Separate camera candidates are excluded from this causal test.
 
 R13C coast300/316/329 succeeded construction and beauty; actual imagery review is in progress. Continuous departure and currency-fill canaries remain on immutable commit40329f3. No current scene/environment/motion acceptance or full-video QA is claimed. V01_ENV_OPEN; V02 and final actors remain deferred.
+
+
+## R13E — measured display-white edit with preserved native FX proof
+
+Actual R13C completed all10 frames; PNG/receipt hashes verified. Coastal warmth/lenses and currency diffuse fill show partial improvement, but cloud structure/solar spill, money distribution, city context and continuous motion remain open. See actual still review; technical success is not acceptance.
+
+F387 source white alpha .4945652147 and cabin F393/.6602170248, F394/.3308142293 are measured in displayed RGB. Replace old linear white fields and phone mix at387/393/394;395 is explicit clear. Preserve original packed FX EXR, native AlphaOver, mask and original main PNG. An additive same-render base branch plus color-managed export of the same FX implements the display edit with zero extra renders. Title RGB receives matching white weight, original alpha and note mask remain. Independent SHA/pixel verification explicitly links the finished image to the unchanged native proof; no prior proof hash is reassigned. Pure17 checks pass, native branch/conversion still pending.
+
+Three jobs check386/387/388,393/394/395,396/401 to exercise actual reused-scene reset boundaries, not only isolated builds. All720×1280/32samples on GitHub. Native source/blend, white/base/FX/mask/finished evidence and boundary comparison are required before a continuous transition clip. V01_ENV_OPEN; no complete-video QA or actors/V02 start.

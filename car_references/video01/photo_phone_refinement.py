@@ -101,7 +101,9 @@ def phone_pose(frame):
             'physical_height_m': .20, 'physical_width_m': SOURCE_CASE_WIDTH_M*4/3,
             'metric_owner': 'physical_phone.build_physical_phone_case',
             'parented_to_camera': False, 'pose_basis': 'Measured camera-relative pose resolved to rigid world coordinates',
-            'visible_in_beauty': 356 <= frame <= 387, 'white_mix': .60 if frame == 387 else 0.,
+            # F387 white is an edit in displayed RGB, owned by the native
+            # display-white finishing path, not a phone shader mixture.
+            'visible_in_beauty': 356 <= frame <= 387, 'white_mix': 0.,
             'status': STATUS, 'quality_pass': False}
 
 

@@ -251,6 +251,7 @@ money_occlusion = importlib.import_module('car_references.infra.money_occlusion'
 generated_image_resources = importlib.import_module('car_references.infra.generated_image_resources')
 currency_fx = importlib.import_module('car_references.video01.currency_optical_layer')
 currency_verification = importlib.import_module('car_references.infra.currency_optical_verification')
+currency_white = importlib.import_module('car_references.infra.currency_display_wipe')
 request = config['request']
 output = Path(config['output'])
 os.environ['CAR_NATIVE_SCENE_DIR'] = str((output / 'scenes').resolve())
@@ -317,7 +318,9 @@ def state_signature(scene):
              'title_mask_producer': scene.get('native_title_occlusion_producer'),
              'currency_layer': scene.get(currency_fx.DECLARATION),
              'currency_capture': scene.get(currency_fx.CAPTURE_PROPERTY),
-             'currency_composite': scene.get(currency_fx.COMPOSITE_PROPERTY)}
+             'currency_composite': scene.get(currency_fx.COMPOSITE_PROPERTY),
+             'currency_display_white_declaration': scene.get(currency_white.DECLARATION),
+             'currency_display_white_branch': scene.get(currency_white.NATIVE_PROPERTY)}
     return hashlib.sha256(json.dumps(state, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 def check_resources(expected_native_images=()):
@@ -656,7 +659,7 @@ def finish_title_occlusion(proof, beauty_png):
           'title_bounds_nonzero_pixels': title_coverage}), flush=True)
     return result
 
-def composite_title(png, title, occlusion=None):
+def composite_title(png, title, occlusion=None, white_finish=None, white_native=None):
     raw_hash = sha(png)
     if not title['visible']:
         return {**title, 'raw_beauty_sha256': raw_hash, 'final_png_sha256': raw_hash,
@@ -664,12 +667,22 @@ def composite_title(png, title, occlusion=None):
                 'status': 'TITLE_ABSENT_BY_SCENE_DECLARATION'}
     start = time.monotonic()
     overlay_path = output / title['file']
+    display_white_overlay = None
+    approved_currency_chain = None
+    if white_finish and white_finish.get('applied'):
+        if not occlusion or not occlusion.get('enabled') or white_native is None:
+            raise RuntimeError('Display-white title requires its original native FX note mask and source chain')
+        approved_currency_chain = currency_white.validate_mask_chain(white_finish, white_native, occlusion, raw_hash)
+        display_white_overlay = currency_white.whiten_title(overlay_path, white_finish['frame_zero_based'], white_finish, output)
+        overlay_path = output / display_white_overlay['image']['file']
     temporary = png.with_name(png.stem + '.title-composite.png')
     command = ['ffmpeg', '-v', 'error', '-y', '-filter_complex_threads', '1',
                '-i', str(png), '-i', str(overlay_path)]
     graph = '[0:v][1:v]overlay=0:0:format=rgb:alpha=straight[finished]'
     if occlusion and occlusion['enabled']:
-        if occlusion['native_beauty_sha256'] != raw_hash or sha(output / occlusion['file']) != occlusion['sha256']:
+        if sha(output / occlusion['file']) != occlusion['sha256']:
+            raise RuntimeError('Native title mask bytes changed before title composition')
+        if approved_currency_chain is None and occlusion['native_beauty_sha256'] != raw_hash:
             raise RuntimeError('Native title mask does not belong to this unmodified beauty frame')
         command += ['-i', str(output / occlusion['file'])]
         graph = ('[1:v]format=rgba,split[title_pixels][title_alpha_source];'
@@ -688,6 +701,8 @@ def composite_title(png, title, occlusion=None):
     return {**title, 'raw_beauty_sha256': raw_hash, 'final_png_sha256': sha(png),
             'composite_seconds': round(time.monotonic()-start, 3),
             'occlusion_mask': occlusion,
+            'display_white_overlay': display_white_overlay,
+            'approved_currency_finish_chain': approved_currency_chain,
             'alpha_rule': money_occlusion.ALPHA_RULE if occlusion and occlusion['enabled'] else 'native_title_alpha',
             'status': 'OWN_NATIVE_TITLE_COMPOSITED_AFTER_DISPLAY_TRANSFORM_NOT_VISUAL_PASS'}
 
@@ -788,6 +803,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     title_record = prepare_title(scene)
     auxiliary_record = render_auxiliary(scene, frame, component_shot=shot if transition else None)
     currency_record = None
+    currency_white_setup = None
+    currency_white_binding = None
     if scene.get(currency_fx.DECLARATION):
         if transition or shot_override is not None or not 383 <= frame <= 402:
             raise RuntimeError('Independent currency is restricted to its declared standalone source frames')
@@ -805,6 +822,12 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         metadata['currency_optical_layer'] = json.loads(scene[currency_fx.DECLARATION])
     else:
         occlusion_setup = prepare_title_occlusion(scene, frame, shot, title_record['visible'])
+    if scene.get(currency_white.DECLARATION):
+        if transition or shot_override is not None:
+            raise RuntimeError('Display-white finishing is scoped to standalone native currency frames')
+        currency_white_setup = currency_white.prepare_native_branch(scene, frame, currency_record, output,
+            shot=shot, plan_id=config['plan_id'], git_sha=config['git_sha'])
+        metadata['currency_display_wipe'] = currency_white_setup['declaration']
     if float(result.get('display_fade_factor', 1.)) < 1.:
         scene['native_snapshot_finishing'] = 'Native beauty still needs infra/display_fade.py with scene reference_display_fade_factor, then original independent title overlay'
     mall_appearance = metadata.get('mall_appearance_refinement') or {}
@@ -871,7 +894,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                                    if volume_sidecars else 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'),
                         'finishing': ('Native mall display appearance, declared display fade, then independent native title; each finishing stage has a SHA receipt'
                                       if mall_appearance.get('applied') else 'Same-frame native counterpart, declared RGB crossfade, then native title overlay once'
-                                      if transition else 'Packed linear currency FX, separate native note-only Cryptomatte and title alpha composition required'
+                                      if transition else 'Unchanged native FX chain plus same-render base/display-FX white finishing, then RGB-whitened native title with original note mask; exact SHA chain required'
+                                      if currency_white_setup and currency_white_setup['enabled'] else 'Packed linear currency FX, separate native note-only Cryptomatte and title alpha composition required'
                                       if currency_record and currency_record['capture']['enabled'] else 'Native title overlay, same-beauty Cryptomatte coverage and FFmpeg alpha composition required'
                                       if occlusion_setup and occlusion_setup['enabled'] else 'Native display RGB fade when declared, then native title overlay and FFmpeg RGB composition required'
                                       if title_record['visible'] else 'No title overlay declared')}
@@ -891,6 +915,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         # frames that do not create a second scene snapshot for the same shot.
         currency_record['native_image_resources'] = generated_image_resources.inspect_generated_image_resources(
             tuple(currency_record['capture'].get('expected_native_generated_images', [])))
+    if currency_white_setup is not None:
+        currency_white_binding = currency_white.verify_native_branch(scene, frame, currency_white_setup)
     png.parent.mkdir(parents=True, exist_ok=True)
     scene.render.filepath = str(png)
     paint_probe = None
@@ -917,6 +943,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     if not png.is_file() or not png.stat().st_size:
         raise RuntimeError('Blender did not write the requested PNG')
     occlusion_record = finish_title_occlusion(occlusion_setup, png)
+    currency_white_native = (currency_white.finish_native_sources(scene, frame, currency_white_setup,
+        currency_white_binding, currency_record, png, output) if currency_white_setup is not None else None)
     record = {'frame_zero_based': frame, 'blender_frame': scene.frame_current,
               'file': str(png.relative_to(output)),
               'sha256': sha(png), 'bytes': png.stat().st_size, 'shot': shot,
@@ -930,6 +958,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
               'auxiliary': auxiliary_record,
               'auxiliary_render_seconds': auxiliary_record['render_seconds'] if auxiliary_record else 0,
               'currency_fx': currency_record,
+              'currency_display_wipe_native': currency_white_native,
               'currency_fx_render_seconds': currency_record['capture'].get('render_seconds', 0) if currency_record else 0,
               'currency_fx_additional_scene_renders': currency_record['capture']['additional_scene_renders'] if currency_record else 0,
               'title_overlay': title_record,
@@ -1017,6 +1046,11 @@ for frame_index, frame in enumerate(config['frames']):
         native = render_native_scene(scene, result, frame, png)
         native_records = [native]
     native_main_beauty_sha256 = sha(png)
+    currency_white_finish = None
+    if native.get('currency_display_wipe_native') is not None:
+        if transition_record or native_main_beauty_sha256 != native['sha256']:
+            raise RuntimeError('Display-white finishing requires its fresh original native main beauty')
+        currency_white_finish = currency_white.finish_display(png, frame, native['currency_display_wipe_native'], output)
     mall_display_record = None
     mall_appearance = (native.get('builder_metadata') or {}).get('mall_appearance_refinement') or {}
     if mall_appearance.get('applied'):
@@ -1034,7 +1068,8 @@ for frame_index, frame in enumerate(config['frames']):
     title_record = dict(native['title_overlay'])
     title_record['rendered_now'] = any(value['title_overlay']['rendered_now'] for value in native_records)
     title_record['render_seconds_this_frame'] = round(sum(value['title_overlay_render_seconds'] for value in native_records), 3)
-    title_record = composite_title(png, title_record, native['title_occlusion'])
+    title_record = composite_title(png, title_record, native['title_occlusion'],
+        currency_white_finish, native.get('currency_display_wipe_native'))
     record = {**native, 'file': png.name, 'sha256': sha(png), 'bytes': png.stat().st_size,
               'render_seconds': round(sum(value['render_seconds'] for value in native_records), 3),
               'total_seconds': round(time.monotonic()-start, 3),
@@ -1045,6 +1080,7 @@ for frame_index, frame in enumerate(config['frames']):
               'transition': transition_record,
               'native_main_beauty_sha256': native_main_beauty_sha256,
               'mall_display_finishing': mall_display_record,
+              'currency_display_wipe_finishing': currency_white_finish,
               'display_fade_finishing': display_fade_record,
               'transition_composite_seconds': transition_record['composite_seconds'] if transition_record else 0,
               'status': 'RENDERED_NOT_VISUALLY_REVIEWED'}
@@ -1077,6 +1113,7 @@ def main() -> None:
         raise SystemExit("Blender rendering is restricted to GitHub Actions; local syntax checks are permitted.")
     sys.path.insert(0, str(ROOT))
     from car_references.infra import currency_optical_verification as currency_verification
+    from car_references.infra import currency_display_wipe as currency_white
     from car_references.video01 import currency_optical_layer as currency_fx
     parser = argparse.ArgumentParser()
     parser.add_argument("--job", required=True)
@@ -1211,6 +1248,12 @@ def main() -> None:
                     receipt.setdefault('currency_fx_files', []).append({'frame_zero_based': frame, **currency_summary})
                 elif currency_record or declaration:
                     raise ValueError('Independent currency layer leaked outside its source range')
+                white_summary = currency_white.verify_artifacts(record, output, frame=frame, shot=record['shot'],
+                    plan_id=plan['plan_id'], git_sha=plan['git_sha'],
+                    run_id=os.environ['GITHUB_RUN_ID'], run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+                    width=request['width'], height=request['height'], samples=request['samples'])
+                if white_summary is not None:
+                    receipt.setdefault('currency_display_wipe_files', []).append(white_summary)
                 if title and title.get("visible"):
                     title_path = (output / title["file"]).resolve()
                     if not title_path.is_relative_to(output):
@@ -1257,9 +1300,14 @@ def main() -> None:
                             request["width"], request["height"], 3) or mask_info["sha256"] != occlusion["sha256"]:
                         raise ValueError("Native title mask PNG identity or shape changed")
                     if (not title or not title.get("visible") or title.get("occlusion_mask") != occlusion or
-                            title.get("alpha_rule") != "title_alpha * (1 - native_cryptomatte_object_coverage)" or
-                            occlusion["native_beauty_sha256"] != title.get("raw_beauty_sha256")):
-                        raise ValueError("Finished title is not linked to its declared native occlusion mask and main beauty")
+                            title.get("alpha_rule") != "title_alpha * (1 - native_cryptomatte_object_coverage)"):
+                        raise ValueError("Finished title is not linked to its declared native occlusion mask")
+                    white_finish = record.get('currency_display_wipe_finishing') or {}
+                    if white_finish.get('applied'):
+                        currency_white.validate_mask_chain(white_finish, record['currency_display_wipe_native'],
+                            occlusion, title.get('raw_beauty_sha256'))
+                    elif occlusion["native_beauty_sha256"] != title.get("raw_beauty_sha256"):
+                        raise ValueError("Finished title is not linked to its original native beauty")
                     receipt.setdefault("title_occlusion_files", []).append({"frame_zero_based": frame,
                         "file": occlusion["file"], **mask_info, "object_index": occlusion["object_index"],
                         "object_count": len(occlusion["object_names"]), "native_beauty_sha256": occlusion["native_beauty_sha256"],
