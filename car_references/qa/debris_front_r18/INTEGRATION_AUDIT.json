@@ -1,0 +1,32 @@
+{
+  "schema": "R18_IN_MEMORY_SHARED_INTEGRATION_AUDIT",
+  "shared_files_mutated": false,
+  "patched_sources_compiled": [
+    "car_references/infra/assemble_motion.py",
+    "car_references/infra/assemble_video.py",
+    "car_references/infra/plan.py",
+    "car_references/infra/render_job.py"
+  ],
+  "request_validated": true,
+  "job_count": 2,
+  "exact_frame_coverage": [
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598
+  ],
+  "assembler_rejections": {
+    "whole_video": "R18 flight diagnostics cannot enter whole-video assembly",
+    "ordinary_motion": "R18 flight diagnostics cannot enter accepted production motion assembly"
+  },
+  "native_run": false,
+  "quality_pass": false
+}

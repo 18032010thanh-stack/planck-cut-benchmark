@@ -14,6 +14,18 @@ PALETTE = {
     "white": "FBFBF8",
 }
 
+# AG622 directly exposed a brighter body and hair than this shot's source.
+# Keep the accepted S06 display targets independent. S24 has a stronger
+# source position-dependent grade; these observed regional targets are a
+# first material correction, not acceptance of the full native vignette.
+S24_PALETTE = {
+    "skin": "D8AE9E", "skin_lit": "D8AE9E", "skin_shade": "D7A290",
+    "hair": "381F18", "hair_shade": "2B1812",
+    "red": "C12D20", "red_shade": "B00A02",
+    "red_collar": "D53325", "red_collar_shade": "C00A02",
+    "grey": "60605E", "grey_lit": "555553",
+}
+
 
 def shape(name, path, color, layer, group="body", width=0.0):
     return {"name": name, "path": path, "color": color, "layer": layer,
@@ -33,8 +45,8 @@ def front_deadpan():
     """
     s = shape
     rows = [
-        s("trousers", "M 194 795 L 349 803 L 365 1000 L 282 1000 L 270 866 L 258 1000 L 177 1000 Z", "grey", 1, width=7),
-        s("trouser front plane", "M 201 805 L 264 824 L 257 854 L 246 1000 L 185 1000 Z", "grey_lit", 2),
+        s("trousers", "M 194 795 L 349 803 L 381.244 1200 L 299.91 1200 L 270 866 L 240.09 1200 L 160.415 1200 Z", "grey", 1, width=7),
+        s("trouser front plane", "M 201 805 L 264 824 L 257 854 L 230.932 1200 L 168.59 1200 Z", "grey_lit", 2),
         s("hanging cash hand", "M 136 790 L 166 800 L 160 826 C 157 829 151 829 147 826 L 150 810 C 146 808 142 810 141 814 C 138 816 137 819 136 821 C 133 825 130 826 128 821 C 124 811 127 799 132 794 Z", "skin", 3, "cash_hand", 2.6),
         stroke("cash pinch fold", "M 140 812 C 143 808 147 808 150 810", 3.1, "cash_hand", 1.1),
         s("relaxed far hand", "M 378 784 L 404 781 C 405 795 408 809 408 820 C 409 831 406 846 403 857 L 396 855 C 398 845 401 834 401 826 C 400 822 397 817 394 814 C 394 822 391 830 389 833 L 383 831 C 385 824 386 817 386 810 C 382 816 381 823 380 828 L 374 826 C 376 812 376 797 378 784 Z", "skin", 3, "free_hand", 2.7),
@@ -45,10 +57,10 @@ def front_deadpan():
         s("right sleeve shadow", "M 358 584 L 366 620 L 382 695 L 383 785 L 370 789 L 352 716 L 351 636 Z", "red_shade", 6.2),
         s("neck", "M 240 478 L 303 478 L 306 505 C 300 515 284 524 271 524 C 257 524 242 518 238 508 Z", "skin", 10, "neck", 5.8),
         s("neck shadow", "M 240 488 L 265 502 L 270 522 C 257 521 244 515 241 506 Z", "skin_shade", 11, "neck"),
-        s("collar", "M 203 487 L 221 480 L 240 489 L 237 500 C 242 516 254 524 270 525 C 287 525 303 514 306 501 L 303 488 L 322 480 L 343 488 L 343 514 C 336 536 306 548 270 565 C 235 550 211 536 203 514 Z", "red", 12, "collar", 3.5),
-        s("collar shadow left", "M 209 491 L 224 487 L 237 498 C 242 513 250 520 266 526 L 269 559 L 247 548 L 244 534 L 222 516 L 212 504 Z", "red_shade", 13, "collar"),
+        s("collar", "M 203 487 L 221 480 L 240 489 L 237 500 C 242 516 254 524 270 525 C 287 525 303 514 306 501 L 303 488 L 322 480 L 343 488 L 343 514 C 336 536 306 548 270 565 C 235 550 211 536 203 514 Z", "red_collar", 12, "collar", 3.5),
+        s("collar shadow left", "M 209 491 L 224 487 L 237 498 C 242 513 250 520 266 526 L 269 559 L 247 548 L 244 534 L 222 516 L 212 504 Z", "red_collar_shade", 13, "collar"),
         s("collar black throat", "M 261 522 L 278 523 L 270 547 Z", "ink", 14, "collar"),
-        s("collar right fold", "M 277 528 L 290 531 L 289 549 L 274 558 L 271 548 Z", "red_shade", 14.1, "collar"),
+        s("collar right fold", "M 277 528 L 290 531 L 289 549 L 274 558 L 271 548 Z", "red_collar_shade", 14.1, "collar"),
         s("screen left ear", "M 207 413 C 197 407 195 415 197 425 C 198 436 202 443 210 443 Z", "skin", 20, "head", 4),
         s("screen right ear", "M 333 414 C 343 407 349 413 346 424 C 344 436 339 443 331 445 Z", "skin", 20, "head", 4),
         s("front face", "M 209 366 L 251 367 L 270 375 L 291 367 L 333 367 L 336 413 L 332 468 C 329 477 292 502 270 505 C 248 502 221 483 212 472 L 206 417 Z", "skin", 22, "head", 5),
@@ -116,6 +128,7 @@ def worried_phone():
 POSES = {
     "owner_s24_front_deadpan": {
         "factory": front_deadpan, "reference_frame": 622, "frames": [534, 622],
+        "palette": S24_PALETTE,
         "view": "front", "expression": "deadpan_heavy_lids_closed_mouth",
         "head_pivot": [270, 505], "body_pivot": [270, 825],
         "eye_centres_canvas": {"screen_left": [238, 422], "screen_right": [302, 422]},

@@ -1,0 +1,1652 @@
+{
+  "schema": "CAR_OWNER_SALE_SOURCE_TRACKS_R03",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_fps": 24,
+  "canvas": [
+    540,
+    960
+  ],
+  "summaries": {
+    "S19": {
+      "primary_region": "head",
+      "max_independent_region_disagreement_canvas": 0.7432350498824611,
+      "max_primary_normalized_rms": 0.36535038019357824,
+      "frames": 30,
+      "all_frames_directly_inspected": true
+    },
+    "S20": {
+      "primary_region": "body",
+      "max_independent_region_disagreement_canvas": 1.640903881937331,
+      "max_primary_normalized_rms": 0.32077322566501465,
+      "frames": 33,
+      "all_frames_directly_inspected": true
+    },
+    "S21": {
+      "primary_region": "head",
+      "max_independent_region_disagreement_canvas": 0.2898423397337912,
+      "max_primary_normalized_rms": 0.2737769512425504,
+      "frames": 19,
+      "all_frames_directly_inspected": true
+    }
+  },
+  "exposure": {
+    "S19": {
+      "frames": [
+        393,
+        422
+      ],
+      "canonical": 410,
+      "head_face_body": "One source-observed oblique front sad listening hold, independent of buyer re-poses405/410/421.",
+      "cash": "Present behind transition393-395; clearly visible by396. No delayed introduction at401."
+    },
+    "S20": {
+      "frames": [
+        423,
+        455
+      ],
+      "canonical": 439,
+      "head_face_body": "One source-observed rear over-shoulder hold; eyes and cash hand hidden. Near relaxed hand visible.",
+      "cash": "Physical reverse note sliver visible beside sleeve, mostly naturally hidden by owner."
+    },
+    "S21": {
+      "frames": [
+        456,
+        474
+      ],
+      "canonical": 466,
+      "head_face_body": "One source-observed front sad listening topology.473/474source face-colour/edge residual increases; geometry consistency remains within0.29canvas across the declared probe points. No observed blink or mouth re-pose.",
+      "cash": "Buyer gesture obscures most owner grip. Buyer hand is separate actor, no owner-grip claim from its anatomy."
+    }
+  },
+  "method": "Uniform similarity only. Brightness-normalized source registration on manually selected head and body regions; private measurement masks/images are not shipped. Independent region disagreement measures fit consistency, not true reconstruction error or native pose/contact quality.",
+  "limits": [
+    "S19F393/F394 direct fits rejected due currency overlay; placement inferred from visible395-401. Early395-397body fit is not used as independent hand evidence.",
+    "S19 first broad chest mask was contaminated by moving foreground steering/arm; a separate visible-sleeve/hand check now records the independent discrepancy.",
+    "S20 body fit is primary. A head-only fit must not be extrapolated to the far lower trouser region; its independent discrepancy is measured only on observed head/neck. A narrowed head mask trial was less stable and rejected.",
+    "Actual mesh contacts, car occlusion and native physical cash registration are untested.",
+    "No anisotropicXY scaling or new hidden foot contact inferred."
+  ],
+  "tracks": {
+    "S19": [
+      {
+        "frame": 393,
+        "scale": 0.9761840126905212,
+        "rotation_degrees": 0.1494173686517988,
+        "translation_canvas": [
+          -3.0495651350437294,
+          4.045053983627906
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": null,
+        "source_points": 3918,
+        "rejected_direct_head_fit": {
+          "scale": 0.9853617070417355,
+          "rotation_degrees": 0.33536097924988917,
+          "translation_canvas": [
+            -2.781300125684472,
+            4.515912656570702
+          ],
+          "normalized_rms": 1.1448249319466335
+        },
+        "placement_kind": "INFERRED_UNDER_SOURCE_CURRENCY_WIPE_FROM_VISIBLE395_401",
+        "inference_anchor_frames": [
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          401
+        ],
+        "independent_region_registration_normalized_rms": 1.1682706705763146,
+        "independent_region_disagreement_canvas": null
+      },
+      {
+        "frame": 394,
+        "scale": 0.9775606290581744,
+        "rotation_degrees": 0.14049489952188424,
+        "translation_canvas": [
+          -2.8679762627603407,
+          3.809977163186631
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": null,
+        "source_points": 3918,
+        "rejected_direct_head_fit": {
+          "scale": 0.98131661609995,
+          "rotation_degrees": 0.2681920264980195,
+          "translation_canvas": [
+            -2.7934717305205723,
+            3.9522316887609596
+          ],
+          "normalized_rms": 1.1659414122693639
+        },
+        "placement_kind": "INFERRED_UNDER_SOURCE_CURRENCY_WIPE_FROM_VISIBLE395_401",
+        "inference_anchor_frames": [
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          401
+        ],
+        "independent_region_registration_normalized_rms": 1.0927802917377305,
+        "independent_region_disagreement_canvas": null
+      },
+      {
+        "frame": 395,
+        "scale": 0.9790187902427155,
+        "rotation_degrees": 0.1671842695673049,
+        "translation_canvas": [
+          -2.711992748413372,
+          3.563125069655399
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.36535038019357824,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 1.3328292411167613,
+        "independent_region_disagreement_canvas": null
+      },
+      {
+        "frame": 396,
+        "scale": 0.9804719237194344,
+        "rotation_degrees": 0.058239686734326945,
+        "translation_canvas": [
+          -2.4466902637710963,
+          3.3617221860136888
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.34536050236598553,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.6313596487629449,
+        "independent_region_disagreement_canvas": null
+      },
+      {
+        "frame": 397,
+        "scale": 0.9814122376429788,
+        "rotation_degrees": 0.11890932779653841,
+        "translation_canvas": [
+          -2.345008017687883,
+          3.1036171747328667
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.31985787656315295,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.6041624844863605,
+        "independent_region_disagreement_canvas": null
+      },
+      {
+        "frame": 398,
+        "scale": 0.983369837540013,
+        "rotation_degrees": 0.14274125657211806,
+        "translation_canvas": [
+          -2.1510875257645283,
+          2.863515704717754
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.3024562329096522,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.26465938678754586,
+        "independent_region_disagreement_canvas": 0.51425467767761
+      },
+      {
+        "frame": 399,
+        "scale": 0.9838291925731187,
+        "rotation_degrees": 0.05908154637275953,
+        "translation_canvas": [
+          -1.9684714285370994,
+          2.621438263391063
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.2791884530387456,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.26617079027257,
+        "independent_region_disagreement_canvas": 0.26253727369403185
+      },
+      {
+        "frame": 400,
+        "scale": 0.9859745184185844,
+        "rotation_degrees": 0.1344063939608622,
+        "translation_canvas": [
+          -1.7828793556423463,
+          2.4099647943401314
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.2566496946651916,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.2570746721128809,
+        "independent_region_disagreement_canvas": 0.4601872327533223
+      },
+      {
+        "frame": 401,
+        "scale": 0.9873931615646651,
+        "rotation_degrees": 0.05307268001167197,
+        "translation_canvas": [
+          -1.585216075571172,
+          2.1643059770998083
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.23543485883709217,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.25555357833074294,
+        "independent_region_disagreement_canvas": 0.11564469833284997
+      },
+      {
+        "frame": 402,
+        "scale": 0.9894166433856045,
+        "rotation_degrees": 0.0827287668572495,
+        "translation_canvas": [
+          -1.4257291824721512,
+          1.961002975843407
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.21621940631112282,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.24611925441514965,
+        "independent_region_disagreement_canvas": 0.30494574708828354
+      },
+      {
+        "frame": 403,
+        "scale": 0.9901453009684389,
+        "rotation_degrees": 0.054476536651795984,
+        "translation_canvas": [
+          -1.2306683493048893,
+          1.703088922978567
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.19349066045415494,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.24714649712302864,
+        "independent_region_disagreement_canvas": 0.13970209437367728
+      },
+      {
+        "frame": 404,
+        "scale": 0.9915539101577072,
+        "rotation_degrees": 0.043099241025903304,
+        "translation_canvas": [
+          -1.0779275286995684,
+          1.4533596132757105
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.17624162984963432,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.24785667805524136,
+        "independent_region_disagreement_canvas": 0.13255104298657153
+      },
+      {
+        "frame": 405,
+        "scale": 0.9932659942542598,
+        "rotation_degrees": 0.030426127656617837,
+        "translation_canvas": [
+          -0.8674335311170821,
+          1.224522897339102
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.14638126330149948,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.25097123037794766,
+        "independent_region_disagreement_canvas": 0.11801857207330185
+      },
+      {
+        "frame": 406,
+        "scale": 0.994090270999089,
+        "rotation_degrees": 0.05620823601430351,
+        "translation_canvas": [
+          -0.7592842507306049,
+          0.9654629590264027
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.1286605442662698,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.2477980442937879,
+        "independent_region_disagreement_canvas": 0.19590862904305364
+      },
+      {
+        "frame": 407,
+        "scale": 0.9958993739920043,
+        "rotation_degrees": 0.02187995101971258,
+        "translation_canvas": [
+          -0.5444377757283433,
+          0.7425825067822652
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.10845067697150289,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.22456902493993092,
+        "independent_region_disagreement_canvas": 0.05495631535853128
+      },
+      {
+        "frame": 408,
+        "scale": 0.9973197429703072,
+        "rotation_degrees": -0.005666386696756412,
+        "translation_canvas": [
+          -0.34278785246677385,
+          0.4850372185410045
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.09764586438994337,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.18603047586824367,
+        "independent_region_disagreement_canvas": 0.13226054318416527
+      },
+      {
+        "frame": 409,
+        "scale": 0.9984491246136658,
+        "rotation_degrees": -0.0043072458044861464,
+        "translation_canvas": [
+          -0.1752382416359403,
+          0.23580680854347044
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.09094181079512927,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.12826482431499545,
+        "independent_region_disagreement_canvas": 0.11896675331837324
+      },
+      {
+        "frame": 410,
+        "scale": 1.0,
+        "rotation_degrees": 0.0,
+        "translation_canvas": [
+          0.0,
+          0.0
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.0,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.0,
+        "independent_region_disagreement_canvas": 0.0
+      },
+      {
+        "frame": 411,
+        "scale": 1.0015285307565276,
+        "rotation_degrees": -0.09470936238353332,
+        "translation_canvas": [
+          0.23831012845120061,
+          -0.26631598209786883
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.0869774487393456,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.15335839374321544,
+        "independent_region_disagreement_canvas": 0.3896304204574544
+      },
+      {
+        "frame": 412,
+        "scale": 1.0034070484855653,
+        "rotation_degrees": -0.056050349896207684,
+        "translation_canvas": [
+          0.4097470785281853,
+          -0.4531424338321523
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.09972745383005502,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.23255300648127522,
+        "independent_region_disagreement_canvas": 0.23681794497940445
+      },
+      {
+        "frame": 413,
+        "scale": 1.0046950068300016,
+        "rotation_degrees": -0.060157469491276115,
+        "translation_canvas": [
+          0.5901519084780289,
+          -0.7298309234281992
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.10570435866049857,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.30851944136241627,
+        "independent_region_disagreement_canvas": 0.2418292108046149
+      },
+      {
+        "frame": 414,
+        "scale": 1.0065661317057517,
+        "rotation_degrees": -0.11134124057936154,
+        "translation_canvas": [
+          0.8016091266063322,
+          -0.9467425833848229
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.12279851513641239,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.35768318673302363,
+        "independent_region_disagreement_canvas": 0.4464424104598309
+      },
+      {
+        "frame": 415,
+        "scale": 1.0078631034483567,
+        "rotation_degrees": -0.09733639950934829,
+        "translation_canvas": [
+          0.9645419926547193,
+          -1.211669095052161
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.14652739854484215,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.3989391074371826,
+        "independent_region_disagreement_canvas": 0.4009576624173057
+      },
+      {
+        "frame": 416,
+        "scale": 1.00952754784487,
+        "rotation_degrees": -0.10409153779931878,
+        "translation_canvas": [
+          1.1609806135663754,
+          -1.46188657412325
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.15595495037187498,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.4156588701016726,
+        "independent_region_disagreement_canvas": 0.4375731799342983
+      },
+      {
+        "frame": 417,
+        "scale": 1.0109436629657693,
+        "rotation_degrees": -0.10591801360880973,
+        "translation_canvas": [
+          1.3163002297595379,
+          -1.6859575839529133
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.1719447898870036,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.441861071106376,
+        "independent_region_disagreement_canvas": 0.4643470548508518
+      },
+      {
+        "frame": 418,
+        "scale": 1.0123948604915014,
+        "rotation_degrees": -0.16455991559859195,
+        "translation_canvas": [
+          1.5489256876167674,
+          -1.9431435710188838
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.18722744562609672,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.4587756114818685,
+        "independent_region_disagreement_canvas": 0.7432350498824611
+      },
+      {
+        "frame": 419,
+        "scale": 1.0141980625044487,
+        "rotation_degrees": -0.12210672034179994,
+        "translation_canvas": [
+          1.6912842295927089,
+          -2.179852391933359
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.2002086236186561,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.47634912437070454,
+        "independent_region_disagreement_canvas": 0.5111661869996044
+      },
+      {
+        "frame": 420,
+        "scale": 1.0156599135970406,
+        "rotation_degrees": -0.15217519333940094,
+        "translation_canvas": [
+          1.9150307338512746,
+          -2.432902327811995
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.2162598174978399,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.49750768153591507,
+        "independent_region_disagreement_canvas": 0.6397229592161298
+      },
+      {
+        "frame": 421,
+        "scale": 1.0168692539711404,
+        "rotation_degrees": -0.15650830782664302,
+        "translation_canvas": [
+          2.083891219610036,
+          -2.6648294503812795
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.22328903279355042,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.49104126487807764,
+        "independent_region_disagreement_canvas": 0.6635642691747284
+      },
+      {
+        "frame": 422,
+        "scale": 1.0190591835280123,
+        "rotation_degrees": -0.14036063003071492,
+        "translation_canvas": [
+          2.2771262121450144,
+          -2.91540133761654
+        ],
+        "pivot_canvas": [
+          397,
+          310
+        ],
+        "normalized_rms": 0.23303070082675995,
+        "source_points": 3918,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.5022233003849395,
+        "independent_region_disagreement_canvas": 0.6175915220589407
+      }
+    ],
+    "S20": [
+      {
+        "frame": 423,
+        "scale": 1.0657603830762077,
+        "rotation_degrees": 0.17460590775093943,
+        "translation_canvas": [
+          15.330642097139044,
+          11.635858683422123
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.32077322566501465,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.18531352575415727,
+        "independent_region_disagreement_canvas": 1.640903881937331
+      },
+      {
+        "frame": 424,
+        "scale": 1.061678574814279,
+        "rotation_degrees": 0.13620300164790633,
+        "translation_canvas": [
+          14.319481739092259,
+          10.801827401071668
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.3038186781077631,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.18458092979031235,
+        "independent_region_disagreement_canvas": 1.5494301524968737
+      },
+      {
+        "frame": 425,
+        "scale": 1.0589739703206416,
+        "rotation_degrees": 0.12652951243239074,
+        "translation_canvas": [
+          13.433629871375373,
+          9.756288574788654
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.29235796626131927,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.16339576788815927,
+        "independent_region_disagreement_canvas": 1.0071195996831095
+      },
+      {
+        "frame": 426,
+        "scale": 1.052910682592261,
+        "rotation_degrees": 0.10103551615857645,
+        "translation_canvas": [
+          12.22806463310717,
+          9.273279510907338
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.27784292682467004,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.15989418941775282,
+        "independent_region_disagreement_canvas": 1.3085194835517755
+      },
+      {
+        "frame": 427,
+        "scale": 1.0496152320366738,
+        "rotation_degrees": 0.09153282393409233,
+        "translation_canvas": [
+          11.34445793262742,
+          8.324617736845129
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.2610687750596927,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.1666200475923636,
+        "independent_region_disagreement_canvas": 0.8340669158309317
+      },
+      {
+        "frame": 428,
+        "scale": 1.0450887102003474,
+        "rotation_degrees": 0.07915268473338465,
+        "translation_canvas": [
+          10.330044554008579,
+          7.647327885817812
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.24841205689244755,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.15283432570113398,
+        "independent_region_disagreement_canvas": 0.5673772891174881
+      },
+      {
+        "frame": 429,
+        "scale": 1.0406138811777368,
+        "rotation_degrees": 0.06148684572967843,
+        "translation_canvas": [
+          9.317867819369413,
+          6.947114356281745
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.23146012962453447,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.13863094926643438,
+        "independent_region_disagreement_canvas": 0.688248168294199
+      },
+      {
+        "frame": 430,
+        "scale": 1.0364274398754567,
+        "rotation_degrees": 0.06282859284188357,
+        "translation_canvas": [
+          8.372262555493146,
+          6.177477916343367
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.21446685053448147,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.1340806162001637,
+        "independent_region_disagreement_canvas": 0.6229898033051885
+      },
+      {
+        "frame": 431,
+        "scale": 1.0351651485697497,
+        "rotation_degrees": 0.0737208661450725,
+        "translation_canvas": [
+          7.697988057084269,
+          5.043457934740984
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.20588779533745735,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.12394936354867206,
+        "independent_region_disagreement_canvas": 1.3135673547384494
+      },
+      {
+        "frame": 432,
+        "scale": 1.0286674552053028,
+        "rotation_degrees": 0.04593783508432587,
+        "translation_canvas": [
+          6.481890939055559,
+          4.656266203691228
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.17737849076569087,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.11236606788818895,
+        "independent_region_disagreement_canvas": 0.2814419667964961
+      },
+      {
+        "frame": 433,
+        "scale": 1.0242719130044347,
+        "rotation_degrees": 0.027338276406518425,
+        "translation_canvas": [
+          5.514395521426627,
+          3.986240587342475
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.15771222061555318,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.1006307561284834,
+        "independent_region_disagreement_canvas": 0.16594761097236266
+      },
+      {
+        "frame": 434,
+        "scale": 1.020345632138399,
+        "rotation_degrees": 0.024843743888966215,
+        "translation_canvas": [
+          4.592970112462959,
+          3.2537502353360486
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.1363735228994426,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.10217005026811496,
+        "independent_region_disagreement_canvas": 0.6365338161774392
+      },
+      {
+        "frame": 435,
+        "scale": 1.0161964088128308,
+        "rotation_degrees": 0.017613086793358088,
+        "translation_canvas": [
+          3.6508760989280526,
+          2.620539830778146
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.11841056809618467,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.12595907233330692,
+        "independent_region_disagreement_canvas": 0.9177250982475165
+      },
+      {
+        "frame": 436,
+        "scale": 1.0120451853615198,
+        "rotation_degrees": 0.017749697290180923,
+        "translation_canvas": [
+          2.7228364252179027,
+          1.957103359120166
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.10015567423762291,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.08318277969879058,
+        "independent_region_disagreement_canvas": 0.3738986715669253
+      },
+      {
+        "frame": 437,
+        "scale": 1.0080793366750416,
+        "rotation_degrees": 0.010825084423428898,
+        "translation_canvas": [
+          1.8009141689404233,
+          1.2820529502808342
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.08410995649481565,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.05570400677810178,
+        "independent_region_disagreement_canvas": 0.1552108145306337
+      },
+      {
+        "frame": 438,
+        "scale": 1.0038477783647917,
+        "rotation_degrees": 0.003797943313737119,
+        "translation_canvas": [
+          0.878778158927854,
+          0.6491204495933403
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.06315373743440568,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.057780869551354266,
+        "independent_region_disagreement_canvas": 0.2413626678930532
+      },
+      {
+        "frame": 439,
+        "scale": 1.0,
+        "rotation_degrees": 0.0,
+        "translation_canvas": [
+          0.0,
+          0.0
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.0,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.0,
+        "independent_region_disagreement_canvas": 0.0
+      },
+      {
+        "frame": 440,
+        "scale": 0.9958722895069525,
+        "rotation_degrees": -0.005397433182080039,
+        "translation_canvas": [
+          -0.8703344757838766,
+          -0.5820589673443359
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.06062449244373259,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.05269305826367382,
+        "independent_region_disagreement_canvas": 0.1397329504184046
+      },
+      {
+        "frame": 441,
+        "scale": 0.9917833438712645,
+        "rotation_degrees": -0.016841092958576595,
+        "translation_canvas": [
+          -1.7798193121360755,
+          -1.2026675965131373
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.081922421579726,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.05504721165129308,
+        "independent_region_disagreement_canvas": 0.23345825024884384
+      },
+      {
+        "frame": 442,
+        "scale": 0.9879847614807333,
+        "rotation_degrees": -0.02195764636381854,
+        "translation_canvas": [
+          -2.646623634602963,
+          -1.8436388211335435
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.09457881024746168,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.059708514216228525,
+        "independent_region_disagreement_canvas": 0.2835622585642656
+      },
+      {
+        "frame": 443,
+        "scale": 0.9840771312763251,
+        "rotation_degrees": -0.03479107114104966,
+        "translation_canvas": [
+          -3.5529734465605394,
+          -2.480080278059775
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.11446699919848033,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.06496376233526066,
+        "independent_region_disagreement_canvas": 0.36205785168194776
+      },
+      {
+        "frame": 444,
+        "scale": 0.9797937226055022,
+        "rotation_degrees": -0.050207552451977236,
+        "translation_canvas": [
+          -4.471248231486677,
+          -3.062344903040671
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.13575641988441847,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.07967910875736137,
+        "independent_region_disagreement_canvas": 0.49124830763100696
+      },
+      {
+        "frame": 445,
+        "scale": 0.9763564305757036,
+        "rotation_degrees": -0.05747529804729827,
+        "translation_canvas": [
+          -5.297684731884159,
+          -3.763614007508193
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.15105024174765047,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.09549392662147103,
+        "independent_region_disagreement_canvas": 0.718757268478715
+      },
+      {
+        "frame": 446,
+        "scale": 0.9726523453384105,
+        "rotation_degrees": -0.06693499207944047,
+        "translation_canvas": [
+          -6.135990856127926,
+          -4.393121368235156
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.16700190851276103,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.08848294348980337,
+        "independent_region_disagreement_canvas": 0.4151063982686691
+      },
+      {
+        "frame": 447,
+        "scale": 0.9692197742003252,
+        "rotation_degrees": -0.07483084843422083,
+        "translation_canvas": [
+          -6.952876590094346,
+          -5.059779525583016
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.17965886123842623,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.09599453695074502,
+        "independent_region_disagreement_canvas": 0.4172920823110785
+      },
+      {
+        "frame": 448,
+        "scale": 0.9655246944984837,
+        "rotation_degrees": -0.08002123307225792,
+        "translation_canvas": [
+          -7.806719948000528,
+          -5.660531923715034
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.19339266153952822,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.1016241689185758,
+        "independent_region_disagreement_canvas": 0.4127901988838294
+      },
+      {
+        "frame": 449,
+        "scale": 0.9620337720329895,
+        "rotation_degrees": -0.09184953317816318,
+        "translation_canvas": [
+          -8.669106454181309,
+          -6.29397896372373
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.20929995860158665,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.11194971814492813,
+        "independent_region_disagreement_canvas": 0.5638498175573248
+      },
+      {
+        "frame": 450,
+        "scale": 0.9582578509071603,
+        "rotation_degrees": -0.10137019762598097,
+        "translation_canvas": [
+          -9.491963570984447,
+          -6.915401808448404
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.22499281495107853,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.13451124543113968,
+        "independent_region_disagreement_canvas": 0.8861541066069513
+      },
+      {
+        "frame": 451,
+        "scale": 0.9549180784657499,
+        "rotation_degrees": -0.10387353143769783,
+        "translation_canvas": [
+          -10.308446891309181,
+          -7.54840718279857
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.2371960753311146,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.12625682336945832,
+        "independent_region_disagreement_canvas": 0.6256139538578289
+      },
+      {
+        "frame": 452,
+        "scale": 0.9509975823329073,
+        "rotation_degrees": -0.10409917226230825,
+        "translation_canvas": [
+          -11.127188082004206,
+          -8.104859820915996
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.2537646976333296,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.1376278795721571,
+        "independent_region_disagreement_canvas": 0.5781285907939856
+      },
+      {
+        "frame": 453,
+        "scale": 0.9482504274546608,
+        "rotation_degrees": -0.09828955472412682,
+        "translation_canvas": [
+          -11.85675083003469,
+          -8.830525788591247
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.26699511732505166,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.14920902188932003,
+        "independent_region_disagreement_canvas": 0.7772098101198147
+      },
+      {
+        "frame": 454,
+        "scale": 0.9463919630619052,
+        "rotation_degrees": -0.10650116903762709,
+        "translation_canvas": [
+          -12.504073230750652,
+          -9.655476496228102
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.2781886521372204,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.15222532242759457,
+        "independent_region_disagreement_canvas": 1.5884479936070905
+      },
+      {
+        "frame": 455,
+        "scale": 0.9417106927649439,
+        "rotation_degrees": -0.13702015045268984,
+        "translation_canvas": [
+          -13.46576505016347,
+          -10.127424479212227
+        ],
+        "pivot_canvas": [
+          497,
+          650
+        ],
+        "normalized_rms": 0.2883759578834299,
+        "source_points": 13908,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_BODY_WITH_INDEPENDENT_HEAD_CHECK",
+        "independent_region_registration_normalized_rms": 0.15877731587964902,
+        "independent_region_disagreement_canvas": 1.1299076794056864
+      }
+    ],
+    "S21": [
+      {
+        "frame": 456,
+        "scale": 1.0090170871304247,
+        "rotation_degrees": -0.015794709706371615,
+        "translation_canvas": [
+          0.08975579026779151,
+          0.23625712379541197
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.07523629932173366,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.10705827723240152,
+        "independent_region_disagreement_canvas": 0.08419688898498788
+      },
+      {
+        "frame": 457,
+        "scale": 1.0081875841196886,
+        "rotation_degrees": -0.023437140029940098,
+        "translation_canvas": [
+          0.08915592299032453,
+          0.20385891874514148
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.07600317809234179,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.10339515142324197,
+        "independent_region_disagreement_canvas": 0.1033739284252581
+      },
+      {
+        "frame": 458,
+        "scale": 1.0074604418885664,
+        "rotation_degrees": -0.014417786864621277,
+        "translation_canvas": [
+          0.07796670028808006,
+          0.19798671851029406
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.08339608826878336,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.10986636695504588,
+        "independent_region_disagreement_canvas": 0.24690865192368824
+      },
+      {
+        "frame": 459,
+        "scale": 1.0066275782346041,
+        "rotation_degrees": -0.03445713490025886,
+        "translation_canvas": [
+          0.10183678552306986,
+          0.17011457263841817
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.08946202681062555,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.10805764468000398,
+        "independent_region_disagreement_canvas": 0.27937563391518966
+      },
+      {
+        "frame": 460,
+        "scale": 1.005551223644985,
+        "rotation_degrees": -0.053110471072197615,
+        "translation_canvas": [
+          0.11707619087703709,
+          0.15145987452379167
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.09370671996108955,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.10157618739505764,
+        "independent_region_disagreement_canvas": 0.2415635849006732
+      },
+      {
+        "frame": 461,
+        "scale": 1.004228175845394,
+        "rotation_degrees": -0.04686191524262281,
+        "translation_canvas": [
+          0.09623725781352135,
+          0.12472519901278906
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.09438530625815218,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.09783254278426909,
+        "independent_region_disagreement_canvas": 0.1930253637042808
+      },
+      {
+        "frame": 462,
+        "scale": 1.0032540706976283,
+        "rotation_degrees": -0.038568184584386093,
+        "translation_canvas": [
+          0.07327147316594744,
+          0.09921346680971029
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.09267574129363725,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.09071996400440079,
+        "independent_region_disagreement_canvas": 0.16189937324257478
+      },
+      {
+        "frame": 463,
+        "scale": 1.0022482159325217,
+        "rotation_degrees": -0.027686734396858967,
+        "translation_canvas": [
+          0.05227126142352518,
+          0.07425695884736169
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.08217165906367647,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.08691782242434615,
+        "independent_region_disagreement_canvas": 0.10880094785596119
+      },
+      {
+        "frame": 464,
+        "scale": 1.0014072292236564,
+        "rotation_degrees": -0.011752354511163866,
+        "translation_canvas": [
+          0.02417266783890386,
+          0.05039067525957727
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.0625289677932517,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.07683341112592319,
+        "independent_region_disagreement_canvas": 0.0812233170394035
+      },
+      {
+        "frame": 465,
+        "scale": 1.0006805629340916,
+        "rotation_degrees": -0.005095543932803892,
+        "translation_canvas": [
+          0.014348195345902742,
+          0.02610822647850339
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.04236095494348581,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.06671131685900132,
+        "independent_region_disagreement_canvas": 0.07374702126535745
+      },
+      {
+        "frame": 466,
+        "scale": 1.0,
+        "rotation_degrees": 0.0,
+        "translation_canvas": [
+          0.0,
+          0.0
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.0,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.0,
+        "independent_region_disagreement_canvas": 0.0
+      },
+      {
+        "frame": 467,
+        "scale": 0.9989005880452175,
+        "rotation_degrees": -0.01585163040793404,
+        "translation_canvas": [
+          0.017266290823880513,
+          -0.025211116304002464
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.05186458737359514,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.07677546508192082,
+        "independent_region_disagreement_canvas": 0.08797179494213153
+      },
+      {
+        "frame": 468,
+        "scale": 0.9980511779023803,
+        "rotation_degrees": -0.013085770622599411,
+        "translation_canvas": [
+          0.007899813784905967,
+          -0.045598459615626814
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.06740682016259343,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.08178734355425546,
+        "independent_region_disagreement_canvas": 0.13550879257314585
+      },
+      {
+        "frame": 469,
+        "scale": 0.9970233369663799,
+        "rotation_degrees": -0.03971965235468361,
+        "translation_canvas": [
+          0.030134423412727675,
+          -0.06270515164551795
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.08450449692000912,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.09414497055091048,
+        "independent_region_disagreement_canvas": 0.2898423397337912
+      },
+      {
+        "frame": 470,
+        "scale": 0.9959096632049639,
+        "rotation_degrees": -0.04638880027279342,
+        "translation_canvas": [
+          0.02614661923263431,
+          -0.08404611398486511
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.0917199150475104,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.10257171899757252,
+        "independent_region_disagreement_canvas": 0.19808357189524006
+      },
+      {
+        "frame": 471,
+        "scale": 0.9951507448760972,
+        "rotation_degrees": -0.030534062574965642,
+        "translation_canvas": [
+          -0.005404281234011032,
+          -0.10323446255505185
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.09690185565941534,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.10429825029394359,
+        "independent_region_disagreement_canvas": 0.17372774584019243
+      },
+      {
+        "frame": 472,
+        "scale": 0.994246640019761,
+        "rotation_degrees": -0.02371043564514582,
+        "translation_canvas": [
+          -0.01954557029306162,
+          -0.137893782462588
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.09649476815218289,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.11016824183556642,
+        "independent_region_disagreement_canvas": 0.14302894965380558
+      },
+      {
+        "frame": 473,
+        "scale": 0.9933075036324401,
+        "rotation_degrees": -0.046662121667221466,
+        "translation_canvas": [
+          0.004192459917862515,
+          -0.21399273723387638
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.2737769512425504,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.11173084762515192,
+        "independent_region_disagreement_canvas": 0.17914391316932324
+      },
+      {
+        "frame": 474,
+        "scale": 0.9924830755905595,
+        "rotation_degrees": -0.021766876067678454,
+        "translation_canvas": [
+          -0.022133167073963962,
+          -0.2414750103837793
+        ],
+        "pivot_canvas": [
+          277,
+          505
+        ],
+        "normalized_rms": 0.27240891781175847,
+        "source_points": 4923,
+        "placement_kind": "SOURCE_MEASURED_UNIFORM_HEAD_WITH_INDEPENDENT_VISIBLE_BODY_CHECK",
+        "independent_region_registration_normalized_rms": 0.11112788535532007,
+        "independent_region_disagreement_canvas": 0.12391780475856196
+      }
+    ]
+  },
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "native_contact_pass": false,
+  "independent_probe_points_canvas": {
+    "S19": [
+      [
+        352,
+        414
+      ],
+      [
+        477,
+        490
+      ],
+      [
+        338,
+        430
+      ],
+      [
+        482,
+        500
+      ]
+    ],
+    "S20": [
+      [
+        499,
+        244
+      ],
+      [
+        474,
+        449
+      ],
+      [
+        508,
+        468
+      ],
+      [
+        488,
+        390
+      ]
+    ],
+    "S21": [
+      [
+        277,
+        344
+      ],
+      [
+        277,
+        505
+      ],
+      [
+        253,
+        444
+      ],
+      [
+        306,
+        444
+      ],
+      [
+        279,
+        640
+      ]
+    ]
+  }
+}

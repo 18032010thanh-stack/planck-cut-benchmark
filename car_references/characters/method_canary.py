@@ -1,8 +1,8 @@
-"""Native method proofs on two actual V01 frames, never full-film actors.
+"""Native method proofs on explicitly sourced V01 frames, never full-film actors.
 
 Root request gate: character_method_diagnostic_frames in an env_canary request.
 The driver calls this AFTER environment-only leakage checks and BEFORE packing.
-Both outputs are pose_diagnostic_only and must be excluded from assemblers.
+All outputs are pose_diagnostic_only and must be excluded from assemblers.
 """
 from __future__ import annotations
 
@@ -16,10 +16,33 @@ from .native_candidate import (
     LAYER_DEPTH_M, _world_canvas, build_candidate, export_landmarks,
     move_group_to_camera_depth,
 )
-from .s24_editorial_placement_r01 import placement_at, receipt_at
 from .contact_planes_r02 import bind_group_to_contact_plane
 
-ALLOWED_FRAMES = {116, 622}
+ALLOWED_FRAMES = {116, 534, 622}
+
+
+def _s24_method_spec(frame):
+    """Resolve the actual source exposure and measured placement for this frame.
+
+    F534 reuses the source-observed held drawing with its measured 0.79077
+    similarity. It must never receive F622's identity placement or hand point.
+    The diagnostic builder currently supports this retained pose; if the
+    library later changes its artwork, fail instead of silently ignoring it.
+    """
+    from .owner_pose_library_r03 import get_pose_spec
+    if frame not in {534, 622}:
+        raise ValueError("S24 method evidence is restricted to source F534 and F622")
+    spec = get_pose_spec("V01_S24", frame)
+    if spec is None or spec.get("placement_evidence", {}).get("frame") != frame:
+        raise RuntimeError("S24 method canary requires this frame's source placement evidence")
+    retained = POSES.get(spec["drawing_id"])
+    if retained is None or any(spec.get(key) != retained.get(key) for key in (
+            "factory", "palette", "head_pivot", "body_pivot", "head_landmarks_canvas",
+            "eye_centres_canvas", "contact_landmarks_canvas", "contact_groups", "contact_layers")):
+        raise RuntimeError("S24 diagnostic builder no longer matches the source library artwork")
+    if spec["depth_policy"] != "SHARED_S24_SOURCE_CROP_PAVEMENT_BOUND":
+        raise RuntimeError("S24 method canary requires the shared actor/cash depth policy")
+    return spec
 
 
 def _anchor(scene, name):
@@ -76,7 +99,7 @@ def apply_method_canary(scene, result, frame):
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise RuntimeError("Method canaries execute in Blender on GitHub only")
     if int(frame) != frame or int(frame) not in ALLOWED_FRAMES:
-        raise ValueError("Method proof is restricted to canonical source frames116 and622")
+        raise ValueError("Method proof is restricted to source frames 116, 534 and 622")
     frame = int(frame)
     if int(result.get("frame", frame)) != frame:
         raise ValueError("Actor and environment source frame disagree")
@@ -124,11 +147,19 @@ def apply_method_canary(scene, result, frame):
         }
         receipt["landmarks"] = export_landmarks(drawing, pose, receipt["placement"])
     else:
-        pose_id = "owner_s24_front_deadpan"
+        spec = _s24_method_spec(frame)
+        if result.get("shot_id", "V01_S24") != "V01_S24":
+            raise ValueError("S24 source method proof requires the matching native shot")
+        pose_id = spec["drawing_id"]
         stand = _anchor(scene, "seller_reaction_stand")
+        from .s24_actor_depth_r03 import prepare as prepare_actor_depth
+        actor_depth = prepare_actor_depth(scene, frame)
         drawing, receipt = build_candidate(scene, frame, pose_id,
-                                           _depth(scene, stand.matrix_world.translation), diagnostic=True,
-                                           placement=placement_at(frame))
+                                           actor_depth["actor_depth_m"], diagnostic=True,
+                                           placement=spec["measured_placement"])
+        receipt["source_crop_actor_depth"] = actor_depth
+        receipt["source_placement_evidence"] = spec["placement_evidence"]
+        receipt["source_pose_library"] = "owner_pose_library_r03.get_pose_spec"
         cash_grips = [obj for obj in scene.objects
                       if obj.get("interaction_id") == "seller_cash_grip_left"
                       or obj.get("object_id") == "seller_cash_grip_left"]
@@ -157,14 +188,17 @@ def apply_method_canary(scene, result, frame):
                 "contact_pass": False,
                 "whole_hand_collision_pass": False,
             }
+        cash_canvas = receipt["landmarks"]["cash_pinch"]["canvas"]
         receipt["editorial_staging"] = {
-            "source_frame": 622, "whole_pose_placement": "CANONICAL_SOURCE_ARTWORK_NO_INVENTED_RECOIL",
+            "source_frame": frame,
+            "authored_drawing_source_frame": spec["reference_frame"],
+            "whole_pose_placement": "SOURCE_OBSERVED_HELD_DRAWING_WITH_FRAME_SPECIFIC_MEASURED_SIMILARITY",
             "actor_depth_anchor": stand.name, "feet_visible": False,
             "metric_height_or_support_pass": False,
-            "cash_grip_canvas_540x960": [145, 814],
-            "cash_grip_uv_top_left": [145 / 540.0, 814 / 960.0],
+            "cash_grip_canvas_540x960": cash_canvas,
+            "cash_grip_uv_top_left": [cash_canvas[0] / 540.0, cash_canvas[1] / 960.0],
             "cash_persistence_required": True,
-            "shared_source_track": receipt_at(frame),
+            "shared_source_track": spec["placement_evidence"],
             "cash_native_present": len(cash_grips) == 1,
             "cash_contact_candidate": cash_contact,
         }

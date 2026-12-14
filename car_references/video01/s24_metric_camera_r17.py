@@ -33,6 +33,7 @@ WHEEL_RADIUS_M = .320331991
 WHEEL_SPIN_606 = -18.6507625579834
 WHEEL_GEOMETRY_PIN = '034e07eb5f270d9f8854467fd2dadfe2c4e749bc11565442c716db8f0a9ad1de'
 CONTACT_CLEARANCE_M = .000025
+MESH_MATRIX_ENTRY_LIMIT = 2e-6
 SURFACES = ('Sale road continuous surface', 'Sale near curb',
             'Sale near concrete gutter', 'Sale sidewalk slab')
 CAMERA_PIN = 'd2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647'
@@ -109,6 +110,9 @@ def _mesh_states(objects):
     for obj in sorted(objects, key=lambda o: o.name):
         if obj.type != 'MESH':
             continue
+        if (obj.parent is None or obj.parent_type != 'OBJECT' or obj.parent_bone
+                or len(obj.constraints)):
+            raise RuntimeError('R17 mesh proof requires unconstrained object parenting: '+obj.name)
         materials = []
         for slot in obj.material_slots:
             mat = slot.material
@@ -119,8 +123,89 @@ def _mesh_states(objects):
                           'roughness': mat.roughness, 'metallic': mat.metallic})})
         states[obj.name] = {'geometry_uv_normals_slots_sha256': geometry_signature(obj.data),
                             'materials': materials,
-                            'matrix_local': [list(row) for row in obj.matrix_local]}
+                            'authored_transform': {
+                                'parent': obj.parent.name, 'parent_type': obj.parent_type,
+                                'parent_bone': obj.parent_bone, 'constraint_count': len(obj.constraints),
+                                'matrix_basis': [list(row) for row in obj.matrix_basis],
+                                'matrix_parent_inverse': [list(row) for row in obj.matrix_parent_inverse]},
+                            'derived_transform': {
+                                'matrix_local': [list(row) for row in obj.matrix_local],
+                                'matrix_world': _matrix(obj),
+                                'parent_world': _matrix(obj.parent)}}
     return states
+
+
+def _matrix_product(a, b):
+    return [[sum(float(a[i][k])*float(b[k][j]) for k in range(4))
+             for j in range(4)] for i in range(4)]
+
+
+def _require_mesh_states(before, after, phase):
+    """Keep authored data exact; admit derived rounding only with native evidence.
+
+    Blender4.3.2 computes matrix_local with a float inverse(parent_world) times
+    object_world. Moving a parent can change those derived last bits without
+    changing child transforms. This guard still rejects an unproven difference:
+    both actual worlds and derived locals must independently match the exact
+    authored basis/parent-inverse composition within the existing matrix bound.
+    """
+    exact_keys = ('geometry_uv_normals_slots_sha256', 'materials', 'authored_transform')
+    report = {'schema': 'R17_EXACT_AUTHORED_MESH_BOUNDED_DERIVED_MATRIX_GUARD_R01',
+              'phase': phase, 'matrix_entry_limit': MESH_MATRIX_ENTRY_LIMIT,
+              'immutable_fields_exact': False, 'native_transform_equations_pass': False,
+              'mesh_checks': {}, 'failures': []}
+    if set(before) != set(after):
+        report['failures'].append({'mesh_roster': {'before': sorted(before), 'after': sorted(after)}})
+    for name in sorted(set(before) & set(after)):
+        old, new = before[name], after[name]
+        changed = [key for key in exact_keys if old.get(key) != new.get(key)]
+        row = {'immutable_fields_changed': changed, 'matrix_local_changed_entries': []}
+        report['mesh_checks'][name] = row
+        if changed:
+            report['failures'].append({'object': name, 'immutable_fields_changed': changed})
+        for label, state in (('before', old), ('after', new)):
+            authored = state['authored_transform']; observed = state['derived_transform']
+            matrices = [authored['matrix_basis'], authored['matrix_parent_inverse'],
+                        observed['matrix_local'], observed['matrix_world'], observed['parent_world']]
+            if any(len(m) != 4 or any(len(r) != 4 or any(not math.isfinite(float(v)) for v in r)
+                                    for r in m) for m in matrices):
+                report['failures'].append({'object': name, 'phase': label, 'invalid_matrix': True})
+                continue
+            if (authored['parent_type'] != 'OBJECT' or authored['parent_bone']
+                    or authored['constraint_count'] != 0 or not authored['parent']):
+                report['failures'].append({'object': name, 'phase': label, 'unsupported_parenting': True})
+            local = _matrix_product(authored['matrix_parent_inverse'], authored['matrix_basis'])
+            world = _matrix_product(observed['parent_world'], local)
+            local_error = _matrix_error(observed['matrix_local'], local)
+            world_error = _matrix_error(observed['matrix_world'], world)
+            row[label+'_local_authored_composition_error'] = local_error
+            row[label+'_world_authored_composition_error'] = world_error
+            if max(local_error, world_error) > MESH_MATRIX_ENTRY_LIMIT:
+                report['failures'].append({'object': name, 'phase': label,
+                    'local_composition_error': local_error, 'world_composition_error': world_error})
+        old_local = old['derived_transform']['matrix_local']
+        new_local = new['derived_transform']['matrix_local']
+        if (len(old_local) == len(new_local) == 4
+                and all(len(r) == 4 for r in old_local+new_local)):
+            for i in range(4):
+                for j in range(4):
+                    a, b = float(old_local[i][j]), float(new_local[i][j])
+                    if math.isfinite(a) and math.isfinite(b) and a != b:
+                        row['matrix_local_changed_entries'].append(
+                            {'row': i, 'column': j, 'before': a, 'after': b, 'absolute_delta': abs(a-b)})
+            maximum = max((e['absolute_delta'] for e in row['matrix_local_changed_entries']), default=0.)
+            row['maximum_matrix_local_delta'] = maximum
+            if maximum > MESH_MATRIX_ENTRY_LIMIT:
+                report['failures'].append({'object': name, 'matrix_local_delta': maximum})
+    if report['failures']:
+        report['status'] = 'FAIL_UNPROVEN_MESH_OR_TRANSFORM_CHANGE'
+        print('R17_MESH_GUARD '+json.dumps(report, sort_keys=True), flush=True)
+        raise RuntimeError('R17 mesh preservation failed: '+json.dumps(report['failures'], sort_keys=True))
+    report['immutable_fields_exact'] = True
+    report['native_transform_equations_pass'] = True
+    report['status'] = 'PASS_EXACT_AUTHORED_DATA_AND_PROVEN_BOUNDED_DERIVED_ROUNDOFF'
+    print('R17_MESH_GUARD '+json.dumps(report, sort_keys=True), flush=True)
+    return report
 
 
 def _world_vertices(scene, piece):
@@ -322,8 +407,7 @@ def apply_canary(scene, result, frame):
     bpy.context.view_layer.update()
 
     new_meshes = _mesh_states(wheel_family+cash_family)
-    if original_meshes != new_meshes:
-        raise RuntimeError('R17 altered original wheel/cash mesh, UV, shader or child-local proportions')
+    mesh_preservation = _require_mesh_states(original_meshes, new_meshes, 'before_after_parent_placement')
     if any(name not in scene.objects or _matrix_error(matrix, _matrix(scene.objects[name])) > 2e-6
            for name, matrix in protected.items()):
         raise RuntimeError('R17 moved common world, other debris or lights')
@@ -421,7 +505,8 @@ def apply_canary(scene, result, frame):
             'uniform_scale_change': 0., 'evaluated_contact': contact,
             'inherited_piece_record': inherited_wheel},
         'native_ground_sha256': ground['sha256'], 'ground_objects': list(SURFACES),
-        'preserved_meshes': new_meshes, 'protected_world_matrices': protected,
+        'preserved_meshes': new_meshes, 'mesh_preservation_receipt': mesh_preservation,
+        'protected_world_matrices': protected,
         'context_holdout_status': 'FAIL_BACKGROUND_CONTEXT_STILL_SHIFTS_DO_NOT_PROMOTE',
         'limits': ['F614 is an unfitted wheel holdout; F606 and F622 supplied metric wheel observations.',
                    'Absolute curb-edge height semantics and hazy tire silhouette retain uncertainty.',
@@ -472,8 +557,9 @@ def verify_scene(scene, required=False):
         if obj is None or _matrix_error(_matrix(obj), matrix) > 3e-6:
             raise RuntimeError('R17 saved registered/protected object changed: '+name)
     meshes = [scene.objects.get(name) for name in state['preserved_meshes']]
-    if any(obj is None for obj in meshes) or _mesh_states(meshes) != state['preserved_meshes']:
-        raise RuntimeError('R17 original wheel/cash geometry, materials or child-local proportions changed')
+    if any(obj is None for obj in meshes):
+        raise RuntimeError('R17 original wheel/cash mesh is missing')
+    _require_mesh_states(state['preserved_meshes'], _mesh_states(meshes), 'actual_saved_scene_verification')
     ground = _ground(scene)
     if ground['sha256'] != state['native_ground_sha256']:
         raise RuntimeError('Actual native ground changed between R17 placement and reopen')

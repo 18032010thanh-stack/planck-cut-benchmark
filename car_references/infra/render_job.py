@@ -842,7 +842,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         verify_frame_actor_record(actor_receipt, config['character_activation'], frame)
         scene['quality_gate'] = 'ACTOR_RENDER_PENDING_ACTUAL_IMAGE_MOTION_AND_FULL_FILM_QA'
     if frame in request.get('character_method_diagnostic_frames', []):
-        if (request['stage'] != 'env_canary' or frame not in (116, 622)
+        if (request['stage'] != 'env_canary' or frame not in (116, 534, 622)
                 or transition or shot_override is not None
                 or config['builder_module'] != 'car_references.video01.environment'
                 or request.get('save_blend') is not True):
@@ -883,6 +883,14 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                 or request.get('save_blend') is not True):
             raise RuntimeError('R04 front-shell diagnostic cannot replace ordinary production or motion')
         from car_references.infra.front_shell_diagnostic_r04 import apply_diagnostic
+        apply_diagnostic(scene, result, frame)
+    if frame in request.get('s24_front_flight_diagnostic_frames', []):
+        from car_references.infra.front_flight_diagnostic_r18 import validate_request_scope, apply_diagnostic
+        validate_request_scope(request)
+        if (request['stage'] != 'env_canary' or transition or shot_override is not None
+                or config['builder_module'] != 'car_references.video01.environment'
+                or request.get('save_blend') is not True or config.get('character_activation')):
+            raise RuntimeError('R18 flight review is diagnostic-only and cannot substitute ordinary production')
         apply_diagnostic(scene, result, frame)
     metadata = record_json({k: v for k, v in result.items() if k != 'scene'})
     s24_surface_before = None
@@ -1038,6 +1046,9 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         if frame in request.get('s24_front_shell_diagnostic_frames', []):
             from car_references.infra.front_shell_diagnostic_r04 import verify_reopened
             metadata['s24_front_shell_native_persistence'] = verify_reopened(scene, frame)
+        if frame in request.get('s24_front_flight_diagnostic_frames', []):
+            from car_references.infra.front_flight_diagnostic_r18 import verify_scene as verify_front_flight
+            metadata['s24_front_flight_native_persistence'] = verify_front_flight(scene, frame, actual_save_reopen=True)
         if dirty_winding_before is not None:
             dirty_winding_after = verify_dirty_winding(scene, required=True)
             if dirty_winding_before != dirty_winding_after:
@@ -1062,6 +1073,10 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                                       if occlusion_setup and occlusion_setup['enabled'] else 'Native display RGB fade when declared, then native title overlay and FFmpeg RGB composition required'
                                       if title_record['visible'] else 'No title overlay declared')}
         saved_keys.add(snapshot_key)
+    if (frame in request.get('s24_front_flight_diagnostic_frames', [])
+            and 's24_front_flight_native_persistence' not in metadata):
+        from car_references.infra.front_flight_diagnostic_r18 import verify_scene as verify_front_flight
+        metadata['s24_front_flight_native_persistence'] = verify_front_flight(scene, frame, actual_save_reopen=False)
     if metric_r17 and not metadata.get('s24_metric_camera_r17_persistence', {}).get('actual_native_save_reopen_performed'):
         raise RuntimeError('Every R17 research frame requires its own actual packed/reopened scene')
     if dirty_winding_before is not None and 'dirty_winding_persistence' not in metadata:

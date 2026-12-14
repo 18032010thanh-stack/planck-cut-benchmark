@@ -1,0 +1,38 @@
+{
+  "schema": "AF_S06_COMPLETE_REVIEW_R01",
+  "run_id": 49329540064,
+  "commit": "29f6435a464c969b4042f7630fb6db7248093f17",
+  "frames_reviewed": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124
+  ],
+  "frame_count": 17,
+  "fps": 24,
+  "actual_private_comparison_sha256": "ca78c6f1035ee02c27fa4b351fc864a20df0c874aa12ba3d685a54757fbd78d8",
+  "review_method": "Root inspected every returned video frame; omitted output images were requested again before counting as seen.",
+  "status": "SCOPED_ENVIRONMENT_CONTINUITY_PASS_WITH_P2_DETAILS",
+  "findings": [
+    "All17source/native frames viewed at24fps through paged video inspection. The physical phone drifts smoothly with no object jump or transient geometry change.",
+    "Native phone, focal separation and sky/background remain stable. Source poles, buildings, ground and phone reflectance retain appearance/asset P2 differences.",
+    "Actors intentionally absent; earlier116method proof cannot establish all17frame hand or facial motion."
+  ],
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actor_pass": false,
+  "whole_video_pass": false,
+  "full_current_video_QA_rounds": 0
+}

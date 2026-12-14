@@ -61,6 +61,8 @@ def load_plan(path: Path) -> dict:
         raise ValueError("Physical-clock diagnostics cannot enter whole-video assembly")
     if request.get("s24_front_shell_diagnostic_frames"):
         raise ValueError("R04 front-shell diagnostics cannot enter whole-video assembly")
+    if request.get("s24_front_flight_diagnostic_frames"):
+        raise ValueError("R18 flight diagnostics cannot enter whole-video assembly")
     if request.get("s24_metric_camera_diagnostic_frames"):
         raise ValueError("R17 metric camera research has an open context gate and cannot enter whole-video assembly")
     if request["frames"] != list(range(FRAME_COUNT)):

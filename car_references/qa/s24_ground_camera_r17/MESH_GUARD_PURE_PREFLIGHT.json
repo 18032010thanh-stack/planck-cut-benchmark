@@ -1,0 +1,31 @@
+{
+  "schema": "R17_MESH_GUARD_PURE_PREFLIGHT_R01",
+  "helper_sha256": "c54dd6793d966708c3cb2845f4486e570d27be913502504b71063109926c00a1",
+  "test_sha256": "895fe05062bb83e06695a4136e841b8495d4da683e30d62c4ab82178d6bd0408",
+  "checks": [
+    "exact_identity_pass",
+    "bounded_derived_only_delta_with_unchanged_authored_and_world_equations_pass",
+    "geometry_uv_normals_slots_changed_reject",
+    "shader_changed_reject",
+    "authored_basis_changed_below_derived_tolerance_reject",
+    "parent_inverse_changed_below_derived_tolerance_reject",
+    "parent_identity_changed_reject",
+    "bone_parenting_reject",
+    "constraint_added_reject",
+    "actual_world_does_not_follow_authored_parent_transform_reject",
+    "local_derived_difference_exceeds_bound_reject",
+    "non_finite_world_reject",
+    "non_finite_local_reject",
+    "missing_mesh_reject",
+    "additional_mesh_reject",
+    "even_identical_derived_values_reject_if_authored_equation_fails"
+  ],
+  "all_passed": true,
+  "count": 16,
+  "camera_and_wheel_geometry_and_declared_solve_pins_unchanged": true,
+  "local_Blender_executed": false,
+  "native_AI_failure_exact_differing_field_known": false,
+  "native_roundoff_cause_proven": false,
+  "next_actual_gate": "Native classification must prove every field and bound before beauty; otherwise fail with detailed diff.",
+  "context_holdout_status": "FAIL_BACKGROUND_CONTEXT_STILL_SHIFTS_DO_NOT_PROMOTE"
+}

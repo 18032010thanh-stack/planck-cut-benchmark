@@ -53,6 +53,7 @@ def inspect_frame_coverage(frame,shot_id):
                          "NO_VISIBLE_SURFACE_CONTACT",
                          "NATIVE_GROUNDED_VERTICAL_ART_PLANE",
                          "NATIVE_SINGLE_VISIBLE_SOLE_ART_PLANE",
+                         "NATIVE_KNEELING_GROUND_AND_TOOL_PLANES",
                          "EXPLICIT_NATIVE_PLANE_CONTACTS"}
             if binding not in supported:
                 issues.append("CONTACT_BINDING_MISSING_OR_UNRESOLVED")
@@ -137,20 +138,28 @@ def _prepare_native_binding(scene,spec):
     placement = spec["measured_placement"]
     if binding["kind"]=="NATIVE_GROUNDED_VERTICAL_ART_PLANE":
         from .grounded_actor_plane_r03 import prepare
-        return prepare(scene,spec,placement)
-    if binding["kind"]=="NATIVE_SINGLE_VISIBLE_SOLE_ART_PLANE":
+        binding=prepare(scene,spec,placement)
+    elif binding["kind"]=="NATIVE_SINGLE_VISIBLE_SOLE_ART_PLANE":
         from .single_sole_actor_plane_r03 import prepare
-        return prepare(scene,spec,placement)
-    if spec.get("vertical_native_art_plane"):
+        binding=prepare(scene,spec,placement)
+    elif binding["kind"]=="NATIVE_KNEELING_GROUND_AND_TOOL_PLANES":
+        from .kneeling_actor_plane_r03 import prepare
+        binding=prepare(scene,spec,placement)
+    elif spec.get("vertical_native_art_plane"):
         from .vertical_actor_plane_r03 import prepare
-        return prepare(scene,spec,placement)
-    if spec.get("depth_policy")=="BEHIND_REAL_PHONE_CASE_FOR_SOURCE_DOF":
+        binding=prepare(scene,spec,placement)
+    elif spec.get("depth_policy")=="BEHIND_REAL_PHONE_CASE_FOR_SOURCE_DOF":
         from ..video01.physical_phone import BODY_NAME
         point = _point(spec["contact_landmarks_canvas"]["phone_finger_back"],placement)
         hit = _surface_hit(scene,BODY_NAME,point)
         binding["depth_m"] = max(_depth(scene,hit["mesh"].matrix_world @ Vector(v))
                                  for v in hit["mesh"].bound_box)+.006
         binding["planes"].append(dict(hit,group="phone_fingers_near",clearance_m=.0015))
+    elif spec.get("depth_policy")=="SHARED_S24_SOURCE_CROP_PAVEMENT_BOUND":
+        from .s24_actor_depth_r03 import prepare
+        record=prepare(scene,spec["placement_evidence"]["frame"])
+        binding["depth_m"]=record["actor_depth_m"]
+        binding["source_crop_actor_depth"]=record
     else:
         stand = _anchor(scene,spec["depth_anchor"])
         binding["depth_m"] = _depth(scene,stand.matrix_world.translation)
@@ -159,7 +168,10 @@ def _prepare_native_binding(scene,spec):
         raise RuntimeError("Source actor depth anchor is behind the camera")
     if binding["kind"]=="NATIVE_RETAINED_CASH_ANCHOR_COMPARISON_REQUIRED":
         binding["cash_anchor"] = _anchor(scene,"seller_cash_grip_left")
-    elif binding["kind"]=="EXPLICIT_NATIVE_PLANE_CONTACTS":
+    # A supported floor/airborne construction must not silently drop an
+    # additional tool or wheel grip. Prepare every declared contact before
+    # constructing any curve, regardless of the body's depth policy.
+    if spec.get("native_plane_contacts"):
         for item in spec["native_plane_contacts"]:
             canvas = _point(spec["contact_landmarks_canvas"][item["landmark"]],placement)
             surface = item.get("surface") or item.get("mesh_name")
@@ -228,10 +240,21 @@ def build_actors(scene,result,frame):
         elif binding["kind"]=="NATIVE_SINGLE_VISIBLE_SOLE_ART_PLANE":
             from .single_sole_actor_plane_r03 import bind
             contacts.append(bind(scene,drawing,spec,binding))
+        elif binding["kind"]=="NATIVE_KNEELING_GROUND_AND_TOOL_PLANES":
+            from .kneeling_actor_plane_r03 import bind
+            contacts.append(bind(scene,drawing,spec,binding))
         elif binding["kind"]=="NATIVE_AIRBORNE_VERTICAL_ART_PLANE":
             from .vertical_actor_plane_r03 import bind
             contacts.append(bind(scene,drawing,spec,binding))
         for plane in binding["planes"]:
+            # Ground conversion already scaled ink from the original art
+            # depth. Restore that baseline before the second projection so
+            # a hand's bevel does not get scaled twice by two target depths.
+            group=drawing.groups[plane["group"]]
+            for obj in drawing.layers:
+                if (obj.parent==group and obj.get("shape_role")=="ink stroke"
+                        and "ground_art_original_bevel_depth" in obj):
+                    obj.data.bevel_depth=float(obj["ground_art_original_bevel_depth"])
             data = bind_group_to_contact_plane(drawing,plane["group"],plane["point"],
                                               plane["normal"],plane["clearance_m"])
             data.update({"native_surface_object":plane["mesh"].name,"native_surface_polygon":plane["polygon"]})
@@ -251,6 +274,8 @@ def build_actors(scene,result,frame):
                 "cash_behind_hand_camera_depth_m":_depth(scene,point)-_depth(scene,hand),
                 "surface_triangle_verified":False,"contact_pass":False})
         receipt["contact_bindings"] = contacts
+        if binding.get("source_crop_actor_depth"):
+            receipt["source_crop_actor_depth"] = binding["source_crop_actor_depth"]
         if spec.get("ground_source_evidence"):
             receipt["ground_source_observations"] = spec["ground_source_evidence"]
             receipt["visible_ground_contact_pass"] = False

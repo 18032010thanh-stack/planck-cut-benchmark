@@ -459,7 +459,7 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
                    'foreground_wheel_spin':'Unwrapped X angle from cumulative keyed XY distance divided by original .320331991m radius; no random/stateful simulation',
                    'wheel_ground_fit_limit':'Fixed native camera/curb/tyre fit leaves about10-40 native pixels of visible vertical-bound residual at sampled frames; no scaling or floating correction',
                    'wheel_support_method':'Every rotated native source vertex against unchanged curb bevel, gutter, sidewalk and road top envelope; clamps height only to prevent penetration',
-                   'red_piece_identification':'Door with side mirror observed in adjacent F571/F572; bumper interpretation superseded',
+                   'red_piece_identification':'Upper mirror-bearing door571--573 and simultaneous separate lower-right red fragment573; the latter is represented by one licensed painted skin with inferred exact identity',
                    'door_side':'Driver +X chosen from source geometry; exact source-film side remains inferred',
                    'door_window':'Lowered/open treatment retained from clean car; no unsupported full glass pane added',
                    'plate_text_status':'OBSERVED_LUGAN_3D_AND_PARAGUAY; F504/F508',
@@ -467,8 +467,8 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
                    'plate_face_correction':'Printed normal toward camera at596/598; same rebound positions, no plate recoloring',
                    'plate_floor_fit':'F602+ XY/yaw fit on native sidewalk; plate dimensions .53x.115m unchanged; observed corner residual up to11px remains',
                    'red_panel_support':'Shallow door leaf at F606; rear tip enters existing hedge envelope at X3.53. Foliage support is inferred, not a rigid-body result',
-                   'door_pose_evidence':'F571 pale edge; F572 mirror and diagonal edge; F574 foreshortened panel; F586-F606 shallow red leaf. Entire inner face color is not established',
-                   'door_geometry_correction':'Excluded only isolated 3-vertex roof chip above Z1.10; original door/mirror/inner-trim vertices remain unchanged',
+                   'door_pose_evidence':'Early571--573 pale edge and housing are identified; F574 hazy patch is partial/unresolved. Late red body leaf is not forced to be the early mirror-bearing door',
+                   'door_geometry_correction':'Early assembly retains the original door/mirror/inner-trim vertices after the existing isolated roof-chip exclusion. Late body fragment keeps the original231-face painted skin island only; exact part association is inferred',
                    'door_animation_pivot_car_local':list(DOOR_ANIMATION_PIVOT),
                    'front_animation_pivot_car_local':list(FRONT_ASSEMBLY_ANIMATION_PIVOT),
                    'front_fragment_scope':'Original complete painted hood plus central kidney frames/bars only; no side headlamp bowls, rings, bulbs, lenses or indicator assemblies',
@@ -518,6 +518,8 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
         pivot = (DOOR_ANIMATION_PIVOT if key=='door_panel' else
                  FRONT_ASSEMBLY_ANIMATION_PIVOT if key=='front_assembly' else None)
         _recenter(piece,pivot)
+    from .door_fragments_r18 import prepare_native, pose_override
+    diagnostics['door_fragments_r18'] = prepare_native(pieces,root)
     from .tire_surface_r15 import apply_to_piece
     diagnostics['tire_surface_r15'] = {
         key: apply_to_piece(pieces[key]) for key in ('wheel_airborne', 'wheel_foreground')}
@@ -541,7 +543,12 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
 
     anchors = {}
     for key,piece in pieces.items():
-        position,rotation = _pose_at(key,frame)
+        door_candidate = pose_override(key,frame,origin=origin,baseline_poses=POSES)
+        if door_candidate is None:
+            position,rotation = _pose_at(key,frame)
+        else:
+            position=Vector(door_candidate['location_local_m'])
+            rotation=Euler(tuple(math.radians(x) for x in door_candidate['rotation_xyz_degrees']),'XYZ')
         plate_candidate = None
         if key == 'plate':
             from .s24_plate_pose_r13 import plate_pose_override
@@ -571,8 +578,14 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
             position.z = max(position.z,-_floor_height(piece)+.008)
         if key=='plate' and frame>=590:
             position.z=max(position.z,-_floor_height(piece)+.006)
+        if key=='door_panel':
+            position.z=max(position.z,-_floor_height(piece)+.008)
+        if key=='door_overhead' and frame>=578:
+            # Its entire silhouette has left image-left by575. Bound only
+            # the inferred hidden settlement on the existing road surface.
+            position.z=max(position.z,-origin[2]-_floor_height(piece)+.008)
         piece.location = position
-        visible = frame >= POSES[key][0][0]
+        visible = frame >= (564 if key=='door_overhead' else POSES[key][0][0])
         for obj in piece.children_recursive:
             obj.hide_render = not visible
         anchor = _empty('V01_CRASH_ANCHOR_'+key,root)
@@ -589,6 +602,8 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
             'source_dimensions':list(piece.get('source_dimensions',(.53,.115,.003)))}
         if plate_candidate is not None:
             diagnostics['pieces'][key]['early_plate_r13'] = plate_candidate
+        if door_candidate is not None:
+            diagnostics['pieces'][key]['door_fragments_r18'] = door_candidate
         if support is not None:
             diagnostics['pieces'][key]['ground_world_z']=support
             diagnostics['pieces'][key].update(wheel_contact)

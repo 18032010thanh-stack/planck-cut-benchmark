@@ -64,13 +64,13 @@ def validate_request(request: dict) -> dict:
         if (not isinstance(method, list) or not method
                 or any(type(v) is not int for v in method)
                 or method != sorted(set(method))
-                or not set(method).issubset({116, 622})
+                or not set(method).issubset({116, 534, 622})
                 or not set(method).issubset(frames)
                 or request["stage"] != "env_canary"
                 or request.get("save_blend") is not True
                 or request.get("audit_mode") or request.get("native_shot_overrides")
                 or set(method).intersection(request.get("component_probe_frames", []))):
-            raise ValueError("Character method research requires saved canonical F116/F622 canaries; it is not production or accepted environment footage")
+            raise ValueError("Character method research requires saved F116/F534/F622 canaries; it is not production or accepted environment footage")
     if "s07_semantic_transition_frames" in request:
         semantic = request["s07_semantic_transition_frames"]
         if (not isinstance(semantic, list) or not semantic
@@ -133,6 +133,12 @@ def validate_request(request: dict) -> dict:
                 or request.get("audit_mode") or request.get("native_shot_overrides")
                 or set(physical).intersection(request.get("component_probe_frames", []))):
             raise ValueError("Physical-clock diagnostics require saved F515 only, without production, old pose, audit, transition or same-frame component-probe substitution")
+    if "s24_front_flight_diagnostic_frames" in request:
+        if __package__:
+            from .front_flight_diagnostic_r18 import validate_request_scope
+        else:
+            from front_flight_diagnostic_r18 import validate_request_scope
+        validate_request_scope(request)
     if "s24_front_shell_diagnostic_frames" in request:
         front = request["s24_front_shell_diagnostic_frames"]
         if (not isinstance(front, list) or not front

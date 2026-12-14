@@ -1,0 +1,101 @@
+{
+  "schema": "R17_AI_NATIVE_GUARD_FAILURE_AND_BOUNDED_REPAIR_R01",
+  "failed_run": 49336913754,
+  "failed_commit": "194cfbd749f709b6a29e5a074598c510f9b4863b",
+  "verified_failure_evidence": {
+    "run": 49336913754,
+    "commit": "194cfbd749f709b6a29e5a074598c510f9b4863b",
+    "archives_verified": true,
+    "jobs": [
+      {
+        "artifact": {
+          "id": 16789151860,
+          "name": "car-receipts-49336913754-1-v01-001-000622-000622",
+          "digest": "sha256:0e3f972ecb11560714ecfcdfb2e81c9c6cb437a17d7dfc0c3deb484c34dcd357",
+          "size_in_bytes": 161289
+        },
+        "receipt_dir": "/workspace/scratch/92a2104432fa/evidence/AI/failed/car-receipts-49336913754-1-v01-001-000622-000622",
+        "job_status": "FAILED_PARTIAL_OUTPUT_PRESERVED",
+        "expected_frames": [
+          622
+        ],
+        "valid_frames": 0,
+        "missing_frames": [
+          622
+        ],
+        "native_wall_seconds": 43.72,
+        "actual_native_image_exists": false
+      },
+      {
+        "artifact": {
+          "id": 16789022122,
+          "name": "car-receipts-49336913754-1-v01-000-000606-000614",
+          "digest": "sha256:be574f36953456ca7a3bebd87bda9435d6d37691b4d293b94b913bc6e50ee986",
+          "size_in_bytes": 161341
+        },
+        "receipt_dir": "/workspace/scratch/92a2104432fa/evidence/AI/failed/car-receipts-49336913754-1-v01-000-000606-000614",
+        "job_status": "FAILED_PARTIAL_OUTPUT_PRESERVED",
+        "expected_frames": [
+          606,
+          614
+        ],
+        "valid_frames": 0,
+        "missing_frames": [
+          606,
+          614
+        ],
+        "native_wall_seconds": 38.096,
+        "actual_native_image_exists": false
+      }
+    ],
+    "native_images": 0,
+    "visual_pass": false,
+    "motion_pass": false
+  },
+  "failure_location": "apply_canary: original_meshes != new_meshes, before first beauty and before saved R17 snapshot",
+  "failure_message": "R17 altered original wheel/cash mesh, UV, shader or child-local proportions",
+  "native_field_diff_logged_by_failed_version": false,
+  "native_roundoff_cause_already_proven": false,
+  "source_implementation_evidence": {
+    "source": "https://github.com/blender/blender/blob/v4.3.2/source/blender/blenkernel/intern/object.cc",
+    "function": "BKE_object_matrix_local_get",
+    "finding": "Parent-relative matrix_local is derived from the inverse parent world and object world using float matrices. Parent changes can therefore alter derived last bits even if authored child data is exact.",
+    "inference": "This is a specific plausible explanation for the composite failure; it is not a retrospective measurement of the failed AI field."
+  },
+  "repair": {
+    "helper_sha256": "c54dd6793d966708c3cb2845f4486e570d27be913502504b71063109926c00a1",
+    "exact_preservation": [
+      "mesh geometry topology UV loop normals material-slot signature",
+      "material graph signatures",
+      "object roster",
+      "matrix_basis",
+      "matrix_parent_inverse",
+      "parent identity/type/bone and zero constraint count"
+    ],
+    "required_evidence_before_any_matrix_local_difference_can_pass": [
+      "Finite4x4 matrices only",
+      "Unconstrained OBJECT parenting only",
+      "Every exact authored/mesh/material field matches",
+      "Each before and after world matrix agrees with parent_world * matrix_parent_inverse * matrix_basis within2e-6 per matrix entry",
+      "Each before and after matrix_local agrees with matrix_parent_inverse * matrix_basis within2e-6 per matrix entry",
+      "Every matrix_local before/after entry differs by at most2e-6"
+    ],
+    "diagnostics": "Emit all changed matrix_local entries, both transform-equation residuals, all differing immutable fields, and any failure before beauty. Save successful parent-placement proof in the sealed scene declaration. Repeat the native proof before save and after actual reopen.",
+    "if_any_condition_fails": "Reject with detailed object/field diagnostics; no image or geometry quality pass.",
+    "existing_camera_geometry_QA_pins_unchanged": true,
+    "existing_ground_contact_protectedworld_and_context_guards_unchanged": true
+  },
+  "pure_preflight": "car_references/qa/s24_ground_camera_r17/MESH_GUARD_PURE_PREFLIGHT.json",
+  "pure_checks_passed": 16,
+  "existing_request_driver_and_assembly_negative_checks_passed": [
+    20,
+    9,
+    6
+  ],
+  "local_Blender_executed": false,
+  "new_native_recovery_job_dispatched_by_agent": false,
+  "ordinary_activation": false,
+  "context_holdout_status": "FAIL_BACKGROUND_CONTEXT_STILL_SHIFTS_DO_NOT_PROMOTE",
+  "native_visual_pass": false,
+  "source_motion_pass": false
+}

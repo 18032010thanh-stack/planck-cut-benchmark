@@ -1,0 +1,102 @@
+{
+  "schema": "CAR_CHARACTER_NATIVE_AG_F622_REVIEW_R03",
+  "source_frame": 622,
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native": {
+    "run_id": 49333627989,
+    "commit": "fba4ff7b453e4604f2c372abe46a6f7bafd4c513",
+    "image_sha256": "8f3df0d30b1757d41935a35c5386d390d64272684d96668cf0198ccb7a5e2578",
+    "image_size": [
+      720,
+      1280
+    ],
+    "samples": 32,
+    "receipt_binding_verified_by": "runner_control VERIFIED_RECEIPTS.json",
+    "camera_R17_included": false
+  },
+  "priority_review": {
+    "anatomy": {
+      "head_skull_jaw_shoulder_family": "visually consistent with reference front held pose",
+      "sleeve_gap_R02": "visibly improved from AC large V gap; held hanging sleeve now readable",
+      "P0": "Native pavement hides trousers at approxcanvas y935, while source trousers continue beyond y960. Existing path extends to1000 but ground intersection is real. Early534 adds second cause: editorialscale mapsold1000to891.2."
+    },
+    "gaze": {
+      "heavy_lid_axes": "visually aligned in the same front deadpan family",
+      "no_new_iris_target_claim": true
+    },
+    "hands_and_cash": {
+      "visible": "Native cash remains behind hanging fingers; empty grip defect resolved",
+      "anchor_projection_error_canvas": 0.0031491286433271933,
+      "anchor_camera_depth_gap_m": 0.0014998912811279297,
+      "whole_hand_collision_pass": false,
+      "remaining": "Grouped fingers and free-hand contour still need source/motion review. Anchor agreement does not verify full grip."
+    },
+    "palette": {
+      "measured_source_native_medians": {
+        "skin_base": [
+          [
+            216,
+            174,
+            158
+          ],
+          [
+            217,
+            176,
+            159
+          ]
+        ],
+        "hair_base": [
+          [
+            56,
+            31,
+            24
+          ],
+          [
+            63,
+            37,
+            28
+          ]
+        ],
+        "hoodie_mid": [
+          [
+            193,
+            45,
+            32
+          ],
+          [
+            217,
+            51,
+            37
+          ]
+        ],
+        "hoodie_lower": [
+          [
+            132,
+            30,
+            23
+          ],
+          [
+            203,
+            31,
+            9
+          ]
+        ]
+      },
+      "finding": "Source darkening starts nearer torso centre and has different chromatic response from existing native vignette. A single flat red cannot reproduce all regions. Preserve environment for joint-context review."
+    }
+  },
+  "implemented_candidate_fixes": {
+    "trouser_continuation": "Authored outer/inner sides extrapolated tocanonical1200; no invented feet. All89placementends beyond crop guard980.",
+    "depth": "Read-only actual pavement samples bound common actor/cash plane before source-cropped continuation is occluded. Neither stand, floor nor camera moves.",
+    "cash": "Original geometryUV/material/rigidpose preserved; uniform depth ratio keeps same screen size. Metadata fields retained for R17.",
+    "palette": "Separate S24 observed regional body/collar/hair/skin/trouser targets; S06 unchanged. Full position-dependent grading remains pending."
+  },
+  "scope": "One actual GitHub method diagnostic. This is not environment acceptance, actor production approval or full timeline motion QA.",
+  "native_visual_pass": false,
+  "native_contact_pass": false,
+  "native_motion_pass": false,
+  "next_native_required": [
+    "F622 updated depth/cash/colour",
+    "F534 source crop continuation and pre-impact smoke occlusion"
+  ]
+}

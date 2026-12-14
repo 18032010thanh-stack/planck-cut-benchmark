@@ -39,7 +39,7 @@ def _foundation():
 
 def _material(key, calibrated_colors, signature):
     import bpy
-    if key not in PALETTE:
+    if key not in calibrated_colors:
         raise ValueError("Undefined character palette role: " + key)
     name = "CAR_CHAR_R02_" + signature[:10] + "_" + key
     existing = bpy.data.materials.get(name)
@@ -228,7 +228,9 @@ def build_candidate(scene, frame, pose_id, depth_m, *, diagnostic=False,
     rows = pose["factory"]()
     from .palette_calibration_r02 import calibrate_palette
     used_colors = {row["color"] for row in rows} | {"ink"}
-    calibrated_colors, palette_receipt = calibrate_palette(scene, {key: PALETTE[key] for key in used_colors})
+    palette = dict(PALETTE)
+    palette.update(pose.get("palette", {}))
+    calibrated_colors, palette_receipt = calibrate_palette(scene, {key: palette[key] for key in used_colors})
     names = [row["name"] for row in rows]
     if len(names) != len(set(names)):
         raise ValueError("Semantic contour labels must be unique within a pose")
@@ -237,7 +239,8 @@ def build_candidate(scene, frame, pose_id, depth_m, *, diagnostic=False,
         pivot = _point(pose["head_pivot"] if row["group"] in {"head", "face"}
                        else pose["body_pivot"], placement)
         before = len(drawing.layers)
-        drawing.shape(row["name"], path, row["color"], row["layer"],
+        primitive_color = row["color"] if row["color"] in base.PALETTE else "skin"
+        drawing.shape(row["name"], path, primitive_color, row["layer"],
                       row["group"], tuple(pivot),
                       outline=row["outline_width"] * placement["scale"], stroke=row["stroke"])
         for obj in drawing.layers[before:]:

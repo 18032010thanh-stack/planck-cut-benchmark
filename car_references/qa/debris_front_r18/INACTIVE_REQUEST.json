@@ -1,0 +1,94 @@
+{
+  "request_id": "v01_r18_front_flight_587_598_INACTIVE",
+  "stage": "env_canary",
+  "frame_count": 623,
+  "frames": [
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598
+  ],
+  "s24_front_flight_diagnostic_frames": [
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598
+  ],
+  "width": 720,
+  "height": 1280,
+  "samples": 32,
+  "threads": 4,
+  "max_parallel": 6,
+  "save_blend": true,
+  "chunk_size": 6,
+  "render_timeout_minutes": 45,
+  "asset_manifest": "car_references/assets/manifest.json",
+  "direct_runner_hosts": [
+    "ubuntu-24.04"
+  ],
+  "chunks": [
+    {
+      "frames": [
+        587,
+        588,
+        589,
+        590,
+        591,
+        592
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        593,
+        594,
+        595,
+        596,
+        597,
+        598
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ]
+    }
+  ],
+  "quality_scope": {
+    "purpose": "Inactive exact12-frame flight diagnostic after verified W592/593/596 stills. Inspect orientation/phase, not final footage.",
+    "late_contact_bridge_included": false,
+    "ordinary_and_final_assembly_allowed": false,
+    "physical_motion_pass": false,
+    "visual_pass": false,
+    "motion_pass": false,
+    "complete_current_video_QA_rounds": 0
+  }
+}

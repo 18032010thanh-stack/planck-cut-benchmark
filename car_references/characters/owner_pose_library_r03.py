@@ -230,6 +230,7 @@ def get_pose_spec(shot_id,frame):
         spec = dict(POSES["owner_s24_front_deadpan"])
         spec["drawing_id"] = "owner_s24_front_deadpan"
         spec["depth_anchor"] = "seller_reaction_stand"
+        spec["depth_policy"] = "SHARED_S24_SOURCE_CROP_PAVEMENT_BOUND"
         spec["measured_placement"] = placement_at(frame)
         spec["placement_evidence"] = receipt_at(frame)
         spec["contact_binding_status"] = "NATIVE_RETAINED_CASH_ANCHOR_COMPARISON_REQUIRED"

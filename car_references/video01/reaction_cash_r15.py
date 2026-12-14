@@ -48,6 +48,7 @@ def build_reaction_cash(frame, scene):
     from .remaining_hand_props import build_seller_cash, CASH_WIDTH, CASH_THICKNESS
     from .reaction_context_refinement import camera_pose
     from ..characters.s24_editorial_placement_r01 import placement_at
+    from ..characters.s24_actor_depth_r03 import prepare as prepare_actor_depth
 
     # The environment has just created its real structural locators. Resolve
     # their dependency-graph matrices before recording or reading the depth.
@@ -69,9 +70,8 @@ def build_reaction_cash(frame, scene):
     dx, dy = CANONICAL_PINCH[0] - pivot[0], CANONICAL_PINCH[1] - pivot[1]
     pinch = (pivot[0] + scale * (math.cos(angle)*dx - math.sin(angle)*dy) + translation[0],
              pivot[1] + scale * (math.sin(angle)*dx + math.cos(angle)*dy) + translation[1])
-    depth = -(camera.matrix_world.inverted() @ stands[0].matrix_world.translation).z
-    if depth <= 0:
-        raise RuntimeError('Seller stand is behind the native camera')
+    actor_depth = prepare_actor_depth(scene, frame)
+    depth = actor_depth['actor_depth_m']
     plane = [v * (depth / -v.z) for v in camera.data.view_frame(scene=scene)]
     xmin, xmax = min(v.x for v in plane), max(v.x for v in plane)
     ymin, ymax = min(v.y for v in plane), max(v.y for v in plane)
@@ -82,7 +82,8 @@ def build_reaction_cash(frame, scene):
     # A varying focal length changes metres-per-canvas-unit; keep the note's
     # ratio to the authored hand constant instead of using background zoom.
     focal_ratio = camera_pose(CANONICAL_FRAME)['lens'] / camera.data.lens
-    uniform_scale = CANONICAL_UNIFORM_SCALE * scale * focal_ratio
+    uniform_scale = (CANONICAL_UNIFORM_SCALE * scale * focal_ratio *
+                     actor_depth['depth_ratio_from_stand'])
     local_pinch = Vector((CASH_WIDTH/2+.0002, CASH_THICKNESS/2+.00017, -.016))
     right = camera.matrix_world.to_3x3() @ Vector((1,0,0))
     up = camera.matrix_world.to_3x3() @ Vector((0,1,0))
@@ -134,6 +135,8 @@ def build_reaction_cash(frame, scene):
         'construction_seed_shot':19, 'pose':placement,
         'canonical_uniform_scale':CANONICAL_UNIFORM_SCALE,
         'uniform_editorial_scene_scale':uniform_scale,
+        'source_crop_actor_depth':actor_depth,
+        'uniform_depth_compensation':actor_depth['depth_ratio_from_stand'],
         'cash_pinch_canvas_540x960':pinch,
         'cash_pinch_world_m':list(grip.matrix_world.translation),
         'world_pose':list(root.location),

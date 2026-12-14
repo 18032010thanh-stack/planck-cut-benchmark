@@ -43,6 +43,8 @@ def inputs(plan_path, receipt_inputs, frame_directory, start, end):
         raise ValueError('Physical-clock static diagnostics cannot be certified as accepted motion')
     if needed.intersection(plan['request'].get('s24_front_shell_diagnostic_frames', [])):
         raise ValueError('R04 still diagnostics have unaccepted physics and cannot be assembled as motion evidence')
+    if needed.intersection(plan['request'].get('s24_front_flight_diagnostic_frames', [])):
+        raise ValueError('R18 flight diagnostics cannot enter accepted production motion assembly')
     if plan['request'].get('s24_metric_camera_diagnostic_frames'):
         raise ValueError('R17 metric camera research has an open context gate and cannot establish production motion')
     if not needed.issubset(plan['request']['frames']):
@@ -77,6 +79,9 @@ def inputs(plan_path, receipt_inputs, frame_directory, start, end):
             verify_assembly_frame_actor(row, activation, frame)
             if row.get('pose_diagnostic_only') or row.get('builder_metadata', {}).get('pose_diagnostic_only'):
                 raise ValueError('Diagnostic-only native snapshots cannot enter motion assembly')
+            if ('s24_front_flight_native_diagnostic' in row
+                    or 's24_front_flight_native_diagnostic' in row.get('builder_metadata', {})):
+                raise ValueError('R18 diagnostic flight metadata cannot enter production motion assembly')
             if 's24_metric_camera_r17' in row or 's24_metric_camera_r17' in row.get('builder_metadata', {}):
                 raise ValueError('R17 metric camera research metadata cannot enter motion assembly')
             if frame in records:

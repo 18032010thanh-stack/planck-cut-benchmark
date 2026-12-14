@@ -1,0 +1,354 @@
+{
+  "schema": "CAR_OWNER_REPAIR_SOURCE_TRACKS_R03",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_fps": 24,
+  "source_canvas": [
+    540,
+    960
+  ],
+  "source_frames_directly_inspected": {
+    "S11": [
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232
+    ],
+    "S12": [
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246
+    ]
+  },
+  "implemented_exposure": {
+    "S11": {
+      "frames": [
+        219,
+        232
+      ],
+      "reference_frame": 226,
+      "body": "ONE_OBSERVED_KNEELING_RIGHT_PROFILE_HOLD",
+      "face": "HEAVY_DOWNWARD_EYE_CLOSED_WORK_MOUTH_HOLD",
+      "independent_head_max_disagreement_canvas": 0.4945113056383898
+    },
+    "S12": {
+      "frames": [
+        241,
+        241
+      ],
+      "reference_frame": 241,
+      "body": "LEFT_PROFILE_DEEP_BEND_CANONICAL_ONLY",
+      "not_expanded_to241_243": "Head and shoe hold, but independent hand crops expose arm/hand movement at242. Needs component replacement; do not propagate canonical hand."
+    }
+  },
+  "measurement": "Brightness-normalized source grayscale registration on manually selected visible actor regions; uniform scale/rotation/translation only. Independent head fit is a disagreement diagnostic, not a ground-truth motion or anatomy score. No pixels, mask, source texture, traced contours or rendered candidate are embedded.",
+  "S11_registration_excludes_tool_and_hand": true,
+  "floor_evidence": "Original source-visible knee/trailing toe/front sole silhouette observations retained; these are not skeletal joint centres. Actual ground/tool binding remains mandatory.",
+  "tracks": {
+    "S11": [
+      {
+        "frame": 219,
+        "scale": 0.9369232555247078,
+        "rotation_degrees": -0.3470642597877469,
+        "translation_canvas": [
+          3.23126599446681,
+          -6.279719861012659
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.28921713648945013,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.12974351459155203,
+        "max_body_head_fit_disagreement_canvas": 0.4945113056383898
+      },
+      {
+        "frame": 220,
+        "scale": 0.9464679142610235,
+        "rotation_degrees": -0.3384987499586048,
+        "translation_canvas": [
+          2.694102408653048,
+          -5.359214745136738
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.2681517840867324,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.11522264480554746,
+        "max_body_head_fit_disagreement_canvas": 0.2432409486002316
+      },
+      {
+        "frame": 221,
+        "scale": 0.9567593315649957,
+        "rotation_degrees": -0.3242509038653068,
+        "translation_canvas": [
+          2.1303283452202857,
+          -4.37263510119251
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.251930442534903,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.1172436387670714,
+        "max_body_head_fit_disagreement_canvas": 0.2505786914698392
+      },
+      {
+        "frame": 222,
+        "scale": 0.9674553315688156,
+        "rotation_degrees": -0.3322429609874739,
+        "translation_canvas": [
+          1.5444791692332807,
+          -3.3811685639465896
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.24628181480482456,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.1095645847253535,
+        "max_body_head_fit_disagreement_canvas": 0.23455764961281442,
+        "observed_source_hold_interval": [
+          222,
+          223
+        ]
+      },
+      {
+        "frame": 223,
+        "scale": 0.9674553315688156,
+        "rotation_degrees": -0.3322429609874739,
+        "translation_canvas": [
+          1.5444791692332807,
+          -3.3811685639465896
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.24625606421742968,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.1095645847253535,
+        "max_body_head_fit_disagreement_canvas": 0.23456899218082314,
+        "observed_source_hold_interval": [
+          222,
+          223
+        ]
+      },
+      {
+        "frame": 224,
+        "scale": 0.9781017767925679,
+        "rotation_degrees": -0.3207314607850655,
+        "translation_canvas": [
+          0.9466161224832157,
+          -2.356954175646169
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.23370797633051701,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.11483204147215653,
+        "max_body_head_fit_disagreement_canvas": 0.2206354416319607
+      },
+      {
+        "frame": 225,
+        "scale": 0.9891770631124824,
+        "rotation_degrees": -0.3164925442296597,
+        "translation_canvas": [
+          0.3346251531308734,
+          -1.307772541493881
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.22640231339914,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.11139747083131851,
+        "max_body_head_fit_disagreement_canvas": 0.3038462157359554
+      },
+      {
+        "frame": 226,
+        "scale": 1.0,
+        "rotation_degrees": 0.0,
+        "translation_canvas": [
+          0.0,
+          0.0
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.0,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.0,
+        "max_body_head_fit_disagreement_canvas": 0.0,
+        "observed_source_hold_interval": [
+          226,
+          227
+        ]
+      },
+      {
+        "frame": 227,
+        "scale": 1.0,
+        "rotation_degrees": 0.0,
+        "translation_canvas": [
+          0.0,
+          0.0
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.01502707536309737,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.006760031654112518,
+        "max_body_head_fit_disagreement_canvas": 0.0023176297478174276,
+        "observed_source_hold_interval": [
+          226,
+          227
+        ]
+      },
+      {
+        "frame": 228,
+        "scale": 1.011267706199495,
+        "rotation_degrees": -0.002675812748562258,
+        "translation_canvas": [
+          -0.6196608625443346,
+          1.065470885411379
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.07062758092394215,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.05768780804525598,
+        "max_body_head_fit_disagreement_canvas": 0.035042265556090635
+      },
+      {
+        "frame": 229,
+        "scale": 1.0226850856567322,
+        "rotation_degrees": 0.31920587074486834,
+        "translation_canvas": [
+          -0.9814678588498396,
+          2.4522971788890655
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.23987418253782608,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.10595862599535988,
+        "max_body_head_fit_disagreement_canvas": 0.2667079581551952
+      },
+      {
+        "frame": 230,
+        "scale": 1.0348090701009898,
+        "rotation_degrees": 0.3256830483945382,
+        "translation_canvas": [
+          -1.643667807207734,
+          3.601613126257037
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.25248890634597493,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.10589537435820989,
+        "max_body_head_fit_disagreement_canvas": 0.27384655796561114
+      },
+      {
+        "frame": 231,
+        "scale": 1.047396714046304,
+        "rotation_degrees": 0.32333503833314287,
+        "translation_canvas": [
+          -2.326875303963738,
+          4.803442691989092
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.2679222394971378,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.10990474048963113,
+        "max_body_head_fit_disagreement_canvas": 0.2674869497216549,
+        "observed_source_hold_interval": [
+          231,
+          232
+        ]
+      },
+      {
+        "frame": 232,
+        "scale": 1.047396714046304,
+        "rotation_degrees": 0.32333503833314287,
+        "translation_canvas": [
+          -2.326875303963738,
+          4.803442691989092
+        ],
+        "pivot_canvas": [
+          215,
+          575
+        ],
+        "normalized_rms": 0.26789802330522594,
+        "source_points": 10624,
+        "independent_head_registration_normalized_rms": 0.10995213142880833,
+        "max_body_head_fit_disagreement_canvas": 0.26832639915087964,
+        "observed_source_hold_interval": [
+          231,
+          232
+        ]
+      }
+    ],
+    "S12": [
+      {
+        "frame": 241,
+        "scale": 1.0,
+        "rotation_degrees": 0.0,
+        "translation_canvas": [
+          0.0,
+          0.0
+        ],
+        "pivot_canvas": [
+          358.0,
+          239.0
+        ],
+        "normalized_rms": 0.0,
+        "source_points": null,
+        "independent_head_registration_normalized_rms": 0.0,
+        "max_body_head_fit_disagreement_canvas": 0.0
+      }
+    ]
+  },
+  "native_visual_pass": false,
+  "native_contact_pass": false,
+  "native_motion_pass": false
+}

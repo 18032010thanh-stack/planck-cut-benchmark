@@ -1,0 +1,103 @@
+{
+  "schema": "AN_S24_DIAGNOSTIC_REQUEST_PREFLIGHT",
+  "frame_count": 19,
+  "job_count": 5,
+  "request_sha256": "63385d69995dcd80bf89f3726c63b77dd8069cd267c84e181e923037e9682096",
+  "workflow_sha256": "c608c0ac6e5d9e36a9c3b6837355dd4a1fd7de5ed3831153125626b3e6e41b01",
+  "jobs": [
+    {
+      "id": "v01-000-000534-000534",
+      "frames": [
+        534
+      ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        400
+      ]
+    },
+    {
+      "id": "v01-001-000571-000576",
+      "frames": [
+        571,
+        573,
+        576
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "id": "v01-002-000587-000592",
+      "frames": [
+        587,
+        588,
+        589,
+        590,
+        591,
+        592
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "id": "v01-003-000593-000598",
+      "frames": [
+        593,
+        594,
+        595,
+        596,
+        597,
+        598
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "id": "v01-004-000606-000622",
+      "frames": [
+        606,
+        614,
+        622
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        400,
+        400,
+        500
+      ]
+    }
+  ],
+  "rejected_counterfactuals": [
+    533,
+    535,
+    621,
+    623,
+    "env_motion",
+    "actor_canary",
+    "final"
+  ],
+  "minimum_setup_upload_headroom_seconds": 900,
+  "method_534_reason": "AG622 revealed floor clipping; source534 uses a smaller measured drawing and has separate crop exposure, requiring actual source534 proof. No full actor production activation.",
+  "front_native_history_reused": "W592593596; exact12flight frames587598 retain diagnostic metadata and assembly exclusion.",
+  "R17_context_gate": "FAIL_RETAINED_NATIVE_RECOVERY_ONLY",
+  "native_executed": false,
+  "local_Blender": false,
+  "full_current_video_QA_rounds": 0
+}

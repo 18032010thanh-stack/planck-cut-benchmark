@@ -1,0 +1,41 @@
+{
+  "schema": "AF_S07_COMPLETE_REVIEW_R01",
+  "run_id": 49329540064,
+  "commit": "29f6435a464c969b4042f7630fb6db7248093f17",
+  "frames_reviewed": [
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143
+  ],
+  "frame_count": 19,
+  "fps": 24,
+  "actual_private_comparison_sha256": "9a763ad8191082f5672eedb278f253b123bbab32ff22163bde880bf5a8bd8e2e",
+  "review_method": "Root inspected every returned video frame; omitted output images were requested again before counting as seen.",
+  "status": "SCOPED_MOTION_COHERENT_TRANSITION_ONSET_P1_OPEN",
+  "findings": [
+    "All19source/native frames viewed at24fps. Handset moves coherently;133134chunk join has no new discontinuity. Same-frame native car capture stays registered in the case.",
+    "Source upper-right boundary and UI progressively veil around142143; native remains opaque. This confirms the already documented L143 onset issue, not a new claim that a global alpha adjustment is correct.",
+    "Source skyline/vehicle details, paint, UI weight and ground differ; hands are intentionally absent and their contact/occlusion still need native actor QA.",
+    "Do not sign off the completeS07S08transition until the incoming144151 sequence and early spatial onset are reviewed together."
+  ],
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actor_pass": false,
+  "whole_video_pass": false,
+  "full_current_video_QA_rounds": 0
+}
