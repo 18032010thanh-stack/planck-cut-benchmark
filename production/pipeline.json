@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R23-native-wall-alternating-lamellar-fiber-field",
+  "request_id": "R24-recovery-five-missing-frames-on-R23-native-source",
   "fps": 60,
   "size": [
     1080,
@@ -286,7 +286,7 @@
   },
   "limits": {
     "max_parallel": 20,
-    "max_qa_jobs": 8,
+    "max_qa_jobs": 2,
     "chunk_frames": 4,
     "chunk_timeout_seconds": 6300
   },
@@ -297,34 +297,17 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "R18 matched full-res source frames S1070 and W1140 show the wall has rows of both small round and elongated pale sections, with alternating orientation and warm/olive patches; prior single-axis strong warp produces larger irregular merged patterns. R23 uses two native 3D strand families with common lamellae and continuous owner octant coordinates, preserves cellulose, cameras, blade, animation and earlier corrections. Physical density and color values are first hypotheses to be assessed from native Cycles renders; no visual approval.",
-  "canary_batch_frames": 3,
+  "notes": "Operational recovery only: retain R23 native renderer, scene geometry, animation, quality, pinned Blender archive and motion gate. R20 and R21 each lost one job to an unrelated packages.microsoft.com apt index HTTP 403. Use Ubuntu-only signed dependency indexes; render only the five missing frame numbers on the current source. New dependency identity; never mix old revisions as final evidence. No visual acceptance or full production.",
+  "canary_batch_frames": 2,
   "canary_priority_frames": {
     "strawberry": [
-      1014,
-      1033,
-      1048,
-      1068,
-      1069,
-      1070,
-      1071,
-      1092,
-      1120,
-      1150,
-      1176
+      2107,
+      2108,
+      2109
     ],
     "watermelon": [
-      1116,
-      1130,
-      1138,
-      1139,
-      1140,
-      1141,
-      1160,
-      1180,
-      1200,
-      1230,
-      1264
+      1995,
+      2294
     ]
   },
   "paired_benchmarks": false,
@@ -335,106 +318,66 @@
   },
   "canary_frames": {
     "strawberry": [
-      1014,
-      1033,
-      1048,
-      1068,
-      1069,
-      1070,
-      1071,
-      1092,
-      1120,
-      1150,
-      1176
+      2107,
+      2108,
+      2109
     ],
     "watermelon": [
-      1116,
-      1130,
-      1138,
-      1139,
-      1140,
-      1141,
-      1160,
-      1180,
-      1200,
-      1230,
-      1264
+      1995,
+      2294
     ]
   },
   "motion_ranges": {
     "strawberry": [
       [
-        1068,
-        1071
+        2107,
+        2109
       ]
     ],
-    "watermelon": [
-      [
-        1138,
-        1141
-      ]
-    ]
+    "watermelon": []
   },
   "review_scope": {
     "reference_runs": [
-      49166054938,
-      49166866148,
       49168421247,
       49170293633,
-      49170604220
+      49171184283
     ],
-    "expected_unique_native_frames": 22,
-    "expected_jobs": 8,
-    "motion_native_frames": 8,
+    "expected_unique_native_frames": 5,
+    "expected_jobs": 2,
+    "motion_native_frames": 3,
     "native_motion_windows": {
       "strawberry": [
         [
-          1068,
-          1071
+          2107,
+          2109
         ]
       ],
+      "watermelon": []
+    },
+    "missing_from_earlier_runs": {
       "watermelon": [
-        [
-          1138,
-          1141
-        ]
+        1995,
+        2294
+      ],
+      "strawberry": [
+        2107,
+        2108,
+        2109
       ]
     },
-    "source_observations": [
-      "S1070 and W1140 show organized alternating circular/elongated cross sections in layers on opposite faces, with regional contrast and warmth",
-      "S1070 ROI x730-1000 y360-650 source median 134/124/94, R18 161/140/103. Component proxy source 39, R18 10 (ROI thresholded high-pass); not a direct physical pore count",
-      "W1140 x740-990 y900-1200 source median134/113/80, R18 146/129/98"
-    ],
     "new_identity_required": true,
     "no_full_production_authorization": true
   },
-  "qa_motion_chunk_frames": 4,
+  "qa_motion_chunk_frames": 3,
   "qa_measured_frame_seconds": {
     "strawberry": {
-      "1014": 45,
-      "1033": 45,
-      "1048": 45,
-      "1068": 45,
-      "1069": 45,
-      "1070": 45,
-      "1071": 45,
-      "1092": 45,
-      "1120": 45,
-      "1150": 45,
-      "1176": 45
+      "2107": 21,
+      "2108": 21,
+      "2109": 21
     },
     "watermelon": {
-      "1116": 45,
-      "1130": 45,
-      "1138": 45,
-      "1139": 45,
-      "1140": 45,
-      "1141": 45,
-      "1160": 45,
-      "1180": 45,
-      "1200": 45,
-      "1230": 45,
-      "1264": 45
+      "1995": 165,
+      "2294": 165
     }
   },
   "qa_balance_stills": true,

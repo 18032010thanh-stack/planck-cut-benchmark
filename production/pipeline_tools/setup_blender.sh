@@ -22,8 +22,25 @@ for package in "${packages[@]}"; do
   if ! dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null | grep -qx installed; then missing+=("$package"); fi
 done
 if ((${#missing[@]})); then
-  sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
-  sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y --no-install-recommends "${missing[@]}"
+  # These packages are all Ubuntu packages. Do not let unrelated preinstalled
+  # Microsoft/third-party repositories abort the signed Ubuntu dependency setup.
+  # The workflow pins ubuntu-24.04, whose official Deb822 source is ubuntu.sources.
+  ubuntu_sources=/etc/apt/sources.list.d/ubuntu.sources
+  if [[ ! -s "$ubuntu_sources" ]]; then
+    printf '::error::Expected Ubuntu 24.04 official source file is missing: %s\n' "$ubuntu_sources" >&2
+    exit 1
+  fi
+  apt_opts=(
+    -o "Dir::Etc::sourcelist=$ubuntu_sources"
+    -o Dir::Etc::sourceparts=-
+    -o APT::Get::List-Cleanup=0
+    -o Acquire::Retries=3
+    -o Acquire::http::Timeout=30
+    -o Acquire::https::Timeout=30
+  )
+  # Keep signature checks enabled; treat a failed Ubuntu index as an actual failure.
+  sudo apt-get "${apt_opts[@]}" -o APT::Update::Error-Mode=any update -qq
+  sudo apt-get "${apt_opts[@]}" install -y --no-install-recommends "${missing[@]}"
 fi
 runtime_cache="$HOME/.cache/planck-blender/$archive_hash"
 mkdir -p "$runtime_cache"
