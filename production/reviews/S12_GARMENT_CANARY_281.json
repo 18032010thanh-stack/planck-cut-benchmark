@@ -1,0 +1,119 @@
+{
+  "schema": "dream.scoped-canary-production-gate/v1",
+  "title": "S12 garment-only authorization for 20 frames after actual F281 review",
+  "status": "PASS_FOR_SCOPED_GARMENT_REPAIR",
+  "reviewer": "Pip / root",
+  "reviewed_at_utc": "2026-12-14T15:21:36.382190+00:00",
+  "scope": {
+    "scene": "S12",
+    "pass": "integrated",
+    "observed_frames": [
+      281
+    ],
+    "authorized_render_frames": [
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      282,
+      283
+    ],
+    "authorized_render_frame_count": 20,
+    "authorized_request_id": "dream-house-s12-garment20-after-f281-20261214",
+    "whole_four_canary_batch_approved": false,
+    "unrendered_positions_visually_approved": false,
+    "final_motion_or_master_approved": false,
+    "basis": "Root authorizes the independent garment repair at F263–283 using the actual F281 scoped review; F281 is already rendered and excluded. Push and crouch remainder frames are outside this authorization."
+  },
+  "actual_root_observation": {
+    "frame": 281,
+    "status": "PASS_FOR_SCOPED_GARMENT_REPAIR",
+    "reviewer": "Pip / root",
+    "reviewed_at_utc": "2026-12-14T15:21:36.382190+00:00",
+    "artifact_id": 16768284583,
+    "png_sha256": "b09775a2cf7b8b2fa9a70cf9c5f6ab3fabc25d7ff3a1f65389dcfc644aa03452",
+    "dependency_sha256": "448387618f179d1d74b6752625707648cf17332d5b557670e265c2ae042d2c0e",
+    "proof_sha256": "4138f87e8f4a23f28e823daa943a9f8ec1f528c8f04c48b9c5ecd1bad7b46117",
+    "reference_frame": 281,
+    "reference_source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+    "findings": [
+      "Separate trouser legs, wide cuffs and two distinct shoes are readable in the actual native render.",
+      "Bent lower-body silhouette and two-hand tool placement remain coherent; no new visible garment/hand intersection in the scoped sample.",
+      "This does not approve the unrendered25 positions or final motion. Inherited warehouse asset/layout differences remain; no exact replica claim."
+    ],
+    "blocking_defects": []
+  },
+  "root_observation_record": {
+    "path": "results/dream-s12/canary/ROOT_CANARY_OBSERVATIONS.json",
+    "sha256": "8924280827cc53ec3f5827935f48ccf85dece53da4787e1c189bfb5f9c1c5774",
+    "status_at_binding": "PARTIAL_NOT_FULL_BATCH_APPROVAL"
+  },
+  "canary_binding": {
+    "repository": "18032010thanh-stack/planck-cut-benchmark",
+    "workflow": ".github/workflows/pip-master.yml",
+    "run_id": 49316198809,
+    "run_attempt": 1,
+    "producer_source_commit": "eacc498836f3259daf9699e6765f6344336ea7cd",
+    "producer_source_tree": "05a4e70b3b3bccf9b84d9163e09ace5db14ca7ed",
+    "request_id": "dream-house-s12-final29-four-canaries-standard-20261214",
+    "request_path": "production/request.json",
+    "request_sha256": "c253ef1ca7ada00248f5ec7b667f6580ef22b6588b44ab6609efc8fd9195acf0",
+    "manifest_sha256": "5ea588f4862c4ea9c7dd3d0e595c5846c15a0316a7787b8752a6457ada67a5a0",
+    "job": {
+      "id": "s12-final29-canary-281",
+      "scene": "S12",
+      "frames": [
+        281
+      ],
+      "mode": "integrated"
+    },
+    "native_artifact": {
+      "id": 16768284583,
+      "name": "native-master-49316198809-s12-final29-canary-281-1",
+      "archive_sha256": "aeecc957cbdb353ea025d4f5f1c2e478afa53c174cbbd575336b9d7c8c6db80e",
+      "size_in_bytes": 3856922,
+      "source_commit": "eacc498836f3259daf9699e6765f6344336ea7cd",
+      "run_id": 49316198809,
+      "run_attempt": 1
+    },
+    "frame": {
+      "scene": "S12",
+      "frame": 281,
+      "pass": "integrated",
+      "path": "frames/S12_F0281_integrated.png",
+      "png_sha256": "b09775a2cf7b8b2fa9a70cf9c5f6ab3fabc25d7ff3a1f65389dcfc644aa03452",
+      "bytes": 3119201,
+      "proof_path": "proof/S12_F0281.jpg",
+      "proof_sha256": "4138f87e8f4a23f28e823daa943a9f8ec1f528c8f04c48b9c5ecd1bad7b46117",
+      "source_commit": "eacc498836f3259daf9699e6765f6344336ea7cd",
+      "dependency_sha256": "448387618f179d1d74b6752625707648cf17332d5b557670e265c2ae042d2c0e",
+      "environment_source_commit": "3d59c8bc656662e94616040197357e49d3446b89",
+      "environment_artifact_id": 16681139749,
+      "scene_sha256": "08f9133c59917087bb07398a4eb233984bc7adeab8110ffdd2893d7f57d0e1a8",
+      "pose_sha256": "4a1f3de8aa111177583d1bfe347fcbd89c6ec701b45bdf3c9c5a6bb61436acb2",
+      "camera_sha256": "a24bab6734c842b4b7992b657605a93fe4b1c22182d91f65aa406ba982443dbc",
+      "state_sha256": "d1f95c24d175ec4a1d9132c6d7fe94c13b4fee622b4e9f5d78538b0bcd4d18d3",
+      "render_sha256": "bb786aeee97d23251a9cd60f36c2c9f8f71acfddb898a75b4d2cdb7b7e33c2a1",
+      "receipt_visual_gate_unchanged": "NOT_REVIEWED"
+    },
+    "artifact_metadata_pins": {
+      "metadata/receipts.json": "c3e513a40a621ae0ee7ab58c40029805c74ebe9349e2b903b22794e94a3ee84e",
+      "metadata/job.json": "9d4d08e08af91373adcb0c5863d6cba9abf6d565bb54a5c230e7022c9b8c9aba",
+      "metadata/S12_F0281.json": "54498afe048bfbfe5c31b67da156f6cf10d12fda1d780e71771e13f6f96ca12a"
+    }
+  }
+}
