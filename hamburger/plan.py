@@ -18,6 +18,7 @@ def main():
     assert meta['origin']['method']=='procedural' and meta['origin']['ai_content'] is False
     assert 'CC0 1.0' in license and 'No' in license and 'generative AI model produced the geometry or textures directly' in license
     assert p.stat().st_size==meta['files']['glb']['bytes']
+    assert sha(p)=='fd987a15ade432d05c07dc54c5861cc0b70fdbae14b13415633b491b86a25555', 'Inspected licensed asset revision changed'
     data=p.read_bytes();magic,version,length=struct.unpack_from('<4sII',data)
     assert magic==b'glTF' and version==2 and length==len(data)
     n,kind=struct.unpack_from('<I4s',data,12);assert kind==b'JSON'

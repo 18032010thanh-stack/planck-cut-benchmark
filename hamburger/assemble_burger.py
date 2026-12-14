@@ -36,10 +36,26 @@ def audio(path,cuts):
             return env*(.038*math.sin(2*math.pi*(f*u-220*u*u))+.026*(2*rng.random()-1))
         add(t,dur,transient,(-.35 if k%2 else .35))
     add(48.13,4.5,lambda u:.072*math.sin(2*math.pi*55*u)*math.sin(min(1,u/.45)*math.pi/2)*math.exp(-.8*u))
+    # Learned loudness arc of the two actual references: soft opening,
+    # steady rhythmic exploration, energetic nucleus/proton climax35-40s,
+    # then dark descent and a quieter resolved ending. Original composition;
+    # neither reference waveform nor melody is used. Values below describe
+    # relative envelope, not a claim of exact reference music.
+    knots=[(0,.70),(5,.80),(18,.92),(26,1.0),(32,1.12),(35,1.32),(38,1.50),
+           (41,.99),(46,.82),(48.1,.86),(N/FPS,.65)]
+    def envelope(t):
+        n=max(0,min(len(knots)-2,bisect.bisect_right([p[0] for p in knots],t)-1))
+        a,g=knots[n];b,h=knots[n+1]
+        u=max(0.,min(1.,(t-a)/(b-a)));u=u*u*(3.-2.*u)
+        return g+(h-g)*u
+    # Normalize an independently generated soundtrack with a soft limiter;
+    # prevent overlap of accelerated cut accents from clipping.
+    power=sum(left[i]*left[i]+right[i]*right[i] for i in range(total))/(2*total)
+    gain=min(4.0,.16/max(1e-6,math.sqrt(power)))
     pcm=array.array('h')
     for i in range(total):
-        t=i/SR;fade=min(1.,t/.12,(N/FPS-t)/.38)
-        pcm.extend((int(32767*max(-.94,min(.94,left[i]*fade))),int(32767*max(-.94,min(.94,right[i]*fade)))))
+        t=i/SR;fade=min(1.,t/.12,(N/FPS-t)/.38);g=gain*envelope(t)*fade
+        pcm.extend((int(32767*.94*math.tanh(left[i]*g/.94)),int(32767*.94*math.tanh(right[i]*g/.94))))
     with wave.open(str(path),'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes(pcm.tobytes())
 
 def main():

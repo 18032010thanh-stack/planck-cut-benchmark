@@ -1,0 +1,3 @@
+# EP03 challenge clarified by user
+
+The user expressly has no source Hamburger video and intends an original third episode. Earlier audit's REFERENCE_MISSING is not an actual blocker. The two provided fruit films are the complete style reference set. Match their style nearly exactly, introduce only hamburger-specific content. Preserve prior audit as historical code review, but replace its reference intake requirement with style-invariant review against both fruit films. Actual asset retrieval verified in GitHub run49237118418, artifact16727783673; all other QA and visual gates remain necessary.

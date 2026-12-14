@@ -14,6 +14,11 @@ from common import empty,mat,cube,look_at
 from hud import HUD
 from label_timing import label_state
 from micro_assets import _cube
+# Physical width and topology measured from the actual CC0 GLB fetched in
+# GitHub run49237118418, artifact16727783673. This episode is ORIGINAL;
+# the two provided fruit films are the only style references.
+ASSET_SHA='fd987a15ade432d05c07dc54c5861cc0b70fdbae14b13415633b491b86a25555'
+LAST_BUN_ASSET_CUT=12
 WIDTH=.134
 END=339
 FRAMES=3224
@@ -133,12 +138,15 @@ def crumb_material(name,kind,absolute=False):
     if kind in ('tomato','cheese','lettuce'):
         p.inputs['Subsurface Weight'].default_value=.08
         p.inputs['Coat Weight'].default_value=.09
-    if absolute:
+    # Use the same rest-space domain on the actual imported bread caps
+    # and subsequent microscopic cuts. This is a 3D procedural surface
+    # field, not a claim of measured microscopy or boolean air cavities.
+    if absolute or kind=='bread':
         tc=node(m,'ShaderNodeAttribute','BREAD_PHYSICAL_DOMAIN')
-        tc.attribute_name='cell_material_position';coord=tc.outputs['Vector']
+        tc.attribute_name='burger_domain_position';coord=tc.outputs['Vector']
     else:
         tc=node(m,'ShaderNodeTexCoord','IMPORTED_CUT_COORDINATES');coord=tc.outputs['Generated']
-    scale=({'bread':.9,'matrix':78.,'starch':2200.}[kind] if absolute else (18. if kind=='bread' else 11.))
+    scale=({'bread':32.,'matrix':700.,'starch':3500.}[kind] if absolute or kind=='bread' else 11.)
     noise=texture(m,'ShaderNodeTexNoise',coord,scale*2.2,'ORGANIC_GRAIN')
     noise.inputs['Detail'].default_value=3.0;noise.inputs['Roughness'].default_value=.65
     vor=texture(m,'ShaderNodeTexVoronoi',coord,scale,'NATIVE_POROUS_STRUCTURE')
@@ -169,6 +177,21 @@ def starch_palette(material):
         if x:x.inputs[slot].default_value=(*value,1)
     put('R11_FIBER_PALETTE',1,(.25,.20,.11))
     put('R11_FIBER_PALETTE',2,(.70,.59,.36))
+    # Change the existing cylinder sections into irregular 3D granule/
+    # branch-like sections, preserving the reference's macro composition,
+    # shader handoff, steel reflections and cut-domain continuity.
+    # This remains an explanatory starch illustration, not an atomistic model.
+    for name in ('FIBER_CROSS_SECTIONS','SUBFIBRIL_PORES'):
+        vor=n.get(name)
+        if vor:
+            vor.voronoi_dimensions='3D'
+            vor.inputs['Randomness'].default_value=.70 if name=='FIBER_CROSS_SECTIONS' else .35
+            scale_socket=vor.inputs['Vector']
+            field=n.get('R10_FIBER_POSITION')
+            if field and (not scale_socket.is_linked or scale_socket.links[0].from_node!=field):
+                material.node_tree.links.new(field.outputs['Vector'],scale_socket)
+    reveal=n.get('FIBER_BUNDLE_REVEAL')
+    if reveal:reveal.inputs[1].default_value=(.70,.59,.36,1)
     put('R11_FIBER_FINE_PALETTE',1,(.35,.28,.16))
     put('R11_FIBER_FINE_PALETTE',2,(.78,.69,.49))
     put('R09_CHAIN_OLIVE_MATRIX',1,(.26,.21,.13))
@@ -187,56 +210,106 @@ def role(name,z):
         if any(w in k for w in words):return kind
     return 'bread' if z<.18 or z>.68 else 'patty' if z<.38 else 'cheese' if z<.45 else 'tomato' if z<.57 else 'lettuce'
 def asset_geometry(path):
+    # The inspected file is one atlas, 50 disconnected components:
+    # 8 ingredient islands + 42 sesame islands. Exact triangle counts
+    # disambiguate overlapped heights, not guessed colors or invented layers.
+    assert digest(path)==ASSET_SHA,'Unexpected asset revision; do not remap blindly'
     before=set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(path))
     bpy.context.view_layer.update()
     imported=[o for o in bpy.data.objects if o not in before]
     meshes=[o for o in imported if o.type=='MESH' and len(o.data.polygons)>0]
-    assert meshes,'GLB contained no usable mesh'
+    assert len(meshes)==1,'Locked burger atlas must contain one mesh'
     pts=[o.matrix_world@v.co for o in meshes for v in o.data.vertices]
     lo=Vector(tuple(min(v[i] for v in pts) for i in range(3)))
     hi=Vector(tuple(max(v[i] for v in pts) for i in range(3)))
     extent=hi-lo;center=(lo+hi)*.5
-    assert extent.x>0 and extent.y>0 and extent.z>0
-    assert .4<extent.z/max(extent.x,extent.y)<1.3,('Unexpected standing orientation',tuple(extent))
-    scale=2./max(extent.x,extent.y)
+    assert .4<extent.z/max(extent.x,extent.y)<1.3
+    scale=2./max(extent.x,extent.y);height=extent.z*scale
     root=empty('LICENSED_IMPORTED_HAMBURGER')
     caps={k:crumb_material('CUT_'+k,k) for k in ('bread','patty','cheese','lettuce','tomato','onion','seed')}
-    objects=[];parts=[];triangles=0
-    # Each mesh is copied from the asset; exterior UV and material data survive.
-    for o in meshes:
-        d=o.data.copy();d.transform(Matrix.Scale(scale,4)@Matrix.Translation(-center)@o.matrix_world)
-        bm=bmesh.new();bm.from_mesh(d)
-        bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=0.000003)
-        bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free();d.update()
-        z=(sum(v.co.z for v in d.vertices)/len(d.vertices)/ (extent.z*scale))+.5
-        k=role(o.name+' '+' '.join(m.name for m in d.materials if m),z)
-        # An atlas mesh can contain all layers. Assign each cap to the height
-        # of its actual cut loop, not the arbitrary atlas material.
-        span=max(v.co.z for v in d.vertices)-min(v.co.z for v in d.vertices)
-        mixed=span>.6*extent.z*scale
+    objects=[];parts=[];triangles=0;island_report=[]
+    src=meshes[0]
+    d=src.data.copy()
+    d.transform(Matrix.Scale(scale,4)@Matrix.Translation(-center)@src.matrix_world)
+    bm=bmesh.new();bm.from_mesh(d)
+    bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.000003)
+    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+    bm.verts.index_update()
+    groups={};sizes=collections.Counter();seen=set()
+    for v in bm.verts:
+        if v in seen:continue
+        stack=[v];seen.add(v);vs=[]
+        while stack:
+            cur=stack.pop();vs.append(cur)
+            for e in cur.link_edges:
+                other=e.other_vert(cur)
+                if other not in seen:seen.add(other);stack.append(other)
+        fs={f for p in vs for f in p.link_faces}
+        n=sum(len(f.verts)-2 for f in fs)
+        sizes[n]+=1
+        z=sum(v.co.z for v in vs)/len(vs)/height+.5
+        role_name={64:'sesame',1056:'tomato',1536:'onion',3584:'bottom_bun',3840:'patty',5184:'lettuce'}.get(n)
+        if n==4608:role_name='top_bun' if z>.60 else 'cheese'
+        assert role_name is not None,(n,z)
+        groups.setdefault(role_name,set()).update(v.index for v in vs)
+        edges={e for p in vs for e in p.link_edges}
+        island_report.append({'part':role_name,'triangles':n,'height_center':z,
+                              'open_edges':sum(e.is_boundary for e in edges)})
+    assert sizes=={64:42,1056:2,1536:1,3584:1,3840:1,4608:2,5184:1},dict(sizes)
+    assert len(groups)==8,groups.keys()
+    bm.to_mesh(d);bm.free();d.update()
+    # Reuse actual native triangles, UV layers and the original atlas
+    # material. Group the two tomato slices and all sesame pieces by role;
+    # not 50 duplicated heavyweight materials. No mesh is drawn from scratch.
+    for name,indices in sorted(groups.items()):
+        k='bread' if name.endswith('_bun') else 'seed' if name=='sesame' else name
+        part=d.copy()
+        local=bmesh.new();local.from_mesh(part);local.verts.ensure_lookup_table()
+        bmesh.ops.delete(local,geom=[v for v in local.verts if v.index not in indices],context='VERTS')
+        # The locked source has precisely24 open boundary edges in the
+        # onion component only. Keep its visible native geometry; close
+        # its existing seam before any physical cut.
+        open_edges=[e for e in local.edges if e.is_boundary]
+        repaired=0
+        if open_edges:
+            assert name=='onion' and len(open_edges)==24,(name,len(open_edges))
+            seam=bmesh.ops.holes_fill(local,edges=open_edges,sides=0).get('faces',[])
+            repaired=sum(len(f.verts)-2 for f in seam)
+            for f in seam:f.material_index=0
+        bmesh.ops.recalc_face_normals(local,faces=list(local.faces));local.to_mesh(part);local.free();part.update()
         cap_ids=[]
-        for name,material in caps.items():
-            cap_ids.append(len(d.materials));d.materials.append(material)
-        d['burger_cap_indices']=cap_ids
-        d['burger_role']=k;d['burger_mixed']=mixed
-        d['burger_original_height']=extent.z*scale
-        ob=bpy.data.objects.new('ASSET_'+o.name,d);bpy.context.collection.objects.link(ob)
-        ob.parent=root;ob['burger_imported']=True;ob['burger_role']=k
-        objects.append(ob)
-        d.calc_loop_triangles();triangles+=len(d.loop_triangles)
-        parts.append({'name':o.name,'role':k,'triangles':len(d.loop_triangles),'mixed_atlas':mixed})
+        for material in caps.values():cap_ids.append(len(part.materials));part.materials.append(material)
+        part['burger_cap_indices']=cap_ids;part['burger_role']=k
+        part['burger_mixed']=False;part['burger_original_height']=height
+        ob=bpy.data.objects.new('ASSET_'+name.upper(),part)
+        bpy.context.collection.objects.link(ob);ob.parent=root
+        ob['burger_imported']=True;ob['burger_role']=k;ob['ingredient']=name
+        objects.append(ob);part.calc_loop_triangles();n=len(part.loop_triangles);triangles+=n
+        parts.append({'name':name,'role':k,'triangles':n,'seam_repair_triangles':repaired,
+                      'source_components':sum(x['part']==name for x in island_report)})
+    bpy.data.meshes.remove(d)
     for o in imported:bpy.data.objects.remove(o,do_unlink=True)
-    # No geometric substitute is permitted when a licensed file fails.
-    assert triangles>=10000 and len(objects)>=1,('Asset geometry below quality floor',triangles)
-    assert any(im.size[0]>=1024 and im.size[1]>=1024 for im in bpy.data.images if im.source in ('FILE','GENERATED','TILED')), 'Missing detailed imported PBR images'
+    assert sum(x['triangles'] for x in island_report)==28160
+    assert triangles==28160+sum(x['seam_repair_triangles'] for x in parts)
+    assert any(im.size[0]==2048 and im.size[1]==2048 for im in bpy.data.images)
     bounds=(tuple((lo-center)*scale),tuple((hi-center)*scale))
     root['asset_sha256']=digest(path)
     return {'root':root,'objects':objects,'bounds':bounds,'framing_bounds':bounds,
             'stage':'fruit','film':'watermelon','asset_imported':True,
             'asset_report':{'asset_sha256':digest(path),'original_extent_m':list(extent),
-                            'normalized_bounds':bounds,'triangle_count':triangles,'parts':parts,
+                            'normalized_bounds':bounds,'triangle_count':triangles,
+                            'original_triangles':28160,'parts':parts,'islands':island_report,
                             'images':[{'name':i.name,'size':list(i.size)} for i in bpy.data.images]}}
+
+class BurgerSteelController(base.SteelKnifeController):
+    def apply(self,ob,frame,count,film,stage,progress):
+        # Apply the original series' generic Y/X/Z sweep curves to the
+        # actual burger planes, rather than watermelon-only owner keys.
+        original=self.film
+        if film.fruit_geometry_active:self.film='hamburger'
+        try:return super().apply(ob,frame,count,film,stage,progress)
+        finally:self.film=original
 
 class BurgerFilm(base.Film):
     def __init__(self,args,asset):
@@ -247,10 +320,17 @@ class BurgerFilm(base.Film):
         super().__init__(args)
         self.timeline=BurgerTimeline()
         self.cut_frames={r['count']:r['frame'] for r in self.timeline.steps}
-        self.steel_knife_controller=base.SteelKnifeController('watermelon',self.cut_frames)
+        self.steel_knife_controller=BurgerSteelController('watermelon',self.cut_frames)
         self.late_beam_controller=base.LateBeamController('watermelon',self.cut_frames)
         self.hud.__class__=BurgerHUD
         self.opening_config['fruit_cut_plane_overrides']={}
+        # Keep the measured series camera/framing. Adjust lenses BEFORE
+        # cutter, bokeh, table optics, and native typography are evaluated.
+        for row in self.opening_keys:row['camera']['focal_length_mm']*=.97
+        original_geometry=base.uses_fruit_geometry
+        base.uses_fruit_geometry=lambda film,stage,count: (stage=='tissue' and int(count)<=LAST_BUN_ASSET_CUT) or original_geometry(film,stage,count)
+        original_pose=base.apply_fragment_pose
+        base.apply_fragment_pose=lambda parent,film,count,frame: False if count<=LAST_BUN_ASSET_CUT else original_pose(parent,film,count,frame)
         self.init_fruit_planes()
     def source(self,stage):
         if stage in self.sources:return self.sources[stage]
@@ -296,15 +376,24 @@ class BurgerFilm(base.Film):
         if bread:
             z0=min(v.z for v in bread);z1=max(v.z for v in bread)
             if z1-z0>.06:target.z=z0+.44*(z1-z0)
+        # Explicitly prove the selected upper-bun point is inside its
+        # actual closed imported geometry, not a seed or a gap.
+        from mathutils.bvhtree import BVHTree
+        top=next(m for ob,m in zip(h['objects'],meshes) if ob.get('ingredient')=='top_bun')
+        tree=BVHTree.FromPolygons([v.co for v in top.vertices],[tuple(p.vertices) for p in top.polygons])
+        nearest=tree.find_nearest(target)
+        assert nearest[0] is not None and (target-nearest[0]).dot(nearest[1])<0.,('Bun focus outside source',tuple(target))
         self.fruit_planes=[];signs=[]
         initial=(lo.copy(),hi.copy())
-        for k in range(9):
+        for k in range(LAST_BUN_ASSET_CUT):
             axis=AXES[k%3];p=(lo[axis]+hi[axis])*.5;neg=target[axis]<=p
             self.fruit_planes.append(p);signs.append(neg)
             if neg:hi[axis]=p
             else:lo[axis]=p
         self.fruit_display_planes=self.fruit_planes
+        self.burger_bun_domain=(lo.copy(),hi.copy())
         self.burger_cut_report={'target':list(target),'planes':self.fruit_planes,'keep_negative':signs,
+             'actual_asset_through_cut':LAST_BUN_ASSET_CUT,'inside_top_bun':True,
              'initial_bounds':[list(x) for x in initial],'retained_bun_bounds':[list(lo),list(hi)]}
         original=base.fruit_keep_negative
         base.fruit_keep_negative=lambda film,index,axis: signs[index] if film=='watermelon' and 0<=index<len(signs) else original(film,index,axis)
@@ -314,10 +403,22 @@ class BurgerFilm(base.Film):
         return super().prepare(stage,count,final,force_cut,profile_frame)
     def baked_mesh(self,ob,stage):
         m=super().baked_mesh(ob,stage)
-        if ob.get('burger_micro') and stage=='cell_wall' and m.attributes.get('source_generated'):
-            extent,origin=base.cell_material_domain('watermelon',max(0,self._burger_owner-1))
-            a=m.attributes.get('cell_material_position') or m.attributes.new('cell_material_position','FLOAT_VECTOR','POINT')
-            a.data.foreach_set('vector',[x for p in m.attributes['source_generated'].data for x in (origin+extent*p.vector)])
+        # Native rest-space values sampled by both bread cap and micro
+        # surface shaders. Start each complete XYZ cycle from the exact
+        # preceding retained region, independent of render order/chunks.
+        if stage=='fruit' and ob.get('burger_role')=='bread':
+            a=m.attributes.get('burger_domain_position') or m.attributes.new('burger_domain_position','FLOAT_VECTOR','POINT')
+            a.data.foreach_set('vector',[x for v in m.vertices for x in v.co])
+        elif ob.get('burger_micro') and m.attributes.get('source_generated'):
+            lo,hi=(p.copy() for p in self.burger_bun_domain)
+            last_complete=((max(LAST_BUN_ASSET_CUT,self._burger_owner-1))//3)*3
+            for k in range(LAST_BUN_ASSET_CUT,last_complete):
+                axis=AXES[k%3];p=(lo[axis]+hi[axis])*.5
+                if base.micro_keep_negative('watermelon','cells',k+1,axis):hi[axis]=p
+                else:lo[axis]=p
+            extent=hi-lo
+            a=m.attributes.get('burger_domain_position') or m.attributes.new('burger_domain_position','FLOAT_VECTOR','POINT')
+            a.data.foreach_set('vector',[x for p in m.attributes['source_generated'].data for x in (lo+Vector(tuple(extent[i]*p.vector[i] for i in range(3))))])
         return m
     def clip(self,m,axis,pos,keep_negative=True):
         if 'burger_cap_indices' not in m:return super().clip(m,axis,pos,keep_negative)
@@ -342,17 +443,15 @@ class BurgerFilm(base.Film):
         bm.to_mesh(m);bm.free();m.update()
     def update(self,frame):
         state=super().update(frame)
-        # Camera and cutter calibration are inherited; replace any fruit
-        # caption identity, and widen the opening view to include all layers.
-        if frame<222:
-            # Keep original camera center/trajectory and native steel geometry.
-            self.cam.data.lens*=.94+.06*ease(frame/222.)
-            self.hud.update(frame/60,state['count'],display_entry(state['count'])[1],'')
+        # Do not modify camera AFTER blade projection or HUD placement.
+        # The shared controller has already evaluated the final camera.
+        if state['count']==END:self.late_beam.hide_render=True
         state['label']=display_entry(state['count'])[1]
         state['displayed_size']=size_label(state['count'])
         state['food_path']='imported_burger_to_top_bun_starch_to_glucose'
         state['native_burger_asset_parts']=sum(o.get('burger_imported',False) for o in self.sources['fruit']['objects'])
-        if state['stage']=='fruit':
+        state['burger_source_geometry_active']=bool(self.fruit_geometry_active)
+        if self.fruit_geometry_active:
             kept=[o for o in self.slices if o.parent==self.retain and o.type=='MESH']
             assert kept and sum(len(o.data.polygons) for o in kept)>0,('Empty burger cut',frame)
         return state
