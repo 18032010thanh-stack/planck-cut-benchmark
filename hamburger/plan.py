@@ -31,7 +31,7 @@ def main():
     (out/'asset_lock.json').write_text(json.dumps(lock,indent=2))
     cfg=json.loads((ROOT/'production/pipeline.json').read_text())
     identity={'runtime':cfg['runtime'],'quality':cfg['quality'],'asset_sha256':lock['sha256'],
-      'files':{str(x.relative_to(ROOT)):sha(x) for d in ('production','hamburger') for x in sorted((ROOT/d).rglob('*')) if x.is_file() and x.suffix not in ('.pyc','.log') and '__pycache__' not in x.parts},
+      'files':{str(x.relative_to(ROOT)):sha(x) for d in ('production','hamburger') for x in sorted((ROOT/d).rglob('*')) if x.is_file() and x.name!='visual_review.json' and x.suffix not in ('.pyc','.log') and '__pycache__' not in x.parts},
       'width':.134,'fps':60,'size':[1080,1920],'film':'hamburger','total':FRAMES}
     key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
     encode=cfg['encode'];video_key=hashlib.sha256(json.dumps({'pixel_key':key,'encode':encode},sort_keys=True).encode()).hexdigest()
@@ -47,13 +47,25 @@ def main():
     batches.append({'id':f'hamburger-{start:06d}-{FRAMES-1:06d}','start':start,'end':FRAMES-1,'estimated_seconds':cost})
     assert [f for r in batches for f in range(r['start'],r['end']+1)]==list(range(FRAMES))
     assert all((r['end']-r['start']+1)%3==0 for r in batches[:-1])
-    plan={'schema':'planck-hamburger-candidate/1','stage':'full_native_candidate','commit':os.environ['GITHUB_SHA'],
+    # A technical preflight alone is not permission to spend 92 runners.
+    # Only a recorded review of actual native images for this exact pixel
+    # key can unlock full production. The review file itself is not pixel input.
+    gate_path=ROOT/'hamburger/visual_review.json'
+    gate=json.loads(gate_path.read_text()) if gate_path.exists() else {}
+    approved=(gate.get('status')=='PASS_STYLE_PREFLIGHT' and gate.get('pixel_key')==key
+              and gate.get('asset_sha256')==lock['sha256']
+              and isinstance(gate.get('preflight_artifact_id'),int) and gate['preflight_artifact_id']>0
+              and set(gate.get('reviewed_frames',[]))>={0,59,158,222,317,318,432,800,1264,1543,2074,2185,2422,2859,3072}
+              and gate.get('compared_both_original_films') is True)
+    plan={'schema':'planck-hamburger-candidate/1','stage':'full_native_candidate' if approved else 'visual_preflight','commit':os.environ['GITHUB_SHA'],
       'run_id':os.environ['GITHUB_RUN_ID'],'pixel_key':key,'video_key':video_key,'identity':identity,
       'asset':lock,'config':{'fps':60,'size':[1080,1920],'encode':encode,'films':{'hamburger':{'total_frames':FRAMES}},'quality':cfg['quality']},
-      'visual_approved':False,'batches':sorted(batches,key=lambda r:(-r['estimated_seconds'],r['id']))}
+      'visual_approved':False,'style_preflight_approved':approved,'style_review':gate if approved else None,
+      'batches':sorted(batches,key=lambda r:(-r['estimated_seconds'],r['id']))}
     (out/'plan.json').write_text(json.dumps(plan,indent=2))
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a') as f:
             print('matrix='+json.dumps({'include':plan['batches']},separators=(',',':')),file=f)
+            print('approved='+str(approved).lower(),file=f)
     print(json.dumps({'asset':lock,'frame_count':FRAMES,'jobs':len(batches),'pixel_key':key}))
 if __name__=='__main__':main()

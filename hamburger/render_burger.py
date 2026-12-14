@@ -42,7 +42,7 @@ LABELS=[
  (9,'INSIDE THE BUN','tissue','#ffcc82'),
  (18,'AIR POCKETS','tissue','#ffdc9c'),
  (27,'BREAD MATRIX','cells','#f0d6aa'),
- (36,'STARCH GRANULES','cells','#f4e0b1'),
+ (36,'STARCH GRANULES','cell_wall','#f4e0b1'),
  (39,'INSIDE A GRANULE','cell_wall','#e7d8ac'),
  (54,'STARCH STRUCTURE','cell_wall','#cce7d7'),
  (63,'STARCH POLYMERS','cellulose','#a5ffe4'),
@@ -118,6 +118,86 @@ def nmath(m,op,a,b):
     return n.outputs[0]
 def texture(m,kind,coord,scale,name):
     n=node(m,kind,name);n.inputs['Scale'].default_value=scale;connect(m,coord,n.inputs['Vector']);return n
+def vector_node(m,op,a,b,name):
+    n=node(m,'ShaderNodeVectorMath',name);n.operation=op
+    for i,v in enumerate((a,b)):
+        if isinstance(v,(tuple,list)):n.inputs[i].default_value=v
+        elif isinstance(v,(int,float)):
+            n.inputs['Scale' if op=='SCALE' and i==1 else i].default_value=v
+        else:connect(m,v,n.inputs['Scale' if op=='SCALE' and i==1 else i])
+    return n.outputs['Vector']
+def mix_color(m,a,b,weight,name):
+    n=node(m,'ShaderNodeMixRGB',name);n.blend_type='MIX'
+    connect(m,weight,n.inputs[0]);connect(m,a,n.inputs[1]);connect(m,b,n.inputs[2])
+    return n.outputs[0]
+def crumb_hierarchy(m,kind,coord,extent,p):
+    """Stable 3-D hierarchical section field.
+    The actual first eight rendered PNGs showed uniform circular sponge-like
+    holes and blank millimetre/micrometre cubes. Use irregular warped pore
+    geometry fields, finer nested grain at increasing magnification, and an
+    independent ellipsoidal starch-granule palette. This is still a native
+    material illustration, not a measured micro-CT scan.
+    """
+    if kind=='bread':
+        freqs=(19.,145.,1100.,8200.)
+        stops=[(.10,(.060,.023,.009)),(.24,(.145,.071,.028)),(.37,(.38,.225,.106)),(.60,(.64,.43,.235)),(.88,(.71,.50,.29))]
+        grain=(.72,.67,.59)
+        p.inputs['Roughness'].default_value=.78
+    elif kind=='matrix':
+        freqs=(1100.,8200.,62000.,480000.)
+        stops=[(.10,(.32,.20,.095)),(.25,(.48,.35,.18)),(.39,(.62,.49,.28)),(.60,(.34,.24,.115)),(.88,(.22,.145,.066))]
+        grain=(.72,.73,.67)
+        p.inputs['Roughness'].default_value=.64
+    else:
+        freqs=(7500.,56000.,420000.,3200000.,24000000.)
+        stops=[(.07,(.72,.65,.45)),(.21,(.57,.50,.32)),(.34,(.72,.63,.42)),(.48,(.37,.32,.205)),(.66,(.24,.22,.14)),(.9,(.31,.28,.175))]
+        grain=(.78,.79,.72)
+        p.inputs['Roughness'].default_value=.53
+    p.inputs['Specular IOR Level'].default_value=.24
+    # Warped anisotropic domains break the regular concentric round dots.
+    # All frequencies sample one inherited rest-space point, never a
+    # stretched Generated bbox of the currently retained half.
+    pigment=relief=None
+    for i,freq in enumerate(freqs):
+        f=vector_node(m,'SCALE',coord,freq,'REST_FIELD_%d'%i)
+        warp=texture(m,'ShaderNodeTexNoise',f,1.65,'IRREGULAR_DOMAIN_%d'%i)
+        warp.inputs['Detail'].default_value=2.8
+        warp.inputs['Roughness'].default_value=.68
+        centered=vector_node(m,'SUBTRACT',warp.outputs['Color'],(.5,.5,.5),'CENTER_WARP_%d'%i)
+        offset=vector_node(m,'SCALE',centered,.95 if kind=='bread' else .43,'DOMAIN_WARP_%d'%i)
+        f=vector_node(m,'ADD',f,offset,'WARPED_SECTION_%d'%i)
+        if kind=='starch':
+            f=vector_node(m,'MULTIPLY',f,(1.5,.92,.68),'ELLIPSOID_GRANULE_%d'%i)
+        vor=texture(m,'ShaderNodeTexVoronoi',f,1.,'SECTION_F1_%d'%i)
+        vor.voronoi_dimensions='3D';vor.feature='F1';vor.distance='EUCLIDEAN'
+        grain_noise=texture(m,'ShaderNodeTexNoise',f,5.4,'FINE_CRUMB_%d'%i)
+        grain_noise.inputs['Detail'].default_value=3.2
+        grain_noise.inputs['Roughness'].default_value=.7
+        bias=nmath(m,'SUBTRACT',grain_noise.outputs['Fac'],.5)
+        q=nmath(m,'ADD',vor.outputs['Distance'],nmath(m,'MULTIPLY',bias,.20 if kind=='bread' else .12))
+        col=ramp(m,q,stops,'SECTION_COLOR_%d'%i)
+        fine=ramp(m,grain_noise.outputs['Fac'],[(.12,grain),(.85,(1.,1.,1.))],'SECTION_WALL_GRAIN_%d'%i)
+        blend=node(m,'ShaderNodeMixRGB','NATIVE_WALL_GRAIN_%d'%i);blend.blend_type='MULTIPLY';blend.inputs[0].default_value=.45
+        connect(m,col,blend.inputs[1]);connect(m,fine,blend.inputs[2]);col=blend.outputs[0]
+        height=nmath(m,'ADD',q,nmath(m,'MULTIPLY',grain_noise.outputs['Fac'],.19))
+        if i==0:pigment=col;relief=height
+        else:
+            # Fade in smaller-scale structure when the preceding pore field
+            # grows larger than a few cells in the visible material region.
+            # Extent is baked into each retained/discarded owner, so history
+            # keeps its own material state across shards.
+            spans=nmath(m,'MULTIPLY',extent,freqs[i-1])
+            weight=nmath(m,'SUBTRACT',1.,nmath(m,'MINIMUM',1.,nmath(m,'MAXIMUM',0.,nmath(m,'DIVIDE',nmath(m,'SUBTRACT',spans,1.4),3.8))))
+            pigment=mix_color(m,pigment,col,weight,'NESTED_SECTION_COLOR_%d'%i)
+            relief=nmath(m,'ADD',nmath(m,'MULTIPLY',relief,nmath(m,'SUBTRACT',1.,weight)),nmath(m,'MULTIPLY',height,weight))
+    connect(m,pigment,p.inputs['Base Color'])
+    bump=node(m,'ShaderNodeBump','NESTED_NATIVE_CUT_RELIEF')
+    bump.inputs['Strength'].default_value=.50 if kind=='bread' else .35
+    bump.inputs['Distance'].default_value=.017 if kind=='bread' else .009
+    connect(m,relief,bump.inputs['Height']);connect(m,bump.outputs['Normal'],p.inputs['Normal'])
+    m['burger_section_material']=kind;m['hierarchical_rest_domain']=True
+    return m
+
 def crumb_material(name,kind,absolute=False):
     # Physical cross-section material only. Do not replace the imported
     # exterior PBR textures with a procedural hamburger model.
@@ -144,6 +224,9 @@ def crumb_material(name,kind,absolute=False):
     if absolute or kind=='bread':
         tc=node(m,'ShaderNodeAttribute','BREAD_PHYSICAL_DOMAIN')
         tc.attribute_name='burger_domain_position';coord=tc.outputs['Vector']
+        ext=node(m,'ShaderNodeAttribute','BREAD_PHYSICAL_EXTENT')
+        ext.attribute_name='burger_domain_extent'
+        return crumb_hierarchy(m,kind,coord,ext.outputs['Fac'],p)
     else:
         tc=node(m,'ShaderNodeTexCoord','IMPORTED_CUT_COORDINATES');coord=tc.outputs['Generated']
     scale=({'bread':32.,'matrix':700.,'starch':3500.}[kind] if absolute or kind=='bread' else 11.)
@@ -326,7 +409,12 @@ class BurgerFilm(base.Film):
         self.opening_config['fruit_cut_plane_overrides']={}
         # Keep the measured series camera/framing. Adjust lenses BEFORE
         # cutter, bokeh, table optics, and native typography are evaluated.
-        for row in self.opening_keys:row['camera']['focal_length_mm']*=.97
+        # Actual preflight frame0: burger spans about 45% of the portrait
+        # versus about 64% for the two reference fruits. At count6 the old
+        # framing already crowds the opening text; taper the enlargement.
+        for row in self.opening_keys:
+            f=row['frame'];factor=1.30-.38*ease(f/145.)
+            row['camera']['focal_length_mm']*=factor
         original_geometry=base.uses_fruit_geometry
         base.uses_fruit_geometry=lambda film,stage,count: (stage=='tissue' and int(count)<=LAST_BUN_ASSET_CUT) or original_geometry(film,stage,count)
         original_pose=base.apply_fragment_pose
@@ -419,6 +507,10 @@ class BurgerFilm(base.Film):
         if stage=='fruit' and ob.get('burger_role')=='bread':
             a=m.attributes.get('burger_domain_position') or m.attributes.new('burger_domain_position','FLOAT_VECTOR','POINT')
             a.data.foreach_set('vector',[x for v in m.vertices for x in v.co])
+            a=m.attributes.get('burger_domain_extent') or m.attributes.new('burger_domain_extent','FLOAT','POINT')
+            prior=max(0,getattr(self,'_burger_owner',0)-1)
+            span=2./2**(prior//3)
+            a.data.foreach_set('value',[span]*len(m.vertices))
         elif ob.get('burger_micro') and m.attributes.get('source_generated'):
             lo,hi=(p.copy() for p in self.burger_bun_domain)
             last_complete=((max(LAST_BUN_ASSET_CUT,self._burger_owner-1))//3)*3
@@ -429,6 +521,8 @@ class BurgerFilm(base.Film):
             extent=hi-lo
             a=m.attributes.get('burger_domain_position') or m.attributes.new('burger_domain_position','FLOAT_VECTOR','POINT')
             a.data.foreach_set('vector',[x for p in m.attributes['source_generated'].data for x in (lo+Vector(tuple(extent[i]*p.vector[i] for i in range(3))))])
+            a=m.attributes.get('burger_domain_extent') or m.attributes.new('burger_domain_extent','FLOAT','POINT')
+            a.data.foreach_set('value',[max(extent)]*len(m.vertices))
         return m
     def clip(self,m,axis,pos,keep_negative=True):
         if 'burger_cap_indices' not in m:return super().clip(m,axis,pos,keep_negative)
