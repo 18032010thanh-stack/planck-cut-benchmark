@@ -16,6 +16,7 @@ from native_opening import ChocolateProof,sha
 from episode_profile import assign_story
 from common import look_at
 from macro_wood_optics import update_wood_optics
+from macro_material import build_cap,bind_uncut,owner_cap,set_progress
 TABLE=-1.074
 LAST=18
 FRAMES=452
@@ -71,12 +72,12 @@ def camera_pose(box,owner):
     aim=center+q@Vector((0,-.16,0))
     corners=[Vector(v) for v in itertools.product((-.5*e.x,.5*e.x),(-.5*e.y,.5*e.y),(TABLE,TABLE+e.z))]
     local=[inv@(v-aim) for v in corners];f=1080.*85./36.
-    target_w=.69+.10*smooth(owner/6.);target_h=.33+.10*smooth(owner/6.)
+    target_w=.69+.27*smooth(owner/8.);target_h=.33+.25*smooth(owner/8.)
     def spans(distance):
         xs=[f*v.x/(distance-v.z)/1080 for v in local]
         ys=[f*v.y/(distance-v.z)/1920 for v in local]
         return max(xs)-min(xs),max(ys)-min(ys)
-    a,b=3.6,18.
+    a,b=3.25,18.
     for _ in range(35):
         mid=(a+b)*.5;w,h=spans(mid)
         if w>target_w or h>target_h:a=mid
@@ -95,6 +96,8 @@ class ChocolateMacro(ChocolateProof):
         lo,hi=bounds(first);self.origin=lo.copy();self.units=max(hi-lo)/.19
         self.story=assign_story(list(hi-lo),focus_inside(first,lo,hi))
         assert self.story['total_cuts']==337
+        bind_uncut(first)
+        cap=build_cap();self.caps={};self.reject_caps={}
         self.meshes=[first];self.boxes=[(lo,hi)];self.rejects=[];self.audit=[]
         for c in range(1,LAST+1):
             r=self.story['cuts'][c];axis=r['axis'];plane=self.origin[axis]+r['plane_m']*self.units
@@ -103,6 +106,7 @@ class ChocolateMacro(ChocolateProof):
             reject=split(previous,axis,plane,not r['keep_negative'],f'REMOVE_{c:02d}')
             va,vb=volume(keep),volume(reject);err=abs(va+vb-v)/max(1e-12,v)
             assert va>0 and vb>0 and err<.005,('Volume partition',c,err)
+            self.caps[c]=owner_cap(keep,cap,c);self.reject_caps[c]=owner_cap(reject,cap,c)
             self.meshes.append(keep)
             self.boxes.append(tuple(self.origin+Vector(p)*self.units for p in r['retained_bounds_m']))
             ob=bpy.data.objects.new(f'CHOCOLATE_DISCARD_{c:02d}',reject);bpy.context.collection.objects.link(ob)
@@ -128,7 +132,7 @@ class ChocolateMacro(ChocolateProof):
     def knife_pose(self,c,phase,center,scale,zoffset):
         outgoing=c>0 and phase<.45
         owner=c if outgoing else c+1
-        if owner>LAST:self.knife.hide_render=True;return {'owner':None,'visible':False}
+        if owner>LAST or (c==0 and phase<.09):self.knife.hide_render=True;return {'owner':None,'visible':False}
         r=self.story['cuts'][owner];axis=r['axis'];plane=self.origin[axis]+r['plane_m']*self.units
         lo,hi=self.boxes[owner-1]
         loc=((lo+hi)*.5-center)*scale+Vector((0,0,zoffset))
@@ -136,7 +140,7 @@ class ChocolateMacro(ChocolateProof):
         sweep=Vector((0,1,0)) if axis==2 else Vector((0,0,1))
         long=sweep.cross(n);along=next(i for i in range(3) if abs(long[i])>.5)
         span=max(.7,min(1.25,.55+.42*(hi.z-lo.z)*scale))
-        length=max(2.8,min(6.,(hi[along]-lo[along])*scale*1.85))
+        length=max(3.6,min(7.6,(hi[along]-lo[along])*scale*2.5))
         loc[axis]=(plane-center[axis])*scale+(zoffset if axis==2 else 0.)
         sweep_axis=1 if axis==2 else 2
         low=(lo[sweep_axis]-center[sweep_axis])*scale+(zoffset if sweep_axis==2 else 0.)
@@ -156,11 +160,13 @@ class ChocolateMacro(ChocolateProof):
         phase=(frame-self.clock[c])/max(1,self.clock[c+1]-self.clock[c])
         center,scale,zoffset,k=self.transform(frame,c,phase)
         self.hero.data=self.meshes[c];self.hero.scale=(scale,)*3
+        if c>0:set_progress(self.caps[c],c+phase)
         self.hero.location=-center*scale+Vector((0,0,zoffset))
         for i,ob in enumerate(self.rejects,1):
             ob.hide_render=not(0<=c-i<=2)
             if ob.hide_render:continue
             age=c-i+phase;r=self.story['cuts'][i];ax=r['axis'];sign=1. if r['keep_negative'] else -1.
+            set_progress(self.reject_caps[i],i+min(1.,age))
             # Same physical geometry and material domain; old fragments
             # retain their own scale and leave smoothly rather than respawn.
             co,sc,zo=self.poses[max(0,i-1)]
@@ -205,7 +211,7 @@ class ChocolateMacro(ChocolateProof):
         assert all(math.isfinite(x) for x in rect) and all(v.z>0 for v in pts)
         return {'frame':frame,'count':c,'phase':phase,'stage':'macro','label':label,'size_m':row['size_m'],
             'hero_rect':rect,'knife':knife,'retained_vertices':len(self.hero.data.vertices),
-            'visible_fragments':sum(not ob.hide_render for ob in self.rejects)}
+            'visible_fragments':sum(not ob.hide_render for ob in self.rejects),'material_detail_clock':c+phase if c else None}
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--asset',type=Path,required=True);p.add_argument('--lock',type=Path,required=True)
