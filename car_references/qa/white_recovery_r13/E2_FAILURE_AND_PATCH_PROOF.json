@@ -1,0 +1,109 @@
+{
+  "schema": "R13_E2_OCIO_DIRECTORY_FAILURE_AND_PATCH_PROOF",
+  "run_id": 49225883349,
+  "source_commit": "b435b267a3150941cf0eca0a5efe0acf3185e633",
+  "old_module_sha256": "24ae34db9633e3af126a19ad8c3c1a37f2422799a89acad3cf9a5a87e11a8215",
+  "proposed_module_sha256": "f01b23014ea99a51345ebaec75803e6512115753303fc6545cf17cd46f708c2a",
+  "patch_sha256": "4d2ffcd3f98a466aa74b5ba5ac5053528c15a54e8fb2a7754a11271804974456",
+  "checks": {
+    "official_config_exact_pinned_sha": true,
+    "official_config_exact_git_blob": true,
+    "only_view_function_changed_no_exporter_or_guard_pin_change": true,
+    "old_file_as_subdirectory_call_reproduces_failure": true,
+    "proposed_directory_then_file_join_accepts_exact_config": true,
+    "resource_api_call_arguments_corrected": true,
+    "changed_config_hash_still_rejected": true,
+    "missing_config_still_rejected": true,
+    "missing_directory_rejected_without_cwd_fallback": true,
+    "wrong_view_transform_still_rejected": true,
+    "wrong_look_still_rejected": true,
+    "wrong_exposure_still_rejected": true,
+    "wrong_gamma_still_rejected": true,
+    "wrong_display_device_still_rejected": true,
+    "preserved_actual_frames_exactly_386_396_401": true
+  },
+  "all_checks_pass": true,
+  "chunks": [
+    {
+      "job": "v01-000-000386-000388",
+      "status": "FAILED_PARTIAL_OUTPUT_PRESERVED",
+      "present_frames": [
+        {
+          "frame": 386,
+          "png_sha256": "209152654d665c7622d3ddacbc2d9d44ea0b9ef18ac35fe4c1ad7f70cd9f67b7",
+          "native_FX_files_verified": [
+            {
+              "role": "RGBA",
+              "file": "currency_fx/frame_000386_V01_S18_linear.exr",
+              "sha256": "4d887b92e521e9026f9a89f27a40419343b3e5109bb923db965cba24b1f300da"
+            },
+            {
+              "role": "note_mask",
+              "file": "title_occlusion/frame_000386_FX_V01_S18_0386.png",
+              "sha256": "0b5c5a2b65d6abaff93ba179825e75584bd9de4f9dec1bf65f86c48b24433672"
+            }
+          ],
+          "white_finishing_exercised": false,
+          "snapshot_producer_status": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF"
+        }
+      ],
+      "missing_frames": [
+        387,
+        388
+      ],
+      "job_receipt_sha256": "825476e8631ae368cfc1524dd41771e83b2bbf9fe1846402b1e3d2843cb5c82d"
+    },
+    {
+      "job": "v01-001-000393-000395",
+      "status": "FAILED_PARTIAL_OUTPUT_PRESERVED",
+      "present_frames": [],
+      "missing_frames": [
+        393,
+        394,
+        395
+      ],
+      "job_receipt_sha256": "e25e7b98b17504710baf4a98c7607de5454dad59d63f3b558563d2c4e59f3152"
+    },
+    {
+      "job": "v01-002-000396-000401",
+      "status": "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED",
+      "present_frames": [
+        {
+          "frame": 396,
+          "png_sha256": "9eec3230670b0aec1810bcbaf8b7ab0fe3016f9099bc9ef822ebece292dbc220",
+          "native_FX_files_verified": [
+            {
+              "role": "RGBA",
+              "file": "currency_fx/frame_000396_V01_S19_linear.exr",
+              "sha256": "fc795d1490fb7d932c6ada8849e801e1105365cf4dd91b7490309165f2460d6c"
+            },
+            {
+              "role": "note_mask",
+              "file": "title_occlusion/frame_000396_FX_V01_S19_0396.png",
+              "sha256": "fe8ce1d331e42d0edd0ac4c08609e74c3e53d2e2af2bbad6b1f161493842c327"
+            }
+          ],
+          "white_finishing_exercised": false,
+          "snapshot_producer_status": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF"
+        },
+        {
+          "frame": 401,
+          "png_sha256": "b367339ddb5ee4405b50c99e5b00a166735608bcc7f85141206a5823241b3f24",
+          "native_FX_files_verified": [],
+          "white_finishing_exercised": false,
+          "snapshot_producer_status": null
+        }
+      ],
+      "missing_frames": [],
+      "job_receipt_sha256": "be9e0829479fe45914f5653d9dbda4d83c21201ff7766f78aa96e1cf31ab396a"
+    }
+  ],
+  "native_Blender_executed_locally": false,
+  "pure_API_semantics_fixture_not_native_reexecution": true,
+  "config_pin_changed": false,
+  "actual_runner_config_hash_not_exposed_by_old_failure": true,
+  "white_exporter_native_pass": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "no_scene_artifact_downloaded": true
+}

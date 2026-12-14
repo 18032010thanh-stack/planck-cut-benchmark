@@ -1,0 +1,95 @@
+{
+  "request_id": "v01_currency_white_recovery_eight_frame_gate",
+  "stage": "env_canary",
+  "frames": [
+    386,
+    387,
+    388,
+    390,
+    393,
+    394,
+    395,
+    398
+  ],
+  "frame_count": 623,
+  "width": 720,
+  "height": 1280,
+  "samples": 32,
+  "max_parallel": 4,
+  "threads": 4,
+  "chunk_size": 2,
+  "save_blend": true,
+  "render_timeout_minutes": 30,
+  "chunks": [
+    {
+      "frames": [
+        386,
+        387
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        350,
+        500
+      ]
+    },
+    {
+      "frames": [
+        388,
+        390
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        350,
+        400
+      ]
+    },
+    {
+      "frames": [
+        393,
+        394
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        500,
+        500
+      ]
+    },
+    {
+      "frames": [
+        395,
+        398
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        400,
+        400
+      ]
+    }
+  ],
+  "asset_manifest": "car_references/assets/manifest.json",
+  "quality_scope": {
+    "measured_display_white": [
+      387,
+      393,
+      394
+    ],
+    "measured_clear": [
+      395
+    ],
+    "boundary_holdouts": [
+      386,
+      388
+    ],
+    "semantic_currency_holdouts": [
+      390,
+      398
+    ],
+    "two_note_candidate_requires_fresh_F386": true,
+    "original_native_FX_and_AlphaOver_proof_preserved": true,
+    "OCIO_config_sha256": "6a072a5e34fb520a35ee858b3b46271504ddd325fc112d2a78a8be75ea333f56",
+    "additional_scene_renders_from_white_method": 0,
+    "full_video_qa_rounds": 0,
+    "visual_pass": false,
+    "motion_pass": false
+  }
+}

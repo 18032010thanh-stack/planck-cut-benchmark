@@ -1,4 +1,4 @@
-# CAR REFERENCES — R13I production checkpoint
+# CAR REFERENCES — R13J production checkpoint
 
 ## Current authorization and acceptance
 
@@ -72,3 +72,11 @@ E2/F/G immutable replay templates are preserved under qa/noble_replay. A replay 
 ## Actual E2 failure and bounded OCIO path correction
 
 E2 completed with native386/396/401 retained;387 and393 stopped before white rendering because the OCIO identity guard received no config file. Blender system_resource path denotes a subdirectory, while the old call incorrectly supplied colormanagement/config.ocio as that directory. The correction resolves colormanagement first, requires a nonempty directory and then joins config.ocio. Exact config SHA6a072a5e… and AgX/exposure/gamma/export guards stay unchanged. This is not a changed color transform. White/currency native recovery remains pending; failed old E2 chunks must not be blindly replayed.
+
+## R13J — bounded active-FX recovery in parallel with world holdouts
+
+I world run49232095757 stays on immutable sourcee0bfda64 with its16 frames. G replay49232110720 (childc7632979 of5328090) and F replay49232113702 (childa3659887 of9071eb2) only add one workflow to their old trees. Original F156/F166 now have actual PNG/receipt evidence; they will be deduplicated, not called pending. Their early road registration is reasonable but road/skyline/hood remain visually different. Road patch in the displayed images is substantially darker than reference; G must be judged across the whole frame. See qa/s08_r13f.
+
+The current request contains386/387/388/390/393/394/395/398 in four2-frame chunks, max4parallel,720x1280/32samples/4threads. It validates the corrected directory lookup for the same pinned OCIO file, actual display-white exporter/composition, pair2/16 coverage under the two-note candidate, strong white393, falling white394 and clear395. No color/config/source guard is relaxed. F386/396/401 from E2 remain preserved under their exact old source; active386 is rerendered because its semantic geometry changed. Fifteen pure OCIO regression checks pass, but white exporter had not yet executed in the failed E2 runs.
+
+Only after these eight actual native samples are reviewed should383–402 be rendered as a complete24fps FX sequence. Full current-video QA remains0; V01_ENV_OPEN. All later production stages remain in the user-defined order.

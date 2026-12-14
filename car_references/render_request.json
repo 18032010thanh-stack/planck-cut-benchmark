@@ -1,200 +1,95 @@
 {
-  "request_id": "v01_r13i_world_holdouts_noble_native_pool",
+  "request_id": "v01_r13j_white_path_recovery_and_two_semantic_notes",
   "stage": "env_canary",
   "frames": [
-    258,
-    273,
-    300,
-    316,
-    329,
-    356,
-    401,
-    466,
-    475,
-    515,
-    530,
-    559,
-    560,
-    576,
-    594,
-    622
+    386,
+    387,
+    388,
+    390,
+    393,
+    394,
+    395,
+    398
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 12,
+  "max_parallel": 4,
   "threads": 4,
-  "chunk_size": 1,
+  "chunk_size": 2,
   "save_blend": true,
-  "render_timeout_minutes": 35,
+  "render_timeout_minutes": 30,
   "chunks": [
     {
       "frames": [
-        258
+        386,
+        387
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        1000
+        350,
+        500
       ]
     },
     {
       "frames": [
-        273
+        388,
+        390
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        1000
+        350,
+        400
       ]
     },
     {
       "frames": [
-        300
+        393,
+        394
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        1000
+        500,
+        500
       ]
     },
     {
       "frames": [
-        316
+        395,
+        398
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        329
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        356
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        401
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        466
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        475
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        515
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        530
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        559
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1200
-      ]
-    },
-    {
-      "frames": [
-        560
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1200
-      ]
-    },
-    {
-      "frames": [
-        576
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1200
-      ]
-    },
-    {
-      "frames": [
-        594
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1200
-      ]
-    },
-    {
-      "frames": [
-        622
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1200
+        400,
+        400
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
   "quality_scope": {
-    "purpose": "bounded actual native appearance review; not contiguous motion",
-    "frame500_separate_container_canary": "must verify actual source/plan/render evidence before reuse",
-    "coast_full_motion_pending": [
-      293,
-      332
+    "measured_display_white": [
+      387,
+      393,
+      394
     ],
-    "S24_onset_559_560_required": true,
-    "complete_video_qa_rounds": 0,
+    "measured_clear": [
+      395
+    ],
+    "boundary_holdouts": [
+      386,
+      388
+    ],
+    "semantic_currency_holdouts": [
+      390,
+      398
+    ],
+    "two_note_candidate_requires_fresh_F386": true,
+    "original_native_FX_and_AlphaOver_proof_preserved": true,
+    "OCIO_config_sha256": "6a072a5e34fb520a35ee858b3b46271504ddd325fc112d2a78a8be75ea333f56",
+    "additional_scene_renders_from_white_method": 0,
+    "full_video_qa_rounds": 0,
     "visual_pass": false,
-    "motion_pass": false,
-    "extra_risk_views": [
-      258,
-      273,
-      356,
-      466
-    ],
-    "native_compatibility_run": 49230601521,
-    "native_compatibility_source": "950d1c4de586c3c38f8cf5af14f69d5bba840e8f",
-    "frame500_separate_canary_png_sha256": "0d205f74b7bbe9dcb8d42f687649688b3f8bd3b76b0aadd6b80053f3ee4ead3f",
-    "currency_active_frames_not_in_this_request": true
+    "motion_pass": false
   }
 }
