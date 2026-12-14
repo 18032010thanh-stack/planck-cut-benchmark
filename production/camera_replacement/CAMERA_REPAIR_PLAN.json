@@ -1,168 +1,229 @@
 {
-  "schema": "uphill.camera-repair-plan/v1",
-  "status": "CANDIDATE_PENDING_NATIVE_REVIEW",
-  "baseline_render_source_commit": "737e1aab3d330730a2f4befe2941b16c7b578d56",
-  "ranges": [
-    [
-      27,
-      56
-    ],
-    [
-      66,
-      72
-    ],
-    [
-      144,
-      166
-    ],
-    [
-      398,
-      418
-    ]
+  "schema": "uphill.observed-repair-plan/v2",
+  "status": "SOURCE_READY_FOR_ONE_MEASUREMENT",
+  "baseline_source_commit": "737e1aab3d330730a2f4befe2941b16c7b578d56",
+  "baseline_run": 49259545758,
+  "replacement_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454
   ],
-  "output_frames": 81,
-  "change_scope": "Camera eye, target, lens and roll only. No actor integration or world/vehicle/control/material changes.",
-  "interior_candidate": {
-    "status": "CAMERA_ONLY_CANDIDATE_NOT_RENDERED_NOT_APPLIED",
-    "base_scene_sha256": "5dcb2b928bfc88c0fda24a03fe8e0fb7824f04520987f4037337298216c4d744",
-    "patch_sha256": "307adec0497f6a912fc9a0f02f007443654ae6ccd114ceea325078ff5470a5b7",
-    "changed_files": [
-      "uphill/scene.py"
-    ],
-    "changed_lines": 2,
-    "preserves_pending_U23_change": true,
-    "native_equivalence_guard": "Not touched",
-    "geometry_or_contact_anchor_changes": false,
-    "F40": {
-      "frames": [
-        27,
-        56
-      ],
-      "eye": [
-        0.181887,
-        0.17268,
-        1.123814
-      ],
-      "target": [
-        -0.033905,
-        -0.085583,
-        0.55
-      ],
-      "lens_mm": 46.0,
-      "roll_degrees": -4.0,
-      "nearest_opaque_clearance_m": 0.05161,
-      "nearest_object": "Driver.Side bolster",
-      "boot_projection_pixels": {
-        "current": [
-          839.28,
-          880.04
-        ],
-        "candidate": [
-          592.9,
-          591.26
-        ]
-      },
-      "seat_foreground_ray": "Pixel(150,1250) hits Driver.Base bolster",
-      "control_visibility": "LCD ray hits Trip digits; gauge ray hits Aux Volts.Face; gear-grip ray hits Gear knob"
-    },
-    "F66_F144": {
-      "frames": [
-        [
-          66,
-          72
-        ],
-        [
-          144,
-          166
-        ]
-      ],
-      "eye": [
-        0.369,
-        -0.466,
-        1.142
-      ],
-      "target": [
-        0.436,
-        0.542,
-        0.985
-      ],
-      "lens_mm": 25.6,
-      "roll_degrees": 1.99,
-      "eye_shift_m": [
-        0,
-        -0.022,
-        0
-      ],
-      "current_top_center_ray": "Windshield at0.07445m, incidence abs dot0.14574; reflection hits roof underside",
-      "candidate_top_center_ray": "Direct sky; no scene surface hit",
-      "rim_central_upper_arc_y_pixels": {
-        "current": [
-          1181.56,
-          1494.35
-        ],
-        "candidate": [
-          1152.57,
-          1368.93
-        ]
-      },
-      "pad_top_y_pixels": {
-        "current": 1513.14,
-        "candidate": 1456.47,
-        "source_approx": 1470
-      },
-      "driver_headrest_y_pixels": {
-        "current": [
-          665.28,
-          858.59
-        ],
-        "candidate": [
-          668.65,
-          859.37
-        ]
-      }
-    },
-    "scope": "Only two camera definitions,60 output positions. All vehicle controls, grip/seat/window anchors, body geometry, materials, U23 camera block and shared source remain unmodified by this preparation.",
-    "limitations": [
-      "No native render or visual approval.",
-      "F40 source hand and seat obscure parts of the boot; source pixel targets are approximate.",
-      "F66 ray evidence supports a grazing windshield-reflection cause for the black sky area; no shader-render measurement was performed.",
-      "The proposed F66 viewpoint lies just in front of the thin windshield; it does not remove or hide roof geometry."
-    ]
-  },
-  "u23_candidate": {
-    "base_scene_sha256": "871a70daa5071d4e4723c9b975ac75973c70da8092c6a37f9d8151190d50d01f",
-    "candidate_scene_sha256": "5dcb2b928bfc88c0fda24a03fe8e0fb7824f04520987f4037337298216c4d744",
-    "repair_frames": [
-      398,
-      418
-    ],
-    "curve": [
-      [
-        397,
-        30,
-        0
-      ],
-      [
-        400,
-        28.3,
-        0.6
-      ],
-      [
-        406,
-        24.7,
-        1.4
-      ],
-      [
-        412,
-        21.5,
-        2
-      ],
-      [
-        418,
-        19.2,
-        2.5
-      ]
-    ]
-  },
-  "next": "Verify unchanged states outside scope; render scoped replacements and fresh full native timeline; review resulting whole film."
+  "output_frames": 197,
+  "retained_outputs": 257,
+  "source_changes": [
+    "Opening camera1\u201326: restorewheel, reducemirror/gear projection",
+    "Gear27\u201356: reduceboot, restoreseat foreground",
+    "Front66\u201372/144\u2013166: removesgrazingwindshieldview andreducesrim",
+    "Side84\u201399: completecar, correctapparentslope, visiblecurb",
+    "Skyline246\u2013265: camera placed insidewindshield toclearactualpaneobstruction whilepreservingwheel/seatframing",
+    "Rear380\u2013418: closerrearcomposition/pickupforeground andwideningdeparture",
+    "Reaction419\u2013454: higherwindow/roofcomposition, reducedmarqueeunderside",
+    "Launch381\u2013396: source-observedrollback/hold, reconnectoriginal397path; derivedroadpitch/wheelspin"
+  ],
+  "geometry_material_assets_unchanged": true,
+  "control_local_transforms_queue_smoke_unchanged": true,
+  "review_policy": "One actual revisedwholefilmreview; fixconcretefaults. Technicalmeasurementisnotvisualapproval.",
+  "residuals": [
+    "U08frontgarageperspective mismatch retained after boundedfit failed",
+    "Nativepickupbodyandcitygeometry areapproximations",
+    "U06opposite18mblock prevents source skystrip",
+    "Existingfar-sideexhaustcannotmatchsourcenear-sideposition withoutgeometrychange"
+  ],
+  "scope_proof": "Pinnedbaselineaudit + revised454-state replay, oldevaluator replayonlychangedstates; explicitrootroad/wheelspinlawcheckforlaunch.",
+  "finishing_code_audio_and_bundled_latin_fonts_unchanged": true,
+  "cjk_font_note": "System Noto CJK remains an external finishing dependency; cross-OS font byte identity is not asserted."
 }

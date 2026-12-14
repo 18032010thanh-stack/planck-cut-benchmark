@@ -1,8 +1,22 @@
 --- a/uphill/scene.py
 +++ b/uphill/scene.py
-@@ -158,11 +158,11 @@
+@@ -122,6 +122,10 @@
+     shot,a,b,name=shot_for(frame)
+     u=(frame-a)/max(1,b-a)
+     y=hero_y(frame)
++    # Source U21/U22: slight rollback remains close through the flash at396;
++    # the distant397 exposure reconnects to the existing departure path.
++    if 380<=frame<=397:
++        y=.20*min(1.,(frame-380)/13.) if frame<=396 else -29.4
+     flight=0. if frame<397 else 6.+(frame-397)*.42
+     _set_car(cars['hero'],y,airborne=flight,tilt=math.radians(-10) if frame>=397 else None)
+     # There is no rollback invented during the source's held traffic beat.
+@@ -156,17 +160,17 @@
+         if 371<=frame<=389 and pedal_name=='clutch':pedal.rotation_euler.x=-.25*(1-(frame-371)/18.)
+     c.data.dof.use_dof=False
      if name=='cabin_two_shot_moving':
-         _camera_local(c,cars['hero'],(-.523,-.438,1.146),(.265,.164,1.020),34.1,math.radians(-8.9))
+-        _camera_local(c,cars['hero'],(-.523,-.438,1.146),(.265,.164,1.020),34.1,math.radians(-8.9))
++        _camera_local(c,cars['hero'],(-.523,-.340,1.146),(.360900,.110369,1.019951),26.0,math.radians(-8.9))
      elif name=='gear_closeup':
 -        _camera_local(c,cars['hero'],(.079574,.132754,.950000),(-.045255,-.126475,.526224),44.934310,math.radians(-13.361548))
 +        _camera_local(c,cars['hero'],(.181887,.172680,1.123814),(-.033905,-.085583,.550000),46.0,math.radians(-4.0))
@@ -14,14 +28,30 @@
      elif name=='exterior_rear_right_high_advance':
          _camera_world(c,(-3.10,4.50,1.70),(-.90,0.,0.),37)
      elif name=='exterior_left_side_slope_hold':
-@@ -195,8 +195,22 @@
+-        _camera_world(c,(4.1,-.1,1.05),(-1.7,-.1,.75),40,math.radians(-6))
++        _camera_world(c,(4.804334,-0.041814,0.550000),(-1.700000,-0.004321,0.667679),31.152856,math.radians(4.431979))
+     elif name=='passenger_tilted_close':
+         _camera_local(c,cars['hero'],(.03,-.39,1.13),(-.4,.37,.96),45,math.radians(-23))
+     elif name=='exterior_low_curb_front':
+@@ -180,7 +184,7 @@
+     elif name=='queue_high_overhead':
+         _camera_world(c,(4.6,-10.14,15.503),(-1.544,10.279,-1.5),71.09,math.radians(-2.643))
+     elif name=='magenta_coupe_anime_cabin':
+-        _camera_local(c,cars['skyline'],(.350000,-.933317,1.174588),(-.429816,.131808,1.064251),50.533307,math.radians(-1.977972))
++        _camera_local(c,cars['skyline'],(.180000,-.600000,1.100000),(-.499515,.133641,1.094568),28.235493,math.radians(-6.155307))
+     elif name=='rear_queue_pickup_speaker_deck':
+         _camera_world(c,(-.060056,14.005515,1.076593),(-1.166213,6.8,-.651360),55.324132,math.radians(-2.851733))
+     elif name=='driver_front_close_radialblur':
+@@ -195,10 +199,26 @@
          _camera_local(c,cars['hero'],(-.25,.24,.89),(.24,-.48,.47),27,math.radians(-12))
      elif name in ['rear_quarter','launch_impact','smoke_airborne_departure']:
          shake=.012 if frame>=391 else 0
 -        _camera_world(c,(.65+math.sin(frame*1.9)*shake,3.60,1.0+math.cos(frame*2.3)*shake),
 -                      (-1.6,-4.0,.9),30,math.sin(frame*1.4)*shake)
-+        position=(.65+math.sin(frame*1.9)*shake,3.60,1.0+math.cos(frame*2.3)*shake)
-+        target=(-1.6,-4.0,.9);lens=30
++        # Low rear-quarter baseline: rear face and foreground pickup share
++        # the street/crest view. One continuous camera; no vehicle tracking.
++        position=(-.440146+math.sin(frame*1.9)*shake,4.621407,.236642+math.cos(frame*2.3)*shake)
++        target=(-1.910475,-3.230849,.661164);lens=47.076637
 +        if frame>=398:
 +            # U23 fixed street features shrink and descend in the source.
 +            # Inferred focal/pitch fit; keep the eye, shake and object motion.
@@ -30,12 +60,15 @@
 +            for (fa,la,pa),(fb,lb,pb) in zip(keys,keys[1:]):
 +                if fa<=frame<=fb:
 +                    q=(frame-fa)/(fb-fa)
-+                    lens=la+(lb-la)*q;up=pa+(pb-pa)*q
++                    lens=47.076637*(la+(lb-la)*q)/30.;up=pa+(pb-pa)*q
 +                    distance=math.hypot(target[0]-position[0],target[1]-position[1])
-+                    pitch=math.atan2(.9-position[2],distance)+math.radians(up)
-+                    target=(-1.6,-4.0,position[2]+distance*math.tan(pitch))
++                    pitch=math.atan2(.661164-position[2],distance)+math.radians(up)
++                    target=(-1.910475,-3.230849,position[2]+distance*math.tan(pitch))
 +                    break
 +        _camera_world(c,position,target,lens,math.sin(frame*1.4)*shake)
      elif name=='pickup_window_reaction':
-         _camera_local(c,cars['pickup'],(1.337170,-1.306532,1.103274),(0.420000,-0.220999,1.397886),38.580019,math.radians(-12.000000))
+-        _camera_local(c,cars['pickup'],(1.337170,-1.306532,1.103274),(0.420000,-0.220999,1.397886),38.580019,math.radians(-12.000000))
++        _camera_local(c,cars['pickup'],(1.094682,-0.421506,1.229766),(0.420000,-0.097327,1.296611),17.450377,math.radians(-9.696770))
      if name.endswith('radialblur'):
+         c.data.dof.use_dof=True
+         c.data.dof.focus_distance=.8

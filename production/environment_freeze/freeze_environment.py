@@ -23,12 +23,23 @@ audio_request.json audio_requirements.txt audit_equivalence.py cabin.py city.py
 correction_request.json decode_meshopt.mjs finish.py interaction_timeline.py native.py
 native_equivalence.py native_equivalence_manifest.json plan.py prepare_assets.py
 render.py request.json requirements.txt scene.py vehicles.py asset_manifest.json
-REFERENCE_CONTRACT.json README.md E05_OBSERVED_CORRECTIONS.json E06_BODY_CORRECTION.json E06_PRODUCTION_DECISION.json
-PICKUP_ASSET_DECISION.md'''.split())
+REFERENCE_CONTRACT.json README.md E05_OBSERVED_CORRECTIONS.json E06_BODY_CORRECTION.json
+E06_PRODUCTION_DECISION.json PICKUP_ASSET_DECISION.md
+camera_repair_request.json camera_repair_equivalence_manifest.json'''.split())
 FONT_NAMES = {'Lilita.ttf', 'Montserrat.ttf', 'lilitaone-license.txt', 'montserrat-license.txt'}
 EXCLUDE = {'fonts/AstraSubHeavy.ttf'}  # Unused by Uphill; avoid unrelated font baggage.
 ALLOWED = {SCENE, TIMELINE, CANDIDATE} | {'uphill/'+x for x in SOURCE_NAMES} | {
     'fonts/'+x for x in FONT_NAMES} | EXCLUDE
+RECOVERY_FILES = {'RECOVERY_PROVENANCE.json', 'RECOVERY_SELECTION.json', 'RENDER_SOURCE_CONTRACT.json'}
+ALLOWED |= RECOVERY_FILES | {f'worker_receipts/environment-{i:02d}{suffix}.json'
+                            for i in range(1,21) for suffix in ('', '.attestation')}
+CAMERA_FILES = set('''CAMERA_REPLACEMENT_PROVENANCE.json CAMERA_REPLACEMENT_PROOF.json
+CAMERA_SCOPE_MEASUREMENTS.json MEASUREMENT_GENERATOR.py CAMERA_REPLACEMENT.patch
+BASELINE_SELECTION.json CAMERA_REPLACEMENT_SELECTION.json BASELINE_SOURCE_CONTRACT.json
+REPLACEMENT_SOURCE_CONTRACT.json BASELINE_NATIVE_AUDIT.json BASELINE_SCENE_SOURCE.py
+BASELINE_EQUIVALENCE_SOURCE.py PARENT_REQUEST.json REPLACEMENT_REQUEST.json'''.split())
+ALLOWED |= CAMERA_FILES
+CAMERA_MODE = 'DECLARED_CAMERA_AND_LAUNCH_REPAIR'
 REQUIRED_SOURCE = set('''__init__.py cabin.py city.py native.py scene.py vehicles.py finish.py
 interaction_timeline.py prepare_assets.py decode_meshopt.mjs requirements.txt asset_manifest.json
 request.json REFERENCE_CONTRACT.json audio_cues.json'''.split())
@@ -75,7 +86,8 @@ def unpack(source, stage):
     with zipfile.ZipFile(source) as archive:
         for item in archive.infolist():
             name, rel = item.filename, PurePosixPath(item.filename)
-            require(not item.is_dir() and name == rel.as_posix() and name in ALLOWED
+            receipt = re.fullmatch(r'replacement_receipts/[a-z0-9][a-z0-9_-]{0,70}(?:\.attestation)?\.json', name)
+            require(not item.is_dir() and name == rel.as_posix() and (name in ALLOWED or receipt)
                     and not rel.is_absolute() and '..' not in rel.parts and '\\' not in name,
                     'Unexpected or unsafe source ZIP member: '+name)
             require(name.casefold() not in seen, 'Duplicate source ZIP member: '+name)
@@ -101,6 +113,79 @@ def probe_video(path):
             and v.get('avg_frame_rate') == '24/1' and [v['width'], v['height']] == SIZE,
             'Actual movie does not match 454 frames / 24 FPS / 1080×1920')
     return any(s['codec_type'] == 'audio' for s in data['streams'])
+
+
+def verify_recovery(stage, c, a, request, timeline):
+    """Preserve real worker identities; the top-level run is the recovery collector."""
+    pin = c.get('recovery_provenance', {})
+    require(pin == a.get('recovery_provenance') and pin.get('file') == 'RECOVERY_PROVENANCE.json'
+            and pin.get('sha256') == sha(stage/pin['file']), 'Recovery provenance pairing differs')
+    p, s, contract = (read_json(stage/n) for n in
+                     ('RECOVERY_PROVENANCE.json','RECOVERY_SELECTION.json','RENDER_SOURCE_CONTRACT.json'))
+    require(p.get('schema') == 'uphill.explicit-worker-provenance/v1'
+            and p.get('mode') == c['provenance_mode'] == a.get('provenance_mode')
+            and p['render_source_commit'] == c['source_commit'] == contract['render_source_commit']
+            and p['request_sha256'] == sha(stage/'uphill/request.json') == contract['request_sha256']
+            and p['selection_sha256'] == sha(stage/'RECOVERY_SELECTION.json')
+            and p['source_contract_sha256'] == sha(stage/'RENDER_SOURCE_CONTRACT.json'),
+            'Recovery source/selection/request contract differs')
+    require(s.get('status') == 'READY' and s['render_source_commit'] == c['source_commit']
+            and s['source_contract_sha256'] == p['source_contract_sha256']
+            and s['request_id'] == c['request_id'] and s['request_sha256'] == p['request_sha256'],
+            'Recovery selection is incomplete or names another source')
+    require(contract['source_hashes'] == timeline['source_hashes']
+            and all(sha(stage/n) == h for n,h in contract['bundle_files'].items()),
+            'Recovered native source/font snapshot changed')
+    rows, jobs = p['workers'], {j['id']:j for j in request['jobs']}
+    require(rows == c['render_artifacts'] == a.get('render_artifacts') and len(rows) == len(jobs)
+            and {r['job_id'] for r in rows} == set(jobs)
+            and len({r['artifact_id'] for r in rows}) == len(rows), 'Recovery producer inventory differs')
+    chosen = {r['job_id']:r for r in s['workers']}
+    require(len(s['workers']) == len(jobs) and set(chosen) == set(jobs), 'Recovery job selection differs')
+    archived = None
+    for r in rows:
+        require(all(r.get(k) == v for k,v in chosen[r['job_id']].items())
+                and valid_hash(r['zip_sha256']) and r['render_source_commit'] == c['source_commit']
+                and r['artifact_name'] == f"uphill-{r['run_id']}-{r['job_id']}-{r['run_attempt']}",
+                'Recovery artifact identity differs')
+        require(r['receipt_file'] == 'worker_receipts/'+r['job_id']+'.json'
+                and sha(stage/r['receipt_file']) == r['receipt_sha256'], 'Original receipt changed')
+        report = read_json(stage/r['receipt_file'])
+        require(report['technical_status'] == 'COMPLETE' and report['actor_free'] is True
+                and report['job'] == jobs[r['job_id']] and report['request_id'] == c['request_id']
+                and report['source_hashes'] == timeline['source_hashes']
+                and int(report['run_id']) == r['run_id'] and int(report['run_attempt']) == r['run_attempt']
+                and report['source_commit'] == r['receipt_source_commit']
+                and sorted(f['frame'] for f in report['frames']) == sorted(jobs[r['job_id']]['frames']),
+                'Original recovered receipt identity/coverage differs')
+        if r['workflow_commit'] != c['source_commit']:
+            name = 'worker_receipts/'+r['job_id']+'.attestation.json'
+            require(r.get('attestation_file') == name and sha(stage/name) == r['attestation_sha256'],
+                    'Different workflow SHA needs its immutable render-source attestation')
+            att = read_json(stage/name)
+            require(att.get('schema') == 'uphill.render-source-attestation/v1'
+                    and att['render_source_commit'] == c['source_commit']
+                    and att['workflow_commit'] == r['workflow_commit'] == report['source_commit']
+                    and att['run_id'] == r['run_id'] and att['run_attempt'] == r['run_attempt']
+                    and att['job_id'] == r['job_id'] and att['receipt_sha256'] == r['receipt_sha256']
+                    and att['source_hashes'] == timeline['source_hashes']
+                    and att['request_sha256'] == p['request_sha256']
+                    and att['source_contract_sha256'] == p['source_contract_sha256'],
+                    'Render-source/workflow distinction is not supported by the attestation')
+            if jobs[r['job_id']].get('archive_scene'):
+                require(att['interaction_timeline_sha256'] == sha(stage/TIMELINE), 'Archive attestation differs')
+        else:
+            require(report['source_commit'] == c['source_commit'], 'Original producer source differs')
+        if jobs[r['job_id']].get('archive_scene'):
+            archived = report
+            require(p['archive_job_id'] == r['job_id'], 'Archive owner differs')
+    require(archived and timeline['source_commit'] == archived['source_commit']
+            and archived['scene'] == timeline['scene'], 'Raw timeline is not paired with its real archive worker')
+    collector = p['collector']
+    require(collector['run_id'] == int(c['run_id']) and type(collector['run_attempt']) is int
+            and collector['run_attempt'] > 0, 'Recovery collector identity differs')
+    return collector['run_attempt'], dict(run_identity_role='recovery_collector',
+        collector_workflow_commit=collector['workflow_commit'], producer_provenance_sha256=pin['sha256'])
 
 
 def validate_inputs(args, stage):
@@ -135,7 +220,7 @@ def validate_inputs(args, stage):
     require(ie.get('file') == TIMELINE and ie.get('sha256') == sha(stage/TIMELINE)
             and ie.get('frames') == COUNT and ie.get('actor_free') is True, 'Timeline receipt mismatch')
     require(t.get('schema') == 'uphill.interaction-timeline/v1' and t.get('actor_free') is True
-            and t.get('source_commit') == c['source_commit'] and t.get('frame_count') == COUNT
+            and t.get('frame_count') == COUNT
             and t.get('fps') == FPS and t['occlusion_basis']['resolution'] == SIZE,
             'Timeline identity/picture contract mismatch')
     require(t['scene'] == {'file': SCENE, 'sha256': c['scene_sha256']}, 'Scene/timeline pairing differs')
@@ -157,21 +242,33 @@ def validate_inputs(args, stage):
     names = {f: s['name'] for s in t['shots'] for f in range(s['start_frame'], s['end_frame']+1)}
     require(all(x['shot'] == names[x['frame']] and abs(x['time_seconds']-(x['frame']-1)/FPS) < 1e-7
                 for x in t['frames']), 'Timeline shot/time membership differs')
-    request = read_json(stage/'uphill/request.json')
+    request = read_json(stage/('PARENT_REQUEST.json' if c.get('provenance_mode') == CAMERA_MODE else 'uphill/request.json'))
     require(request.get('authorized') is True and request.get('stage') == 'production'
             and request.get('id') == c['request_id'], 'Require the actual authorized production request')
     exact_frames([f for j in request['jobs'] for f in j['frames']], 'Production job partition')
     require(sum(j.get('archive_scene', False) is True for j in request['jobs']) == 1,
             'Production request must have one native scene owner')
-    artifacts = c['render_artifacts']
-    attempts = {x['artifact_name'].rsplit('-', 1)[-1] for x in artifacts}
-    require(len(attempts) == 1 and next(iter(attempts)).isdigit(), 'Worker run attempt is ambiguous')
-    attempt = int(next(iter(attempts)))
-    require(attempt > 0, 'Invalid run attempt')
-    expected = {f"uphill-{c['run_id']}-{j['id']}-{attempt}" for j in request['jobs']}
-    require(len(artifacts) == len(expected) and {x['artifact_name'] for x in artifacts} == expected
-            and len({x['artifact_id'] for x in artifacts}) == len(artifacts)
-            and all(valid_hash(x['zip_sha256']) for x in artifacts), 'Worker artifact identity differs')
+    identity_extension = {}
+    if c.get('provenance_mode') == CAMERA_MODE:
+        from camera_replacement_contract import verify_packaged_replacement
+        require(not any((stage/n).exists() for n in RECOVERY_FILES),'Undeclared same-source recovery evidence')
+        attempt, identity_extension = verify_packaged_replacement(stage,c,a,t)
+    elif c.get('provenance_mode') == 'SAME_RENDER_SOURCE_EXPLICIT_SELECTION':
+        require(not any((stage/n).exists() for n in CAMERA_FILES),'Undeclared camera replacement evidence')
+        attempt, identity_extension = verify_recovery(stage,c,a,request,t)
+    else:
+        require(not c.get('provenance_mode') and not any((stage/n).exists() for n in RECOVERY_FILES)
+                and not any((stage/n).exists() for n in CAMERA_FILES)
+                and t['source_commit'] == c['source_commit'], 'Unsupported or undeclared producer provenance')
+        artifacts = c['render_artifacts']
+        attempts = {x['artifact_name'].rsplit('-', 1)[-1] for x in artifacts}
+        require(len(attempts) == 1 and next(iter(attempts)).isdigit(), 'Worker run attempt is ambiguous')
+        attempt = int(next(iter(attempts)))
+        require(attempt > 0, 'Invalid run attempt')
+        expected = {f"uphill-{c['run_id']}-{j['id']}-{attempt}" for j in request['jobs']}
+        require(len(artifacts) == len(expected) and {x['artifact_name'] for x in artifacts} == expected
+                and len({x['artifact_id'] for x in artifacts}) == len(artifacts)
+                and all(valid_hash(x['zip_sha256']) for x in artifacts), 'Worker artifact identity differs')
     rights = read_json(stage/'uphill/asset_manifest.json')
     require(rights.get('assets') and rights.get('authored_geometry'), 'Missing native asset rights record')
     for asset in rights['assets']:
@@ -183,6 +280,7 @@ def validate_inputs(args, stage):
                     source_zip_sha256=source_zip_sha, source_files_sha256=canonical_sha(hashes),
                     assembled_sha256=sha(args.assembled), video_sha256=video_sha,
                     scene_sha256=c['scene_sha256'], interaction_timeline_sha256=ie['sha256'])
+    identity.update(identity_extension)
     return identity, c, has_audio
 
 

@@ -5,9 +5,11 @@ REPO ASSETS OUTPUT BASELINE_COMMIT EXPECTED_FRAME_SCOPE_JSON. Final request and
 worker source bindings are added separately after dispatch metadata is settled.
 """
 import ast
+import copy
 import difflib
 import hashlib
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -31,6 +33,48 @@ def without_function(raw, name):
     module.body=[n for n in module.body
                  if not isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) or n.name!=name]
     return ast.dump(module, include_attributes=False)
+
+
+def preserved_motion_state(state, roles):
+    """Retain everything except camera and the declared hero translation/spin.
+
+    The unchanged hierarchy propagates the root translation to wheels and cabin
+    controls. Control local transforms, all visibility, the queue, smoke and
+    render settings remain in this exact comparison.
+    """
+    result=copy.deepcopy(state);result.pop('camera')
+    root=result['objects'][roles['hero_root']]
+    for field in ('matrix_world','matrix_basis'):
+        root[field+'_lane_x']=root[field][3]
+        root.pop(field)
+    for name in roles['hero_wheels']:
+        obj=result['objects'][name]
+        obj.pop('matrix_world')
+        obj['basis_translation']=[obj['matrix_basis'][i] for i in (3,7,11)]
+        obj.pop('matrix_basis')
+    for name in roles['hero_controls']:
+        result['objects'][name].pop('matrix_world')
+    return result
+
+
+def validated_motion_pose(ctx):
+    """Check the unchanged road-following root law and derived wheel spin."""
+    from uphill.scene import road_z
+    hero=ctx['cars']['hero'];y=float(hero.location.y)
+    root={'location':list(hero.location),'rotation':list(hero.rotation_euler),'scale':list(hero.scale)}
+    expected_pitch=-math.atan(.16) if y>=-18 else 0.
+    if abs(root['location'][0]+1.7)>1e-5 or abs(root['location'][2]-road_z(y))>1e-5:
+        raise ValueError('Declared launch root must stay on its original lane/road surface')
+    if abs(root['rotation'][0]-expected_pitch)>1e-6 or root['rotation'][1:]!=[0.,0.]:
+        raise ValueError('Declared launch rotation must follow the unchanged road pitch')
+    wheels={}
+    for wheel in ctx['cars']['hero_wheels']:
+        base=list(wheel.get('base_rotation',[0.,0.,0.]))
+        rotation=list(wheel.rotation_euler)
+        if abs(rotation[0]-(base[0]+(14.-y)/.32))>5e-5 or any(abs(rotation[i]-base[i])>1e-6 for i in (1,2)):
+            raise ValueError('Wheel change is not the original derived X-axis spin')
+        wheels[wheel.name]={'scale':list(wheel.scale),'rotation_yz':rotation[1:],'spin_x':rotation[0]}
+    return {'root':root,'wheels':wheels}
 
 
 def main():
@@ -77,13 +121,20 @@ def main():
     baseline_module.__package__='uphill'
     exec(compile(baseline_scene,'baseline/uphill/scene.py','exec'),baseline_module.__dict__)
     revised_evaluate=scene.evaluate
-    rows=[];changed=[]
+    rows=[];changed=[];motion_frames=[];motion_roles=None
 
     def measured_evaluate(ctx,frame,key=False):
+        nonlocal motion_roles
         if key:
             raise ValueError('Scope measurement does not bake or animate the scene')
         result=revised_evaluate(ctx,frame)
+        if motion_roles is None:
+            controls=ctx['cabin']
+            motion_roles={'hero_root':ctx['cars']['hero'].name,
+                'hero_wheels':[o.name for o in ctx['cars']['hero_wheels']],
+                'hero_controls':[o.name for o in [controls['steering'],controls['gear'],*controls['pedals'].values()]]}
         current=native_state(ctx)
+        current_pose=validated_motion_pose(ctx) if 380<=frame<=396 else None
         current_sha=sha(payload(current))
         representative=str(baseline_audit['frame_to_representative'][str(frame)])
         baseline_sha=baseline_audit['state_sha256_by_representative'][representative]
@@ -103,7 +154,24 @@ def main():
                 raise ValueError('Replayed baseline does not reproduce its pinned audit: '+str(frame))
             old_non_camera_sha=sha(payload({k:v for k,v in old.items() if k!='camera'}))
             if old_non_camera_sha!=non_camera_sha:
-                raise ValueError('A non-camera native owner/effect changed: '+str(frame))
+                if not 380<=frame<=396:
+                    raise ValueError('Motion changed outside the observed launch correction: '+str(frame))
+                old_kept=sha(payload(preserved_motion_state(old,motion_roles)))
+                new_kept=sha(payload(preserved_motion_state(current,motion_roles)))
+                old_pose=validated_motion_pose(ctx)
+                if old_pose['root']['scale']!=current_pose['root']['scale'] or any(
+                    old_pose['wheels'][n]['scale']!=current_pose['wheels'][n]['scale'] or
+                    old_pose['wheels'][n]['rotation_yz']!=current_pose['wheels'][n]['rotation_yz']
+                    for n in motion_roles['hero_wheels']):
+                    raise ValueError('Root/wheel scale or wheel orientation changed outside derived spin')
+                if old_kept!=new_kept:
+                    raise ValueError('An undeclared owner/effect/local control changed: '+str(frame))
+                motion_frames.append(frame)
+                row.update(declared_motion_change=True,
+                    baseline_motion_pose=old_pose,revised_motion_pose=current_pose,
+                    baseline_preserved_state_sha256=old_kept,revised_preserved_state_sha256=new_kept,
+                    baseline_hero_translation=[old['objects'][motion_roles['hero_root']]['matrix_world'][i] for i in (3,7,11)],
+                    revised_hero_translation=[current['objects'][motion_roles['hero_root']]['matrix_world'][i] for i in (3,7,11)])
             row.update(baseline_non_camera_basis='REPLAYED_BASELINE',
                        baseline_non_camera_sha256=old_non_camera_sha)
             revised_evaluate(ctx,frame)
@@ -138,15 +206,19 @@ def main():
         'comparison':{'method':'pinned baseline audit + one revised454 replay; baseline replay only for changed-native frames',
                       'generator_sha256':sha(Path(__file__).read_bytes()),'blender_version':bpy.app.version_string},
         'measurement_source_hashes':stable,'measurement_font_hashes':fonts,
+        'motion_correction':{'allowed_frames':list(range(380,397)),
+                             'changed_frames':motion_frames,'roles':motion_roles,
+                             'method':'Exact preserved-state comparison plus explicit lane, road-height/pitch and wheel-spin law checks; root/wheel scale, wheel YZ rotations and all local controls/visibility/queue/smoke/settings unchanged.',
+                             'reason':'Source holds the close rear through F396, then abruptly departs at F397. Original motion departed before the impact.'},
         'static_basis':{'unchanged_source_paths':[n for n in baseline_audit['source_hashes']
                           if n not in {'uphill/scene.py','uphill/native_equivalence.py'}],
-                        'camera_patch_sha256':sha(patch.encode()),'non_camera_changes':False,
+                        'camera_patch_sha256':sha(patch.encode()),'non_camera_changes':bool(motion_frames),
                         'construction_basis':'Identical scene AST outside evaluate and identical geometry/material/asset source closure; one shared constructed scene for both evaluators.',
                         'native_state_semantics':'Identical module AST outside request-loading guard'},
         'frames':rows,
     }
     (out/'CAMERA_SCOPE_MEASUREMENTS.json').write_text(json.dumps(measurement,indent=2)+'\n')
-    print(json.dumps({'measured_frames':454,'changed_camera_frames':len(changed),
+    print(json.dumps({'measured_frames':454,'replacement_frames':len(changed),'motion_changed_frames':motion_frames,
                       'unchanged_native_frames':454-len(changed),'visual_approval':False}),flush=True)
 
 

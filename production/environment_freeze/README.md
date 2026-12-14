@@ -1,3 +1,5 @@
+> Current repair includes cameras plus the source-observed hero translation/spin correction within F380–396. The immutable measurement records exact changed motion frames and preserved-state hashes; no non-camera equality is claimed for those declared frames. All other owners, control local transforms, geometry, assets, finishing and audio remain unchanged. Final scope is read from the actual measurement/request.
+
 # Uphill environment freeze utility — prepared, not invoked
 
 `freeze_environment.py` creates a separate **ENVIRONMENT_MASTER native ZIP** only after one actual whole-film review passes for the exact rendered candidate. It does not build a Blender scene, render, fetch artifacts, publish, change a checkout, or grant visual approval. No full production movie exists at this preparation stage, so no PASS review or environment master has been created.
@@ -70,6 +72,20 @@ The native master contains:
 - `CHECKSUMS.sha256` covering payload files and `MANIFEST.json`; the outside ZIP sidecar covers the entire archive, including that checksum file.
 
 The original candidate/timeline/assembly status fields remain unchanged. A later whole-film review is recorded by the separate master manifest; historical pending evidence is not rewritten as if it had originally been approved.
+
+### Explicit same-source recovery inputs
+
+The recovery collector may combine successful workers from explicitly selected runs/attempts of the same render source. Such a candidate must declare `SAME_RENDER_SOURCE_EXPLICIT_SELECTION` and include hash-paired `RECOVERY_PROVENANCE.json`, `RECOVERY_SELECTION.json`, `RENDER_SOURCE_CONTRACT.json`, and the original per-worker receipts/attestations. The utility verifies each logical job's identity, source hashes, request and coverage. The review additionally pins the producer-provenance SHA and the real collector workflow identity. No producer run/attempt is rewritten as the collector's run.
+
+A later backfill workflow can check out the original source while its legacy receipt/timeline source field contains the workflow SHA. Only an exact byte-bound render-source attestation can explain that distinction; original evidence stays unchanged. The source/font snapshot must still match the same render-source contract.
+
+### Explicit proven camera replacement inputs
+
+The separately declared `DECLARED_CAMERA_AND_LAUNCH_REPAIR` mode accepts only the exact matching replacement scope in the authorized scoped request, immutable measurement and bound proof. No frame range or count is hardcoded. Keep the included `camera_replacement_contract.py` beside this utility. It validates the pinned old audit, immutable raw measurements and generator, exact camera diff, unchanged construction/finishing-code bytes, all454 proof rows, and final committed source/request bindings. Equal full-state hashes outside scope explicitly derive non-camera equality; changed frames require actual baseline replay; the declared launch frames additionally verify the unchanged road law, derived wheel spin, and exact preserved-state hashes.
+
+Both original and revised artifact selections and raw receipts remain in the ZIP. Final frame hashes must link to the replacement receipt inside scope and original receipt outside it; all superseded original rows remain explicit. Every producer retains its own source, run, attempt, job, artifact and receipt identity. The candidate source is the revised source; the full454 parent request stays separate from the scoped request. The revised archive worker must supply the new packed scene and full454 timeline. The review identity additionally pins the proof, producer provenance, both requests and the baseline source. Arbitrary mixed sources, unproven changes and stale archives are rejected.
+
+This remains one actual whole-film visual review followed by packaging. A technical comparison `PASS` has visual status `PENDING_ACTUAL_FILM_REVIEW`; it cannot satisfy the review gate. Audio audition is not required. No worker PNG is downloaded or re-rendered by freeze; frame hashes are linked to the immutable collection evidence.
 
 ## Scope and refusals
 
