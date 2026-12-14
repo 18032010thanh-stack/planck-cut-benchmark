@@ -53,7 +53,7 @@
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
+      "support_contact": "Early249–250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -145,7 +145,7 @@
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
+      "support_contact": "Early249–250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "Pose transition exposures with distinct body/leg placements; never classify this as a frozen hold",
       "exposure_holds": [
         [
@@ -257,7 +257,7 @@
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
+      "support_contact": "Early249–250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "Pose transition exposures with distinct body/leg placements; never classify this as a frozen hold",
       "exposure_holds": [
         [
@@ -358,7 +358,7 @@
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
+      "support_contact": "Early249–250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -439,7 +439,7 @@
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
+      "support_contact": "Early249–250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -520,7 +520,7 @@
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
+      "support_contact": "Early249–250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -702,7 +702,9 @@
             "profile": "house_sweep_broom.v02",
             "shaft_length_m": 1.34,
             "bristle_height_m": 0.28,
-            "head_width_m": 0.4
+            "head_width_m": 0.36,
+            "head_yaw_rad": 0.45,
+            "head_view_evidence": "Measured rigid rail slopes:263≈−0.28 and279≈+0.26 image dy/dx. Tiny273 rail is uncertain and aligned with actual terrain contour; outside-crop281 rail aligns with aisle. Socket, both shaft grips, shaft length and bound brush contact are retained; no source-visible claim for hidden fibers."
           },
           "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
           "measurement_uncertainty_px": 5,
@@ -714,7 +716,15 @@
           },
           "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
           "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
-          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification.",
+          "head_view": {
+            "id": "work.down_front.v03",
+            "yaw": 0.23,
+            "offset_y": 7,
+            "source_view": "pitched head, dark lowered gaze, small closed curved mouth; no teeth or invented blink",
+            "reference_evidence": "actual R6C PNG and original source head crops; finite native QA pending",
+            "offset_x": 12
+          }
         }
       },
       "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
@@ -867,7 +877,9 @@
             "profile": "house_sweep_broom.v02",
             "shaft_length_m": 1.34,
             "bristle_height_m": 0.28,
-            "head_width_m": 0.4
+            "head_width_m": 0.36,
+            "head_yaw_rad": 0.45,
+            "head_view_evidence": "Measured rigid rail slopes:263≈−0.28 and279≈+0.26 image dy/dx. Tiny273 rail is uncertain and aligned with actual terrain contour; outside-crop281 rail aligns with aisle. Socket, both shaft grips, shaft length and bound brush contact are retained; no source-visible claim for hidden fibers."
           },
           "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
           "measurement_uncertainty_px": 5,
@@ -879,7 +891,15 @@
           },
           "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
           "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
-          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification.",
+          "head_view": {
+            "id": "work.down_front.v03",
+            "yaw": 0.4,
+            "offset_y": 7,
+            "source_view": "pitched head, dark lowered gaze, small closed curved mouth; no teeth or invented blink",
+            "reference_evidence": "actual R6C PNG and original source head crops; finite native QA pending",
+            "offset_x": 6
+          }
         }
       },
       "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
@@ -1036,7 +1056,9 @@
             "profile": "house_sweep_broom.v02",
             "shaft_length_m": 1.34,
             "bristle_height_m": 0.28,
-            "head_width_m": 0.4
+            "head_width_m": 0.36,
+            "head_yaw_rad": 0.45,
+            "head_view_evidence": "Measured rigid rail slopes:263≈−0.28 and279≈+0.26 image dy/dx. Tiny273 rail is uncertain and aligned with actual terrain contour; outside-crop281 rail aligns with aisle. Socket, both shaft grips, shaft length and bound brush contact are retained; no source-visible claim for hidden fibers."
           },
           "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
           "measurement_uncertainty_px": 5,
@@ -1196,7 +1218,9 @@
             "profile": "house_sweep_broom.v02",
             "shaft_length_m": 1.34,
             "bristle_height_m": 0.28,
-            "head_width_m": 0.4
+            "head_width_m": 0.36,
+            "head_yaw_rad": 2.3,
+            "head_view_evidence": "Measured rigid rail slopes:263≈−0.28 and279≈+0.26 image dy/dx. Tiny273 rail is uncertain and aligned with actual terrain contour; outside-crop281 rail aligns with aisle. Socket, both shaft grips, shaft length and bound brush contact are retained; no source-visible claim for hidden fibers."
           },
           "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
           "measurement_uncertainty_px": 5,
@@ -1344,7 +1368,9 @@
             "profile": "house_sweep_broom.v02",
             "shaft_length_m": 1.34,
             "bristle_height_m": 0.28,
-            "head_width_m": 0.4
+            "head_width_m": 0.36,
+            "head_yaw_rad": 0,
+            "head_view_evidence": "Measured rigid rail slopes:263≈−0.28 and279≈+0.26 image dy/dx. Tiny273 rail is uncertain and aligned with actual terrain contour; outside-crop281 rail aligns with aisle. Socket, both shaft grips, shaft length and bound brush contact are retained; no source-visible claim for hidden fibers."
           },
           "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
           "measurement_uncertainty_px": 3,
@@ -1375,6 +1401,13 @@
             "reason": "Fixed 1.34 m shaft and native upward debris contact jointly constrain the tiny source drawing; distribute the required correction by one pixel at each uncertain endpoint. Both source hand centers, body anchors, sole supports and all bone/tool lengths remain unchanged.",
             "evidence": "analysis_motion/semantic_r5/PLANTED_273_UNCERTAINTY_GATE.json",
             "visual_status": "NATIVE_CANARY_REQUIRED"
+          },
+          "head_view": {
+            "id": "work.down_front.v03",
+            "yaw": 0.16,
+            "offset_y": 7,
+            "source_view": "pitched head, dark lowered gaze, small closed curved mouth; no teeth or invented blink",
+            "reference_evidence": "actual R6C PNG and original source head crops; finite native QA pending"
           }
         }
       },
@@ -1432,7 +1465,7 @@
         ],
         "hidden_hands": []
       },
-      "silhouette_target": "front; Same depth/location family as273\u2013275.",
+      "silhouette_target": "front; Same depth/location family as273–275.",
       "gaze_expression": {
         "view": "front",
         "expression": "observed at source scale; hidden features not asserted"
@@ -1445,7 +1478,7 @@
           278
         ]
       ],
-      "occlusion": "Same depth/location family as273\u2013275.",
+      "occlusion": "Same depth/location family as273–275.",
       "observation_confidence": {
         "visible_pose": "high",
         "measured_xy_uncertainty_px": 5,
@@ -1516,14 +1549,23 @@
             "profile": "house_sweep_broom.v02",
             "shaft_length_m": 1.34,
             "bristle_height_m": 0.28,
-            "head_width_m": 0.4
+            "head_width_m": 0.36,
+            "head_yaw_rad": 0.45,
+            "head_view_evidence": "Measured rigid rail slopes:263≈−0.28 and279≈+0.26 image dy/dx. Tiny273 rail is uncertain and aligned with actual terrain contour; outside-crop281 rail aligns with aisle. Socket, both shaft grips, shaft length and bound brush contact are retained; no source-visible claim for hidden fibers."
           },
           "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
           "measurement_uncertainty_px": 3,
           "source_review": "analysis_visual/native_review_49174693161/remaining_actions + full original exposure representatives; updated after actual R3 native mismatch",
           "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
           "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
-          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification.",
+          "head_view": {
+            "id": "work.down_front.v03",
+            "yaw": 0.24,
+            "offset_y": 7,
+            "source_view": "pitched head, dark lowered gaze, small closed curved mouth; no teeth or invented blink",
+            "reference_evidence": "actual R6C PNG and original source head crops; finite native QA pending"
+          }
         }
       },
       "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
@@ -1675,7 +1717,9 @@
             "profile": "house_sweep_broom.v02",
             "shaft_length_m": 1.34,
             "bristle_height_m": 0.28,
-            "head_width_m": 0.4
+            "head_width_m": 0.36,
+            "head_yaw_rad": 2.3,
+            "head_view_evidence": "Measured rigid rail slopes:263≈−0.28 and279≈+0.26 image dy/dx. Tiny273 rail is uncertain and aligned with actual terrain contour; outside-crop281 rail aligns with aisle. Socket, both shaft grips, shaft length and bound brush contact are retained; no source-visible claim for hidden fibers."
           },
           "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
           "measurement_uncertainty_px": 5,
@@ -1686,7 +1730,14 @@
           ],
           "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
           "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
-          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification.",
+          "head_view": {
+            "id": "work.down_threequarter.v03",
+            "yaw": -0.88,
+            "offset_y": 7,
+            "source_view": "pitched head, dark lowered gaze, small closed curved mouth; no teeth or invented blink",
+            "reference_evidence": "actual R6C PNG and original source head crops; finite native QA pending"
+          }
         }
       },
       "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
@@ -1845,7 +1896,10 @@
             "profile": "house_sweep_broom.v02",
             "shaft_length_m": 1.34,
             "bristle_height_m": 0.28,
-            "head_width_m": 0.4
+            "head_width_m": 0.36,
+            "head_yaw_rad": 1.5707963267948966,
+            "head_view_evidence": "Measured rigid rail slopes:263≈−0.28 and279≈+0.26 image dy/dx. Tiny273 rail is uncertain and aligned with actual terrain contour; outside-crop281 rail aligns with aisle. Socket, both shaft grips, shaft length and bound brush contact are retained; no source-visible claim for hidden fibers.",
+            "actual_contact_correction": "The outside-crop old floorZ0 rest tip is covered by active debris281–282. Fixed-length bristles bend onto that real surface; the nominal head rest pose, shaft, socket and grips stay exact. At283 original debris state clears and the fiber returns to the real floor."
           },
           "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
           "measurement_uncertainty_px": 5,
@@ -1857,7 +1911,14 @@
           },
           "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
           "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
-          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification.",
+          "head_view": {
+            "id": "work.down_threequarter.v03",
+            "yaw": -0.55,
+            "offset_y": 7,
+            "source_view": "pitched head, dark lowered gaze, small closed curved mouth; no teeth or invented blink",
+            "reference_evidence": "actual R6C PNG and original source head crops; finite native QA pending"
+          }
         }
       },
       "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
@@ -2036,7 +2097,7 @@
           307
         ]
       },
-      "silhouette_target": "left profile; Same body pose as286\u2013287 translated upward; do not add imaginary rungs.",
+      "silhouette_target": "left profile; Same body pose as286–287 translated upward; do not add imaginary rungs.",
       "gaze_expression": {
         "view": "left profile",
         "expression": "observed at source scale; hidden features not asserted"
@@ -2049,7 +2110,7 @@
           289
         ]
       ],
-      "occlusion": "Same body pose as286\u2013287 translated upward; do not add imaginary rungs.",
+      "occlusion": "Same body pose as286–287 translated upward; do not add imaginary rungs.",
       "observation_confidence": {
         "visible_pose": "high",
         "measured_xy_uncertainty_px": 4,
@@ -2089,11 +2150,11 @@
         "shoe_centers": [
           [
             269,
-            592
+            593
           ],
           [
             291,
-            589
+            590
           ]
         ],
         "raised_hand": [
@@ -2130,7 +2191,37 @@
         "root_xy": [
           280,
           592
-        ]
+        ],
+        "candidate_template_id": "broom.overhead_landed_fold.v03",
+        "landed_support_view": {
+          "soles": [
+            [
+              269,
+              593
+            ],
+            [
+              291,
+              590
+            ]
+          ],
+          "knees": [
+            [
+              263,
+              565
+            ],
+            [
+              280,
+              562
+            ]
+          ],
+          "measurement_uncertainty_px": 4,
+          "source_review": "full F290--293 source and 10px source grids; both feet remain planted across arm return, earlier292–293 shoe279605/301601 measurements withdrawn",
+          "joint_visibility": [
+            "near knee mass visible ±4px",
+            "far knee center inferred beneath overlapping trouser outline ±6px"
+          ],
+          "pelvis_depth_inference": "One bounded pelvis orientation (≤5.7cm depth shift,≤4cm lateral) reconciles the observed folded knees with fixed leg lengths and identical actual sole anchors. Chest/head and shaft/grip world points remain exact."
+        }
       },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
       "binding_revision": "R6B source-led semantic repair; native verification pending",
@@ -2165,12 +2256,12 @@
         ],
         "shoe_centers": [
           [
-            279,
-            605
+            269,
+            593
           ],
           [
-            301,
-            601
+            291,
+            590
           ]
         ],
         "raised_hand": [
@@ -2207,7 +2298,33 @@
         "root_xy": [
           290,
           604
-        ]
+        ],
+        "candidate_template_id": "broom.overhead_landed_fold.v03",
+        "landed_support_view": {
+          "soles": [
+            [
+              269,
+              593
+            ],
+            [
+              291,
+              590
+            ]
+          ],
+          "knees": [
+            [
+              263,
+              566
+            ],
+            [
+              283,
+              568
+            ]
+          ],
+          "measurement_uncertainty_px": 4,
+          "source_review": "full F290--293 source and 10px source grids; both feet remain planted across arm return, earlier292–293 shoe279605/301601 measurements withdrawn",
+          "pelvis_depth_inference": "One bounded pelvis orientation (≤5.7cm depth shift,≤4cm lateral) reconciles the observed folded knees with fixed leg lengths and identical actual sole anchors. Chest/head and shaft/grip world points remain exact."
+        }
       },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
       "binding_revision": "R6B source-led semantic repair; native verification pending",
@@ -2590,7 +2707,9 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "tools",
-      "params": {},
+      "params": {
+        "candidate_template_id": "standing.low_handwork_down.v03"
+      },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
       "candidate_template_id": "standing.low_handwork.v02",
       "binding_revision": "R6B source-led semantic repair; native verification pending"
@@ -2963,7 +3082,7 @@
           554
         ]
       },
-      "silhouette_target": "right profile; Different location and bigger body than317\u2013319; not standing or walking.",
+      "silhouette_target": "right profile; Different location and bigger body than317–319; not standing or walking.",
       "gaze_expression": {
         "view": "right profile",
         "expression": "observed at source scale; hidden features not asserted"
@@ -2976,7 +3095,7 @@
           321
         ]
       ],
-      "occlusion": "Different location and bigger body than317\u2013319; not standing or walking.",
+      "occlusion": "Different location and bigger body than317–319; not standing or walking.",
       "observation_confidence": {
         "visible_pose": "high",
         "measured_xy_uncertainty_px": 4,
@@ -3375,7 +3494,20 @@
         "root_xy": [
           56.5,
           562
-        ]
+        ],
+        "candidate_template_id": "standing.single_contact_open_view.v03",
+        "contact_measurement": {
+          "observed_hand_center": [
+            39,
+            507
+          ],
+          "surface_contact_pixel": [
+            39,
+            507
+          ],
+          "uncertainty_px": 4,
+          "physical_correction": "existing left pilaster protrusion reduced to source edge; visible ray rebind, no actor depth displacement"
+        }
       },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
       "candidate_template_id": "standing.single_contact_drape.v02",
@@ -3482,7 +3614,7 @@
           ]
         ]
       },
-      "silhouette_target": "rear; head above foreground beam, torso occluded, two separated unsupported feet with approximately4\u20136px air gap to the projected rear beam",
+      "silhouette_target": "rear; head above foreground beam, torso occluded, two separated unsupported feet with approximately4–6px air gap to the projected rear beam",
       "gaze_expression": {
         "view": "rear",
         "expression": "observed at source scale; hidden features not asserted"
@@ -3768,7 +3900,7 @@
       "params": {},
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
       "candidate_template_id": "support.one_hand_hang_away.v03",
-      "binding_revision": "R6G direct source343\u2013345 view correction; actual loaded chain fixed; native pending",
+      "binding_revision": "R6G direct source343–345 view correction; actual loaded chain fixed; native pending",
       "native_review_correction": {
         "withdrawn_inference": "right-facing profile/visible expressive face and outward free elbow",
         "evidence": "analysis_motion/r6b_beam_native/SOURCE_343_345_HELD_VIEW.png",
@@ -4386,7 +4518,7 @@
           365
         ]
       ],
-      "occlusion": "364\u2013365 full white intentionally obscures body; no invented recovery",
+      "occlusion": "364–365 full white intentionally obscures body; no invented recovery",
       "observation_confidence": {
         "visible_pose": "high",
         "measured_xy_uncertainty_px": 5,

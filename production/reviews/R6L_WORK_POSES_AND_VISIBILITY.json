@@ -1,0 +1,519 @@
+{
+  "status": "MEASURED_CANDIDATES_NATIVE_QA_PENDING",
+  "S12": {
+    "status": "SOURCE_FROZEN_CANDIDATE_NATIVE_QA_PENDING",
+    "source_files_sha256": {
+      "stage/warehouse.py": "c72d567653c47932e530fecdf0bdd6ab0680a36311f93ae8bbe4820b8baa7bea",
+      "motion_master/action_templates.py": "e1458a072548b6b2b58658515cff8e57781fa7fba15f7e7086ac36d0dd3d3d9a",
+      "motion_master/reference_contracts.json": "c17cfae50b66cd42332095be3ba1b37a30eb8b5f0a16a2aed659b05a0a83065a",
+      "motion_master/drawing_views.py": "5f385b915743a18a505ad7fee515bfd43a0dcc4e8b1c081109e92e7dc5105215",
+      "production/environment_s12_flywheel.py": "da4c478e8898f3a45ec5b6e7e393773240b79da94116e737ad20eb04bd9c5788",
+      "production/environment_s12_structure.py": "df8faf1a3889e05c965fa8ab348a32146882cd96f3e900b8e8f961c719f429b0"
+    },
+    "evidence_sha256": {
+      "CANDIDATE_GEOMETRY.json": "665e1b98fd4f92ba76b5ed1c1998c504aa71277097d5cd862581e12b592c1c0b",
+      "NATIVE_VECTOR_PREFLIGHT.json": "c5f2944a9c9d999b71395c202aef7957fe06453e5e72582cf9c58f31ba5e3d9a",
+      "ENVIRONMENT_FINITE_PREFLIGHT.json": "b553be37664d8d0ac14aa68313d936493af0a0747cba12683ef3736dd3920915",
+      "SCOPE_AND_HOLD_PREFLIGHT.json": "850095134c15870d63a6f7aaf63d9c7a8da1efeaccdebe18b50388d24d835f2c",
+      "S12_FROZEN_HANDOFF.md": "e61e52df8cd6b4933a2f45789b8e4ff0070e489da2456cf9d4f430daa0a2856a"
+    },
+    "native_canary_minimum": [
+      263,
+      266,
+      268,
+      271,
+      273,
+      276,
+      279,
+      281,
+      290,
+      293,
+      306,
+      332
+    ],
+    "native_column_regression": [
+      327,
+      334
+    ],
+    "source_cut_check_optional": [
+      294
+    ],
+    "retained_actual_native_frames_safe_by_scope": [
+      315,
+      322
+    ],
+    "runtime_new_dependencies": [
+      "motion_master/drawing_views.py",
+      "production/environment_s12_flywheel.py",
+      "production/environment_s12_structure.py"
+    ],
+    "integration_calls": [
+      "prepare_s12_flywheel(scene,scene_id) after existing S12 environment hooks and before full-shot actor authoring",
+      "prepare_s12_structure(scene,scene_id) after existing S12 environment hooks and before full-shot actor authoring"
+    ],
+    "runtime_existing_dependencies": {
+      "stage/warehouse.py": "c72d567653c47932e530fecdf0bdd6ab0680a36311f93ae8bbe4820b8baa7bea",
+      "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+      "motion_master/action_templates.py": "e1458a072548b6b2b58658515cff8e57781fa7fba15f7e7086ac36d0dd3d3d9a",
+      "motion_master/reference_contracts.json": "c17cfae50b66cd42332095be3ba1b37a30eb8b5f0a16a2aed659b05a0a83065a",
+      "motion_master/drawing_views.py": "5f385b915743a18a505ad7fee515bfd43a0dcc4e8b1c081109e92e7dc5105215",
+      "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+      "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+      "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+      "production/environment.py": "8321b6f0f33b3d1c7b705c4429aef6ca01c636fb52c91aef917eb9505300d2a5",
+      "production/environment_assets.py": "073d762833fcfa256245966b187a7d98af20c586a4119e903c5ba564d4c95f6a",
+      "production/environment_workshop.py": "33b7fb8558cbdd70e13418f6b729e1a446e27f868c6f131da9c58b50458b4c7d",
+      "production/environment_s12_car.py": "ab3a43a01e14a0d5998f7e4683b163b5131ade9b2a8c21ba749e7d981b658981",
+      "production/environment_s12_aperture.py": "a000362d47e4ea19ca36abffac92d9956a755fcebf2f868638bff2e03bf260fa",
+      "production/environment_s12_flywheel.py": "da4c478e8898f3a45ec5b6e7e393773240b79da94116e737ad20eb04bd9c5788",
+      "production/environment_s12_structure.py": "df8faf1a3889e05c965fa8ab348a32146882cd96f3e900b8e8f961c719f429b0"
+    },
+    "proof_runtime_aperture_hook_included": true,
+    "native_status": "No native PNG has been rendered from this source yet. No VISUAL_PASS,90-percent claim,or release promotion.",
+    "release_set": [],
+    "no_local_render": true,
+    "no_ai_image": true,
+    "scope": "S12 source-measured head views,broom rail/fibers,landed knee fold,low work lean,real column contact; previous frozen S13/S11 and shared art defaults retained."
+  },
+  "S15": {
+    "schema": "dream-house.s15-physical-visibility-candidate/v1",
+    "status": "FROZEN_SOURCE_NATIVE_QA_REQUIRED",
+    "helper": "production/environment_s15_visibility.py",
+    "helper_sha256": "e11e5187a887272d35ec27630a14a5d10641f5f8fbde4161d827af41decf3029",
+    "api": "prepare_s15_visibility(scene, scene_id)",
+    "order": "immutable environment -> general preparation -> prepare_s15_camera -> prepare_s15_visibility -> complete native 2D stage -> actual receipts/native rendering",
+    "dependencies": {
+      "production/environment_s15_camera.py": "f9a56b7ec6951e7920b65407ddc4131b511adeef71066982152b9c61526193a0",
+      "production/environment_s15_visibility.py": "e11e5187a887272d35ec27630a14a5d10641f5f8fbde4161d827af41decf3029"
+    },
+    "source_environment_sha256": "63e1996bfe4fab8cab28bfdb1e8a3bdbe0a868995866afb04dde290c81a36b0e",
+    "actual_native_basis": {
+      "run_id": 49186620729,
+      "artifact_id": 16708960674,
+      "editable_blend_sha256": "479d78cf9b65cba39eac71e542c6ced05cc6590331c167b08373119b0f2359e4",
+      "receipts": [
+        {
+          "schema": "dream-house.frame/v1",
+          "scene": "S15",
+          "frame": 414,
+          "pass": "integrated",
+          "source_commit": "730ad0e7375f233f5cb7bbff4524a9239a399354",
+          "scene_source": "artifact",
+          "archive_commit": null,
+          "environment_commit": "3d59c8bc656662e94616040197357e49d3446b89",
+          "artifact_id": 16681268839,
+          "scene_sha256": "63e1996bfe4fab8cab28bfdb1e8a3bdbe0a868995866afb04dde290c81a36b0e",
+          "pose_sha256": "254d5320ae132213e25faed1e4af49f93d5c581231542208fb60b991a7dfc18b",
+          "camera_sha256": "985da9444b24faaa0006fe18eb80e0f61a611472e630c995bdd7216bd86feee8",
+          "state_sha256": "e3770531e62b8a8f60886b356399901e710a8a1c994653810b1941670f53734d",
+          "render_sha256": "e5a0e154ae590b2c6c2973184125c6b55e50519ddb38ffb6e74e27a3f3dcdd48",
+          "library_version": "0.2-candidate",
+          "action_version": "dream-house-r6-candidate",
+          "dependencies": {
+            "action.py": "6fa6599bf9d3637dd899ec21ded14593bb333dd4273c17a890ed5c95ed39c185",
+            "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+            "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+            "figure.py": "101d1be1f21d06642884cbebd0be3793418e3e80e885b224eb7ec04c096a9e15",
+            "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+            "production/render.py": "b144b9994b262210d6a6015c18d4ab4b233fae3ad736001b7dee44e9d4a05339",
+            "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+            "stage/build.py": "008f7de7ab162fad520595abc1c029b41e4fd0e3dd80fcc334296918da1322ab",
+            "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+            "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+            "stage/pair.py": "eae8803b5a965e0dcbeff07597be35c8092fce4425a1ab97b268f7f568886122",
+            "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+            "production/environment_s15_camera.py": "f9a56b7ec6951e7920b65407ddc4131b511adeef71066982152b9c61526193a0"
+          },
+          "run_id": 49186620729,
+          "run_attempt": 1,
+          "path": "frames/S15_F0414_integrated.png",
+          "visual_gate": "NOT_REVIEWED",
+          "dependency_sha256": "49bca76b1ed5a9087544a19a46a21911bfb8dd72bab41c173a2866a4d79fe0d2",
+          "png_sha256": "8dc1140c8cfa0609b8bbcdca84f1ac507b00f57fd6e4bb1f756dc34b7e7dbbb4",
+          "bytes": 2478001,
+          "render_seconds": 53.526747903
+        },
+        {
+          "schema": "dream-house.frame/v1",
+          "scene": "S15",
+          "frame": 423,
+          "pass": "integrated",
+          "source_commit": "730ad0e7375f233f5cb7bbff4524a9239a399354",
+          "scene_source": "artifact",
+          "archive_commit": null,
+          "environment_commit": "3d59c8bc656662e94616040197357e49d3446b89",
+          "artifact_id": 16681268839,
+          "scene_sha256": "63e1996bfe4fab8cab28bfdb1e8a3bdbe0a868995866afb04dde290c81a36b0e",
+          "pose_sha256": "573ffc1f0443bc956eeb1422a0d42dea58de6555bb5307dd5bad493edb6b442a",
+          "camera_sha256": "985da9444b24faaa0006fe18eb80e0f61a611472e630c995bdd7216bd86feee8",
+          "state_sha256": "e3770531e62b8a8f60886b356399901e710a8a1c994653810b1941670f53734d",
+          "render_sha256": "e5a0e154ae590b2c6c2973184125c6b55e50519ddb38ffb6e74e27a3f3dcdd48",
+          "library_version": "0.2-candidate",
+          "action_version": "dream-house-r6-candidate",
+          "dependencies": {
+            "action.py": "6fa6599bf9d3637dd899ec21ded14593bb333dd4273c17a890ed5c95ed39c185",
+            "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+            "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+            "figure.py": "101d1be1f21d06642884cbebd0be3793418e3e80e885b224eb7ec04c096a9e15",
+            "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+            "production/render.py": "b144b9994b262210d6a6015c18d4ab4b233fae3ad736001b7dee44e9d4a05339",
+            "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+            "stage/build.py": "008f7de7ab162fad520595abc1c029b41e4fd0e3dd80fcc334296918da1322ab",
+            "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+            "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+            "stage/pair.py": "eae8803b5a965e0dcbeff07597be35c8092fce4425a1ab97b268f7f568886122",
+            "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+            "production/environment_s15_camera.py": "f9a56b7ec6951e7920b65407ddc4131b511adeef71066982152b9c61526193a0"
+          },
+          "run_id": 49186620729,
+          "run_attempt": 1,
+          "path": "frames/S15_F0423_integrated.png",
+          "visual_gate": "NOT_REVIEWED",
+          "dependency_sha256": "7ddd6cd9148cc736f46a3a74b44cec7c3f3abde3d4b394ebeee5b73402876a82",
+          "png_sha256": "241a74a94e649819f50866e7e4ab7e849c4ded4caf9f064382391dfcea3e53a4",
+          "bytes": 2480672,
+          "render_seconds": 51.03724601700003
+        },
+        {
+          "schema": "dream-house.frame/v1",
+          "scene": "S15",
+          "frame": 432,
+          "pass": "integrated",
+          "source_commit": "730ad0e7375f233f5cb7bbff4524a9239a399354",
+          "scene_source": "artifact",
+          "archive_commit": null,
+          "environment_commit": "3d59c8bc656662e94616040197357e49d3446b89",
+          "artifact_id": 16681268839,
+          "scene_sha256": "63e1996bfe4fab8cab28bfdb1e8a3bdbe0a868995866afb04dde290c81a36b0e",
+          "pose_sha256": "6d6d812c064bd38754a657273bc60a6c4f105feb2b45e60e45882947caa4e456",
+          "camera_sha256": "985da9444b24faaa0006fe18eb80e0f61a611472e630c995bdd7216bd86feee8",
+          "state_sha256": "e3770531e62b8a8f60886b356399901e710a8a1c994653810b1941670f53734d",
+          "render_sha256": "e5a0e154ae590b2c6c2973184125c6b55e50519ddb38ffb6e74e27a3f3dcdd48",
+          "library_version": "0.2-candidate",
+          "action_version": "dream-house-r6-candidate",
+          "dependencies": {
+            "action.py": "6fa6599bf9d3637dd899ec21ded14593bb333dd4273c17a890ed5c95ed39c185",
+            "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+            "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+            "figure.py": "101d1be1f21d06642884cbebd0be3793418e3e80e885b224eb7ec04c096a9e15",
+            "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+            "production/render.py": "b144b9994b262210d6a6015c18d4ab4b233fae3ad736001b7dee44e9d4a05339",
+            "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+            "stage/build.py": "008f7de7ab162fad520595abc1c029b41e4fd0e3dd80fcc334296918da1322ab",
+            "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+            "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+            "stage/pair.py": "eae8803b5a965e0dcbeff07597be35c8092fce4425a1ab97b268f7f568886122",
+            "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+            "production/environment_s15_camera.py": "f9a56b7ec6951e7920b65407ddc4131b511adeef71066982152b9c61526193a0"
+          },
+          "run_id": 49186620729,
+          "run_attempt": 1,
+          "path": "frames/S15_F0432_integrated.png",
+          "visual_gate": "NOT_REVIEWED",
+          "dependency_sha256": "ba942ce537d347e260bb61bf67c2dded82156eeacd21c7e0b581e846f1624e8a",
+          "png_sha256": "fabc3bcb490ae5719aeb775473b4253f2da16bf8797927036e78da4c7b56feff",
+          "bytes": 2482175,
+          "render_seconds": 51.01469642999996
+        }
+      ]
+    },
+    "affected_frames": [
+      414,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      429,
+      430,
+      431,
+      432
+    ],
+    "required_native_canaries": [
+      414,
+      423,
+      432
+    ],
+    "source_reference_frames": [
+      {
+        "frame": 414,
+        "path": "references/dream_house/F0414.jpg",
+        "sha256": "a68be723bcd4f2817bad4549a30086e54a6604d4ef62244a8a739faad343cbfd"
+      },
+      {
+        "frame": 415,
+        "path": "references/dream_house/F0415.jpg",
+        "sha256": "d9341613fa7c42aeeeb9179f3f41fe121e6ca9c617dc151b4954459fd4c01548"
+      },
+      {
+        "frame": 416,
+        "path": "references/dream_house/F0416.jpg",
+        "sha256": "4820e8f52571295ec30074b975739ec545c568462c7bd2422566e1f9c4db4a24"
+      },
+      {
+        "frame": 417,
+        "path": "references/dream_house/F0417.jpg",
+        "sha256": "e225758bec1a6267b46f10ead781e07d245e752561180eaa35a569c28cd541ed"
+      },
+      {
+        "frame": 418,
+        "path": "references/dream_house/F0418.jpg",
+        "sha256": "35ab974144351a5157d411f5142ae953ddec89a520058e9b5e18ea3217e571f1"
+      },
+      {
+        "frame": 419,
+        "path": "references/dream_house/F0419.jpg",
+        "sha256": "315bebbfafb31a6b3ed2a2ae4c63cbb362138a981a17d5b7eb22e08bc12e657f"
+      },
+      {
+        "frame": 420,
+        "path": "references/dream_house/F0420.jpg",
+        "sha256": "1fa53836bd61ab3acee2b69da6c1892da36f35fb6fb77dc5e3ff2a33fa39513f"
+      },
+      {
+        "frame": 421,
+        "path": "references/dream_house/F0421.jpg",
+        "sha256": "eacbce57a5f1e8739ec8fe3e74a00a21f5fe131e7030f207db4b920a156da664"
+      },
+      {
+        "frame": 422,
+        "path": "references/dream_house/F0422.jpg",
+        "sha256": "90c7efcb40b27628e8713a043d701cd1cca57213af0f0fc712afc3f196614c7f"
+      },
+      {
+        "frame": 423,
+        "path": "references/dream_house/F0423.jpg",
+        "sha256": "b5560d15ec511ff121e913d4f94fda1c6296ce072b86b5631870f1250c6bf53d"
+      },
+      {
+        "frame": 424,
+        "path": "references/dream_house/F0424.jpg",
+        "sha256": "83fed29ed2368878bcd37644cb193cbd678098be074f483bcba62a80ec0fda2c"
+      },
+      {
+        "frame": 425,
+        "path": "references/dream_house/F0425.jpg",
+        "sha256": "dc02d63e959e20d8c3ee09c573bee22abb827bf445ad9e3308abf33238fe82c9"
+      },
+      {
+        "frame": 426,
+        "path": "references/dream_house/F0426.jpg",
+        "sha256": "1d0d1c8a4279b8def84d8cf33a92edc4e319a514b8ef42791fbe3f2ea5e8b84e"
+      },
+      {
+        "frame": 427,
+        "path": "references/dream_house/F0427.jpg",
+        "sha256": "6c97fa37f7926e522661166c05c6d8d3e56f11e1ed726266c24cbeaed21936a7"
+      },
+      {
+        "frame": 428,
+        "path": "references/dream_house/F0428.jpg",
+        "sha256": "2e5f4f1eec8c440976552973ca1fe1fa8fd2c8f540f2d6b735fddb5fce7203bd"
+      },
+      {
+        "frame": 429,
+        "path": "references/dream_house/F0429.jpg",
+        "sha256": "a6d2a04a5d10ed648f05a61a8c00e303151e1265783cdd0ded3777b938007481"
+      },
+      {
+        "frame": 430,
+        "path": "references/dream_house/F0430.jpg",
+        "sha256": "c70219f5a6f8f557bbbaeb8c7e1b59d123831ac983d2840c6d0de9c777acaf9f"
+      },
+      {
+        "frame": 431,
+        "path": "references/dream_house/F0431.jpg",
+        "sha256": "ea564a58e57cf3b72d8a1049a0ebc85a6795640d7e0fbd8255cdbe72b08c726f"
+      },
+      {
+        "frame": 432,
+        "path": "references/dream_house/F0432.jpg",
+        "sha256": "82147b2ac63faa4ffb67ba2b9e8d313eb06294edb77b5eeed25e4682635e3e56"
+      }
+    ],
+    "root_change": {
+      "name": "V2 personnel door hinge",
+      "source_yaw_degrees": 108,
+      "candidate_yaw_degrees": 167,
+      "world_y_delta_m": -0.006,
+      "children": [
+        "V2 personnel door",
+        "V2 personnel latch"
+      ]
+    },
+    "inference": "20% bounded physical inference: source hidden leaf angle/hinge clearance unknown; source silhouette/occlusion target measured",
+    "evidence": {
+      "source_all19_board": "SOURCE_ALL19_HOST.jpg",
+      "actual_pairs": "HOST_THREE_ACTUAL_PAIRS.jpg",
+      "exact_scene_rays": "PREPARED_NATIVE_RAYS.json",
+      "bounded_diagnosis": "BOUNDED_HINGE_ONLY_PROBE.json",
+      "beveled_mesh_intersections": "EXACT_DOOR_CLEARANCE_PROBE.json",
+      "all19_state_proof": "VISIBILITY_CANDIDATE_INVARIANCE.json"
+    },
+    "proof_summary": {
+      "frame_count": 19,
+      "all_actor_camera_and_other_object_states_exact": true,
+      "mesh_count": 1262,
+      "all_mesh_bytes_material_indices_exact": true,
+      "action_count": 41,
+      "all_action_values_and_handles_exact": true,
+      "child_authored_basis_parentinverse_and_local_properties_exact": true,
+      "child_group_world_transform_max_float_error": 1.4901161193847656e-07,
+      "head_ray_counts": {
+        "static_blocked": 276,
+        "door_blocked": 0,
+        "visible": 901
+      },
+      "environment_file_unchanged": true
+    },
+    "candidate_geometry": {
+      "yaw_deg": 167,
+      "hinge_dy_m": -0.006,
+      "max_leaf_pixel_beyond_source_pilaster_line": -1.9964764181679726,
+      "pier_intersections_count": 42,
+      "pier_intersections_bbox": [
+        [
+          2.1999998092651367,
+          2.223541021347046
+        ],
+        [
+          -0.25,
+          -0.24600429832935333
+        ],
+        [
+          0.0042574442923069,
+          2.2957425117492676
+        ]
+      ],
+      "pier_intersections_beyond_original_jamb": [],
+      "host_intersections_count": 382,
+      "host_intersections_visible": [],
+      "door_worldmatrix": [
+        [
+          -0.9743700623512268,
+          -0.2249511182308197,
+          0.0,
+          2.6964163780212402
+        ],
+        [
+          0.2249511182308197,
+          -0.9743700623512268,
+          0.0,
+          -0.40022414922714233
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.149999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "door_and_pier_bevels": {
+        "V2 personnel door": [
+          {
+            "type": "BEVEL",
+            "width": 0.014999999664723873
+          },
+          {
+            "type": "WEIGHTED_NORMAL",
+            "width": null
+          }
+        ],
+        "V2 facade solid pier.002": [],
+        "V2 opaque personnel door jamb.001": [
+          {
+            "type": "BEVEL",
+            "width": 0.004999999888241291
+          },
+          {
+            "type": "WEIGHTED_NORMAL",
+            "width": null
+          }
+        ]
+      }
+    },
+    "limits": [
+      "No local render or blend save. Actual native visual gate remains open.",
+      "S14-to-S15 hidden hinge pose continuity is inferred; an open passage is retained, no door-closing action is invented.",
+      "Current source/native body contour and sparse exterior appearance remain secondary residuals; this repair addresses actual extra head occlusion.",
+      "Native 2D support planes have hidden intersections behind the existing foreground; no anatomy/body-volume collision-free claim is made."
+    ],
+    "files_edited": [
+      "production/environment_s15_visibility.py"
+    ],
+    "files_not_edited": [
+      "stage/pair.py",
+      "production/render.py",
+      "production/environment_s15_camera.py"
+    ],
+    "render_performed": false,
+    "blend_saved": false
+  },
+  "S01": {
+    "status": "GEOMETRY_ONLY_PASS",
+    "native_visual_gate": "PENDING",
+    "motion_blur": false,
+    "hidden_cached_matrix_counts": {
+      "1": 152,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0
+    },
+    "max_delta": {
+      "1": 6.71999979019165,
+      "2": 2.9679898503236473,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0,
+      "10": 0.0,
+      "11": 0.0
+    },
+    "changed_counts": {
+      "1": 0,
+      "2": 171,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0
+    },
+    "errors": [],
+    "helper_sha256": "fe7af50cd469a173d15458c6bfb0e869acf2e9098da203a2682b5e8b4c2434f4",
+    "render_performed": false,
+    "scene_saved": false
+  },
+  "S01_scope": "Only frame2 visible171houseassembly transforms change; frame1 original hidden-child matrix caches differ butvisibility/localbasis/materials exact; frames3\u201311allobjectstatesexact. Native motionblurfalse proves no shutter overlap into retainedframes.",
+  "no_visual_pass": true,
+  "no_similarity_percentage": true,
+  "no_local_render": true
+}

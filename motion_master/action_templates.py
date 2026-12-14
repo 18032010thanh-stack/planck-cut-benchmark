@@ -108,6 +108,13 @@ def sample_action(action, phase=0., direction=1):
         p['tool']={'top':bottom,'brush':brush,'shaft_length_m':1.80}
         p['derived_from']='broom.overhead_planted.v02'
         p['shoulder_axis']=(d,0,0)
+    elif action == 'broom.overhead_landed_fold.v03':
+        p=sample_action('broom.overhead_landed.v02',phase,d)
+        p['hip']=add(p['hip'],(.017+.023*phase,.057-.089*phase,-.111+.0872*phase))
+        p['head_tilt']=.33+.02*phase
+        p['knee_hints']=[(-d,0,0),(-d,0,0)]
+        p['derived_from']='broom.overhead_landed.v02'
+        p['observation']='Two landed exposures share visible planted soles; hip settles and knees fold left in the observed view. Hands, fixed long shaft, chest and physical head anchor are inherited unchanged; scene binding fits only visible knee poles and actual floor soles.'
     elif action == "standing.relaxed.v02":
         p=_pose((0,0,.88),(0,0,1.36),[(-.14,-.04,0),(.14,.04,0)],
                 [(-.20,-.06,.86),(.20,.06,.86)],head=(0,0,1.625),look='back',
@@ -143,6 +150,12 @@ def sample_action(action, phase=0., direction=1):
                  knee_hints=[(.5*d,1,0),(.5*d,1,0)],
                  observation='Side wall-contact hold with free arm hanging and separated upright trouser axes; scene adapter binds the loaded palm to the visible physical pier')
         p['derived_from']='standing.single_contact.v02'
+    elif action == 'standing.single_contact_open_view.v03':
+        p=sample_action('standing.single_contact_drape.v02',phase,d)
+        p['expression']='calm'
+        p['drawing_view']={'id':'work.calm_profile.v03','source_view':'left profile, visible dark eye and closed mouth; no teeth or blink'}
+        p['derived_from']='standing.single_contact_drape.v02'
+        p['observation']='Measured wall contact retains the planted stance and actual floor soles. The environment adapter corrects the oversized pilaster protrusion; the loaded hand rebinds to its real surface. Existing profile geometry uses a calm closed expression.'
     elif action == 'standing.low_handwork.v02':
         p=sample_action('standing.handwork.v02',phase,d)
         p.update(hip=(-.04*d,0,.83),chest=(.11*d,0,1.38),
@@ -152,6 +165,13 @@ def sample_action(action, phase=0., direction=1):
                  knee_hints=[(0,1,0),(0,1,0)],
                  observation='Forward torso load over low hands; both physical grips below the chest. Source low apparatus/pipe operation is not an upright chest-height gesture')
         p['derived_from']='standing.handwork.v02'
+    elif action == 'standing.low_handwork_down.v03':
+        p=sample_action('standing.low_handwork.v02',phase,d)
+        p['hip']=add(p['hip'],(-.12*d,0,0))
+        p['head_tilt']=.42
+        p['drawing_view']={'id':'work.down_profile.v03','offset_y':0,'source_view':'right/down, closed mouth, dark lowered eye'}
+        p['derived_from']='standing.low_handwork.v02'
+        p['observation']='Low apparatus operation: pelvis stays behind the loaded chest, with head pitched toward unchanged real pipe grips. Existing sole/chest/head/hand targets retained; fixed bone lengths, no body scaling.'
     elif action == 'support.beam_pullup_hold.v02':
         p=_pose((0,0,-.44),(0,0,.05),[(-.12,-.04,-1.26),(.14,.04,-1.26)],
                 [(-.23,-.12,.01),(.23,-.12,.01)],head=(0,0,.315),look='back',

@@ -120,7 +120,8 @@ def source_dependencies(scene_id):
     # Runtime dependency closure only. Review evidence is not a drawing input.
     if scene_id in ('S11', 'S12', 'S13'):
         files.extend(['motion_master/action_templates.py', 'motion_master/solve.py',
-                      'motion_master/library.json', 'motion_master/reference_contracts.json'])
+                      'motion_master/library.json', 'motion_master/reference_contracts.json',
+                      'motion_master/drawing_views.py'])
     files.extend(str(p.relative_to(ROOT)) for p in sorted((ROOT / 'character_profiles').rglob('*'))
                  if p.is_file() and p.suffix in ('.py', '.json'))
     return {name: file_hash(ROOT / name) for name in sorted(set(files)) if (ROOT / name).is_file()}
@@ -166,6 +167,9 @@ def render_job():
     if (ROOT / 'production/environment.py').exists():
         from production.environment import prepare_environment
         prepare_environment(scene, scene_id)
+    if scene_id == 'S01':
+        from production.environment_s01_timing import prepare_s01_timing
+        prepare_s01_timing(scene, scene_id)
     if scene_id == 'S13':
         from production.environment_s13_daylight import prepare_s13_daylight
         prepare_s13_daylight(scene, scene_id)
@@ -179,6 +183,10 @@ def render_job():
         prepare_s12_aperture(scene, scene_id)
         from production.environment_s12_car import prepare_s12_car
         prepare_s12_car(scene, scene_id)
+        from production.environment_s12_flywheel import prepare_s12_flywheel
+        prepare_s12_flywheel(scene, scene_id)
+        from production.environment_s12_structure import prepare_s12_structure
+        prepare_s12_structure(scene, scene_id)
     if scene_id == 'S10':
         from production.environment_s10_car import prepare_s10_car
         prepare_s10_car(scene, scene_id)
@@ -190,6 +198,8 @@ def render_job():
     if scene_id == 'S15':
         from production.environment_s15_camera import prepare_s15_camera
         prepare_s15_camera(scene, scene_id)
+        from production.environment_s15_visibility import prepare_s15_visibility
+        prepare_s15_visibility(scene, scene_id)
     if scene_id == 'S17':
         from production.environment_s17_camera import prepare_s17_camera
         prepare_s17_camera(scene, scene_id)
@@ -240,6 +250,8 @@ def render_job():
         scene.render.image_settings.color_mode = 'RGBA'
         scene.cycles.use_denoising = False
     deps = source_dependencies(scene_id)
+    if scene_id == 'S01':
+        deps['production/environment_s01_timing.py'] = file_hash(ROOT / 'production/environment_s01_timing.py')
     if (ROOT / 'production/environment.py').exists() and scene_id in ('S11', 'S12', 'S13'):
         deps['production/environment.py'] = file_hash(ROOT / 'production/environment.py')
     if scene_id == 'S12' and (ROOT / 'production/environment_assets.py').exists():
@@ -254,6 +266,8 @@ def render_job():
     if scene_id == 'S12':
         deps['production/environment_s12_car.py'] = file_hash(ROOT / 'production/environment_s12_car.py')
         deps['production/environment_s12_aperture.py'] = file_hash(ROOT / 'production/environment_s12_aperture.py')
+        deps['production/environment_s12_flywheel.py'] = file_hash(ROOT / 'production/environment_s12_flywheel.py')
+        deps['production/environment_s12_structure.py'] = file_hash(ROOT / 'production/environment_s12_structure.py')
     if scene_id == 'S10':
         deps['production/environment_s10_car.py'] = file_hash(ROOT / 'production/environment_s10_car.py')
         deps['production/environment_s10_camera.py'] = file_hash(ROOT / 'production/environment_s10_camera.py')
@@ -261,6 +275,7 @@ def render_job():
         deps['production/environment_s14_camera.py'] = file_hash(ROOT / 'production/environment_s14_camera.py')
     if scene_id == 'S15':
         deps['production/environment_s15_camera.py'] = file_hash(ROOT / 'production/environment_s15_camera.py')
+        deps['production/environment_s15_visibility.py'] = file_hash(ROOT / 'production/environment_s15_visibility.py')
     if scene_id == 'S17':
         deps['production/environment_s17_camera.py'] = file_hash(ROOT / 'production/environment_s17_camera.py')
     if scene_id == 'S18':
