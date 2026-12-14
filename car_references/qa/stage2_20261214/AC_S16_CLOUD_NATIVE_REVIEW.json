@@ -1,0 +1,142 @@
+{
+  "schema": "V01_AC_S16_CLOUD_NATIVE_CANARY_REVIEW_R01",
+  "reviewed_on_client_date": "2026-12-14",
+  "run_id": "49319319133",
+  "job_id": "151757836958",
+  "git_sha": "18b976f8cd18d6056af2568980b3f0ce52e382f6",
+  "frames": [
+    300,
+    309,
+    316
+  ],
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "primary_visual_evidence": {
+    "source": "Original VIDEO_01_REFERENCE.mp4 inspected through Video Understanding at exact F300, F309 and F316; native PNGs inspected directly at 720x1280.",
+    "source_timestamps_seconds": [
+      12.5,
+      12.875,
+      13.166666666666666
+    ],
+    "media_error": false,
+    "audio_requested": false,
+    "source_pixels_in_repo": false,
+    "actor_absence_intentional_and_excluded": true
+  },
+  "verified_artifacts": {
+    "frames": {
+      "id": 16771967677,
+      "bytes": 3242691,
+      "zip_sha256": "6ce6f7cd164b8d06f661be9c2dce5a7434a0418a63bd196a1931e3f6fd74a9ec"
+    },
+    "receipts": {
+      "id": 16772882076,
+      "bytes": 3976682,
+      "zip_sha256": "bf798c1bae2febc7144818c606f4471254b52d718aca29bf47bf971100b55877"
+    },
+    "scenes": {
+      "id": 16772207628,
+      "bytes": 16312087,
+      "zip_sha256": "7bb5d26176c34bef036b981e2dc6e062a353b0893cf957bee1caa2b06212e8a4"
+    },
+    "all_download_sizes_SHA256_and_ZIP_integrity_passed": true,
+    "all_three_PNG_SHA256_match_frame_records": true
+  },
+  "native_png_sha256": {
+    "300": "9cea3d0813ee168e1a5d930568c6b14f7a6ed1a44317c3249ce7ad92b9756fd6",
+    "309": "df579e49cf948e0037d86142447621e15666f09a75468f6477dd54aa99478c16",
+    "316": "d5156b9a1b59b0ca3e24cbc81dc64e3337da424b0c423011e7959b98f3484a0d"
+  },
+  "native_scope": {
+    "grade": "PASS_TECHNICAL_SCOPE_ONLY",
+    "blender_exit_code": 0,
+    "producer_module_sha256": "82b242488efa0dc5df0bc2862953be4e15007209bce8fb46e0f3a1ea060289fa",
+    "table_shape": [
+      320,
+      320,
+      48
+    ],
+    "persistent_density_and_light_bytes": 39321600,
+    "table_budget_seconds": 240,
+    "field_seconds_by_frame": {
+      "300": 5.386633001999996,
+      "309": 6.503493579000008,
+      "316": 3.994310158000019
+    },
+    "nonzero_density_cells_by_frame": {
+      "300": 544713,
+      "309": 620949,
+      "316": 620949
+    },
+    "density_range_all_frames": [
+      0.0,
+      53.513614654541016
+    ],
+    "maximum_encoded_rational_depth_by_frame": {
+      "300": 0.6502800982714741,
+      "309": 0.6433021461647075,
+      "316": 0.639445604944668
+    },
+    "combined_direct_and_diffuse_source_range_by_frame": {
+      "300": [
+        0.6355639100074768,
+        1.0
+      ],
+      "309": [
+        0.6187445521354675,
+        1.0
+      ],
+      "316": [
+        0.609239399433136,
+        1.0
+      ]
+    },
+    "F300_saved_scene_status": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF",
+    "F300_packed_low_optical_image_sha256": "fed386c351e02d389fb3aa2ffb385908316a76d6199c76df3a38ef88d51608d8",
+    "lookup_depth_decode_same_density_transport_and_clock_bindings_checked_by_native_guard": true,
+    "technical_success_does_not_establish_visual_or_motion_pass": true
+  },
+  "per_frame_review": [
+    {
+      "frame": 300,
+      "visual_grade": "FAIL",
+      "observations": [
+        "The previous broad brown cap is reduced, but the main native cloud is now a soft low-contrast veil near the top and title.",
+        "Source white branching cells, their bright irregular rims and amber open channels are not reproduced.",
+        "Persistent thin cirrus remains visible, so removal of the heavy cap alone is not sufficient improvement."
+      ]
+    },
+    {
+      "frame": 309,
+      "visual_grade": "FAIL",
+      "observations": [
+        "The native upper sky reads almost clear apart from long diagonal cirrus and a weak diffuse haze.",
+        "The source has a conspicuous branching white cluster across upper left and center; this essential visual structure is absent."
+      ]
+    },
+    {
+      "frame": 316,
+      "visual_grade": "FAIL",
+      "observations": [
+        "Large smooth brown lobes from V/F316 are gone, but the replacement also loses the required upper-right cluster of white cloudlets.",
+        "Source has many clear warm gaps between small white branches; native has broad low-contrast haze with thin cirrus.",
+        "Cloud failure remains visible independently of intentionally absent actor. Car/ground/palm optical discrepancies are outside this bounded cloud repair."
+      ]
+    }
+  ],
+  "diagnosis": {
+    "confirmed": "The requested producer ran, generated nonzero density and source moments, and passed native bindings. This is a representation/visibility failure, not a missing helper or empty density table.",
+    "local_Blender_execution_or_render": false,
+    "native_atlas_sparse_read_complete": true,
+    "native_F300_active_ray_median_alpha": 0.2662756865424571,
+    "native_F300_active_ray_median_source_fraction": 0.9060312005459468,
+    "analytic_AC_over_old_depth_median_on_same_cloud_rays": 0.2854250418614198,
+    "visibility_diagnosis_report": "qa/coastal_contour_r14/AC_NATIVE_VISIBILITY_DIAGNOSIS.json",
+    "interpretation": "The optical source is present and already mostly bright. The dominant proven loss is insufficient cloud opacity. Height contraction plus independent three-dimensional porosity reduced depth and softened gaps along the view integral.",
+    "bounded_repair": "R16 fixes coherent RF gaps across cap height and preserves each retained column optical mass via a vertical change of variables; noise parameters, RGB endpoints and world/time contracts remain fixed."
+  },
+  "decision": "Preserve AC as the failed all-clear/veil baseline. Do not render continuous S16 in this state. Repair the cause of lost white branch visibility, inspect new F300/F309/F316 canaries, then require continuous F293-F332 if the native images improve.",
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "motion_grade": "NOT_ESTABLISHED_BY_THREE_STILLS",
+  "full_video_qa_rounds_completed": 0
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "S24_R15_AC_ACTUAL_NATIVE_REVIEW",
+  "status": "LOCAL_TREAD_DETAIL_GAIN_DUST_MODEST_GAIN_SHOT_STILL_BLOCKED",
+  "commit": "18b976f8cd18d6056af2568980b3f0ce52e382f6",
+  "run_id": 49319319133,
+  "job_id": 151757836986,
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "archive_receipts": [
+    {
+      "id": 16773201926,
+      "name": "car-frames-49319319133-1-v01-003-000576-000606",
+      "digest": "sha256:44b2c3191c9a94171fda91d2ec51486ec510435346d3a670dc988460843f3e07",
+      "size_in_bytes": 3757691
+    },
+    {
+      "id": 16773012038,
+      "name": "car-receipts-49319319133-1-v01-003-000576-000606",
+      "digest": "sha256:a405405c04c6c59103e9e3ad697e9c757f425f25b49319fcc59a61fc3524c5eb",
+      "size_in_bytes": 1650508
+    }
+  ],
+  "archive_size_sha256_crc_pass": true,
+  "png_frame_job_runtime_binding_pass": true,
+  "native_frames_actually_viewed": [
+    576,
+    592,
+    606
+  ],
+  "private_review_method": "Three source/previous/AC boards at equal720x1280 and three3x-nearest tire detail boards; no image alignment/retiming. W592/606 front shell is diagnostic-only, so its shell differs from ordinary AC.",
+  "frames": [
+    {
+      "frame": 576,
+      "png_sha256": "ce3ff6f71267c9511957c1cab6d3519c9313f4b2e3eaafa8a942f4b3786437a3",
+      "render_seconds": 107.019,
+      "total_frame_seconds": 171.249,
+      "two_tire_mesh_shader_witnesses_match": true,
+      "one_world_medium_shader_state_witness_matches": true,
+      "actual_native_save_reopen_performed": true,
+      "density_coefficient": 0.15903846153846152
+    },
+    {
+      "frame": 592,
+      "png_sha256": "31440ddbe3205b7fb4c486a4bd75bd170f0cb8c175bb1503b77c5c6dffb27495",
+      "render_seconds": 108.553,
+      "total_frame_seconds": 145.651,
+      "two_tire_mesh_shader_witnesses_match": true,
+      "one_world_medium_shader_state_witness_matches": true,
+      "actual_native_save_reopen_performed": false,
+      "density_coefficient": 0.09590271467968915
+    },
+    {
+      "frame": 606,
+      "png_sha256": "6c9a78d471cf2b34ee39056ba5df70c37eb92918956ec19423500e57e9db74a6",
+      "render_seconds": 111.629,
+      "total_frame_seconds": 153.213,
+      "two_tire_mesh_shader_witnesses_match": true,
+      "one_world_medium_shader_state_witness_matches": true,
+      "actual_native_save_reopen_performed": false,
+      "density_coefficient": 0.06
+    }
+  ],
+  "timing": {
+    "queue_seconds": 406,
+    "github_job_seconds": 541,
+    "render_wrapper_seconds": 470.788,
+    "github_job_started_utc": "2026-12-14T15:22:28Z",
+    "github_job_completed_utc": "2026-12-14T15:31:29Z",
+    "cache_hit_key": "car-refs-blender-4.3.2-4da1c956-noble-github-home-v2",
+    "cache_hit_confirmed": true,
+    "restored_cache_used_without_archive_redownload": true
+  },
+  "observations": [
+    {
+      "scope": "foreground tire592/606",
+      "result": "Original smooth surface now has continuous directional native grooves. This is a local detail gain; native tread stays much darker than the reference highlight, and foreground pose/contact remain unaccepted."
+    },
+    {
+      "scope": "airborne tire576",
+      "result": "The close clipped wheel remains almost black with little readable tread, unlike the warmer source. A bump-only change does not repair its illumination/atmospheric placement."
+    },
+    {
+      "scope": "dust576/592/606",
+      "result": "Warm persistence increases modestly, especially around background palms/hedge at592. Reference retains substantially more brown veiling and lower/background tonal softness. This is not full atmosphere acceptance."
+    },
+    {
+      "scope": "foreground contact606",
+      "result": "Native wheel appears separated from the road and its shadow. Receipt confirms lowest geometryZ0.1374553m while the main visible road isZ0, and guard uses a far-shoulder curb-bevel contact atZ0.13745529m. A minimum-clearance0 receipt did not establish visually convincing road contact."
+    },
+    {
+      "scope": "foreground size592",
+      "result": "Source tire height is smaller while imageX is close. Inspect camera depth/trajectory and physical surface before changing scale."
+    },
+    {
+      "scope": "door576/late",
+      "result": "Broad intact glossy door remains above/left of actor at576 and over-wide/bright against the late red source strip. Existing door path remains a blocker."
+    },
+    {
+      "scope": "front shell592",
+      "result": "Ordinary AC glossy kidney-facing pose differs from source broad shallow surface. W diagnostic appearance is not an accepted replacement."
+    },
+    {
+      "scope": "environment",
+      "result": "Oversized dark curb gap, sidewalk grid, facade/foliage and exposure differences persist outside the candidate."
+    }
+  ],
+  "foreground606_native_receipt": {
+    "visible": true,
+    "position": [
+      -1.1558667421340942,
+      1.2599953413009644,
+      0.3177863359451294
+    ],
+    "rotation_xyz_radians": [
+      -18.6507625579834,
+      0.0,
+      0.07607350498437881
+    ],
+    "vertices": 12670,
+    "faces": 11971,
+    "mesh_names": [
+      "V01_CRASH_wheel_foreground_source"
+    ],
+    "geometry_sha256": "aaa600005781d0c6c9a74f5dcda1d976bba36425dded746796f384109cf48f71",
+    "source_dimensions": [
+      0.2671670913696289,
+      0.6406641006469727,
+      0.6406639814376831
+    ],
+    "ground_world_z": 0.13745529000186593,
+    "required_center_world_z": 0.4577863270463911,
+    "minimum_surface_clearance": 8.898738301788e-09,
+    "height_guard_adjustment": 0.001143425703048706,
+    "minimum_geometry_world_z": 0.13745529890060426,
+    "identity_preserved": true,
+    "reference_actor_occlusion_expected": false,
+    "hidden_landing_inferred": false,
+    "support_surface": "curb_bevel"
+  },
+  "recommended_next_scope": "Repair foreground wheel road/gutter trajectory/contact using unchanged mesh, actual evaluated ground and rolling-distance phase. Keep new native tread and preserve all camera/asset/material pins. Review actual592/606 and continuous motion afterward.",
+  "whole_shot_visual_pass": false,
+  "motion_pass": false,
+  "complete_QA_rounds": 0,
+  "original_source_images_in_repository": false
+}

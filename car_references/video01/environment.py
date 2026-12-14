@@ -115,6 +115,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'environment_status',
     'garage_emitter_contribution_json',
     'r15_garage_floor_return_json',
+    's14_depth_layers_r15_json',
     'golden_camera_sky_diagnostics_json',
     'interaction_manifest',
     'interaction_registry_manifest',
@@ -1040,6 +1041,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['sunset_left_bank_r13']=refine_sunset_left_bank(location_data,frame)
         from .sunset_reflected_fill_r15 import apply_sunset_reflected_fill
         receipt['sunset_reflected_fill_r15']=apply_sunset_reflected_fill(frame)
+        from .sunset_paint_layer_r15 import refine_sunset_paint_layer
+        receipt['sunset_paint_layer_r15']=refine_sunset_paint_layer(vehicle,frame)
     if shot==15:
         from .campus_outward_field_r14 import refine_campus_outward_field
         receipt['campus_outward_field_r14']=refine_campus_outward_field(frame)
@@ -1058,6 +1061,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if shot==14:
         from .neon_registered_context_r14 import configure_depth_of_field
         receipt['neon_native_depth_of_field']=configure_depth_of_field(cam)
+        from .neon_depth_layers_r15 import refine_neon_depth_layers
+        receipt['neon_depth_layers_r15']=refine_neon_depth_layers(frame,shot)
     if shot in {1,2,3,4,6}:
         if shot in {4,6}:
             from .lookout_phone_bundle import build_shared_context
@@ -1186,6 +1191,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
                 frame,vehicle,
                 lambda absolute_frame:_departure_pose((absolute_frame-500)/33.))
             receipt['departure_contact_history']=deposits['diagnostics']
+            from .departure_support_observer_r15 import observe_departure_support
+            receipt['departure_highest_surface_observation']=observe_departure_support(scene,vehicle,frame)
     if shot==24:
         debris=build_crash_debris(frame,origin=tuple(location_data.get('crash_origin',(2.1,3.2,.14))))
         receipt['crash_debris']=debris['diagnostics']

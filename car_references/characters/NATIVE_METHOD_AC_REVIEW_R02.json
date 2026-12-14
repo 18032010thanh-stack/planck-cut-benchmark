@@ -1,0 +1,177 @@
+{
+  "schema": "CAR_CHARACTER_METHOD_AC_VISUAL_REVIEW_R02",
+  "status": "HOLD_REPAIRS_READY_NATIVE_REPROOF_REQUIRED",
+  "frames": [
+    {
+      "frame": 116,
+      "native_frame_artifact_id": 16773457483,
+      "native_receipt_artifact_id": 16772137224,
+      "native_png_sha256": "e9a521fa586917241ff9652ed5b06a2d4a8c71ee63ca8ea7d1c1bf697b02edf4",
+      "run_id": "49319319133",
+      "commit": "18b976f8cd18d6056af2568980b3f0ce52e382f6",
+      "width": 720,
+      "height": 1280,
+      "actual_image_viewed": true,
+      "source_and_native_crops_viewed": [
+        "face",
+        "phone_hand"
+      ],
+      "colour_samples": {
+        "skin_base": {
+          "source_rgb": [
+            217.0,
+            175.0,
+            159.0
+          ],
+          "native_rgb": [
+            195.0,
+            170.0,
+            161.0
+          ]
+        },
+        "hair_base": {
+          "source_rgb": [
+            63.0,
+            36.0,
+            27.0
+          ],
+          "native_rgb": [
+            46.0,
+            20.0,
+            10.0
+          ]
+        },
+        "hoodie_base": {
+          "source_rgb": [
+            215.0,
+            52.0,
+            35.0
+          ],
+          "native_rgb": [
+            210.0,
+            45.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "frame": 622,
+      "native_frame_artifact_id": 16771827631,
+      "native_receipt_artifact_id": 16773167508,
+      "native_png_sha256": "9407b5942972d73c744b8d955825157f09cb53ab0da633f2c265bee21158d590",
+      "run_id": "49319319133",
+      "commit": "18b976f8cd18d6056af2568980b3f0ce52e382f6",
+      "width": 720,
+      "height": 1280,
+      "actual_image_viewed": true,
+      "source_and_native_crops_viewed": [
+        "face",
+        "cash_hand",
+        "free_hand",
+        "sleeve_gap"
+      ],
+      "colour_samples": {
+        "skin_base": {
+          "source_rgb": [
+            216.0,
+            174.0,
+            158.0
+          ],
+          "native_rgb": [
+            195.0,
+            170.0,
+            161.0
+          ]
+        },
+        "hair_base": {
+          "source_rgb": [
+            56.0,
+            31.0,
+            24.0
+          ],
+          "native_rgb": [
+            46.0,
+            20.0,
+            10.0
+          ]
+        },
+        "hoodie_base": {
+          "source_rgb": [
+            193.0,
+            45.0,
+            32.0
+          ],
+          "native_rgb": [
+            210.0,
+            45.0,
+            2.0
+          ]
+        }
+      }
+    }
+  ],
+  "visual_findings": [
+    {
+      "frame": 116,
+      "category": "form/gaze",
+      "finding": "The independently authored3/4 head, worried heavy lids, head-to-neck proportions and phone-facing orientation broadly follow the visible source. This is a static visual assessment, not metric anatomy or temporal acceptance.",
+      "full_pass": false
+    },
+    {
+      "frame": 116,
+      "category": "contact",
+      "finding": "The horizontal ring finger is partly cut off by the native phone. AC only bound one point of a camera-facing fan to an oblique phone surface; the whole finger group intersects the case.",
+      "repair": "Project all native Bezier hand controls to the actual phone triangle tangent plane with1.5mm normal clearance; preserve control-point image positions and keep camera/phone transforms. Curve-interior and wrist continuity still require the next native image."
+    },
+    {
+      "frame": 116,
+      "category": "joint contour",
+      "finding": "An internal closing sleeve edge creates an unnecessary hard line where the bent sleeve joins the torso. Finger ends are too angular compared with the source.",
+      "repair": "Keep the filled sleeve continuous but draw only its visible outer contour; round the observed finger caps."
+    },
+    {
+      "frame": 622,
+      "category": "silhouette",
+      "finding": "The sleeve-to-torso gap starts too low and becomes a broad V. The source sleeves hang straighter with narrower long gaps.",
+      "repair": "Redraw the continuous inner sleeve edges from the observed higher armpit region without changing shoulder, wrist or canonical cash pinch placement."
+    },
+    {
+      "frame": 622,
+      "category": "hands/contact",
+      "finding": "Hanging cash hand has three square prongs; free-hand joints are too angular. AC still has no hanging cash prop.",
+      "repair": "Rounded hanging palm/pinch and relaxed fingers; root integrates the existing licensed cash bundle with the shared source track. No full grasp pass is claimed."
+    },
+    {
+      "frame": "116 and622",
+      "category": "colour",
+      "finding": "Native AgX turns the hoodie orange and makes skin grey/pale compared with source samples.",
+      "repair": "Numerically invert Blender current display transform on small native colour strips during the GitHub build; use resulting linear colours only in character emission materials. Leave production scene/view/camera unchanged, and remove temporary buffers before native save/pack."
+    }
+  ],
+  "changes_ready": [
+    "artwork_r01.py",
+    "contact_planes_r02.py",
+    "palette_calibration_r02.py",
+    "native_candidate.py",
+    "method_canary.py",
+    "s24_editorial_placement_r01.py"
+  ],
+  "offline_checks": [
+    "All character Python files AST-parse.",
+    "New contour labels unique; filled paths closed; explicit open strokes flagged.",
+    "PNG numeric-strip decoder checked for RGB/RGBA,8/16bit and all5 filter types.",
+    "All89 shared S24 placements are finite and monotonic; holdouts recorded separately."
+  ],
+  "quality_limits": [
+    "No local Blender execution or render occurred.",
+    "R02 phone-plane binding and display calibration have not yet run on GitHub; runtime/image proof remains required.",
+    "First native visual round found concrete defects and did not pass.",
+    "Three complete film QA rounds remain incomplete; two still-frame method proofs cannot count as final actor motion acceptance.",
+    "Source S24 has a lower-frame darkening gradient; flat palette calibration alone does not reproduce every grading/fog pixel."
+  ],
+  "native_visual_pass": false,
+  "native_contact_pass": false,
+  "native_motion_pass": false,
+  "completed_full_film_qa_rounds": 0
+}

@@ -1,14 +1,14 @@
-"""Native low-cloud wrapper: fixed porous cloudlets and shared light transport.
+"""Native low-cloud wrapper: fixed mass-preserving columns and shared transport.
 
-Actual V316 retained smooth brown caps. R15 retains the fixed world contours
-and weather front, adds bounded three-dimensional cloudlet porosity, and
-derives direct solar plus diffuse sky illumination through the SAME material
-that supplies camera optical depth. No independent colour mask is used.
-The existing camera, solar direction, wind, RGB transfer, opacity ceiling,
-physical vehicle lighting and high cirrus remain unchanged. All production
-volume tables and packed images are built only in GitHub Blender. Sparse
-source measurements are specification; reference raster pixels are never
-loaded into this pipeline. Native quality and motion are not yet accepted.
+Actual V316 retained smooth brown caps; AC R15 reduced them to a faint veil.
+R16 keeps the fixed contours, weather and RF gaps, and preserves each retained
+material column when compressing cap height. Direct solar plus diffuse sky
+illumination uses the SAME material that supplies view optical depth.
+No independent colour mask is used. The existing camera, solar direction,
+wind, RGB transfer, opacity ceiling, physical vehicle lighting and high cirrus
+remain unchanged. All production volume tables and packed images are built
+only in GitHub Blender. Reference raster pixels never enter this pipeline.
+Native image quality and continuous motion remain pending.
 """
 from __future__ import annotations
 
@@ -22,9 +22,9 @@ import time
 import numpy as np
 
 
-SCHEMA = 'V01_S16_R15_POROUS_CLOUDLET_VOLUME_R01'
+SCHEMA = 'V01_S16_R16_MASS_PRESERVING_COLUMN_VOLUME_R01'
 REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
-STATUS = 'POROUS_CLOUDLET_CANDIDATE_PENDING_NATIVE_F300_F309_F316_AND_SOURCE_FPS_MOTION'
+STATUS = 'COLUMN_MASS_CANDIDATE_PENDING_NATIVE_F300_F309_F316_AND_SOURCE_FPS_MOTION'
 DRY_FRONT_START_FRAME = 318.0
 DRY_FRONT_SCALE_OUTPUT_FRAMES = 4.6
 
@@ -61,12 +61,12 @@ def _hash(value):
 
 
 def recipe_contract():
-    from .coastal_cloudlet_density_r15 import producer_contract
+    from .coastal_cloudlet_columns_r16 import producer_contract
     return {
         'schema': SCHEMA, 'sparse_geometry_source': producer_contract()['sparse_geometry_data_sha256'],
         'observations_are_exact_masks': False,
         'reference_sha256': REFERENCE_SHA256,
-        'profile': 'Fixed sparse contours and clear bays with finite thin cloudlets and coherent 3D porosity',
+        'profile': 'Fixed sparse contours and clear bays with mass-preserving thin cap columns and coherent RF gaps',
         'body_source': 'Camera optical depth and weighted direct-plus-diffuse source integrated through the SAME density',
         'connected_density_producer': producer_contract(),
         'detail_source': 'Exact licensed CloudLayers4K saturation modulates material extinction only',
@@ -128,7 +128,7 @@ def raw_optical_state_rf(r, f, *, native_field):
     volume integral. Callers must supply the exact frame-bound native field.
     Small synthetic transport audits use the connected helper directly.
     """
-    from .coastal_cloudlet_density_r15 import integrate_optical
+    from .coastal_cloudlet_columns_r16 import integrate_optical
     return integrate_optical(native_field.density, native_field.sunlight, native_field.bounds,
                              r, f, native_field.camera, native_field.moisture)
 
@@ -179,7 +179,7 @@ def optical_state(world_direction, frame, *, native_field):
 def validate_native_low_chain(nodes, frame, low_image, low_proof):
     """Fail closed if the actual shader bypasses depth decode or weather law."""
     from . import layered_cloud_refinement as layers
-    from . import coastal_cloudlet_density_r15 as connected
+    from . import coastal_cloudlet_columns_r16 as connected
     layers._native_only()
     module_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     if (low_proof.get('schema') != SCHEMA
@@ -279,7 +279,7 @@ def validate_native_low_chain(nodes, frame, low_image, low_proof):
 def build_low_image(asset_root, source_contract, *, frame):
     """Replace only the native low image; all image generation stays on GH."""
     from . import layered_cloud_refinement as layers
-    from . import coastal_cloudlet_density_r15 as connected
+    from . import coastal_cloudlet_columns_r16 as connected
     bpy = layers._native_only()
     bake_started = time.monotonic()
     source_contract = layers._cloud_source_contract(source_contract)
@@ -352,7 +352,7 @@ def build_low_image(asset_root, source_contract, *, frame):
         'source_native_is_float': bool(source.is_float),
         'recipe_sha256': layers.RECIPE_SHA256, 'mass_recipe_sha256': RECIPE_SHA256,
         'mass_module_sha256': module_sha, 'mass_recipe': recipe_contract(),
-        'method': 'Fixed porous world cloudlets; camera depth and direct-plus-diffuse moment from the same formed/advected density',
+        'method': 'Fixed mass-preserving cloud columns; view depth and direct-plus-diffuse moment from the same formed/advected density',
         'connected_density_field': field.proof,
         'native_bake_before_image_pack_seconds': time.monotonic() - bake_started,
         'native_Python_array_budget': {

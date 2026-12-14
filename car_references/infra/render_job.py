@@ -910,7 +910,11 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         # wider two-shot dependency in the actual packed component as well.
         scene['native_snapshot_finishing'] = 'Title-free native transition component; combine same-frame counterpart, then native title overlay once'
     blend_record = None
-    if request['save_blend'] and shot not in saved_keys:
+    # A method actor changes the serialized scene even when an ordinary
+    # environment frame of the same shot was already saved in this chunk.
+    # Keep both variants independently reopenable when batching nearby work.
+    snapshot_key = shot + ('__character_method' if metadata.get('character_method_canary') else '')
+    if request['save_blend'] and snapshot_key not in saved_keys:
         # The snapshot is the actual scene at this requested frame. It does
         # not certify full animation unless the builder itself has baked it.
         bpy.data.orphans_purge(do_recursive=True)
@@ -998,7 +1002,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                                       if currency_record and currency_record['capture']['enabled'] else 'Native title overlay, same-beauty Cryptomatte coverage and FFmpeg alpha composition required'
                                       if occlusion_setup and occlusion_setup['enabled'] else 'Native display RGB fade when declared, then native title overlay and FFmpeg RGB composition required'
                                       if title_record['visible'] else 'No title overlay declared')}
-        saved_keys.add(shot)
+        saved_keys.add(snapshot_key)
     if dirty_winding_before is not None and 'dirty_winding_persistence' not in metadata:
         dirty_winding_after = verify_dirty_winding(scene, required=True)
         if dirty_winding_before != dirty_winding_after:

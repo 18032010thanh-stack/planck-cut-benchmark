@@ -37,19 +37,18 @@ def _foundation():
     return _FOUNDATION
 
 
-def _material(key):
+def _material(key, calibrated_colors, signature):
     import bpy
     if key not in PALETTE:
         raise ValueError("Undefined character palette role: " + key)
-    name = "CAR_CHAR_R01_" + key
+    name = "CAR_CHAR_R02_" + signature[:10] + "_" + key
     existing = bpy.data.materials.get(name)
     if existing is not None:
         return existing
-    encoded = tuple(int(PALETTE[key][i:i + 2], 16) / 255 for i in (0, 2, 4))
-    linear = tuple(v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in encoded)
+    linear = calibrated_colors[key]
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
-    mat.diffuse_color = (*linear, 1.0)
+    mat.diffuse_color = (*(min(1.0, max(0.0, value)) for value in linear), 1.0)
     nodes = mat.node_tree.nodes
     nodes.clear()
     emission = nodes.new("ShaderNodeEmission")
@@ -58,6 +57,7 @@ def _material(key):
     output = nodes.new("ShaderNodeOutputMaterial")
     mat.node_tree.links.new(emission.outputs[0], output.inputs["Surface"])
     mat["palette_source"] = "V01 manual flat-colour observation; no raster texture"
+    mat["display_calibration_signature"] = signature
     mat["native_appearance_reviewed"] = False
     return mat
 
@@ -132,6 +132,9 @@ def move_group_to_camera_depth(drawing, group_name, depth_m):
 def _world_canvas(drawing, point, group="head", layer=0.0):
     from mathutils import Vector
     obj = drawing.groups[group]
+    if obj.get("canvas_bound_to_contact_plane"):
+        from .contact_planes_r02 import point_on_bound_plane
+        return point_on_bound_plane(drawing, point, group, layer)
     pivot = obj["drawing_pivot"]
     local = Vector(((point[0] - pivot[0]) * drawing.unit,
                     (pivot[1] - point[1]) * drawing.unit, layer * LAYER_DEPTH_M))
@@ -223,6 +226,9 @@ def build_candidate(scene, frame, pose_id, depth_m, *, diagnostic=False,
     drawing.root["visual_pass"] = False
     drawing.root["motion_pass"] = False
     rows = pose["factory"]()
+    from .palette_calibration_r02 import calibrate_palette
+    used_colors = {row["color"] for row in rows} | {"ink"}
+    calibrated_colors, palette_receipt = calibrate_palette(scene, {key: PALETTE[key] for key in used_colors})
     names = [row["name"] for row in rows]
     if len(names) != len(set(names)):
         raise ValueError("Semantic contour labels must be unique within a pose")
@@ -238,7 +244,8 @@ def build_candidate(scene, frame, pose_id, depth_m, *, diagnostic=False,
             is_ink = obj["shape_role"] == "ink stroke"
             obj.location.z = row["layer"] * LAYER_DEPTH_M + (LAYER_DEPTH_M * .2 if is_ink else 0.0)
             obj.data.materials.clear()
-            obj.data.materials.append(_material("ink" if is_ink else row["color"]))
+            obj.data.materials.append(_material("ink" if is_ink else row["color"],
+                                                calibrated_colors, palette_receipt["signature"]))
             obj["pose_id"] = pose_id
             obj["character_part"] = row["group"]
             obj["native_candidate_only"] = True
@@ -257,6 +264,7 @@ def build_candidate(scene, frame, pose_id, depth_m, *, diagnostic=False,
                      for key, value in (group_depths or {}).items()]
     bpy.context.view_layer.update()
     receipt = {
+        "display_palette_calibration": palette_receipt,
         "schema": "CAR_CHARACTER_NATIVE_CANARY_R01", "frame": frame,
         "pose_id": pose_id, "pose_diagnostic_only": True,
         "authored_source_frame": pose["reference_frame"], "placement": placement,

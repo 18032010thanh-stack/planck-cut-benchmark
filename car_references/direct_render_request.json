@@ -1,18 +1,22 @@
 {
-  "request_id": "v01_r14ad_maintenance_surface_readability",
+  "request_id": "v01_r14ae_native_contact_palette_cloud_depth",
   "stage": "env_canary",
   "frames": [
-    195,
-    210,
-    225,
-    235,
-    241
+    116,
+    181,
+    270,
+    300,
+    309,
+    316,
+    506,
+    515,
+    622
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 2,
+  "max_parallel": 4,
   "threads": 4,
   "chunk_size": 3,
   "save_blend": true,
@@ -20,26 +24,48 @@
   "chunks": [
     {
       "frames": [
-        195,
-        210
+        116,
+        181,
+        270
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        450,
-        450
+        600,
+        300,
+        300
       ]
     },
     {
       "frames": [
-        225,
-        235,
-        241
+        300,
+        309,
+        316
       ],
-      "timeout_minutes": 40,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        500,
-        500,
-        500
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        506,
+        515
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        900,
+        900
+      ]
+    },
+    {
+      "frames": [
+        622
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        900
       ]
     }
   ],
@@ -48,13 +74,18 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "S09_S10_S11": "Reduce mineral and primer chroma at unchanged linear luminance; masks, red substrate, geometry, BRDF and prior accepted motion unchanged.",
-    "S11_S12": "Redistribute existing90W floor-return proxy as72W down/18W up; world-fixed, no camera/exposure change. Native arch readability remains unverified.",
-    "previous_run": 49319319133,
-    "previous_run_policy": "AC continues independently; no cancellation or replacement.",
-    "cash_candidate": "Restored S24 prop helper and shared actor placement are present in source but not exercised in this maintenance-only request.",
+    "character_method": "Native method R02: actual phone-plane finger placement, natural front sleeve/hand contours, and actor-only palette calibration under preserved AgX. F622 also checks the restored licensed hanging cash and shared actor scale. Diagnostic-only snapshots remain excluded from final assembly.",
+    "S08": "One dielectric base/neutral clearcoat hypothesis after the actual AC reflected-fill result; fixed light is retained, not increased.",
+    "S14": "One fixed-world canary of two linked existing facade/neon depth layers and bounded lower-office return. Original registered groups, car and camera remain unchanged.",
+    "S16": "Preserve column optical mass with coherent porosity after actual AC became too faint. Clear sky, source rig, seed and radiance coefficients remain the existing scope.",
+    "S23": "Ordinary actual506/515 with a read-only evaluated highest-surface tire observer, to assess the current baseline before any trajectory/world change. No static diagnostic substitution.",
+    "S24": "The late wheel trajectory repair is still being prepared separately and is not included. Cash622 native contact remains unaccepted until this actual result.",
     "complete_current_video_QA_rounds": 0,
     "visual_pass": false,
     "motion_pass": false
-  }
+  },
+  "character_method_diagnostic_frames": [
+    116,
+    622
+  ]
 }

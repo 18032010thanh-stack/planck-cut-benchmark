@@ -1,0 +1,30 @@
+{
+  "schema": "V01_S16_SOURCE_CONTINUOUS_VISUAL_NOTES_R01",
+  "reviewed_on_client_date": "2026-12-14",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "primary_evidence": "Video Understanding of original VIDEO_01_REFERENCE.mp4, exact source 24 fps, 640-pixel short edge, eight sequential pages of five frames.",
+  "frame_range_inclusive": [293, 332],
+  "unique_frames_inspected": 40,
+  "missing_frames": [],
+  "media_error": false,
+  "fallback_extraction_used": false,
+  "audio_requested": false,
+  "original_pixels_in_repo": false,
+  "observations": [
+    {"range": [293, 297], "note": "The environment fades up from dark while the title remains bright. Small white cloudlets and warm gaps are already part of the emerging upper-sky structure."},
+    {"range": [298, 307], "note": "A white branching diagonal formation moves across the upper centre toward the right. Fine cells retain recognizable grouped structure; the motion does not read as independent random frame noise. Open warm channels and a clearer middle sky remain visible."},
+    {"range": [308, 317], "note": "Another conspicuous white clustered formation occupies upper left/centre and continues toward upper right. The descending sun approaches the left roof/rear-quarter silhouette; warm glare increases around that edge. Cloud brightness and branch separation remain strong through F316 and F317."},
+    {"range": [318, 324], "note": "The main clustered mass travels out through the upper-right edge while diagonal thin cirrus remains. The solar disc/glare reaches the car silhouette around F318-F319 and is occluded by about F320. The sky shifts from gold toward orange/pink. The cluster's departure is visibly spatial; an indiscriminate fade at fixed image positions would not reproduce it."},
+    {"range": [325, 332], "note": "Only sparse small upper remnants and thin cirrus remain. The upper sky becomes pink/purple/blue while the horizon remains orange then red. Ground, car and palms darken, with a strong final fade near the last frames; the title stays bright."}
+  ],
+  "native_comparison_gate": [
+    "First recover clearly visible white branching structures and warm open channels in native F300/F309/F316.",
+    "Then compare every frame F293-F332 for coherent spatial advection, retained grouping, no random boiling or chunk resets, and appropriate upper-right departure before the late cirrus regime.",
+    "Check the F318-F320 sun/car occlusion and retained scene-light timing separately from cloud morphology; do not use a cloud repair to conceal a different optical mismatch.",
+    "Preserve bright title through opening and closing fades. Actors are intentionally absent in environment candidates and are excluded from this gate."
+  ],
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "full_video_qa_rounds_completed": 0,
+  "scope_limit": "These are source observations preparing the native continuous review. No production render, new fitting target, real weather speed or physical atmosphere reconstruction is claimed."
+}

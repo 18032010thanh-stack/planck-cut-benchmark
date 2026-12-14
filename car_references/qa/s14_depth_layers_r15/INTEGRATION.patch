@@ -1,0 +1,15 @@
+diff --git a/car_references/video01/environment.py b/car_references/video01/environment.py
+--- a/car_references/video01/environment.py
++++ b/car_references/video01/environment.py
+@@ -115,3 +115,4 @@
+     'garage_emitter_contribution_json',
+     'r15_garage_floor_return_json',
++    's14_depth_layers_r15_json',
+     'golden_camera_sky_diagnostics_json',
+@@ -1058,4 +1059,6 @@
+     if shot==14:
+         from .neon_registered_context_r14 import configure_depth_of_field
+         receipt['neon_native_depth_of_field']=configure_depth_of_field(cam)
++        from .neon_depth_layers_r15 import refine_neon_depth_layers
++        receipt['neon_depth_layers_r15']=refine_neon_depth_layers(frame,shot)
+     if shot in {1,2,3,4,6}:

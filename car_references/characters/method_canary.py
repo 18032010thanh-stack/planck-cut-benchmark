@@ -17,6 +17,7 @@ from .native_candidate import (
     move_group_to_camera_depth,
 )
 from .s24_editorial_placement_r01 import placement_at, receipt_at
+from .contact_planes_r02 import bind_group_to_contact_plane
 
 ALLOWED_FRAMES = {116, 622}
 
@@ -101,10 +102,11 @@ def apply_method_canary(scene, result, frame):
                         for v in body.bound_box]
         art_depth = max(phone_depths) + .006
         drawing, receipt = build_candidate(scene, frame, pose_id, art_depth, diagnostic=True)
-        hit_depth = _depth(scene, surface)
-        offset = pose["contact_layers"]["phone_finger_back"] * LAYER_DEPTH_M
-        target_group_depth = (hit_depth - .0015) / (1.0 - offset / art_depth)
-        depth_record = move_group_to_camera_depth(drawing, "phone_fingers_near", target_group_depth)
+        # AC revealed the ring finger intersecting the oblique phone when
+        # only one camera depth was solved. Bind the whole fan to its real
+        # tangent plane, retaining native Bezier controls and their image.
+        depth_record = bind_group_to_contact_plane(
+            drawing, "phone_fingers_near", surface, normal, clearance_m=.0015)
         bpy.context.view_layer.update()
         point = _world_canvas(drawing, pose["contact_landmarks_canvas"]["phone_finger_back"],
                               "phone_fingers_near", pose["contact_layers"]["phone_finger_back"])
@@ -113,7 +115,7 @@ def apply_method_canary(scene, result, frame):
             "native_object": body.name, "evaluated_polygon_index": polygon,
             "surface_world_m": list(surface), "surface_normal_world": list(normal),
             "authored_contact_world_m": list(point), "signed_normal_gap_m": delta.dot(normal),
-            "camera_clearance_target_m": .0015, "group_depth": depth_record,
+            "surface_normal_clearance_target_m": .0015, "group_surface_plane": depth_record,
             "reference_contact_canvas": pose["contact_landmarks_canvas"]["phone_finger_back"],
             "anatomical_guide_depth_m": support_depth, "visible_art_plane_depth_m": art_depth,
             "visible_plane_is_metric_skeleton": False, "contact_pass": False,

@@ -1,4 +1,4 @@
-# CAR REFERENCES — R14AD current production checkpoint
+# CAR REFERENCES — R14AE current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -8,9 +8,19 @@ The user reconfirmed Stage 2 on 14 December 2026 (Asia/Bangkok) and superseded t
 
 Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-v1v2-20261213`. Recovered inputs, 37 locked assets, latest source and actual evidence are accessible. Do not redownload all history. Original V01 SHA256 is `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`; V02 SHA256 is `e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6`.
 
-## Stage 2 resumed — actual state
+## AE current corrective request
 
-AB run49315857121, commit a3f644309692ffa7869035b282eb9610b741844b, completed both jobs successfully. S14 frames270/273 have actual visual inspection and a saved/reopened scene; frame276 is available for retrieval. The three prior affine failures are resolved with native transform parents, retaining the original matrix guard. The car, reflections and city context still differ visually; this is not shot acceptance.
+AC run49319319133 completed all five jobs. Actual116/622 show a viable authored head/gaze/pose foundation; phone-finger occlusion, front sleeve/hand contours and palette require correction. Source/native skin medians in a flat S06 patch were217/175/159 versus195/170/161; red cloth was215/52/35 versus210/45/2. These are image observations, not source shader measurements. The phone problem is a tilted physical surface behind a single-depth finger fan. No accepted production actor frames are claimed yet.
+
+The actual AC cloud candidate became too faint. Native optical data confirms loss of column extinction, not a skipped helper or failed atlas. R16 preserves column mass and makes the porosity coherent through the thickness, while retaining the clear sky, seed, time and radiance coefficients. Actual source S16 motion293–332 was inspected in full; the white branches travel out of the upper-right region before the late cirrus/fade.
+
+AD195/210 actuals show a modest neutral-mineral improvement with unchanged geometry and motion. Garage225/235/241 still needs returned-image review. AC S24 reveals a real contact issue: the foreground tire is being supported by the raised curb while its visible portion sits above the lower road. A separate continuous trajectory/support repair is in preparation. It is not included in AE, and no cosmetic shadow patch substitutes for it.
+
+AE groups nine targeted frames in four jobs:116/181/270,300/309/316,506/515,622. The two method frames remain diagnostic-only; restored cash622 is explicitly checked with the actor. S14 linked depth layers and the S08 dielectric/clearcoat hypothesis each get one new still; wider temporal validation belongs to the later complete environment clip. Ordinary S23 frames506/515 add a read-only evaluated tire-versus-highest-surface observation, without pretending the old static515 diagnostics were production motion. No current-video QA round or final pass is declared.
+
+## Preserved AB–AD checks and scope
+
+AB run49315857121, commit a3f644309692ffa7869035b282eb9610b741844b, completed both jobs successfully. S14 frames270/273 have actual visual inspection and a saved/reopened scene; frame276 has also been retrieved, hash/CRC checked and viewed. The three prior affine failures are resolved with native transform parents, retaining the original matrix guard. The car, reflections and city context still differ visually; this is not shot acceptance.
 
 M188–246 is fully recovered:59 native frames and17 receipts were hash/CRC checked and assembled at24fps with exact source timing. All59 frames were visually inspected. Motion continuity and the three intended black dips pass within this scope; all four pictured shots still fail visual matching, especially dirty orange paint, arch detail and lighting. See `qa/stage2_20261214/M_MOTION_REVIEW.json`.
 

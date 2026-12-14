@@ -1,0 +1,25 @@
+{
+  "run": 49321382775,
+  "commit": "7c6660bd821410346d0c726631d2dcfe48e48ff6",
+  "actual_viewed_frames": [
+    195,
+    210
+  ],
+  "reference_alignment": "Exact frame numbers at24fps; equal540x960 boards with predecessor M and AD.",
+  "artifact_integrity": "ZIP size/SHA256/CRC checked before inspection.",
+  "findings": [
+    "The neutral mineral candidate slightly reduces the warm orange cast, most visibly on the S10 hood and abrasions.",
+    "Existing dirt masks, body pose, hood/bumper damage and wheel positions appear unchanged.",
+    "Broad hood wear and large black bumper/hood gaps still differ from source. This pigment-only candidate does not resolve those geometry/mask differences.",
+    "Missing owner in S10 is expected at the environment stage and is not counted as a defect."
+  ],
+  "decision": "Retain the bounded pigment improvement and wait for235/241 arch-return evidence. Do not spend another canary tuning these six constants before integration with the actor.",
+  "remaining_frames_in_request": [
+    225,
+    235,
+    241
+  ],
+  "visual_pass": false,
+  "motion_retest_not_claimed": true,
+  "full_video_QA_rounds": 0
+}
