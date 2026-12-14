@@ -1,0 +1,96 @@
+23:52:41 | INFO: Data are loaded, start creating Blender stuff
+23:52:41 | INFO: Blender create Mesh node office_lit
+23:52:41 | INFO: Blender create Mesh node office_tower
+23:52:41 | INFO: glTF import finished in 0.09s
+23:52:43 | INFO: Data are loaded, start creating Blender stuff
+23:52:43 | INFO: Blender create Mesh node PCO_Foliage
+23:52:43 | INFO: Blender create Mesh node PCO_Trunk
+23:52:43 | INFO: Blender create Mesh node PDT_Foliage
+23:52:43 | INFO: Blender create Mesh node PDT_Trunk
+23:52:43 | INFO: Blender create Mesh node PRY_Foliage
+23:52:43 | INFO: Blender create Mesh node PRY_Trunk
+23:52:43 | INFO: Blender create Mesh node PWA_Foliage
+23:52:43 | INFO: Blender create Mesh node PWA_Skirt
+23:52:43 | INFO: Blender create Mesh node PWA_Trunk
+23:52:43 | INFO: glTF import finished in 0.03s
+23:52:44 | INFO: Data are loaded, start creating Blender stuff
+23:52:44 | INFO: Blender create Mesh node branches
+23:52:44 | INFO: Blender create Mesh node leaves
+23:52:44 | INFO: Blender create Mesh node trunk
+23:52:44 | INFO: glTF import finished in 0.06s
+23:52:44 | INFO: Data are loaded, start creating Blender stuff
+23:52:44 | INFO: Blender create Mesh node utility-pole_lod0
+23:52:44 | INFO: Blender create Mesh node insulator_R
+23:52:44 | INFO: glTF import finished in 0.02s
+23:52:44 | INFO: Data are loaded, start creating Blender stuff
+23:52:44 | INFO: Blender create Mesh node lit_windows
+23:52:44 | INFO: Blender create Mesh node roadside-motel
+23:52:44 | INFO: Blender create Mesh node wall_lamps
+23:52:44 | INFO: glTF import finished in 0.05s
+23:52:44 | INFO: Data are loaded, start creating Blender stuff
+23:52:44 | INFO: Blender create Mesh node Object_0
+23:52:44 | INFO: Blender create Mesh node Object_1
+23:52:44 | INFO: Blender create Mesh node Object_2
+23:52:44 | INFO: Blender create Mesh node Object_3
+23:52:44 | INFO: Blender create Mesh node Object_4
+23:52:44 | INFO: Blender create Mesh node Object_5
+23:52:44 | INFO: Blender create Mesh node Object_6
+23:52:44 | INFO: Blender create Mesh node Object_7
+23:52:44 | INFO: Blender create Mesh node Object_9
+23:52:44 | INFO: Blender create Mesh node Object_22
+23:52:44 | INFO: Blender create Mesh node Object_23
+23:52:44 | INFO: Blender create Mesh node Object_25
+23:52:44 | INFO: Blender create Mesh node Object_28
+23:52:44 | INFO: Blender create Mesh node Object_36
+23:52:44 | INFO: Blender create Mesh node Object_42
+23:52:44 | INFO: Blender create Mesh node Object_45
+23:52:44 | INFO: Blender create Mesh node Object_63
+23:52:44 | INFO: Blender create Mesh node Object_69
+23:52:44 | INFO: Blender create Mesh node Object_76
+23:52:44 | INFO: Blender create Mesh node Object_78
+23:52:44 | INFO: Blender create Mesh node Object_80
+23:52:44 | INFO: Blender create Mesh node Object_83
+23:52:44 | INFO: Blender create Mesh node Object_90
+23:52:44 | INFO: Blender create Mesh node Object_93
+23:52:44 | INFO: Blender create Mesh node Object_96
+23:52:44 | INFO: Blender create Mesh node Original E46 gauge bodies
+23:52:44 | INFO: Blender create Mesh node Object_100
+23:52:44 | INFO: Blender create Mesh node Object_127
+23:52:44 | INFO: Blender create Mesh node Object_129
+23:52:44 | INFO: Blender create Mesh node Object_134
+23:52:44 | INFO: Blender create Mesh node Object_136
+23:52:44 | INFO: Blender create Mesh node Object_147
+23:52:44 | INFO: Blender create Mesh node E46 four dial display
+23:52:44 | INFO: Blender create Mesh node front-right
+23:52:44 | INFO: Blender create Mesh node Object_47
+23:52:44 | INFO: Blender create Mesh node front-left
+23:52:44 | INFO: Blender create Mesh node Object_56
+23:52:44 | INFO: Blender create Mesh node rear-right
+23:52:44 | INFO: Blender create Mesh node Object_110
+23:52:44 | INFO: Blender create Mesh node rear-left
+23:52:45 | INFO: Blender create Mesh node Object_119
+23:52:45 | INFO: glTF import finished in 0.17s
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Traceback (most recent call last):
+  File "/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py", line 658, in <module>
+    scene, result = build_native_scene(frame)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py", line 451, in build_native_scene
+    result = module.build_scene(frame, request['width'], request['height'], request['samples'], **arguments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/environment.py", line 994, in build_scene
+    held_phone=build_s03_s05_phone(frame,shot=shot)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/physical_phone.py", line 384, in build_s03_s05_phone
+    phone = build_physical_phone_case(frame, shot, position, quaternion.to_matrix())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/physical_phone.py", line 110, in build_physical_phone_case
+    position, quaternion = _validate_pose(position, rotation)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/physical_phone.py", line 68, in _validate_pose
+    raise ValueError('Physical-phone rotation contains scale, shear or reflection')
+ValueError: Physical-phone rotation contains scale, shear or reflection
+
+Error: script failed, file: '/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py', exiting.
+
+Blender quit

@@ -65,7 +65,8 @@ def _validate_pose(position, rotation):
     error = max(abs((matrix.transposed()@matrix)[r][c]-(1. if r == c else 0.))
                 for r in range(3) for c in range(3))
     if error > 1e-6 or abs(matrix.determinant()-1.) > 1e-6:
-        raise ValueError('Physical-phone rotation contains scale, shear or reflection')
+        raise ValueError('Physical-phone rotation contains scale, shear or reflection; '
+                         f'orthogonality={error:.9g}, determinant={matrix.determinant():.9g}')
     return Vector(position), matrix.to_quaternion()
 
 
@@ -381,7 +382,21 @@ def build_s03_s05_phone(frame, shot=None):
                                 'visibility_basis': 'AdjacentF60/F62/F63; earlier hidden pocket/hood position unresolved',
                                 'quality_pass': False}}
     position, quaternion = _pose(PHONE_POSE_KEYS[shot], frame)
+    # Blender4.3.2 slerp falls back to an unnormalized linear blend for nearly
+    # aligned quaternions. Unit endpoints alone therefore do not guarantee a
+    # rigid interpolated matrix (observed at F64/F65). Normalize the returned
+    # rotation, preserving its direction and the strict matrix guard below.
+    raw_norm_squared = sum(float(component)**2 for component in quaternion)
+    if not math.isfinite(raw_norm_squared) or abs(raw_norm_squared-1.) > 1e-4:
+        raise RuntimeError('Physical-phone interpolator returned an invalid unit-rotation candidate')
+    quaternion = quaternion.normalized()
     phone = build_physical_phone_case(frame, shot, position, quaternion.to_matrix())
+    phone['diagnostics']['unit_rotation_interpolation'] = {
+        'raw_quaternion_norm_squared': raw_norm_squared,
+        'normalization_after_interpolation': True,
+        'matrix_orthogonality_and_determinant_limit_preserved': 1e-6,
+        'pose_keys_positions_angles_and_timing_changed': False,
+    }
     phone['diagnostics']['reference_pose_keys'] = [row[0] for row in PHONE_POSE_KEYS[shot]]
     phone['diagnostics']['source_rear_toward_viewer_observed'] = shot == 3
     phone['diagnostics']['motion'] = ('Absolute native95→96 lowering, then small rigid pose changes'
