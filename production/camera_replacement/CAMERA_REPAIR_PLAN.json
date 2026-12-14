@@ -1,0 +1,168 @@
+{
+  "schema": "uphill.camera-repair-plan/v1",
+  "status": "CANDIDATE_PENDING_NATIVE_REVIEW",
+  "baseline_render_source_commit": "737e1aab3d330730a2f4befe2941b16c7b578d56",
+  "ranges": [
+    [
+      27,
+      56
+    ],
+    [
+      66,
+      72
+    ],
+    [
+      144,
+      166
+    ],
+    [
+      398,
+      418
+    ]
+  ],
+  "output_frames": 81,
+  "change_scope": "Camera eye, target, lens and roll only. No actor integration or world/vehicle/control/material changes.",
+  "interior_candidate": {
+    "status": "CAMERA_ONLY_CANDIDATE_NOT_RENDERED_NOT_APPLIED",
+    "base_scene_sha256": "5dcb2b928bfc88c0fda24a03fe8e0fb7824f04520987f4037337298216c4d744",
+    "patch_sha256": "307adec0497f6a912fc9a0f02f007443654ae6ccd114ceea325078ff5470a5b7",
+    "changed_files": [
+      "uphill/scene.py"
+    ],
+    "changed_lines": 2,
+    "preserves_pending_U23_change": true,
+    "native_equivalence_guard": "Not touched",
+    "geometry_or_contact_anchor_changes": false,
+    "F40": {
+      "frames": [
+        27,
+        56
+      ],
+      "eye": [
+        0.181887,
+        0.17268,
+        1.123814
+      ],
+      "target": [
+        -0.033905,
+        -0.085583,
+        0.55
+      ],
+      "lens_mm": 46.0,
+      "roll_degrees": -4.0,
+      "nearest_opaque_clearance_m": 0.05161,
+      "nearest_object": "Driver.Side bolster",
+      "boot_projection_pixels": {
+        "current": [
+          839.28,
+          880.04
+        ],
+        "candidate": [
+          592.9,
+          591.26
+        ]
+      },
+      "seat_foreground_ray": "Pixel(150,1250) hits Driver.Base bolster",
+      "control_visibility": "LCD ray hits Trip digits; gauge ray hits Aux Volts.Face; gear-grip ray hits Gear knob"
+    },
+    "F66_F144": {
+      "frames": [
+        [
+          66,
+          72
+        ],
+        [
+          144,
+          166
+        ]
+      ],
+      "eye": [
+        0.369,
+        -0.466,
+        1.142
+      ],
+      "target": [
+        0.436,
+        0.542,
+        0.985
+      ],
+      "lens_mm": 25.6,
+      "roll_degrees": 1.99,
+      "eye_shift_m": [
+        0,
+        -0.022,
+        0
+      ],
+      "current_top_center_ray": "Windshield at0.07445m, incidence abs dot0.14574; reflection hits roof underside",
+      "candidate_top_center_ray": "Direct sky; no scene surface hit",
+      "rim_central_upper_arc_y_pixels": {
+        "current": [
+          1181.56,
+          1494.35
+        ],
+        "candidate": [
+          1152.57,
+          1368.93
+        ]
+      },
+      "pad_top_y_pixels": {
+        "current": 1513.14,
+        "candidate": 1456.47,
+        "source_approx": 1470
+      },
+      "driver_headrest_y_pixels": {
+        "current": [
+          665.28,
+          858.59
+        ],
+        "candidate": [
+          668.65,
+          859.37
+        ]
+      }
+    },
+    "scope": "Only two camera definitions,60 output positions. All vehicle controls, grip/seat/window anchors, body geometry, materials, U23 camera block and shared source remain unmodified by this preparation.",
+    "limitations": [
+      "No native render or visual approval.",
+      "F40 source hand and seat obscure parts of the boot; source pixel targets are approximate.",
+      "F66 ray evidence supports a grazing windshield-reflection cause for the black sky area; no shader-render measurement was performed.",
+      "The proposed F66 viewpoint lies just in front of the thin windshield; it does not remove or hide roof geometry."
+    ]
+  },
+  "u23_candidate": {
+    "base_scene_sha256": "871a70daa5071d4e4723c9b975ac75973c70da8092c6a37f9d8151190d50d01f",
+    "candidate_scene_sha256": "5dcb2b928bfc88c0fda24a03fe8e0fb7824f04520987f4037337298216c4d744",
+    "repair_frames": [
+      398,
+      418
+    ],
+    "curve": [
+      [
+        397,
+        30,
+        0
+      ],
+      [
+        400,
+        28.3,
+        0.6
+      ],
+      [
+        406,
+        24.7,
+        1.4
+      ],
+      [
+        412,
+        21.5,
+        2
+      ],
+      [
+        418,
+        19.2,
+        2.5
+      ]
+    ]
+  },
+  "next": "Verify unchanged states outside scope; render scoped replacements and fresh full native timeline; review resulting whole film."
+}

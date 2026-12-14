@@ -73,8 +73,8 @@ def load_equivalence(repo, request):
     """Pure validation; caller still evaluates and compares actual alias states."""
     if not request.get('native_equivalence_manifest'):
         return None
-    if request['stage'] != 'production':
-        raise ValueError('Native equivalence is enabled only for the full production request')
+    if request['stage'] not in {'production','scoped-repair'}:
+        raise ValueError('Native equivalence requires production or an explicit scoped repair')
     path=(repo/request['native_equivalence_manifest']).resolve()
     if not path.is_relative_to(repo.resolve()):
         raise ValueError('Equivalence manifest must be in the source checkout')
@@ -99,9 +99,13 @@ def load_equivalence(repo, request):
             rep=mapping[frame]
             if rep not in positions or positions[rep]>positions[frame]:
                 raise ValueError('Keep the representative before all its aliases in one worker')
-    if set(job_by_frame)!=set(range(1,455)):
+    if request['stage']=='production' and set(job_by_frame)!=set(range(1,455)):
         raise ValueError('Production request must retain all 454 output positions')
+    if not job_by_frame or not set(job_by_frame)<=set(mapping):
+        raise ValueError('Requested frame scope must be a nonempty subset of the audited film')
     for frame,rep in mapping.items():
+        if frame not in job_by_frame:
+            continue
         if mapping[rep]!=rep or job_by_frame[frame]!=job_by_frame[rep]:
             raise ValueError('Equivalence groups must remain indivisible between workers')
     return {'mapping':mapping,'manifest_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),

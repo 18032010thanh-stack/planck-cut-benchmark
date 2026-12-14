@@ -158,11 +158,11 @@ def evaluate(ctx, frame, key=False):
     if name=='cabin_two_shot_moving':
         _camera_local(c,cars['hero'],(-.523,-.438,1.146),(.265,.164,1.020),34.1,math.radians(-8.9))
     elif name=='gear_closeup':
-        _camera_local(c,cars['hero'],(.079574,.132754,.950000),(-.045255,-.126475,.526224),44.934310,math.radians(-13.361548))
+        _camera_local(c,cars['hero'],(.181887,.172680,1.123814),(-.033905,-.085583,.550000),46.0,math.radians(-4.0))
     elif name=='backseat_to_dashboard':
         _camera_local(c,cars['hero'],(0,.91,1.10),(0,-.62,.91),23)
     elif name in ['driver_front_stop','driver_front_held']:
-        _camera_local(c,cars['hero'],(.369,-.444,1.142),(.436,.542,.985),25.25,math.radians(1.99))
+        _camera_local(c,cars['hero'],(.369,-.466,1.142),(.436,.542,.985),25.6,math.radians(1.99))
     elif name=='exterior_rear_right_high_advance':
         _camera_world(c,(-3.10,4.50,1.70),(-.90,0.,0.),37)
     elif name=='exterior_left_side_slope_hold':
@@ -195,8 +195,22 @@ def evaluate(ctx, frame, key=False):
         _camera_local(c,cars['hero'],(-.25,.24,.89),(.24,-.48,.47),27,math.radians(-12))
     elif name in ['rear_quarter','launch_impact','smoke_airborne_departure']:
         shake=.012 if frame>=391 else 0
-        _camera_world(c,(.65+math.sin(frame*1.9)*shake,3.60,1.0+math.cos(frame*2.3)*shake),
-                      (-1.6,-4.0,.9),30,math.sin(frame*1.4)*shake)
+        position=(.65+math.sin(frame*1.9)*shake,3.60,1.0+math.cos(frame*2.3)*shake)
+        target=(-1.6,-4.0,.9);lens=30
+        if frame>=398:
+            # U23 fixed street features shrink and descend in the source.
+            # Inferred focal/pitch fit; keep the eye, shake and object motion.
+            keys=((397,30.,0.),(400,28.3,.6),(406,24.7,1.4),
+                  (412,21.5,2.),(418,19.2,2.5))
+            for (fa,la,pa),(fb,lb,pb) in zip(keys,keys[1:]):
+                if fa<=frame<=fb:
+                    q=(frame-fa)/(fb-fa)
+                    lens=la+(lb-la)*q;up=pa+(pb-pa)*q
+                    distance=math.hypot(target[0]-position[0],target[1]-position[1])
+                    pitch=math.atan2(.9-position[2],distance)+math.radians(up)
+                    target=(-1.6,-4.0,position[2]+distance*math.tan(pitch))
+                    break
+        _camera_world(c,position,target,lens,math.sin(frame*1.4)*shake)
     elif name=='pickup_window_reaction':
         _camera_local(c,cars['pickup'],(1.337170,-1.306532,1.103274),(0.420000,-0.220999,1.397886),38.580019,math.radians(-12.000000))
     if name.endswith('radialblur'):
