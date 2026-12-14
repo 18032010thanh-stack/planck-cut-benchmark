@@ -223,7 +223,10 @@ def get_pose_spec(shot_id,frame):
         if spec is None:
             return None
     elif shot_id in {"V01_S10","V01_S15"}:
-        from .owner_heart_graduate_r03 import get_pose_spec as special_spec
+        if shot_id=="V01_S10" and 204<=frame<=206:
+            from .owner_heart_entry_r04 import get_pose_spec as special_spec
+        else:
+            from .owner_heart_graduate_r03 import get_pose_spec as special_spec
         spec=special_spec(shot_id,frame)
         if spec is None:
             return None

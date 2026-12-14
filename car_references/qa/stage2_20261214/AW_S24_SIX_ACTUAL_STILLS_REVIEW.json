@@ -1,0 +1,79 @@
+{
+  "schema": "CAR_V01_AW_S24_ACTUAL_SIX_STILLS_REVIEW",
+  "run_id": 49375647979,
+  "producer_sha": "1aeee7015ea5d8daa29d2a276a4ade3aea03cdf3",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actual_scope": [
+    571,
+    573,
+    576,
+    592,
+    598,
+    599
+  ],
+  "evidence_scope": {
+    "571_573_576": "successful native job and runtime binding",
+    "592_598_599": "individually saved/reopened native frames recovered from partial job; job failed later at602; outer binding remains FAILED_CLOSED",
+    "production_or_ordinary_assembly_eligible": false
+  },
+  "observations": [
+    "At573 and576 the native actor retains the intended front-facing lowered eyes, symmetrical head, relaxed arms and red hoodie silhouette. These are still-frame observations only.",
+    "Physical door cut reduces the original whole-door extent at573; however native remains broader below mirror than source.",
+    "At571 the source upper-right entering red region is largely absent in native. At576 the old left stripe is removed, but a small salmon-colored part appears right of the shoulder. These require continuous-motion review; door match is not accepted.",
+    "Native front assembly at592 is overhead, enters down the right by598 and descends further at599. No visible surface penetration is apparent in these three samples; flight/contact motion still needs all intermediate frames.",
+    "Foreground wheel retains original geometry at three positions and visibly follows the curb-to-road interval. Native actual contact witnesses were captured; still samples cannot certify rolling continuity.",
+    "The source actor hides much of the central secondary wheel and cash. Native592/598/599 are environment-only and cannot establish final actor occlusion."
+  ],
+  "remaining_differences": [
+    "Native surface is cleaner and more glossy/red; debris shading is darker in upper regions.",
+    "Plate face/orientation/printing differs from the source.",
+    "City facades, palm and hedge density, paving texture and haze differ."
+  ],
+  "door_temporal_visibility_holdouts": [
+    571,
+    576
+  ],
+  "new_confirmed_front_penetration_in_reviewed_stills": false,
+  "actor_motion_pass": false,
+  "source_door_match_pass": false,
+  "whole_environment_pass": false,
+  "complete_current_video_QA_rounds": 0,
+  "frames": [
+    {
+      "frame": 571,
+      "native_sha256": "6e330d799e636ac7c6453fa35ceae2737ef5782a62fc2db48466c2dcc53c82f8",
+      "actual_source_native_review": true,
+      "actor_included": false
+    },
+    {
+      "frame": 573,
+      "native_sha256": "fc92952a43a2ec05c14d19fbe791f817f675a16950ec13147afc2cd704142f46",
+      "actual_source_native_review": true,
+      "actor_included": true
+    },
+    {
+      "frame": 576,
+      "native_sha256": "b5b35fbcf9e752669ba76b20c62ce052f07785501e69c4be637ad0960e20e689",
+      "actual_source_native_review": true,
+      "actor_included": true
+    },
+    {
+      "frame": 592,
+      "native_sha256": "3d60dbd957d328303ab52d48f3d025b1b6df01c08ba53f758bedc31fbc871852",
+      "actual_source_native_review": true,
+      "actor_included": false
+    },
+    {
+      "frame": 598,
+      "native_sha256": "618a06a746ed3bc40d923235ed2958654f869851671ec6df683c9e8c13ab2d18",
+      "actual_source_native_review": true,
+      "actor_included": false
+    },
+    {
+      "frame": 599,
+      "native_sha256": "54ec335e11d509a4b4b25bd247a010041ced8ce398ff725ae65c4afb3c9c2055",
+      "actual_source_native_review": true,
+      "actor_included": false
+    }
+  ]
+}

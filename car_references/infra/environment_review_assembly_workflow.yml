@@ -1,0 +1,50 @@
+# Inactive template: generate only after the exact623-frame integration is approved.
+name: Car Video 1 scoped environment review assembly
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [__INTEGRATION_PATH__]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: car-environment-review-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  CAR_ENV_REVIEW_INTEGRATION_SHA256: '__INTEGRATION_SHA256__'
+jobs:
+  assemble_environment_review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate complete source-scoped integration before downloading
+        run: python3 car_references/infra/assemble_environment_review.py --integration __INTEGRATION_PATH__ --check-only
+      - name: Provide CPU media tools if the hosted image lacks them
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -hide_banner -version
+      - name: Verify original native artifacts and assemble the environment review
+        env:
+          CAR_ASSEMBLY_TOKEN: ${{ github.token }}
+        run: >-
+          python3 car_references/infra/assemble_environment_review.py
+          --integration __INTEGRATION_PATH__
+          --work-dir "${{ runner.temp }}/car-environment-review"
+          --output car_environment_review
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-environment-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: car_environment_review
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0

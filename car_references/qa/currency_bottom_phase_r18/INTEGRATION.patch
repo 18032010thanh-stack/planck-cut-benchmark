@@ -1,0 +1,31 @@
+--- a/car_references/video01/currency_motion.py
++++ b/car_references/video01/currency_motion.py
+@@ -261,7 +261,9 @@
+     from .currency_left_bright_r16 import override_tracks as override_left_bright_tracks
+     result=override_left_bright_tracks(result,frame)
+     from .currency_foreground_roles_r17 import override_tracks as override_foreground_roles
+-    return override_foreground_roles(result,frame)
++    result=override_foreground_roles(result,frame)
++    from .currency_bottom_phase_r18 import override_tracks as override_bottom_phase
++    return override_bottom_phase(result,frame)
+ 
+ 
+ def _unit_paper(curl, phase, twist, profile='soft_curve'):
+@@ -339,6 +341,9 @@
+     if 'foreground_roles_native_long_arc_m' in pose:
+         from .currency_foreground_roles_r17 import native_metric_placement
+         scale,location=native_metric_placement(pose,gate)
++    if 'bottom_phase_r18_absolute_frame' in pose:
++        from .currency_bottom_phase_r18 import native_locked_placement
++        scale,location=native_locked_placement(pose,gate)
+     unit,faces,uv=_unit_paper(pose['curl'],pose['curl_phase'],pose['twist'],pose['paper_profile'])
+     vertices=[tuple(v*scale for v in p) for p in unit]
+     points=[];depths=[]
+@@ -533,6 +538,7 @@
+                  'upright_r15':next((p.get('upright_r15') for p in poses if p['id']==3),None),
+                  'left_bright_r16':next((p.get('left_bright_r16') for p in poses if p['id']==13),None),
+                  'foreground_roles_r17':[p['foreground_roles_r17'] for p in poses if 'foreground_roles_r17' in p],
++                 'bottom_phase_r18':[p['bottom_phase_r18'] for p in poses if 'bottom_phase_r18' in p],
+                  'paper_form_basis':'Native full sheets; pair2/16, semantic9/10, rigid-left4/11 and late-upright3 have separate scoped producer receipts; source particle identity/UV unresolved.',
+                  'exact_source_note_count':'UNKNOWN_OVERLAPPING_AND_OFFSCREEN',
+                  'paper_opacity':poses[0]['opacity'] if poses else 0.,'clear_from_frame':401,

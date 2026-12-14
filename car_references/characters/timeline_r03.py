@@ -146,7 +146,7 @@ def resolve_visible_roles(frame, shot_id=None):
         elif number==10:
             from .owner_heart_graduate_r03 import heart_mouth_state
             role["expression_state"]={"eyes":"source_heart_symbols","mouth":heart_mouth_state(frame)}
-            role["source_state_precision"]="EVERY_FRAME_OBSERVED_ABSENT202203_HELD_POSE_WITH_MOUTH_REPLACEMENTS"
+            role["source_state_precision"]="ALL16_SOURCE_FRAMES_OBSERVED_ABSENT202203_EARLY204206_BODY_AND_FAR_CALF_THEN_LATER_HOLD_WITH_MOUTH_REPLACEMENTS"
         elif number==14 and actor=="owner":
             role["expression_state"]={"eyes":"blink" if frame in (266,267) else "weighted_open","mouth":"grin"}
             role["source_state_precision"]="FACE_EVERY_FRAME_OBSERVED_EXACT_BLINK266267"

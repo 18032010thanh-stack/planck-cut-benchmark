@@ -1,0 +1,127 @@
+{
+  "request_id": "v01_currency_bottom_phase_r18_INACTIVE_FULL18",
+  "stage": "env_canary",
+  "frame_count": 623,
+  "frames": [
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400
+  ],
+  "width": 720,
+  "height": 1280,
+  "samples": 32,
+  "threads": 4,
+  "max_parallel": 3,
+  "save_blend": true,
+  "chunk_size": 6,
+  "render_timeout_minutes": 45,
+  "asset_manifest": "car_references/assets/manifest.json",
+  "direct_runner_hosts": [
+    "ubuntu-24.04"
+  ],
+  "chunks": [
+    {
+      "frames": [
+        383,
+        384,
+        385,
+        386,
+        387,
+        388
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        389,
+        390,
+        391,
+        392,
+        393,
+        394
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        395,
+        396,
+        397,
+        398,
+        399,
+        400
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ]
+    }
+  ],
+  "quality_scope": {
+    "purpose": "Contiguous source24fps full18 currency burst; bounded bottom rigid roles23/25/34, A/B/C and other35 exact, all38 exact through394",
+    "production_actors": false,
+    "native_visual_pass": false,
+    "native_motion_pass": false,
+    "whole_currency_layout_pass": false,
+    "whole_mesh_collision_pass": false,
+    "force_simulation_pass": false,
+    "complete_current_video_QA_rounds": 0,
+    "must_review_boundaries": [
+      [
+        392,
+        393
+      ],
+      [
+        393,
+        394,
+        395
+      ],
+      [
+        396,
+        397,
+        398
+      ],
+      [
+        399,
+        400
+      ]
+    ],
+    "401_new_native_not_requested": "Pure exact and priorAP401clear retained; do not claim new401 native proof"
+  }
+}

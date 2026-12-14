@@ -1,0 +1,115 @@
+{
+  "schema": "V01_CROSS_RUN_ENVIRONMENT_REVIEW_PREFLIGHT",
+  "status": "OFFLINE_SOURCE_SCOPE_AND_GATES_PASS_ACTUAL623_ASSEMBLY_PENDING",
+  "actual_AS_mixed_plan_ordinary401410422_admitted": true,
+  "actual_AS_diagnostic309_excluded": true,
+  "genuine_native_runtime_binding": {
+    "job_id": "v01-001-000401-000422",
+    "frames": [
+      401,
+      410,
+      422
+    ],
+    "run_id": "49368873242",
+    "run_attempt": "1",
+    "file_sha256": {
+      "job_receipt.json": "50bcbace8d71861282301424d0f479ca64fe87c7c290bb4d672fcffd431b4bbb",
+      "frame_records.json": "a02b05737ca843d34f88a47e3a3210ca05008a2b30cc078b58c7b70385df0b47",
+      "noble_runtime.json": "b5217c1a3fa683fe6344389e714779147375d9f0d4081e4c78f22ac49076acf1",
+      "noble_runtime_binding.json": "4175236deef08604fa598abc4fb314e17e1b648329af8c9b9232e410ed1c70ae",
+      "direct_plan.json": "48ef75a792621326026573f5e49db29e750e3efb7431b3b6bdf177599e3bf770"
+    }
+  },
+  "genuine_selected_frame_checks": [
+    {
+      "frame": 401,
+      "source_group": "AS",
+      "job_id": "v01-001-000401-000422",
+      "git_sha": "addcbbcea5a0c47080001ce44d3d21c0636884e2",
+      "plan_id": "4968132d54827101601a4ea372c05b03b83653c047e114ebe5ac5f8871106108",
+      "sha256": "dbc76ea43d523958ecfb6d2f8474aa637c67fd502d359a0ec2486b8b330f1e4c",
+      "bytes": 795639,
+      "actual_individual_scene_save_reopen": true
+    },
+    {
+      "frame": 410,
+      "source_group": "AS",
+      "job_id": "v01-001-000401-000422",
+      "git_sha": "addcbbcea5a0c47080001ce44d3d21c0636884e2",
+      "plan_id": "4968132d54827101601a4ea372c05b03b83653c047e114ebe5ac5f8871106108",
+      "sha256": "b81972cdff1ef3160ebb6ed0582b351925c0da7b981fa09ce342313254e8304b",
+      "bytes": 789068,
+      "actual_individual_scene_save_reopen": false
+    },
+    {
+      "frame": 422,
+      "source_group": "AS",
+      "job_id": "v01-001-000401-000422",
+      "git_sha": "addcbbcea5a0c47080001ce44d3d21c0636884e2",
+      "plan_id": "4968132d54827101601a4ea372c05b03b83653c047e114ebe5ac5f8871106108",
+      "sha256": "3d944cfbaa9b9d6767551d9995008de72bc05dfe8de51eabca5a2092799b9f88",
+      "bytes": 781544,
+      "actual_individual_scene_save_reopen": false
+    }
+  ],
+  "negative_count": 34,
+  "rejected_cases": [
+    "actual_diagnostic309_from_mixed_plan",
+    "plan_bytes",
+    "plan_id",
+    "source_commit",
+    "native_catalog",
+    "omitted_source_delta",
+    "request_binding",
+    "missing_native_frame",
+    "different_asset_converter",
+    "frame_sha256",
+    "frame_bytes",
+    "frame_fps",
+    "frame_job_id",
+    "hidden_diagnostic_metadata",
+    "structural_fixture_cannot_pass_native_plan_scope",
+    "unapproved_status",
+    "environment_pass_claim",
+    "final_claim",
+    "source_reference",
+    "profile",
+    "gap",
+    "duplicate_frame",
+    "boolean_frame",
+    "unlisted_group",
+    "equivalence_not_approved",
+    "equivalence_scope",
+    "target_catalog_binding",
+    "no_review_record",
+    "review_path_traversal",
+    "artifact_path_traversal",
+    "artifact_digest",
+    "unbound_job_path",
+    "mixed_quality",
+    "coverage_proposal_is_not_assembly_admission"
+  ],
+  "source_delta_catalog_complete_check": true,
+  "asset_converter_and_manifest_binding_checked": {
+    "asset_manifest_sha256": "bc16277b013a0319ab5a77ab9e6fb4a5f73c9d66b37f2349fc485dea6b329dfe",
+    "asset_cache_key": "car-refs-assets-v1-e81bb72cbf8929ef914ed9643ce6b086700c0c0ace3ed2d6b11c8ad514e9e6e0"
+  },
+  "standalone_entry_PYTHONPATH_unset_imports_pass": true,
+  "incomplete_coverage_proposal_rejected": true,
+  "new_review_workflow_inactive_template_only": true,
+  "workflow_actions_pinned": [
+    "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+    "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+  ],
+  "private_source_media_used_or_uploaded": false,
+  "new_Blender_or_AI_render": false,
+  "synthetic_full_scope_contract_fixture_is_not_saved_or_native_evidence": true,
+  "actual623_frame_cross_run_assembly_performed": false,
+  "environment_gate_pass": false,
+  "final_video_pass": false,
+  "files": {
+    "car_references/infra/assemble_environment_review.py": "ca591e94b2e47bb73961e7846bfd7976c92a4d31cffa77e1d4ceea1d8483ca01",
+    "car_references/infra/generate_environment_review_workflow.py": "579f045f376857ebd56baad019cf03aca89b3b72e05ce280a31e1ab4620a2b69",
+    "car_references/infra/environment_review_assembly_workflow.yml": "328060122e800019553cbfd782ff286a45551fe776692038773e964d96c11966"
+  }
+}

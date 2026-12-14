@@ -158,5 +158,5 @@ def get_pose_spec(shot_id,frame):
     spec.update(source_sha256=SOURCE_SHA256,measured_placement=placement_at(shot_id,frame),
         placement_evidence=receipt_at(shot_id,frame),native_visibility_flags={'visible_shadow':True},
         native_visual_pass=False,native_motion_pass=False,
-        warning='Source-held drawings with numeric placement only. S10 early204206 remains a separate missing state because whole-pose similarity did not agree with independent head registration. The source-specific palette is not native lighting/shadow acceptance. S10 hidden foot is not drawn or claimed as support; S15 is airborne and its actual ground clearance must remain positive.')
+        warning='Source-held drawings with numeric placement only. S10 early204206 is handled by its source-specific entry library because whole-pose similarity did not agree with independent head registration. The source-specific palette is not native lighting/shadow acceptance. S10 hidden foot is not drawn or claimed as support; S15 is airborne and its actual ground clearance must remain positive.')
     return spec

@@ -644,8 +644,21 @@
       "frame_start": 202,
       "frame_end_inclusive": 217,
       "source_frames_inspected": [
+        202,
         203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
         211,
+        212,
+        213,
+        214,
+        215,
+        216,
         217
       ],
       "layers": [
@@ -665,9 +678,32 @@
         }
       ],
       "observations": [
-        "Both hands touch temples, not car. Match fingers to head silhouette and avoid an elbow bending backward."
+        "Both hands touch temples, not car. Match fingers to head silhouette and avoid an elbow bending backward.",
+        "One source registration carries head and both temple hands together in F204--206. The early body is separate from F209 because a whole-pose similarity disagreed with source outlines. Neither source registration nor path audit is native support/contact acceptance."
       ],
-      "observed_state_events": [],
+      "observed_state_events": [
+        {
+          "frames": [
+            202,
+            203
+          ],
+          "event": "Owner outside source image; intentional drawing absence."
+        },
+        {
+          "frames": [
+            204,
+            206
+          ],
+          "event": "Early body contours and far calf/short far sole visible; near sole cropped; toothy heart-eye grin."
+        },
+        {
+          "frames": [
+            207,
+            217
+          ],
+          "event": "Later body view and source mouth exposure; car hides far calf, near sole visible."
+        }
+      ],
       "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
     },
     {

@@ -1,0 +1,55 @@
+{
+  "schema": "CURRENCY_BOTTOM_PHASE_R18_FROZEN_HANDOFF",
+  "status": "READY_FOR_ROOT_INTEGRATION_AND_FULL18_NATIVE_ONLY",
+  "files": [
+    {
+      "path": "car_references/video01/currency_bottom_phase_r18.py",
+      "bytes": 6657,
+      "sha256": "7bea462f1eae1197574f2eac3e86ec6f5ad596b1379180048ca2f8d83b763abb"
+    },
+    {
+      "path": "car_references/video01/data/currency_bottom_phase_r18.json",
+      "bytes": 13404,
+      "sha256": "d252ce74e598b281a92d9b9510e5b41cab1049e05891688e4b881e166c5d51fa"
+    },
+    {
+      "path": "car_references/qa/currency_bottom_phase_r18/audit_candidate.py",
+      "bytes": 10562,
+      "sha256": "5139382be60d6ea5a3a1c0af5685730299f050890306a334bb81903242a4da4c"
+    },
+    {
+      "path": "car_references/qa/currency_bottom_phase_r18/PURE_PREFLIGHT.json",
+      "bytes": 15337,
+      "sha256": "990b4e2ab92d470d436b45acdd9c030537e6f3d72d6b60d331182b31bcd6639d"
+    },
+    {
+      "path": "car_references/qa/currency_bottom_phase_r18/INTEGRATION.patch",
+      "bytes": 2040,
+      "sha256": "3ba6c7e2736e2ffb34901b3273fb2912f11342544c43e0916b2e96d6cf03ddf3"
+    },
+    {
+      "path": "car_references/qa/currency_bottom_phase_r18/HANDOFF.md",
+      "bytes": 4491,
+      "sha256": "962c76a923b27fd6abc02cc8002070a7e540fa84a5724ffbbfda1af6ee1ea95c"
+    },
+    {
+      "path": "car_references/qa/currency_bottom_phase_r18/INACTIVE_REQUEST.json",
+      "bytes": 2164,
+      "sha256": "b2581dfa974de930be96e505638350f69c0288cc42e67750ab96257acc8afe63"
+    },
+    {
+      "path": "car_references/qa/currency_foreground_roles_r17/AV_FOUR_FRAME_ACTUAL_REVIEW.json",
+      "bytes": 41404,
+      "sha256": "acd634962a8ad0863a70685005eae44b6aaab3fca82f47e66711dcb884ee84d1"
+    }
+  ],
+  "exact_shared_mutation": "Root applies exactly3 insertions in INTEGRATION.patch to currency_motion.py; no other helper/shared edits by this agent",
+  "runtime_dependency_files": [
+    "car_references/video01/currency_bottom_phase_r18.py",
+    "car_references/video01/data/currency_bottom_phase_r18.json"
+  ],
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "whole_layout_pass": false,
+  "full_video_QA_rounds": 0
+}
