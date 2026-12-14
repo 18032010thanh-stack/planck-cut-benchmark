@@ -1,0 +1,59 @@
+# Joins only concrete committed selections of successful native producers.
+# Adding this workflow alone does not trigger a join; exact request is required.
+name: Uphill | Join actual actor outputs
+on:
+  push:
+    branches: [pip-uphill-environment-20261214]
+    paths: [production/uphill_actor_delivery/FINAL_JOIN_REQUEST.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: uphill-actor-final-join-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  join:
+    if: >-
+      github.repository == '18032010thanh-stack/planck-cut-benchmark' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/pip-uphill-environment-20261214'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            production/pending_uphill_actor/delivery-plumbing
+            production/uphill_actor_delivery
+            uphill
+      - name: Install the existing assembler dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-venv
+          python3 -m venv "$RUNNER_TEMP/uphill-join-venv"
+          "$RUNNER_TEMP/uphill-join-venv/bin/python" -m pip install --disable-pip-version-check Pillow==11.1.0 imageio-ffmpeg==0.6.0
+      - name: Verify exact producers and encode the review candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          "$RUNNER_TEMP/uphill-join-venv/bin/python" -u production/pending_uphill_actor/delivery-plumbing/assemble_actor_delivery.py \
+            --request production/uphill_actor_delivery/FINAL_JOIN_REQUEST.json \
+            --selection production/uphill_actor_delivery/FINAL_JOIN_SELECTION.json \
+            --work "$RUNNER_TEMP/uphill-actor-assembly-inputs" \
+            --output uphill-actor-final
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: UPHILL-ACTOR-FILM-CANDIDATE-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            uphill-actor-final/UPHILL_ACTOR_FILM_REVIEW.mp4
+            uphill-actor-final/ACTOR_FILM_CANDIDATE.json
+            uphill-actor-final/ENCODED_STREAMS.json
+            uphill-actor-final/BASELINE_ACTOR_FILM_CANDIDATE.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90

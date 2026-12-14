@@ -28,6 +28,9 @@ ENVIRONMENT_SHA = '05fcb13c126c7436a91a96b9894a71e32a55c6f96c821669f880424b37d02
 AUDIO = dict(artifact_id=16727563315, run_id=49236448427,
              zip_sha256='134777f0379a3f87436340469090cc579a4f1e508a9f29d5a85d244663222263',
              mix_sha256='f175601761d181c6555d79a7ae739d6163926a0c0adadad7b1faa678baf4883c')
+PRODUCER_FIELDS = ('artifact_id', 'artifact_name', 'zip_sha256', 'source_commit', 'run_id',
+                   'run_attempt', 'job_run_id', 'job_id', 'request_id', 'request_sha256',
+                   'receipt_file', 'receipt_sha256', 'frames')
 
 
 def require(value, message):
@@ -49,6 +52,58 @@ def pinned_file(folder, name, expected):
     require(path.resolve().is_relative_to(folder.resolve()) and not path.is_symlink()
             and path.is_file() and sha(path) == expected, 'Missing or changed pinned member: '+name)
     return path
+
+
+def selected_frames(pin):
+    return pin.get('selected_frames', pin['frames'])
+
+
+def validate_repair(request, selection):
+    """Optional finite replacement; never infer unchanged frames from changed code."""
+    repair = request.get('scoped_repair')
+    if repair is None:
+        return None
+    require(isinstance(repair, dict) and repair.get('schema') == 'uphill.actor-scoped-repair/v1',
+            'Invalid scoped repair contract')
+    require(isinstance(repair.get('baseline_manifest_file'), str), 'Missing baseline manifest file')
+    full_hash(repair['baseline_manifest_sha256'])
+    ranges = repair['repaired_ranges']
+    require(isinstance(ranges, list) and ranges, 'Explicit repaired ranges required')
+    scope = set()
+    for pair in ranges:
+        require(isinstance(pair, list) and len(pair) == 2
+                and all(type(f) is int for f in pair) and 1 <= pair[0] <= pair[1] <= COUNT,
+                'Invalid repaired range')
+        values = set(range(pair[0], pair[1]+1))
+        require(not scope.intersection(values), 'Repaired ranges overlap')
+        scope.update(values)
+    pins = selection['producers']
+    repair_ids = repair['repair_artifact_ids']
+    require(isinstance(repair_ids, list) and repair_ids
+            and all(type(i) is int and i > 0 for i in repair_ids)
+            and len(set(repair_ids)) == len(repair_ids)
+            and set(repair_ids).issubset(p['artifact_id'] for p in pins), 'Invalid repair producer set')
+    closures = repair['source_closures']
+    require(isinstance(closures, dict) and set(closures) == {p['source_commit'] for p in pins},
+            'Every selected source needs its exact full closure; no unknown sources')
+    for source, closure in closures.items():
+        full_hash(source, 40)
+        require(isinstance(closure, dict) and set(closure) == set(request['required_source_hashes']),
+                'Scoped source closure must retain the complete required path set')
+        for digest in closure.values():
+            full_hash(digest)
+    repaired = set()
+    for pin in pins:
+        chosen = set(selected_frames(pin))
+        if pin['artifact_id'] in repair_ids:
+            require(chosen.issubset(scope), 'Repair producer selected outside declared ranges')
+            require(closures[pin['source_commit']] == request['required_source_hashes'],
+                    'Repair producer does not match the requested repaired source closure')
+            repaired.update(chosen)
+        else:
+            require(not chosen.intersection(scope), 'Baseline producer selected inside repair ranges')
+    require(repaired == scope, 'Replacement producers must cover exactly the declared repair ranges')
+    return scope
 
 
 def validate_inputs(request, selection):
@@ -82,9 +137,53 @@ def validate_inputs(request, selection):
         for key in ('zip_sha256', 'request_sha256', 'receipt_sha256'):
             full_hash(pin[key])
         require(isinstance(pin['frames'], list) and pin['frames']
-                and all(type(f) is int and 1 <= f <= COUNT for f in pin['frames']), 'Invalid selected frames')
-        frames.extend(pin['frames'])
+                and all(type(f) is int and 1 <= f <= COUNT for f in pin['frames'])
+                and len(set(pin['frames'])) == len(pin['frames']), 'Invalid whole-job frames')
+        chosen = selected_frames(pin)
+        require(isinstance(chosen, list) and chosen and all(type(f) is int for f in chosen)
+                and len(set(chosen)) == len(chosen) and set(chosen).issubset(pin['frames']),
+                'Selected frames must be a unique nonempty subset of the whole job')
+        require(request.get('scoped_repair') is not None or 'selected_frames' not in pin,
+                'Partial-job selection requires an explicit scoped repair')
+        frames.extend(chosen)
     require(sorted(frames) == list(range(1, COUNT+1)), 'Select exactly 454 outputs once; no aliases inferred')
+    return validate_repair(request, selection)
+
+
+def load_baseline(request, selection, scope):
+    """Read pinned actual candidate evidence; a defective baseline need not be approved."""
+    if scope is None:
+        return None
+    repair = request['scoped_repair']
+    path = pinned_file(ROOT, repair['baseline_manifest_file'], repair['baseline_manifest_sha256'])
+    baseline = json.loads(path.read_text())
+    require(baseline.get('schema') == 'uphill.actor-film-candidate/v1'
+            and baseline.get('actor_free') is False
+            and (baseline['frame_count'], baseline['fps'], baseline['resolution']) == (COUNT, FPS, list(SIZE)),
+            'Baseline is not the actual complete actor-film candidate')
+    full_hash(baseline['video_sha256'])
+    for name in ('environment_master_sha256', 'dream_master_sha256'):
+        require(baseline[name] == request[name], 'Baseline Master binding differs: '+name)
+    require(baseline['audio']['mix_sha256'] == AUDIO['mix_sha256'], 'Baseline A01 audio differs')
+    rows = baseline['frames']
+    require(sorted(r['frame'] for r in rows) == list(range(1, COUNT+1)), 'Incomplete baseline frame map')
+    by_frame = {r['frame']: r for r in rows}
+    producers = {p['artifact_id']: p for p in baseline['actor_producers']}
+    require(len(producers) == len(baseline['actor_producers']), 'Duplicate baseline producer')
+    for frame, row in by_frame.items():
+        producer = producers.get(row['actor_producer_artifact_id'])
+        require(producer is not None and frame in selected_frames(producer), 'Baseline frame owner differs')
+    repair_ids = set(repair['repair_artifact_ids'])
+    require(not repair_ids.intersection(producers), 'Replacement must use new actual producer artifacts')
+    for pin in selection['producers']:
+        if pin['artifact_id'] in repair_ids:
+            continue
+        original = producers.get(pin['artifact_id'])
+        require(original is not None and all(pin[k] == original[k] for k in PRODUCER_FIELDS),
+                'Retained producer or original receipt pin differs from baseline')
+        require(set(selected_frames(pin)).issubset(selected_frames(original)),
+                'Cannot restore a frame excluded from the baseline selection')
+    return by_frame
 
 
 def validate_background(folder, frame, background):
@@ -111,7 +210,8 @@ def validate_background(folder, frame, background):
 
 def collect_selected(request, selection, folders):
     """Read exact selected receipts/PNGs; apply no effects, colors or typography."""
-    validate_inputs(request, selection)
+    scope = validate_inputs(request, selection)
+    baseline = load_baseline(request, selection, scope)
     records, evidence = {}, []
     for pin in selection['producers']:
         folder = Path(folders[pin['artifact_id']])
@@ -127,10 +227,17 @@ def collect_selected(request, selection, folders):
                 and sorted(r['frame'] for r in report['frames']) == sorted(pin['frames']), 'Worker coverage differs')
         for key in ('environment_master_sha256', 'dream_master_sha256'):
             require(report[key] == request[key], 'Worker Master binding differs: '+key)
-        for name, digest in request['required_source_hashes'].items():
+        expected_hashes = (request['scoped_repair']['source_closures'][pin['source_commit']]
+                           if scope is not None else request['required_source_hashes'])
+        if scope is not None:
+            require(report['source_hashes'] == expected_hashes, 'Worker full source closure differs')
+        for name, digest in expected_hashes.items():
             require(report['source_hashes'].get(name) == digest, 'Worker source closure differs: '+name)
+        chosen = set(selected_frames(pin))
         for row in report['frames']:
             frame, finish = row['frame'], row['finishing']
+            if frame not in chosen:
+                continue
             require(frame not in records and row['file'] == f'F{frame:04d}.png', 'Duplicate/noncanonical output')
             path = pinned_file(folder, row['file'], row['sha256'])
             full_hash(row['native_sha256'])
@@ -158,12 +265,15 @@ def collect_selected(request, selection, folders):
                 require(im.format == 'PNG' and im.size == SIZE and im.mode == 'RGB', 'Invalid finished actor PNG')
                 expected = dict(uphill_actor_finish_schema=FINISH_SCHEMA, actor_free='false', frame=str(frame),
                                 native_sha256=row['native_sha256'], finish_applied_count='1',
-                                cue_sha256=request['required_source_hashes']['uphill/audio_cues.json'],
+                                cue_sha256=expected_hashes['uphill/audio_cues.json'],
                                 native_fx_sha256=fx['sha256'] if fx else '')
                 require(not im.info.get('uphill_finish_schema') and all(im.info.get(k) == v for k, v in expected.items()),
                         'Finished PNG metadata differs or uses the actor-free finisher')
             records[frame] = path
-            evidence.append(dict(row, actor_producer_artifact_id=pin['artifact_id']))
+            actual = dict(row, actor_producer_artifact_id=pin['artifact_id'])
+            if scope is not None and frame not in scope:
+                require(actual == baseline[frame], 'Retained frame evidence differs from baseline: '+str(frame))
+            evidence.append(actual)
     require(set(records) == set(range(1, COUNT+1)), 'Incomplete actor film')
     return records, sorted(evidence, key=lambda r: r['frame'])
 
@@ -214,6 +324,12 @@ def main():
     request = json.loads(Path(args.request).read_text()); selection = json.loads(Path(args.selection).read_text())
     require(sha(args.selection) == request['selection_sha256'], 'Selected producer document changed')
     validate_inputs(request, selection)
+    if request.get('scoped_repair') is not None:
+        repair = request['scoped_repair']
+        baseline_path = pinned_file(ROOT, repair['baseline_manifest_file'], repair['baseline_manifest_sha256'])
+        require(baseline_path.read_bytes() == subprocess.check_output(
+            ['git', 'show', source+':'+baseline_path.relative_to(ROOT).as_posix()], cwd=ROOT),
+            'Uncommitted baseline manifest')
     work, output = Path(args.work).resolve(), Path(args.output).resolve()
     work.mkdir(parents=True, exist_ok=False); output.mkdir(parents=True, exist_ok=False)
     def hydrate(pin):
@@ -221,7 +337,9 @@ def main():
         job = api('/actions/jobs/'+str(pin['job_run_id']))
         require(row['name'] == pin['artifact_name'] and row['workflow_run']['id'] == pin['run_id']
                 and row['workflow_run']['head_sha'] == pin['source_commit']
+                and pin['artifact_name'] == f"uphill-actor-{pin['run_id']}-{pin['job_id']}-{pin['run_attempt']}"
                 and job['run_id'] == pin['run_id'] and job['run_attempt'] == pin['run_attempt']
+                and job['name'] == f"native ({pin['job_id']})" and job['head_sha'] == pin['source_commit']
                 and job['conclusion'] == 'success', 'Selected actual GitHub producer differs')
         folder = work / str(pin['artifact_id'])
         extract_artifact(row, folder, pin['zip_sha256'])
@@ -246,6 +364,10 @@ def main():
         audio=dict(AUDIO, artifact=audio_evidence), audio_auditioned=False, audio_not_auditioned=True,
         source_reference_pixels_used=False, png_finishing_performed_by_assembler=False,
         visual_status='NOT_REVIEWED', assembler_sha256=sha(__file__))
+    if request.get('scoped_repair') is not None:
+        baseline_copy = output/'BASELINE_ACTOR_FILM_CANDIDATE.json'
+        shutil.copyfile(baseline_path, baseline_copy)
+        manifest['scoped_repair'] = dict(request['scoped_repair'], baseline_evidence_file=baseline_copy.name)
     for name, value in [('ACTOR_FILM_CANDIDATE.json', manifest), ('ENCODED_STREAMS.json', probe)]:
         (output/name).write_text(json.dumps(value, indent=2)+'\n')
     print(json.dumps({'video': str(video), 'sha256': sha(video), 'status': manifest['status']}))

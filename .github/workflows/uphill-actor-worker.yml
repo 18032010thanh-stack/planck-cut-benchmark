@@ -1,4 +1,4 @@
-# Bound to both verified actual Master artifacts; scoped native actor canaries.
+# Complete454frame native actor production, bound to both actual Masters.
 name: Uphill | Native actor worker
 on:
   push:
@@ -20,9 +20,38 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - id: m04-held-polo
+          - id: full-integrated-01
+          - id: full-integrated-02
+          - id: full-integrated-03
+          - id: full-integrated-04
+          - id: full-integrated-05
+          - id: full-integrated-06
+          - id: full-integrated-07
+          - id: full-integrated-08
+          - id: full-integrated-09
+          - id: full-integrated-10
+          - id: full-integrated-11
+          - id: full-integrated-12
+          - id: full-integrated-13
+          - id: full-integrated-14
+          - id: full-integrated-15
+          - id: full-integrated-16
+          - id: full-integrated-17
+          - id: full-integrated-18
+          - id: full-integrated-19
+          - id: full-rgba-01
+          - id: full-rgba-02
+          - id: full-rgba-03
+          - id: full-rgba-04
+          - id: full-rgba-05
+          - id: full-rgba-06
+          - id: full-rgba-07
+          - id: full-rgba-08
+          - id: full-rgba-09
+          - id: full-rgba-10
+          - id: full-rgba-11
     env:
-      UPHILL_ACTOR_REQUEST_SHA256: "c5a0d262e1f57569046c7e3ecee2fefc46b3e2d61cada157a0d27f3cf1ec6343"
+      UPHILL_ACTOR_REQUEST_SHA256: "d74e4a9abc7498d31ff48fedd7eb918e6d07140cf58966f4c3dee54be5d38c73"
       ACTOR_JOB_ID: ${{ matrix.id }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
