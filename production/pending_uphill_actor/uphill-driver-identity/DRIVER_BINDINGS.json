@@ -1,0 +1,106 @@
+{
+  "schema": "uphill.driver-drawing-candidate/v1",
+  "identity": "uphill.red_driver.v01-candidate",
+  "status": "CANDIDATE_UNRENDERED",
+  "stage_gate": [
+    "Uphill environment freeze",
+    "Dream Master completion",
+    "Scoped Uphill actor binding and visual review"
+  ],
+  "source": {
+    "video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+    "fps": 24,
+    "frame_origin": "F1 at t0",
+    "read_method": "video_view targeted six frames; visible evidence only",
+    "audio_auditioned": false
+  },
+  "head_entrypoint": "driver_head",
+  "outfit_entrypoint": "driver_outfit",
+  "backend_compatibility": "Existing ink path recorder / stage.meshink.Cel; no scene integration",
+  "keys": [
+    {
+      "state": "smile_001",
+      "frame": 1,
+      "time_seconds": 0.0,
+      "expression_family": "smile",
+      "drawn_view": "threequarter",
+      "intended_shot_family": "U01",
+      "binding_status": "OBSERVED_KEY_ONLY",
+      "automatic_hold_or_transition": false
+    },
+    {
+      "state": "uneasy_066",
+      "frame": 66,
+      "time_seconds": 2.7083333333333335,
+      "expression_family": "uneasy",
+      "drawn_view": "front",
+      "intended_shot_family": "U04",
+      "binding_status": "OBSERVED_KEY_ONLY",
+      "automatic_hold_or_transition": false
+    },
+    {
+      "state": "worried_144",
+      "frame": 144,
+      "time_seconds": 5.958333333333333,
+      "expression_family": "worried",
+      "drawn_view": "front",
+      "intended_shot_family": "U09",
+      "binding_status": "OBSERVED_KEY_ONLY",
+      "automatic_hold_or_transition": false
+    },
+    {
+      "state": "xeyes_288",
+      "frame": 288,
+      "time_seconds": 11.958333333333334,
+      "expression_family": "x_eyes",
+      "drawn_view": "front",
+      "intended_shot_family": "U16",
+      "binding_status": "OBSERVED_KEY_ONLY",
+      "automatic_hold_or_transition": false
+    },
+    {
+      "state": "effort_closed_360",
+      "frame": 360,
+      "time_seconds": 14.958333333333334,
+      "expression_family": "effort",
+      "drawn_view": "threequarter",
+      "intended_shot_family": "U18",
+      "binding_status": "OBSERVED_KEY_ONLY",
+      "automatic_hold_or_transition": false
+    },
+    {
+      "state": "effort_open_370",
+      "frame": 370,
+      "time_seconds": 15.375,
+      "expression_family": "effort",
+      "drawn_view": "low_threequarter",
+      "intended_shot_family": "U19",
+      "binding_status": "OBSERVED_KEY_ONLY",
+      "automatic_hold_or_transition": false
+    }
+  ],
+  "coordinate_contract": {
+    "origin": "neck base; sleeve shoulder",
+    "units": "1 normalized unit = 200 authored drawing units",
+    "axes": "+X screen right,+Y down",
+    "placement_owner": "later scoped Uphill adapter",
+    "torso_contains_foreground_hood": true
+  },
+  "identity_reuse_decision": "Reuse low-level path/transform vocabulary only; independent scoped paths. No shared DreamHost face/eye/actor/viseme invocation or mutation.",
+  "timing_limits": [
+    "Six samples do not establish every exposure boundary.",
+    "No blink, mouth, breathing, gaze or idle loops.",
+    "F360 and F370 are separate observed effort drawings, not phonemes."
+  ],
+  "candidate_sha256": "598cb7b22393bc64d4c9079d750f954fc445a7d77deaa592a7ed5c1603110850",
+  "context_sha256": {
+    "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+    "character_master/catalog.json": "94c5289b5a430b9666b6b3f0decfe36e07ff3957c7a5a76dc9faae39d66dc38f",
+    "character_master/PROJECT_RIGHTS.md": "619cde9eea1260b48446422ec3ef03ec419ba764a66c78be9708cd15fb300b00",
+    "production/pending_uphill_actor/uphill_actor_action_map.md": "2d9190d23f4dd8f32de240ba803e261459bd0ad5a505fab6cf0d247f957b8143"
+  },
+  "scene_objects_created": false,
+  "production_files_modified": false,
+  "render_performed": false,
+  "visual_approval": false
+}

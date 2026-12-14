@@ -1,0 +1,53 @@
+{
+  "schema": "uphill.driver-hand-gallery/v1",
+  "id": "uphill-driver-u02-hands-native-gallery-01",
+  "scope": "Standalone native drawings; no environment integration, action dispatch, or Master approval.",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "samples": 8,
+  "panels": [
+    "smile_001",
+    "uneasy_066",
+    "worried_144",
+    "xeyes_288",
+    "effort_closed_360",
+    "effort_open_370",
+    "open_27",
+    "spread_35",
+    "fork_43",
+    "curl_51",
+    "open_56",
+    "outfit_front"
+  ],
+  "color_management": {
+    "view_transform": "AgX",
+    "look": "AgX - Medium Low Contrast"
+  },
+  "source_sha256": {
+    "production/pending_uphill_actor/uphill-driver-identity/uphill_driver_candidate.py": "598cb7b22393bc64d4c9079d750f954fc445a7d77deaa592a7ed5c1603110850",
+    "production/pending_uphill_actor/u02-hand-art/candidate.py": "4bab2b0d0dc8b29c6dfa9b13c023ccf7824ffe5b09792348e98ee9e73b84f9dc",
+    "production/pending_uphill_actor/driver_hand_gallery.py": "fe13a3e012d7bcf402ad95f4e1d131ad6842267dbb08b612ec95400083fca6b9",
+    "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+    "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+    "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+    "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+    "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db"
+  },
+  "source_input_paths": {
+    "production/pending_uphill_actor/uphill-driver-identity/uphill_driver_candidate.py": "pipeline-audit/uphill-driver-identity/uphill_driver_candidate.py",
+    "production/pending_uphill_actor/u02-hand-art/candidate.py": "pipeline-audit/u02-hand-art/candidate.py"
+  },
+  "preview_backend_basis": {
+    "path": "production/pending_uphill_actor/identity_preview.py",
+    "sha256": "b748f0e61ce21f94ac850c0e6d586da500d77dea82c6f466397e53258284ec81"
+  },
+  "expected_outputs": [
+    "UPHILL_DRIVER_HAND_GALLERY.png",
+    "UPHILL_DRIVER_HAND_GALLERY.blend",
+    "UPHILL_DRIVER_HAND_GALLERY_RECEIPT.json"
+  ],
+  "runner": "ubuntu-24.04",
+  "source_raster_used": false
+}

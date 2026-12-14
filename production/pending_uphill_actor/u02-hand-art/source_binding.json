@@ -1,0 +1,91 @@
+{
+  "status": "PATH_COMMAND_CHECK_PASS_NOT_RENDERED",
+  "source_ref": "sediment://file_00000000d7ec82128de107385f917a98",
+  "source_sha256_from_action_map": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+  "source_frames": [
+    27,
+    35,
+    43,
+    51,
+    56
+  ],
+  "times_seconds": [
+    1.0833333333333333,
+    1.4166666666666667,
+    1.75,
+    2.0833333333333335,
+    2.2916666666666665
+  ],
+  "sample_method": "video_view, 720 short side, one exact source frame per window",
+  "input_commit": "8ec2080ab7415f9b29502a685b638d815abfc0e0",
+  "input_hashes": {
+    "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+    "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+    "production/pending_uphill_actor/uphill_driving_candidate.py": "bc58a64fc09f8d1c6669e54c13b7a7312d81c634d09a17b1f0d93e1716880668",
+    "production/pending_uphill_actor/uphill_identity_drawings_candidate.py": "c7ef5d75ae6e4395f3b50ae241bf90ba6a7db47307f138b27895d4642126a5bd",
+    "production/pending_uphill_actor/uphill_actor_action_map.json": "f67f6ba1f7e8e52ea96c0592c830c65601661be57437ecac8b7df418f85bee94"
+  },
+  "candidate_sha256": "4bab2b0d0dc8b29c6dfa9b13c023ccf7824ffe5b09792348e98ee9e73b84f9dc",
+  "checks": [
+    "All five drawing functions invoked",
+    "Split F43 palm/fold layers invoked",
+    "Closed fill paths and valid M/L/Q/C/Z command arity",
+    "Opaque six-digit palette",
+    "Balanced transforms",
+    "No frame lookup or animation function"
+  ],
+  "path_records": [
+    {
+      "drawing": "open_27",
+      "part": "whole",
+      "path_count": 5,
+      "command_sha256": "481707138916a4acf447b2466287328eab3a9c18239b17fd9e5255bd3848800f"
+    },
+    {
+      "drawing": "spread_35",
+      "part": "whole",
+      "path_count": 5,
+      "command_sha256": "92b093e1039cca0f0154b08822495226fa81746a5319f60c43952ba85291c46c"
+    },
+    {
+      "drawing": "fork_43",
+      "part": "whole",
+      "path_count": 7,
+      "command_sha256": "cb59c240748b90388afb83285296bd7fd4800916785f67bfc3c1c09f18caf8ca"
+    },
+    {
+      "drawing": "fork_43",
+      "part": "palm",
+      "path_count": 3,
+      "command_sha256": "cdd81cec06eb002143a46ac33e9d4fcf956947836d40750b8fd61ef5f66a88d7"
+    },
+    {
+      "drawing": "fork_43",
+      "part": "folds",
+      "path_count": 4,
+      "command_sha256": "5ffeb3e2779cc612986d9ba77622ec04b75026188f5e049457731d95c41afd9f"
+    },
+    {
+      "drawing": "curl_51",
+      "part": "whole",
+      "path_count": 7,
+      "command_sha256": "0c0315af890244336bc7b67ed1dbc5291d1d2a59a38568d9854be48a6dfa80d7"
+    },
+    {
+      "drawing": "open_56",
+      "part": "whole",
+      "path_count": 5,
+      "command_sha256": "f509571dc50b34629703ab4af6411cfa27ef48784c051b84842bbfb8e492a00e"
+    }
+  ],
+  "not_checked": [
+    "Cairo execution: cairocffi unavailable in primary Python",
+    "Native geometry/render",
+    "Native gear-surface contact",
+    "In-between source timing",
+    "Environment integration"
+  ],
+  "raster_surfaces_created": false,
+  "scene_objects_created": false,
+  "visual_approval": false
+}
