@@ -276,7 +276,7 @@ def main():
             'Independent normalized native drawing studies. No film pose, timing, '
             'contact, likeness, or release approval. Source pixels are not included.\n')
         scene.render.filepath = str(output / 'UPHILL_IDENTITY_PREVIEW.png')
-        bpy.ops.wm.pack_all()
+        bpy.ops.file.pack_all()
         blend = output / 'UPHILL_IDENTITY_CANDIDATE.blend'
         bpy.ops.wm.save_as_mainfile(filepath=str(blend), compress=True)
         bpy.ops.render.render(write_still=True)
