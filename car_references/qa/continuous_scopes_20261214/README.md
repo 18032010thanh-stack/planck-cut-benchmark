@@ -8,12 +8,12 @@ dispatched. They retain native 720×1280, 32 samples, four CPU threads and
 | Absolute scope | Frames | Jobs | Current admission gate |
 | --- | ---: | ---: | --- |
 | 144–187 | 44 | 6 | AG181 paint P1; then continuous transition/road review |
-| 249–292 | 44 | 4 | AG270 depth P1 and existing S13/S15 owner review |
+| 247–292 | 46 | 4 | AG270 depth P1 and existing S13/S15 owner review |
 | 293–334 | 42 | 3 | AG309 cloud contrast P1; three 14-frame chunks |
 | 335–499 | 165 | 25 | Currency layout/occlusion P1 remains open |
 | 500–533 | 34 | 6 | AH515 smoke and curb-join P1 |
 
-Every frame appears once. Dip frames stay beside their adjoining scene.
+All331 requested frames appear once in44 jobs. The missing black247/248 join the first247–255 bridge chunk without a new job. Dip frames stay beside their adjoining scene.
 AF0–143, the previously rendered M range, and the isolated S24 R17 research
 are excluded. The selected runner host is Ubuntu24.04. `max_parallel: 6`
 is a scheduling choice, not a claimed account quota.

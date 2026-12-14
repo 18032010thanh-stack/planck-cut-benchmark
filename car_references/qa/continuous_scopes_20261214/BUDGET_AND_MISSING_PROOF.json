@@ -16,7 +16,7 @@
         187
       ],
       [
-        249,
+        247,
         292
       ],
       [
@@ -32,14 +32,16 @@
         533
       ]
     ],
-    "frames": 329,
-    "unique_frames": 329,
+    "frames": 331,
+    "unique_frames": 331,
     "jobs": 44,
     "contiguous_each_scope": true,
     "frames_repeated": false,
     "M188_246_not_rerendered_for_timing": true,
     "currentAF0_143_not_duplicated": true,
-    "R17S24_research_excluded": true
+    "R17S24_research_excluded": true,
+    "M_boundary_247_248_restored_without_new_job": true,
+    "planned_partition_total_with_AF144_M59_pendingS24_89": 623
   },
   "scheduling": {
     "target_actual_work_minutes_per_job": [
@@ -165,13 +167,13 @@
     },
     {
       "scope_inclusive": [
-        249,
+        247,
         292
       ],
-      "frames": 44,
+      "frames": 46,
       "jobs": 4,
-      "request_file": "car_references/qa/continuous_scopes_20261214/V01_CONTINUOUS_249_292_INACTIVE_REQUEST.json",
-      "request_sha256": "8434262ea142209c0fb980373110b44faddbd58fd1cff044f100a0d41bf2a19e",
+      "request_file": "car_references/qa/continuous_scopes_20261214/V01_CONTINUOUS_247_292_INACTIVE_REQUEST.json",
+      "request_sha256": "6a386c3b4241f5e0f311e6529979fe7369a42e1cbf1be8aa641601a29a9cb482",
       "status": "INACTIVE_PENDING_RELEVANT_NATIVE_P1_REVIEW",
       "ready_for_dispatch": false,
       "missing_proof": [
@@ -181,16 +183,19 @@
       "chunk_model": [
         {
           "range_inclusive": [
-            249,
+            247,
             255
           ],
-          "frames": 7,
+          "frames": 9,
           "real_scene_frames": 7,
-          "dip_frames": [],
+          "dip_frames": [
+            247,
+            248
+          ],
           "phase": "bridge",
-          "timeout_minutes": 35,
-          "frame_reservation_sum_seconds": 1470,
-          "nominal_work_minutes_model_not_ETA": 11.667,
+          "timeout_minutes": 40,
+          "frame_reservation_sum_seconds": 1530,
+          "nominal_work_minutes_model_not_ETA": 11.733,
           "timing_class": "HISTORICAL_SAME_PROFILE_TOTAL_PLUS_RECENT_RENDER_ONLY"
         },
         {
@@ -1304,7 +1309,8 @@
       "ubuntu-24.04"
     ],
     "generated_workflows_written": false,
-    "dry_run_plans_are_not_reusable_immutable_publish_identities": true
+    "dry_run_plans_are_not_reusable_immutable_publish_identities": true,
+    "black247_248_boundary_planner_and_workflow_pass": true
   },
   "quality": {
     "native_visual_pass": false,

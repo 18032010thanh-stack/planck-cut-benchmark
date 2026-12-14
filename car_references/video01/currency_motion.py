@@ -255,7 +255,9 @@ def evaluate_money_tracks(frame):
     from .currency_semantic_tracks_r13 import override_tracks as override_semantic_tracks
     result=override_semantic_tracks(result)
     from .currency_rigid_left_r14 import override_tracks as override_rigid_left_tracks
-    return override_rigid_left_tracks(result,frame)
+    result=override_rigid_left_tracks(result,frame)
+    from .currency_upright_r15 import override_tracks as override_upright_tracks
+    return override_upright_tracks(result,frame)
 
 
 def _unit_paper(curl, phase, twist, profile='soft_curve'):
@@ -320,6 +322,9 @@ def project_paper(pose, gate):
               (top-pose['v']*(top-bottom))*distance,-distance)
     if 'rigid_native_long_arc_m' in pose:
         from .currency_rigid_left_r14 import native_metric_placement
+        scale,location=native_metric_placement(pose,gate)
+    if 'upright_native_long_arc_m' in pose:
+        from .currency_upright_r15 import native_metric_placement
         scale,location=native_metric_placement(pose,gate)
     unit,faces,uv=_unit_paper(pose['curl'],pose['curl_phase'],pose['twist'],pose['paper_profile'])
     vertices=[tuple(v*scale for v in p) for p in unit]
@@ -512,7 +517,8 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
                  'selected_corrected_tracks':list(TRACK_POSE_CORRECTIONS),
                  'hero2_refinement':next((p.get('hero2_refinement') for p in poses if p['id']==2),None),
                  'rigid_left_r14':next((p.get('rigid_left_r14') for p in poses if p['id']==4),None),
-                 'paper_form_basis':'Native full sheets; pair2/16, semantic9/10, rigid-left4/11 have separate scoped producer receipts; source particle identity/UV unresolved.',
+                 'upright_r15':next((p.get('upright_r15') for p in poses if p['id']==3),None),
+                 'paper_form_basis':'Native full sheets; pair2/16, semantic9/10, rigid-left4/11 and late-upright3 have separate scoped producer receipts; source particle identity/UV unresolved.',
                  'exact_source_note_count':'UNKNOWN_OVERLAPPING_AND_OFFSCREEN',
                  'paper_opacity':poses[0]['opacity'] if poses else 0.,'clear_from_frame':401,
                  'projection_basis':'AUTHORED_SCREEN_WIDTH_AND_PATH_DEPTH_FOR_OCCLUSION',

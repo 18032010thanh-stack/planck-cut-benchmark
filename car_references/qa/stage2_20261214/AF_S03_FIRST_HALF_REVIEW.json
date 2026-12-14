@@ -1,0 +1,71 @@
+{
+  "schema": "CAR_V01_SCOPED_NATIVE_SEQUENCE_REVIEW_V1",
+  "scope": {
+    "video": "V01",
+    "shot": "S03_PART_A",
+    "frames": [
+      36,
+      52
+    ],
+    "frame_count": 17,
+    "fps": 24,
+    "width": 720,
+    "height": 1280
+  },
+  "run_id": 49329540064,
+  "commit": "29f6435a464c969b4042f7630fb6db7248093f17",
+  "plan_id": "b0e907c0664d374a85c5e43bd6c8cd3fd67d8b134d552e951f07831bfc866fb1",
+  "job_sources": [
+    {
+      "job_id": "v01-002-000036-000052",
+      "run_id": "49329540064",
+      "run_attempt": 1,
+      "receipt_sha256": "c138d62dce48eac707ee8d1e2757a1c8fd62969cbb78cfd3f97a1ebcacdc4a11"
+    }
+  ],
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "outputs": [
+    {
+      "file": "AF_F0036_F0052_NATIVE_24FPS.mp4",
+      "sha256": "3bd45d79aa5592cfa1f2df7e571d31712099797dbed453bf3d84687f120e95a9",
+      "bytes": 338414,
+      "frames": 17,
+      "fps": 24,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "duration_seconds": 0.7083333333333334
+    },
+    {
+      "file": "AF_F0036_F0052_NATIVE_24FPS_COMPARISON.mp4",
+      "sha256": "41669068b6c1b36d9bb1ebdd3fd7c974af4c17c8723241c7baa9b8fdead7739e",
+      "bytes": 859823,
+      "frames": 17,
+      "fps": 24,
+      "dimensions": [
+        1440,
+        1280
+      ],
+      "duration_seconds": 0.7083333333333334
+    }
+  ],
+  "review_method": "All17 consecutive source/native frame pairs inspected in two chronological full-frame boards. No crop/alignment or retiming. Frame-by-frame inspection, not an audio listening pass.",
+  "findings": {
+    "camera_environment_continuity": "SCOPED_PASS: gradual matched camera direction, no image loss, abrupt jump, popping or major flicker observed within36-52.",
+    "parked_car_support": "SCOPED_VISUAL_CANDIDATE: wheel remains still and appears supported throughout; no new intersection/float observed at review scale. No actor feet are included.",
+    "remaining_P2": [
+      "Ground pigment, pattern and markings differ; native pavement is lighter.",
+      "Tree canopy, utility-pole detail, car wheel/grille/light design and reflection intensity differ.",
+      "Source and native vehicle contours/size are similar in role but not exact geometry."
+    ],
+    "part_boundary": "PENDING53-69and52/53join; partial S03 cannot accept whole shot.",
+    "actor": "ABSENT intentionally; original source face cadence and body/arm action need independent exposure and contact review."
+  },
+  "environment_gate_pass": false,
+  "whole_video_qa_rounds_completed": 0,
+  "actor_visual_pass": false,
+  "actor_motion_pass": false,
+  "audio_reviewed": false,
+  "status": "S03_FIRST17_ENVIRONMENT_FRAMES_REVIEWED_FULL_SHOT_PENDING"
+}

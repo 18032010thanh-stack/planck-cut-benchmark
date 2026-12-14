@@ -1,10 +1,15 @@
 {
-  "request_id": "v01_r14ai_s24_metric_camera_road_contact_canary",
+  "request_id": "v01_r14ak_currency_upright_contiguous_f393_f400",
   "stage": "env_canary",
   "frames": [
-    606,
-    614,
-    622
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400
   ],
   "frame_count": 623,
   "width": 720,
@@ -12,28 +17,38 @@
   "samples": 32,
   "max_parallel": 2,
   "threads": 4,
-  "chunk_size": 2,
+  "chunk_size": 4,
   "save_blend": true,
   "render_timeout_minutes": 35,
   "chunks": [
     {
       "frames": [
-        606,
-        614
+        393,
+        394,
+        395,
+        396
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        450,
-        450
+        300,
+        300,
+        300,
+        300
       ]
     },
     {
       "frames": [
-        622
+        397,
+        398,
+        399,
+        400
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        600
+        300,
+        300,
+        300,
+        300
       ]
     }
   ],
@@ -42,22 +57,13 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "purpose": "Isolated native S24 camera/true-road wheel research at606/614/622, including actual per-frame save/reopen and method actor/cash at622.",
-    "fit_holdout": "606/622 supplied wheel/curb metric observations;614 is an unfitted held-out wheel silhouette.",
-    "known_open_context": "Fixed common world projects differently under this camera. Signal/mast/context holdouts remain failed, so no ordinary camera or motion activation is made.",
-    "declared_seller_change": "Only seller depth guide and cash use a grounded uniform+5.263665% metric similarity to retain image registration; it is not a recovered skeleton or invisible-foot contact proof.",
-    "preserved": "Unchanged licensed wheel geometry, UVs, shader, metric radius; road/curb/world stayfixed. The AH curb/walk overlap trim remains.",
-    "exclusion": "All three frames remain diagnostic-only and both assemblers reject the request and any leaked metric-camera metadata. Actor production remains inactive.",
+    "purpose": "Eight contiguous late-currency images test the source-shaped upright note, source pose holds and actual overlap.",
+    "changed": "Only existingID3 at393-400, after earlier scoped producers; complete physical paper with constant15.5956cm long arc and native end fold.",
+    "preserved": "Other37producer poses, earlier383-392, UVs/scans, source optical camera, studio, SOLD, title and global opacity.",
+    "known_limitations": "Particle identity and partially hidden lower corners remain inferred. No whole currency layout acceptance; broad foreground fold/layout remains open.",
+    "native_review_required": "Actual projected width/height, reverse face, overlap behind other papers, five distinct source poses and held394/397/400, tail opacity.",
     "complete_current_video_QA_rounds": 0,
     "visual_pass": false,
     "motion_pass": false
-  },
-  "s24_metric_camera_diagnostic_frames": [
-    606,
-    614,
-    622
-  ],
-  "character_method_diagnostic_frames": [
-    622
-  ]
+  }
 }
