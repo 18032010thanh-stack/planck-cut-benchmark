@@ -1,0 +1,1316 @@
+{
+  "schema": "uphill.actor_action_map.v1",
+  "status": "PREPARATION_ONLY_NOT_INTEGRATED_NOT_VISUALLY_APPROVED",
+  "stage_order": [
+    "freeze_Uphill_environment",
+    "complete_Dream_Master",
+    "author_Uphill_scoped_identities_and_pose_adapters",
+    "bind_and_review_actor_shots"
+  ],
+  "source": {
+    "ref": "sediment://file_00000000d7ec82128de107385f917a98",
+    "sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+    "fps": 24,
+    "frames": 454,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "picture_duration_seconds": 18.916666666666668,
+    "audio_auditioned": false,
+    "viewing_method": "video_view frames; no extracted contact sheet",
+    "new_actor_samples_this_study": [
+      27,
+      35,
+      43,
+      51,
+      56,
+      57,
+      66,
+      100,
+      123,
+      144,
+      167,
+      193,
+      214,
+      231,
+      246,
+      265,
+      336,
+      360,
+      361,
+      370,
+      371,
+      375,
+      379,
+      419,
+      428,
+      432,
+      435,
+      438,
+      454
+    ]
+  },
+  "evidence_policy": {
+    "observed_state": "Direct source frame observation, including prior recorded observations. Sparse samples are not exact exposure boundaries.",
+    "proposed_hold": "Implementation suggestion; continuity/exposure duration is not proven by one frame.",
+    "continuity_inference": "Reuse a prior pose through an exterior/occlusion; no new action claim.",
+    "subtitles": "Visible text only, not audio transcript or mouth/phoneme keys.",
+    "no_unsupported_loops": [
+      "idle",
+      "breathing",
+      "blink",
+      "lip_sync",
+      "pedal_pumping",
+      "head_bobbing",
+      "waving"
+    ]
+  },
+  "inputs": {
+    "/workspace/scratch/96cf9fbbbff1/production-repo/production/pending_uphill_actor/UPHILL_DRIVING_CANDIDATE.md": "19e43b229aadf8ab7e7818df393d72d721036fce99e2323bdd184f9320c5d23a",
+    "/workspace/scratch/96cf9fbbbff1/production-repo/production/pending_uphill_actor/uphill_driving_candidate.py": "bc58a64fc09f8d1c6669e54c13b7a7312d81c634d09a17b1f0d93e1716880668",
+    "/workspace/scratch/96cf9fbbbff1/production-repo/production/pending_uphill_actor/uphill_driving_geometry_check.json": "f4eaa874d3478a21c852bd7969d711354e245e309c99ecd8e6f2f31414f72d7d",
+    "/workspace/scratch/96cf9fbbbff1/production-repo/uphill/cabin.py": "420a336477a78c7eeb0a885d397225118a14570f65b8c6e0a853377e3ec07e48",
+    "/workspace/scratch/96cf9fbbbff1/production-repo/uphill/vehicles.py": "a710f52d538a35da80deda3b16b7f3962a80c30ca943a7976a91643e2e5b9a96",
+    "/workspace/scratch/96cf9fbbbff1/production-repo/uphill/REFERENCE_CONTRACT.json": "537f6328760a6f3f5ee8a465ba68ed5f16c8ce13fcc5e420c7c740c28a5d98f3",
+    "/workspace/scratch/96cf9fbbbff1/production-repo/uphill/audio_cues.json": "2814e864375b8707a7ef7ddf97a0b38fd80a951ad11549d53763d7fca8385dec"
+  },
+  "existing_note": "/workspace/scratch/96cf9fbbbff1/dream-audit/uphill_actor_reuse_notes.md",
+  "candidate_api": {
+    "version": "uphill.seated-controls.v01-candidate",
+    "functions": [
+      "snapshot_controls",
+      "solve_seated",
+      "world_joints"
+    ],
+    "modes": [
+      "neutral_steering",
+      "gear_reach",
+      "pedal_foot"
+    ],
+    "status": "GEOMETRY_CHECK_ONLY_NO_VISUAL_APPROVAL",
+    "limitations": [
+      "driver-only snapshot, no passenger/window adapter",
+      "no gear reach/release trajectory",
+      "no combined one-wheel/one-console hand plus pedal mode",
+      "no hand/finger wrap, shoe collision or visible anatomy approval",
+      "generic feasibility anatomy does not establish anime proportions"
+    ],
+    "index_convention": "limb 0 is vehicle -X; limb 1 is vehicle +X; anchor names are not anatomical hand labels"
+  },
+  "integration_contract": [
+    "Read authoritative scene/control matrices after evaluate; do not evaluate or animate controls twice.",
+    "Current hero API has driver/passenger seat/back, wheel grips, gear grip, and pedal foot-anchor children.",
+    "Current pickup/Skyline cabin APIs include driver/passenger seat/back, wheel grips, and driver_window sill/front/rear/top. The older note claiming missing queue anchors is superseded.",
+    "Candidate snapshot_controls currently exposes only driver/controls, not passenger/window targets.",
+    "Project with meshink at 540x960 drawing coordinates; output is 1080x1920. Apply the same rigid vehicle root once.",
+    "Set breath_scale=0 and provide only observed facial state changes; do not inherit Dream frame dispatch, speech or blink state.",
+    "Use scoped identities: red hoodie, gray-haired light-skinned passenger, capped pickup driver, anime girl. Dream Guest/workshop art is not a substitute.",
+    "A zero anchor error is not proof of visible wrap, seat compression, collision, force or visual quality."
+  ],
+  "pose_families": [
+    {
+      "id": "D_SEATED",
+      "actor": "red_driver",
+      "category": "pose_template_with_shot_specific_face",
+      "reuse": "Fixed seated anatomy, hoodie construction, wheel contact; reproject for each camera.",
+      "new_work": "Scoped red-driver identity; one-wheel/console arm assignment; view-correct hand wraps and observed face states.",
+      "contacts": [
+        "hero driver seat/back",
+        "source-visible wheel hand",
+        "console-side hand only when visible"
+      ],
+      "evidence_frames": [
+        1,
+        57,
+        66,
+        144,
+        167,
+        193,
+        288,
+        303,
+        319,
+        336,
+        360,
+        361,
+        370
+      ],
+      "limit": "No breathing/blink/lip cycle. Radial blur and camera movement are not body movement."
+    },
+    {
+      "id": "D_SHIFT",
+      "actor": "red_driver",
+      "category": "shot_specific_action_on_reused_arm",
+      "reuse": "Existing seated shoulder/arm and gear-target geometry; existing hand primitives as construction only.",
+      "new_work": "Five distinct hand silhouettes around the knob; source-derived exposure order, reach/release and possible graphic smear.",
+      "contacts": [
+        "gear area; knob contact only in the visibly touching phases"
+      ],
+      "evidence_frames": [
+        27,
+        35,
+        43,
+        51,
+        56,
+        57
+      ],
+      "limit": "A single permanently pinned grip is insufficient. Gear number, exact lever trajectory and all in-between finger shapes remain unmeasured."
+    },
+    {
+      "id": "D_CONTROL_INSERT",
+      "actor": "red_driver",
+      "category": "shot_specific_combined_contact_action",
+      "reuse": "D_SEATED anatomy and control bindings.",
+      "new_work": "Combine one wheel hand, one console/gear hand and the observed leg reposition.",
+      "contacts": [
+        "hero driver seat",
+        "wheel hand",
+        "console/gear hand",
+        "footwell; exact pedal unconfirmed"
+      ],
+      "evidence_frames": [
+        371,
+        375,
+        379
+      ],
+      "limit": "Current pedal_foot candidate assigns both hands to the wheel and cannot directly express this combination. Do not infer a clutch-pumping cycle."
+    },
+    {
+      "id": "P_SEATED",
+      "actor": "gray_passenger",
+      "category": "pose_template_with_shot_specific_face",
+      "reuse": "Polo/sleeve, fixed seated body and face drawing primitives.",
+      "new_work": "Gray-haired light-skinned angular identity; lap/console resting forearm; tilted closeup drawings.",
+      "contacts": [
+        "hero passenger seat/back",
+        "resting forearm/lap guide, exact hidden contact inferred"
+      ],
+      "evidence_frames": [
+        1,
+        57,
+        100,
+        123,
+        320,
+        335
+      ],
+      "limit": "Source closeups motivate a tense speaking/advising expression, not phoneme timing. Do not reuse Dream Guest identity or auto dialogue."
+    },
+    {
+      "id": "Q_WINDOW_GESTURE",
+      "actor": "pickup_driver",
+      "category": "pose_template_plus_shot_specific_hand",
+      "reuse": "Short-sleeve body and arm construction, fixed anatomy, pickup seat/window guides.",
+      "new_work": "Cap, glasses, tan face, yellow-green shirt; torso out of window with raised outer hand and finger variation.",
+      "contacts": [
+        "pickup driver seat",
+        "window opening/sill support region",
+        "inner arm to cabin; wheel contact hidden/unconfirmed"
+      ],
+      "evidence_frames": [
+        214,
+        231,
+        280
+      ],
+      "limit": "Not the candidate two-hand steering feasibility pose. Endpoint variation does not establish a waving cycle."
+    },
+    {
+      "id": "A_WHEEL_LEAN",
+      "actor": "anime_driver",
+      "category": "identity_specific_pose_template",
+      "reuse": "Low-level ink paths and fixed-limb solver method; not male proportions.",
+      "new_work": "Distinct hair/head/eyes/body/long-finger grasps; slight torso/head lean while both hands stay on the upper rim.",
+      "contacts": [
+        "Skyline driver seat/back",
+        "two upper wheel-rim grasps"
+      ],
+      "evidence_frames": [
+        246,
+        265
+      ],
+      "limit": "Hands remain nearly fixed in screen position at the sampled endpoints; moving shoulders/elbows must not slide hands through the rim."
+    },
+    {
+      "id": "Q_GLASSES_REMOVE",
+      "actor": "pickup_driver",
+      "category": "shot_specific_prop_contact_transfer",
+      "reuse": "Same pickup identity and window lean; scoped soot overlay.",
+      "new_work": "Outer forearm leaves sill, fingers contact glasses at temple, glasses transfer from head to hand and lower to chest.",
+      "contacts": [
+        "pickup driver seat/window",
+        "initial forearm support at sill",
+        "outer hand to glasses temple/frame",
+        "glasses held in hand after removal"
+      ],
+      "evidence_frames": [
+        419,
+        428,
+        432,
+        435,
+        438,
+        454
+      ],
+      "limit": "Separate head and glasses transforms are required. Exact release frame lies within the sampled 432–435 transition; no repeated removal or idle loop."
+    }
+  ],
+  "shots": [
+    {
+      "shot": "U01",
+      "frame_range_inclusive": [
+        1,
+        26
+      ],
+      "time_interval_half_open_seconds": [
+        0.0,
+        1.083333
+      ],
+      "shot_name": "cabin_two_shot_moving",
+      "actors": [
+        "red_driver",
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "D_SEATED",
+        "P_SEATED"
+      ],
+      "reuse_category": "pose_template",
+      "evidence_frames": [
+        1
+      ],
+      "observation": "Driver smiles in seated driving posture; passenger sits beside him with a resting forearm. Source F1 is the established drawing reference.",
+      "contacts": [
+        "driver/passenger seat and back",
+        "visible driver wheel/console arm positions; exact hidden contacts inferred"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 1,
+          "time_seconds": 0.0,
+          "kind": "observed_state",
+          "description": "Source two-shot seated silhouettes and smile"
+        },
+        {
+          "frame": 26,
+          "time_seconds": 1.041667,
+          "kind": "proposed_hold",
+          "description": "Retain the established seated arrangement unless a later source key is supplied"
+        }
+      ],
+      "limits_or_inferences": "One inspected actor key does not establish a full dialogue or breathing sequence. Vehicle/camera movement remains scene-owned."
+    },
+    {
+      "shot": "U02",
+      "frame_range_inclusive": [
+        27,
+        56
+      ],
+      "time_interval_half_open_seconds": [
+        1.083333,
+        2.333333
+      ],
+      "shot_name": "gear_closeup",
+      "actors": [
+        "red_driver"
+      ],
+      "pose_families": [
+        "D_SHIFT"
+      ],
+      "reuse_category": "shot_specific",
+      "evidence_frames": [
+        27,
+        35,
+        43,
+        51,
+        56
+      ],
+      "observation": "A changing open/spread/forked/curled/open hand sequence plays around the gear knob. F43 contains a rapid-motion trail.",
+      "contacts": [
+        "console-side arm",
+        "intermittent knob contact; do not pin every palm to the knob"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 27,
+          "time_seconds": 1.083333,
+          "kind": "observed_state",
+          "description": "Open hand above/right of knob"
+        },
+        {
+          "frame": 35,
+          "time_seconds": 1.416667,
+          "kind": "observed_state",
+          "description": "Spread palm over knob area"
+        },
+        {
+          "frame": 43,
+          "time_seconds": 1.75,
+          "kind": "observed_state",
+          "description": "Extended/forked fingers with motion trail"
+        },
+        {
+          "frame": 51,
+          "time_seconds": 2.083333,
+          "kind": "observed_state",
+          "description": "Curled grasp-like hand at knob"
+        },
+        {
+          "frame": 56,
+          "time_seconds": 2.291667,
+          "kind": "observed_state",
+          "description": "Open palm extending above the knob"
+        }
+      ],
+      "limits_or_inferences": "These are sampled states, not exact change boundaries. Interpolation/exposure durations and exact gear selection remain inferred; use source-specific silhouettes rather than generic shaking."
+    },
+    {
+      "shot": "U03",
+      "frame_range_inclusive": [
+        57,
+        65
+      ],
+      "time_interval_half_open_seconds": [
+        2.333333,
+        2.708333
+      ],
+      "shot_name": "backseat_to_dashboard",
+      "actors": [
+        "red_driver",
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "D_SEATED",
+        "D_SHIFT",
+        "P_SEATED"
+      ],
+      "reuse_category": "reuse_with_view_specific_art",
+      "evidence_frames": [
+        57
+      ],
+      "observation": "Rear view shows driver arm reaching to the centre console with an open hand; passenger remains seated at right.",
+      "contacts": [
+        "seats/back",
+        "driver wheel-side hand if visible",
+        "open console hand: hover/contact ambiguous"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 57,
+          "time_seconds": 2.333333,
+          "kind": "observed_state",
+          "description": "Open console-side hand and rear seated silhouettes"
+        },
+        {
+          "frame": 65,
+          "time_seconds": 2.666667,
+          "kind": "proposed_hold",
+          "description": "Carry this arrangement to cut without adding a new gesture"
+        }
+      ],
+      "limits_or_inferences": "The subtitle Stop! does not prove a passenger reach, body lunge or lip movement."
+    },
+    {
+      "shot": "U04",
+      "frame_range_inclusive": [
+        66,
+        72
+      ],
+      "time_interval_half_open_seconds": [
+        2.708333,
+        3.0
+      ],
+      "shot_name": "driver_front_stop",
+      "actors": [
+        "red_driver"
+      ],
+      "pose_families": [
+        "D_SEATED"
+      ],
+      "reuse_category": "reuse_with_face_variant",
+      "evidence_frames": [
+        66
+      ],
+      "observation": "Driver faces forward with raised worried brows and a broad uneasy toothy smile; wheel obscures lower hands.",
+      "contacts": [
+        "driver seat/back",
+        "visible wheel-side hand; other hand partly obscured"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 66,
+          "time_seconds": 2.708333,
+          "kind": "observed_state",
+          "description": "Uneasy smile/raised-brow drawing"
+        },
+        {
+          "frame": 72,
+          "time_seconds": 2.958333,
+          "kind": "proposed_hold",
+          "description": "Provisional short exposure hold"
+        }
+      ],
+      "limits_or_inferences": "No sampled flinch or braking body recoil is established. Do not animate from the word Stop! alone."
+    },
+    {
+      "shot": "U05",
+      "frame_range_inclusive": [
+        73,
+        83
+      ],
+      "time_interval_half_open_seconds": [
+        3.0,
+        3.458333
+      ],
+      "shot_name": "exterior_rear_right_high_advance",
+      "actors": [
+        "red_driver",
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "D_SEATED",
+        "P_SEATED"
+      ],
+      "reuse_category": "reuse_projection",
+      "evidence_frames": [
+        73,
+        80
+      ],
+      "observation": "Occupants are small/partly hidden in a moving rear-quarter exterior.",
+      "contacts": [
+        "retain hero seat/control bindings"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 73,
+          "time_seconds": 3.0,
+          "kind": "continuity_inference",
+          "description": "Inherit prior occupant pose through exterior"
+        }
+      ],
+      "limits_or_inferences": "No distinct additional body action established; retain continuity only."
+    },
+    {
+      "shot": "U06",
+      "frame_range_inclusive": [
+        84,
+        99
+      ],
+      "time_interval_half_open_seconds": [
+        3.458333,
+        4.125
+      ],
+      "shot_name": "exterior_left_side_slope_hold",
+      "actors": [
+        "red_driver",
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "D_SEATED",
+        "P_SEATED"
+      ],
+      "reuse_category": "reuse_projection",
+      "evidence_frames": [
+        84
+      ],
+      "observation": "Driver head/arm are small through the side window; no separate actor action is established.",
+      "contacts": [
+        "retain hero seat/control bindings"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 84,
+          "time_seconds": 3.458333,
+          "kind": "continuity_inference",
+          "description": "Reuse seated silhouettes for side projection"
+        }
+      ],
+      "limits_or_inferences": "No distinct additional body action established; retain continuity only."
+    },
+    {
+      "shot": "U07",
+      "frame_range_inclusive": [
+        100,
+        123
+      ],
+      "time_interval_half_open_seconds": [
+        4.125,
+        5.125
+      ],
+      "shot_name": "passenger_tilted_close",
+      "actors": [
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "P_SEATED"
+      ],
+      "reuse_category": "pose_template_with_face_variant",
+      "evidence_frames": [
+        100,
+        123
+      ],
+      "observation": "Tilted passenger closeup: eyes lowered/squeezed and teeth visible at both sampled endpoints; seated body arrangement remains similar.",
+      "contacts": [
+        "passenger seat/back",
+        "lower arms largely cropped"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 100,
+          "time_seconds": 4.125,
+          "kind": "observed_state",
+          "description": "Tense teeth-visible advisory expression"
+        },
+        {
+          "frame": 123,
+          "time_seconds": 5.083333,
+          "kind": "observed_state",
+          "description": "Same broad seated/expression family at endpoint"
+        }
+      ],
+      "limits_or_inferences": "Endpoint similarity does not prove a static exposure throughout. Do not add a periodic sway or derive lip cycles from Son/listen carefully subtitles."
+    },
+    {
+      "shot": "U08",
+      "frame_range_inclusive": [
+        124,
+        143
+      ],
+      "time_interval_half_open_seconds": [
+        5.125,
+        5.958333
+      ],
+      "shot_name": "exterior_low_curb_front",
+      "actors": [
+        "red_driver",
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "D_SEATED",
+        "P_SEATED"
+      ],
+      "reuse_category": "reuse_projection",
+      "evidence_frames": [
+        124,
+        129
+      ],
+      "observation": "Occupants are small behind glass; this is principally an exterior composition.",
+      "contacts": [
+        "retain hero seat/control bindings"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 124,
+          "time_seconds": 5.125,
+          "kind": "continuity_inference",
+          "description": "Carry seated occupants through exterior"
+        }
+      ],
+      "limits_or_inferences": "No distinct additional body action established; retain continuity only."
+    },
+    {
+      "shot": "U09",
+      "frame_range_inclusive": [
+        144,
+        166
+      ],
+      "time_interval_half_open_seconds": [
+        5.958333,
+        6.916667
+      ],
+      "shot_name": "driver_front_held",
+      "actors": [
+        "red_driver"
+      ],
+      "pose_families": [
+        "D_SEATED"
+      ],
+      "reuse_category": "reuse_with_face_variant",
+      "evidence_frames": [
+        144
+      ],
+      "observation": "Driver has worried sloping brows and a small closed uneven mouth; body remains seated behind wheel.",
+      "contacts": [
+        "driver seat/back",
+        "wheel/console arm arrangement"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 144,
+          "time_seconds": 5.958333,
+          "kind": "observed_state",
+          "description": "Worried face drawing"
+        },
+        {
+          "frame": 166,
+          "time_seconds": 6.875,
+          "kind": "proposed_hold",
+          "description": "Provisional hold; do not invent a response gesture"
+        }
+      ],
+      "limits_or_inferences": "No distinct additional body action established; retain continuity only."
+    },
+    {
+      "shot": "U10",
+      "frame_range_inclusive": [
+        167,
+        193
+      ],
+      "time_interval_half_open_seconds": [
+        6.916667,
+        8.041667
+      ],
+      "shot_name": "driver_pov",
+      "actors": [
+        "red_driver"
+      ],
+      "pose_families": [
+        "D_SEATED"
+      ],
+      "reuse_category": "contact_template_with_view_specific_hand",
+      "evidence_frames": [
+        167,
+        193
+      ],
+      "observation": "One red-sleeved hand grips the upper-left wheel in both endpoint views. Large image displacement includes camera/view movement.",
+      "contacts": [
+        "visible wheel-rim grasp",
+        "hidden opposite hand and feet remain continuity inferences"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 167,
+          "time_seconds": 6.916667,
+          "kind": "observed_state",
+          "description": "Bind the visible rim grasp"
+        },
+        {
+          "frame": 193,
+          "time_seconds": 8.0,
+          "kind": "observed_state",
+          "description": "Preserve the same grasp under the evaluated camera/control"
+        }
+      ],
+      "limits_or_inferences": "Do not translate the arm by screen displacement or invent steering input without comparing the native wheel transform."
+    },
+    {
+      "shot": "U11",
+      "frame_range_inclusive": [
+        194,
+        213
+      ],
+      "time_interval_half_open_seconds": [
+        8.041667,
+        8.875
+      ],
+      "shot_name": "front_three_quarter_queue",
+      "actors": [
+        "red_driver",
+        "gray_passenger",
+        "pickup_driver",
+        "anime_driver"
+      ],
+      "pose_families": [
+        "D_SEATED",
+        "P_SEATED",
+        "Q_WINDOW_GESTURE",
+        "A_WHEEL_LEAN"
+      ],
+      "reuse_category": "reuse_projection",
+      "evidence_frames": [
+        194
+      ],
+      "observation": "Queue exterior establishes vehicle relationships; no distinct new actor action was resolved in existing observations.",
+      "contacts": [
+        "each visible occupant belongs to its own vehicle root"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 194,
+          "time_seconds": 8.041667,
+          "kind": "continuity_inference",
+          "description": "Use only visible, continuity-motivated occupant projections"
+        }
+      ],
+      "limits_or_inferences": "Do not force every listed occupant to be visible; the actor list means potential cabin occupants, not a visibility guarantee."
+    },
+    {
+      "shot": "U12",
+      "frame_range_inclusive": [
+        214,
+        231
+      ],
+      "time_interval_half_open_seconds": [
+        8.875,
+        9.625
+      ],
+      "shot_name": "pickup_window_high",
+      "actors": [
+        "pickup_driver"
+      ],
+      "pose_families": [
+        "Q_WINDOW_GESTURE"
+      ],
+      "reuse_category": "shot_specific_gesture",
+      "evidence_frames": [
+        214,
+        231
+      ],
+      "observation": "Driver leans out of the open window. Outer forearm is raised beside the head; fingers change slightly between curled and more open. Broad torso pose stays similar.",
+      "contacts": [
+        "seat/torso through window opening",
+        "raised outer hand free in space",
+        "inner arm remains inside; no verified wheel grasp"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 214,
+          "time_seconds": 8.875,
+          "kind": "observed_state",
+          "description": "Raised curled-finger hand and leaning body"
+        },
+        {
+          "frame": 231,
+          "time_seconds": 9.583333,
+          "kind": "observed_state",
+          "description": "Slightly more open/upturned finger shape"
+        }
+      ],
+      "limits_or_inferences": "No large repeated wave is supported. Exact anatomical left/right assignment follows vehicle side and drawing, not API anchor labels."
+    },
+    {
+      "shot": "U13",
+      "frame_range_inclusive": [
+        232,
+        245
+      ],
+      "time_interval_half_open_seconds": [
+        9.625,
+        10.208333
+      ],
+      "shot_name": "queue_high_overhead",
+      "actors": [
+        "red_driver",
+        "gray_passenger",
+        "pickup_driver",
+        "anime_driver"
+      ],
+      "pose_families": [
+        "D_SEATED",
+        "P_SEATED",
+        "Q_WINDOW_GESTURE",
+        "A_WHEEL_LEAN"
+      ],
+      "reuse_category": "reuse_projection",
+      "evidence_frames": [],
+      "observation": "Known overhead queue cut; no additional actor-specific sample was needed for this bounded study.",
+      "contacts": [
+        "existing vehicle-local seat/window/control bindings"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 232,
+          "time_seconds": 9.625,
+          "kind": "continuity_inference",
+          "description": "Continue established visible occupant poses"
+        }
+      ],
+      "limits_or_inferences": "Visibility and any tiny hand silhouette must be checked at later shot binding; no new overhead-only performance is inferred."
+    },
+    {
+      "shot": "U14",
+      "frame_range_inclusive": [
+        246,
+        265
+      ],
+      "time_interval_half_open_seconds": [
+        10.208333,
+        11.041667
+      ],
+      "shot_name": "magenta_coupe_anime_cabin",
+      "actors": [
+        "anime_driver"
+      ],
+      "pose_families": [
+        "A_WHEEL_LEAN"
+      ],
+      "reuse_category": "identity_specific_template",
+      "evidence_frames": [
+        246,
+        265
+      ],
+      "observation": "Both long-finger hands remain near the same upper-rim locations. By F265 the head/torso are slightly lower/forward and the elbow bends change; mouth is open in both samples.",
+      "contacts": [
+        "Skyline driver seat/back",
+        "two independently drawn upper wheel-rim grasps"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 246,
+          "time_seconds": 10.208333,
+          "kind": "observed_state",
+          "description": "Initial slender seated body and two rim grips"
+        },
+        {
+          "frame": 265,
+          "time_seconds": 11.0,
+          "kind": "observed_state",
+          "description": "Small head/torso lean, solving elbows around fixed grasps"
+        }
+      ],
+      "limits_or_inferences": "Interpolation between endpoints is an implementation inference. Do not invent hand release, steering rocking, anime idle or subtitle-driven lip sync."
+    },
+    {
+      "shot": "U15",
+      "frame_range_inclusive": [
+        266,
+        287
+      ],
+      "time_interval_half_open_seconds": [
+        11.041667,
+        11.958333
+      ],
+      "shot_name": "rear_queue_pickup_speaker_deck",
+      "actors": [
+        "pickup_driver",
+        "anime_driver",
+        "red_driver",
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "Q_WINDOW_GESTURE",
+        "A_WHEEL_LEAN",
+        "D_SEATED",
+        "P_SEATED"
+      ],
+      "reuse_category": "reuse_projection",
+      "evidence_frames": [
+        280
+      ],
+      "observation": "Pickup cap/yellow shoulder protrude at the window in the rear queue view; most actor detail is distant/occluded.",
+      "contacts": [
+        "pickup window lean continuity",
+        "other occupants only where actually visible"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 266,
+          "time_seconds": 11.041667,
+          "kind": "continuity_inference",
+          "description": "Reuse established queue occupants without extra gestures"
+        }
+      ],
+      "limits_or_inferences": "No distinct additional body action established; retain continuity only."
+    },
+    {
+      "shot": "U16",
+      "frame_range_inclusive": [
+        288,
+        319
+      ],
+      "time_interval_half_open_seconds": [
+        11.958333,
+        13.291667
+      ],
+      "shot_name": "driver_front_close_radialblur",
+      "actors": [
+        "red_driver"
+      ],
+      "pose_families": [
+        "D_SEATED"
+      ],
+      "reuse_category": "reuse_with_face_variant",
+      "evidence_frames": [
+        288,
+        303,
+        319
+      ],
+      "observation": "Driver has squeezed X-shaped eyes and a small firm mouth in the sampled closeups. Whole-frame radial blur changes the image.",
+      "contacts": [
+        "driver seat/back and visible arms"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 288,
+          "time_seconds": 11.958333,
+          "kind": "observed_state",
+          "description": "X-eye/firm-mouth state"
+        },
+        {
+          "frame": 303,
+          "time_seconds": 12.583333,
+          "kind": "observed_state",
+          "description": "Same broad state in blur"
+        },
+        {
+          "frame": 319,
+          "time_seconds": 13.25,
+          "kind": "observed_state",
+          "description": "Retain source facial state through cut"
+        }
+      ],
+      "limits_or_inferences": "Do not convert zoom streaks or camera tilt into actor shaking. No blink cycle or dialogue mouth loop is established."
+    },
+    {
+      "shot": "U17",
+      "frame_range_inclusive": [
+        320,
+        335
+      ],
+      "time_interval_half_open_seconds": [
+        13.291667,
+        13.958333
+      ],
+      "shot_name": "passenger_close_radialblur",
+      "actors": [
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "P_SEATED"
+      ],
+      "reuse_category": "reuse_with_face_variant",
+      "evidence_frames": [
+        320,
+        335
+      ],
+      "observation": "Tilted passenger closeup has a tense open/gritted mouth; optical blur persists.",
+      "contacts": [
+        "passenger seat/back"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 320,
+          "time_seconds": 13.291667,
+          "kind": "observed_state",
+          "description": "Tense passenger expression"
+        },
+        {
+          "frame": 335,
+          "time_seconds": 13.916667,
+          "kind": "observed_state",
+          "description": "End of optical-blur shot"
+        }
+      ],
+      "limits_or_inferences": "The subtitle listen to me and blur are not evidence for a repeated head bob or phoneme sequence."
+    },
+    {
+      "shot": "U18",
+      "frame_range_inclusive": [
+        336,
+        360
+      ],
+      "time_interval_half_open_seconds": [
+        13.958333,
+        15.0
+      ],
+      "shot_name": "front_windshield_static",
+      "actors": [
+        "red_driver",
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "D_SEATED",
+        "P_SEATED"
+      ],
+      "reuse_category": "reuse_with_sparse_face_change",
+      "evidence_frames": [
+        336,
+        360
+      ],
+      "observation": "Driver changes from X-shaped closed eyes/small mouth at F336 to curved closed eyelids and a teeth-visible mouth at F360. Passenger is only partly visible.",
+      "contacts": [
+        "hero seats/back; controls below dashboard occlusion"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 336,
+          "time_seconds": 13.958333,
+          "kind": "observed_state",
+          "description": "X-eye face visible through windshield"
+        },
+        {
+          "frame": 360,
+          "time_seconds": 14.958333,
+          "kind": "observed_state",
+          "description": "Curved closed eyelids and teeth-visible mouth"
+        }
+      ],
+      "limits_or_inferences": "Exact facial change frame between these samples is unmeasured. Use sparse observed states, not a blink or lip loop."
+    },
+    {
+      "shot": "U19",
+      "frame_range_inclusive": [
+        361,
+        370
+      ],
+      "time_interval_half_open_seconds": [
+        15.0,
+        15.416667
+      ],
+      "shot_name": "driver_low_angle",
+      "actors": [
+        "red_driver"
+      ],
+      "pose_families": [
+        "D_SEATED"
+      ],
+      "reuse_category": "shot_specific_effort_variant",
+      "evidence_frames": [
+        361,
+        370
+      ],
+      "observation": "Driver is tense: teeth clenched at F361, then mouth opens wider and head/upper torso lift slightly by F370; wheel arm remains extended.",
+      "contacts": [
+        "driver seat support",
+        "wheel-side arm",
+        "lower console-side hand partly cropped"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 361,
+          "time_seconds": 15.0,
+          "kind": "observed_state",
+          "description": "Compressed teeth-visible effort pose"
+        },
+        {
+          "frame": 370,
+          "time_seconds": 15.375,
+          "kind": "observed_state",
+          "description": "Slight head/torso lift and wider open mouth"
+        }
+      ],
+      "limits_or_inferences": "This supports a short one-way change, not an idle rocking cycle. Hidden hand contact is provisional."
+    },
+    {
+      "shot": "U20",
+      "frame_range_inclusive": [
+        371,
+        379
+      ],
+      "time_interval_half_open_seconds": [
+        15.416667,
+        15.791667
+      ],
+      "shot_name": "wheel_footwell_and_gear",
+      "actors": [
+        "red_driver"
+      ],
+      "pose_families": [
+        "D_CONTROL_INSERT"
+      ],
+      "reuse_category": "shot_specific",
+      "evidence_frames": [
+        371,
+        375,
+        379
+      ],
+      "observation": "Wheel-side hand and console-side hand stay in their respective regions. Gray legs/white shoe shapes change between F371 and F375, then remain similar through F379.",
+      "contacts": [
+        "driver seat",
+        "one wheel hand",
+        "one console/gear hand",
+        "footwell endpoint; pedal assignment unverified"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 371,
+          "time_seconds": 15.416667,
+          "kind": "observed_state",
+          "description": "Initial leg/footwell configuration with split hand contacts"
+        },
+        {
+          "frame": 375,
+          "time_seconds": 15.583333,
+          "kind": "observed_state",
+          "description": "Repositioned leg configuration"
+        },
+        {
+          "frame": 379,
+          "time_seconds": 15.75,
+          "kind": "observed_state",
+          "description": "Similar end leg pose with console hand retained"
+        }
+      ],
+      "limits_or_inferences": "Do not equate this silhouette change with verified clutch release, brake release, accelerator depression or a pedal-pumping loop. Combined hand/foot binding is later work."
+    },
+    {
+      "shot": "U21",
+      "frame_range_inclusive": [
+        380,
+        393
+      ],
+      "time_interval_half_open_seconds": [
+        15.791667,
+        16.375
+      ],
+      "shot_name": "rear_quarter",
+      "actors": [
+        "red_driver",
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "D_SEATED"
+      ],
+      "reuse_category": "reuse_projection",
+      "evidence_frames": [],
+      "observation": "Exterior pre-launch cut; no additional actor-specific action is established by this study.",
+      "contacts": [
+        "inherit seated/control supports"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 380,
+          "time_seconds": 15.791667,
+          "kind": "continuity_inference",
+          "description": "Carry the effort/control state into exterior only where visible"
+        }
+      ],
+      "limits_or_inferences": "No independent body recoil is added from presumed engine force."
+    },
+    {
+      "shot": "U22",
+      "frame_range_inclusive": [
+        394,
+        397
+      ],
+      "time_interval_half_open_seconds": [
+        16.375,
+        16.541667
+      ],
+      "shot_name": "launch_impact",
+      "actors": [
+        "red_driver",
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "D_SEATED"
+      ],
+      "reuse_category": "reuse_projection_under_finishing",
+      "evidence_frames": [],
+      "observation": "Exterior impact/posterization exposures are finishing states, not newly evidenced actor poses.",
+      "contacts": [
+        "inherit vehicle-local seated/control supports"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 394,
+          "time_seconds": 16.375,
+          "kind": "continuity_inference",
+          "description": "Retain occupants under existing vehicle and optical effects"
+        }
+      ],
+      "limits_or_inferences": "Do not introduce impact flailing, body smear or broken contacts without source evidence."
+    },
+    {
+      "shot": "U23",
+      "frame_range_inclusive": [
+        398,
+        418
+      ],
+      "time_interval_half_open_seconds": [
+        16.541667,
+        17.416667
+      ],
+      "shot_name": "smoke_airborne_departure",
+      "actors": [
+        "red_driver",
+        "gray_passenger"
+      ],
+      "pose_families": [
+        "D_SEATED"
+      ],
+      "reuse_category": "reuse_projection_under_vehicle_motion",
+      "evidence_frames": [],
+      "observation": "Smoke and departure are vehicle/environment-owned. Occupant detail is not independently resolved here.",
+      "contacts": [
+        "vehicle-root seated/control continuity"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 398,
+          "time_seconds": 16.541667,
+          "kind": "continuity_inference",
+          "description": "Apply vehicle root motion once to occupants"
+        }
+      ],
+      "limits_or_inferences": "No actor ejection, independent leap or flail is supported."
+    },
+    {
+      "shot": "U24",
+      "frame_range_inclusive": [
+        419,
+        454
+      ],
+      "time_interval_half_open_seconds": [
+        17.416667,
+        18.916667
+      ],
+      "shot_name": "pickup_window_reaction",
+      "actors": [
+        "pickup_driver"
+      ],
+      "pose_families": [
+        "Q_GLASSES_REMOVE"
+      ],
+      "reuse_category": "shot_specific_prop_action",
+      "evidence_frames": [
+        419,
+        428,
+        432,
+        435,
+        438,
+        454
+      ],
+      "observation": "Sooty driver initially wears glasses and rests outer forearm across sill; raises hand to temple, removes glasses, then holds them low near chest with face uncovered.",
+      "contacts": [
+        "initial forearm/sill support",
+        "hand-to-glasses temple/frame",
+        "glasses transfer head to hand",
+        "same seated/window torso root"
+      ],
+      "sparse_keys": [
+        {
+          "frame": 419,
+          "time_seconds": 17.416667,
+          "kind": "observed_state",
+          "description": "Glasses worn; forearm stretched across sill"
+        },
+        {
+          "frame": 428,
+          "time_seconds": 17.791667,
+          "kind": "observed_state",
+          "description": "Same broad starting state"
+        },
+        {
+          "frame": 432,
+          "time_seconds": 17.958333,
+          "kind": "observed_state",
+          "description": "Hand pinches frame/temple beside head"
+        },
+        {
+          "frame": 435,
+          "time_seconds": 18.083333,
+          "kind": "observed_state",
+          "description": "Glasses detached and lowered near chest"
+        },
+        {
+          "frame": 438,
+          "time_seconds": 18.208333,
+          "kind": "observed_state",
+          "description": "Held-off glasses pose"
+        },
+        {
+          "frame": 454,
+          "time_seconds": 18.875,
+          "kind": "observed_state",
+          "description": "Held-off endpoint with mouth open"
+        }
+      ],
+      "limits_or_inferences": "Removal begins after F428 and is complete by F435 in sampled evidence; exact release instant between F432 and F435 is not known. Interpolate one transfer, then hold; do not loop. Soot is an identity overlay, not a new actor."
+    }
+  ],
+  "next_implementation_priorities": [
+    "D_SHIFT hand exposure drawings and contact gating",
+    "Q_GLASSES_REMOVE prop/head/hand transfer",
+    "A_WHEEL_LEAN two fixed grasps with identity-specific proportions",
+    "D_CONTROL_INSERT combined split-hand/foot pose without unverified pedal choice",
+    "Reproject seated/window families and sparse observed face states for remaining shots"
+  ]
+}

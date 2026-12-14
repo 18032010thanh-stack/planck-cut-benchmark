@@ -12,7 +12,7 @@ an editable detailed cabin, procedural street materials, physical camera moves,
 vehicle/controls animation, and a frame-exact finishing script. It has no actor
 drawings, actor shadows, actor reflections, or reference-video image planes.
 
-The E05 combined correction request is a visual candidate, **not an approved master**. No visual
+The E05 camera batch and E06 body correction are visual candidates, **not an approved master**. No visual
 similarity percentage is assigned from code, geometry, hashes or job success.
 Only free GitHub-hosted runners are authorized. `render.py` refuses production
 rendering outside GitHub Actions.
@@ -102,3 +102,16 @@ The adapted TTS/SFX track is independent of the source audio. Sample length,
 peaks and cue timing were checked; the active review model cannot audition
 returned audio. This limitation remains explicit. Neither successful jobs nor
 successful assembly promote an environment master.
+
+## E06 observed body/profile correction
+
+E05 actualF214 exposed the remaining boxy pickup body and the wrong residential
+ground floor behind it. The bounded replacement search found no suitable free
+redistributable exact-generation asset; seePICKUP_ASSET_DECISION.md. E06 changes
+the native pickup front roof/glass rake, curved pillars/door/fender, black oval
+mirrors, and the single canopy storefront block. Cameras, car/control tracks
+and11 public pickup interaction anchors are retained. One actualF214 render
+checks this correction on standardUbuntu22.04 while the E05 jobs continue.
+No actor is inserted and no visual acceptance is claimed from geometry checks.
+The E05 equivalence manifest must be regenerated against this changed source
+before full production; its old source hash cannot be reused.

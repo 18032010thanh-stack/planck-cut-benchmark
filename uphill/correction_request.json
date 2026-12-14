@@ -1,114 +1,30 @@
 {
   "schema": "uphill.environment.request/v1",
-  "id": "uphill-e05-combined-camera-surface-correction",
+  "id": "uphill-e06-pickup-shape-and-storefront",
   "authorized": true,
-  "authorization_basis": "User confirmed Stage 2 with a dot in this conversation on 2026-12-14; public GitHub free hosted rendering only.",
+  "authorization_basis": "User authorized Stage2 end-to-end production with dot on2026-12-14; free standard GitHub runners only.",
   "stage": "scoped-repair",
-  "parallel": 10,
+  "parallel": 1,
   "samples": 32,
   "retain_native": true,
   "jobs": [
     {
-      "id": "opening",
-      "frames": [
-        1
-      ],
-      "runner": "ubuntu-26.04",
-      "archive_scene": true
-    },
-    {
-      "id": "gear",
-      "frames": [
-        40
-      ],
-      "runner": "ubuntu-26.04",
-      "archive_scene": false
-    },
-    {
-      "id": "driver-front",
-      "frames": [
-        66
-      ],
-      "runner": "ubuntu-26.04",
-      "archive_scene": false
-    },
-    {
-      "id": "rear-street",
-      "frames": [
-        80
-      ],
-      "runner": "ubuntu-26.04",
-      "archive_scene": false
-    },
-    {
-      "id": "garage-tone",
-      "frames": [
-        129
-      ],
-      "runner": "ubuntu-26.04",
-      "archive_scene": false
-    },
-    {
-      "id": "pickup-front",
+      "id": "body-front",
       "frames": [
         214
       ],
-      "runner": "ubuntu-26.04",
-      "archive_scene": false
-    },
-    {
-      "id": "skyline-interior",
-      "frames": [
-        246
-      ],
-      "runner": "ubuntu-26.04",
-      "archive_scene": false
-    },
-    {
-      "id": "rear-queue",
-      "frames": [
-        280
-      ],
-      "runner": "ubuntu-26.04",
-      "archive_scene": false
-    },
-    {
-      "id": "driver-close",
-      "frames": [
-        288
-      ],
-      "runner": "ubuntu-26.04",
-      "archive_scene": false
-    },
-    {
-      "id": "pickup-reaction",
-      "frames": [
-        428
-      ],
-      "runner": "ubuntu-26.04",
+      "runner": "ubuntu-22.04",
       "archive_scene": false
     }
   ],
   "reference_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
-  "review_gate": "Inspect corrected views once; fix concrete remaining defects. No ritual repeated QA passes.",
-  "purpose": "One combined actual-image check of all observed camera and surface defects, before full454 environment production.",
-  "existing_request_unchanged": "uphill/request.json",
-  "archive_purpose": "Preserve the complete corrected environment and38 interaction targets without actors.",
+  "review_gate": "Inspect the one actual source-visible pickup/profile/storefront correction before full454 production. Existing E05 other views remain queued and are not canceled.",
   "observed_fix_basis": {
-    "E03_run_id": 49245510951,
-    "E04_run_id": 49248607507,
-    "actual_reviewed_frames": [
-      1,
-      40,
-      66,
-      80,
-      129,
-      214,
-      240,
-      246,
-      428,
-      280
-    ],
-    "remaining_unreviewed_prior_canary": []
-  }
+    "run_id": 49253343652,
+    "source_commit": "5f0c7105f2355b7a7d9cc6b7c9b19345b3256821",
+    "artifact_id": 16735820997,
+    "frame": 214,
+    "zip_sha256": "d5e7685a8073e6e94f4d6240a5c85e936c635ed8acfd1ed3dba2e834fcd8e700"
+  },
+  "purpose": "Replace visibly boxy pickup front/pillar/door/mirror shapes with source-grounded formed surfaces; correct just the canopy block storefronts. Cameras, controls, actor-free scope and motion unchanged."
 }

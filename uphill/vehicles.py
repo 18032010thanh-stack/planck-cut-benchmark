@@ -337,6 +337,128 @@ def _queue_cabin_api(root):
             'driver_window':{key:a['window_'+key] for key in ['sill','front','rear','top']}}
 
 
+def _pickup_door(side, paint, root):
+    """Formed skin inside the original door envelope; seat/window space unchanged."""
+    profile=[(.36,.773,.965,.280),(.40,.795,1.005,.325),
+             (.46,.809,1.015,.335),(.49,.810,1.015,.335),
+             (.515,.790,1.015,.335),(.545,.792,1.015,.335),
+             (.72,.808,1.015,.335),(.84,.807,1.015,.335),
+             (.91,.787,.995,.310),(.94,.780,.970,.280)]
+    n=13; vertices=[]; faces=[]
+    for z,x,front,rear in profile:
+        for j in range(n):
+            u=j/(n-1)
+            # The ends roll in gently; the lower profile makes the rocker crease.
+            xx=.72+(x-.72)*(1-.20*abs(2*u-1)**6)
+            vertices.append((side*xx,-front+(front+rear)*u,z))
+    count=len(vertices)
+    vertices.extend((side*.72,y,z) for x,y,z in vertices[:count])
+    for row in range(len(profile)-1):
+        for j in range(n-1):
+            a=row*n+j; f=(a,a+1,a+n+1,a+n)
+            faces.extend([f,tuple(i+count for i in reversed(f))])
+    boundary=[*range(n),*(row*n+n-1 for row in range(1,len(profile))),
+              *range(count-2,count-n-1,-1),*(row*n for row in range(len(profile)-2,0,-1))]
+    for a,b in zip(boundary,boundary[1:]+boundary[:1]):
+        faces.append((a+count,b+count,b,a))
+    if side<0:faces=[tuple(reversed(f)) for f in faces]
+    o=mesh('Pickup.Door panel',vertices,faces,paint,root)
+    for p in o.data.polygons:p.use_smooth=True
+
+
+def _pickup_front_curve(side, t):
+    # Source F214: formed A-pillar rounds from the cowl into the raked header.
+    points=[Vector((side*.78,-1.21,.88)),Vector((side*.78,-1.19,1.04)),
+            Vector((side*.70,-.84,1.47)),Vector((side*.67,-.65,1.49))]
+    u=1-t
+    return points[0]*u**3+points[1]*(3*u*u*t)+points[2]*(3*u*t*t)+points[3]*t**3
+
+
+def _pickup_aperture_curve(side, t):
+    a=Vector((side*.78,-1.17,.94));b=Vector((side*.70,-.82,1.485));c=Vector((side*.67,-.625,1.485))
+    return a*(1-t)**2+b*(2*(1-t)*t)+c*t*t
+
+
+def _pickup_front_pillar(side, paint, root):
+    vertices=[];faces=[];n=24;sections=17
+    for j in range(sections):
+        t=j/(sections-1);center=_pickup_front_curve(side,t)
+        axis=(_pickup_front_curve(side,min(1,t+.001))-_pickup_front_curve(side,max(0,t-.001))).normalized()
+        x=(Vector((1,0,0))-axis*axis.x).normalized();y=axis.cross(x)
+        radius=.032-.002*math.sin(math.pi*t)
+        vertices.extend(tuple(center+radius*(x*math.cos(k*math.tau/n)+y*math.sin(k*math.tau/n))) for k in range(n))
+        if j:
+            for k in range(n):
+                a=(j-1)*n+k;b=(j-1)*n+(k+1)%n
+                faces.append((a,b,b+n,a+n))
+    faces.extend([tuple(reversed(range(n))),tuple(range((sections-1)*n,sections*n))])
+    o=mesh('Pickup.Cab pillar',vertices,faces,paint,root)
+    for p in o.data.polygons[:-2]:p.use_smooth=True
+    # Fill the formed body strip between outer pillar and inner aperture.
+    # Separate curves alone leave an open sliver through the A-pillar.
+    vertices=[];faces=[]
+    for j in range(sections):
+        t=j/(sections-1)
+        for p in (_pickup_front_curve(side,t),_pickup_aperture_curve(side,t)):
+            vertices.append((p.x+side*.010,p.y,p.z))
+        if j:
+            a=(j-1)*2;faces.append((a,a+1,a+3,a+2))
+    if side<0:faces=[tuple(reversed(f)) for f in faces]
+    strip=mesh('Pickup.Formed A-pillar skin',vertices,faces,paint,root)
+    for p in strip.data.polygons:p.use_smooth=True
+    shell=strip.modifiers.new('Pillar body thickness','SOLIDIFY');shell.thickness=.018
+
+
+def _pickup_side_window(side):
+    # Rounded upper-front aperture, keeping the fixed sill and rear header.
+    points=[tuple(_pickup_aperture_curve(side,j/16)) for j in range(17)]
+    return [*points,(side*.68,.075,1.485),(side*.78,.14,.94)]
+
+
+def _pickup_windshield(glass, root):
+    # The thin pane follows the formed pillar instead of leaving an edge gap.
+    vertices=[];faces=[];n=9
+    for row,t in enumerate([.14,.25,.375,.5,.625,.75,.875,1.]):
+        p=_pickup_front_curve(1,t);width,y,z=p.x-.024,p.y-.014,p.z
+        if row==0:width,y,z=.75,-1.21,.96
+        if row==7:width,y,z=.65,-.65,1.485
+        for k in range(n):
+            u=2*k/(n-1)-1
+            vertices.append((width*u,y-.009*(1-u*u),z))
+        if row:
+            for k in range(n-1):
+                a=(row-1)*n+k;faces.append((a,a+1,a+1+n,a+n))
+    o=mesh('Pickup.Windshield',vertices,faces,glass,root)
+    for p in o.data.polygons:p.use_smooth=True
+
+
+def _pickup_mirror(side, rubber, alloy, root):
+    # Source F214: a broad black capsule mounted beside the forward window base.
+    rod('Pickup.Mirror stem',(side*.785,-1.10,1.005),(side*.87,-1.10,1.025),.017,rubber,20,root)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=1,location=(side*.91,-1.10,1.03))
+    o=finish(bpy.context.object,'Pickup.Mirror',rubber,root);o.scale=(.095,.12,.06)
+    for p in o.data.polygons:p.use_smooth=True
+    rim=[(side*.91+.055*math.cos(k*math.tau/32),-.997,1.03+.034*math.sin(k*math.tau/32)) for k in range(32)]
+    mesh('Pickup.Mirror glass',rim,[tuple(reversed(range(32)))],alloy,root)
+
+
+def _pickup_fender(x, y, paint, root):
+    # Rounded shoulder within the original lip's radial and lateral envelope.
+    side=1 if x>0 else -1
+    profile=[(.365,0.),(.377,0.),(.393,-.010),(.410,-.025),(.420,-.035)]
+    vertices=[];faces=[];n=48;stride=len(profile)
+    for j in range(n+1):
+        a=math.pi*j/n
+        vertices.extend((x+side*dx,y+r*math.cos(a),.32+r*math.sin(a)) for r,dx in profile)
+        if j:
+            for k in range(stride-1):
+                p=(j-1)*stride+k;faces.append((p,p+1,p+1+stride,p+stride))
+    if side<0:faces=[tuple(reversed(f)) for f in faces]
+    o=mesh('Pickup.Fender lip',vertices,faces,paint,root)
+    for p in o.data.polygons:p.use_smooth=True
+    shell=o.modifiers.new('Flare thickness','SOLIDIFY');shell.thickness=.014
+
+
 def _pickup():
     root=empty('Gray pickup.SPEAKER_BED')
     root['source_asset']='native authored compact pickup'
@@ -347,10 +469,8 @@ def _pickup():
     glass=_glass('Pickup.Glass',.18)
     # Shaped side sill and center section leave the four wheel openings clear.
     cube('Pickup.Chassis',(0,0,.31),(1.45,4.30,.16),rubber,.045,root)
-    # Side door panels preserve the exterior width while opening the seat space.
-    # The previous solid full-width box enclosed both seats up to z=1.06 m.
-    for side in [-1,1]:
-        cube('Pickup.Door panel',(side*.765,-.34,.65),(.09,1.35,.58),paint,.035,root)
+    # Formed outer skins retain the original inner wall and door/window envelope.
+    for side in [-1,1]:_pickup_door(side,paint,root)
     cube('Pickup.Cabin floor',(0,-.34,.37),(1.45,1.35,.10),rubber,.015,root)
     cube('Pickup.Hood',(0,-1.49,.79),(1.64,1.08,.20),paint,.055,root)
     cube('Pickup.Front nose',(0,-2.056,.61),(1.68,.14,.43),paint,.04,root)
@@ -360,8 +480,8 @@ def _pickup():
     roof_vertices=[]
     roof_faces=[]
     cross=[(-1.,-.043),(-.92,-.020),(-.68,-.004),(0.,0.),(.68,-.004),(.92,-.020),(1.,-.043)]
-    sections=[(-1.04,.62,1.490),(-.98,.67,1.530),(-.80,.70,1.548),
-              (-.40,.71,1.552),(.02,.70,1.543),(.15,.68,1.526),(.20,.62,1.482)]
+    sections=[(-.71,.62,1.490),(-.65,.67,1.530),(-.58,.70,1.548),
+              (-.26,.71,1.552),(.02,.70,1.543),(.15,.68,1.526),(.20,.62,1.482)]
     for j,(y,width,z) in enumerate(sections):
         roof_vertices.extend((x*width,y,z+drop) for x,drop in cross)
         if j:
@@ -373,15 +493,16 @@ def _pickup():
     edge=roof.modifiers.new('Roof rounded hem','BEVEL');edge.width=.008;edge.segments=3
     for p in roof.data.polygons:p.use_smooth=True
     for side in [-1,1]:
-        for ytop,ybottom in [(-.98,-1.21),(.12,.20)]:
-            rod('Pickup.Cab pillar',(side*.78,ybottom,.88),(side*.67,ytop,1.49),.032,paint,12,root)
-        window=[(side*.78,-1.17,.94),(side*.67,-.955,1.485),(side*.68,.075,1.485),(side*.78,.14,.94)]
+        _pickup_front_pillar(side,paint,root)
+        rear_pillar=rod('Pickup.Cab pillar',(side*.78,.20,.88),(side*.67,.12,1.49),.032,paint,24,root)
+        for p in rear_pillar.data.polygons[2:]:p.use_smooth=True
+        window=_pickup_side_window(side)
         # F214/F428 have the driver leaning through an open window.
-        if side<0:mesh('Pickup.Side glass',window,[(0,1,2,3)],glass,root)
+        if side<0:mesh('Pickup.Side glass',window,[tuple(range(len(window)))],glass,root)
         line('Pickup.Window seal',window,.01,rubber,root,True)
         cube('Pickup.Handle',(side*.822,-.04,.90),(.025,.17,.031),rubber,.008,root)
-        cube('Pickup.Mirror',(side*.91,-1.03,1.03),(.17,.18,.10),paint,.035,root)
-    mesh('Pickup.Windshield',[(-.75,-1.21,.96),(.75,-1.21,.96),(.65,-.98,1.485),(-.65,-.98,1.485)],[(0,1,2,3)],glass,root)
+        _pickup_mirror(side,rubber,alloy,root)
+    _pickup_windshield(glass,root)
     cube('Pickup.Rear cab wall',(0,.19,.99),(1.52,.085,.22),paint,.025,root)
     mesh('Pickup.Rear cab glass',[(-.59,.239,1.10),(.59,.239,1.10),(.59,.17,1.47),(-.59,.17,1.47)],[(0,1,2,3)],glass,root)
     for x in [-.42,.42]:
@@ -421,7 +542,7 @@ def _pickup():
     for y in [-1.36,1.39]:
         for x in [-.76,.76]:
             _wheel('Pickup.Wheel',x,y,root,.32,alloy)
-            _arch('Pickup.Fender lip',x*1.1,y,paint,root)
+            _pickup_fender(x*1.1,y,paint,root)
     lamp=material('Vehicle.Headlamp reflector',(.55,.57,.51),.17,.68)
     red=material('Vehicle.Tail lens',(.31,.008,.006),.2,.18)
     cube('Pickup.Grille',(0,-2.14,.63),(.79,.025,.23),rubber,.01,root)

@@ -139,7 +139,11 @@ def _building(batch,side,y0,y1,height,style,mats,rng):
     low = min(road_z(y0),road_z(y1))-.45
     top = max(road_z(y0),road_z(y1))+height
     depth = 7.2+rng.random()*4.
-    residential = side < 0 and y0 >= -19. and y1 <= 40.
+    old_residential = side < 0 and y0 >= -19. and y1 <= 40.
+    # Source F214/F246: blue shutters and a green shop fascia below this canopy.
+    # Keep the upstream residential wall seen in F280; only this one block has shops.
+    canopy_shops = side < 0 and y0 == 5. and y1 == 22.
+    residential = old_residential and not canopy_shops
     wallmat = mats['walls'][1 if residential else style%len(mats['walls'])]
     batch.add((side*(FACADE_X+depth*.5),yc,(low+top)*.5),
               (depth,y1-y0,top-low),wallmat)
@@ -157,6 +161,9 @@ def _building(batch,side,y0,y1,height,style,mats,rng):
                 _window(batch,side,y,z,.88+(style%3)*.08,1.65,mats,rng)
         # Ground floor bays follow sidewalk elevations; their lintels stay local.
         z=road_z(y)+1.55
+        if canopy_shops and col != ncols//2:
+            # Preserve the old ground-window random draws for all later facades.
+            rng.choice(mats['panes']);rng.random()
         if residential:
             # Source queue wall: masonry and small lower windows, with sparse doors.
             if col == ncols//2:
