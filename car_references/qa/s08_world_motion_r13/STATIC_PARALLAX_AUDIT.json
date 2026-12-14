@@ -1,0 +1,282 @@
+{
+  "schema": "V01_S08_R13_READONLY_STATIC_PARALLAX_AUDIT_V1",
+  "status": "CURRENT_RELATIVE_CAMERA_INCONSISTENCY_OBSERVED",
+  "camera_sha256": "0b66c274c994399929928361dc6ffbcdb4b31d03b32cf093720025bcbba91af4",
+  "source_match_data_sha256": "3824df8cc546b04ca1d494ec19798f0deed2ad2f0da01a841bf6c28474f18bba",
+  "camera_lens_mm": 21.500909575982764,
+  "sensor_height_mm": 36.0,
+  "image_resolution": [
+    1080,
+    1920
+  ],
+  "epipolar_meaning": "Minimum target-image Euclidean point error over any projective point depth along each observed source ray; physically admissible depths cannot lower this bound.",
+  "source_images_used_for_production": false,
+  "world_depths_or_facades_used_to_select_matches": false,
+  "production_code_modified": false,
+  "sets": [
+    {
+      "from_frame": 166,
+      "to_frame": 156,
+      "mutual_matches": 196,
+      "homography_selection_rms_px": 1.2029442157304386,
+      "all_automatic_inliers": {
+        "count": 122,
+        "min_px": 6.21014751030998,
+        "p5_px": 6.580445902201165,
+        "median_px": 8.813619688093809,
+        "p95_px": 11.21714902379182,
+        "max_px": 13.26097825486977
+      },
+      "manually_reviewed_subset": {
+        "count": 5,
+        "min_px": 6.577360657694953,
+        "p5_px": 6.670939751296691,
+        "median_px": 7.281088019112417,
+        "p95_px": 9.269503548346961,
+        "max_px": 9.470029752177425
+      },
+      "reviewed_pairs": [
+        {
+          "raw_match_index": 44,
+          "source_166_xy": [
+            177.1365509033203,
+            808.9271850585938
+          ],
+          "target_xy": [
+            152.323486328125,
+            798.7303466796875
+          ],
+          "homography_selection_error_px": 1.3502453792823919,
+          "manually_reviewed_identity": "Left beige roof ornament edge",
+          "epipolar_distance_px": 6.577360657694953,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -0.4861057881192017,
+            6.559373017610022
+          ]
+        },
+        {
+          "raw_match_index": 54,
+          "source_166_xy": [
+            200.7046356201172,
+            826.6422119140625
+          ],
+          "target_xy": [
+            177.02491760253906,
+            817.388427734375
+          ],
+          "homography_selection_error_px": 1.1338136772565572,
+          "manually_reviewed_identity": "Left beige upper arched opening",
+          "epipolar_distance_px": 7.045256125703645,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -0.3720820918704233,
+            7.035423853164361
+          ]
+        },
+        {
+          "raw_match_index": 125,
+          "source_166_xy": [
+            304.84942626953125,
+            808.164306640625
+          ],
+          "target_xy": [
+            290.0263366699219,
+            799.4992065429688
+          ],
+          "homography_selection_error_px": 1.1913600170744034,
+          "manually_reviewed_identity": "Right beige roof corner",
+          "epipolar_distance_px": 7.281088019112417,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -0.6492716239339621,
+            7.252081708062625
+          ]
+        },
+        {
+          "raw_match_index": 139,
+          "source_166_xy": [
+            325.5261535644531,
+            859.67919921875
+          ],
+          "target_xy": [
+            309.72613525390625,
+            853.7938842773438
+          ],
+          "homography_selection_error_px": 0.6254702154032817,
+          "manually_reviewed_identity": "Right beige lower dark opening; repeated-window identity checked against row count",
+          "epipolar_distance_px": 9.470029752177425,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -0.10084613217302803,
+            9.469492782866006
+          ]
+        },
+        {
+          "raw_match_index": 161,
+          "source_166_xy": [
+            338.3070373535156,
+            811.1082153320312
+          ],
+          "target_xy": [
+            323.6870422363281,
+            803.706787109375
+          ],
+          "homography_selection_error_px": 0.8714608150147203,
+          "manually_reviewed_identity": "Far right beige rounded roof corner",
+          "epipolar_distance_px": 8.467398733025107,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -0.7550186194748056,
+            8.4336699122198
+          ]
+        }
+      ],
+      "signed_epipolar_distance_range_px": [
+        6.21014751030998,
+        13.26097825486977
+      ]
+    },
+    {
+      "from_frame": 166,
+      "to_frame": 181,
+      "mutual_matches": 120,
+      "homography_selection_rms_px": 1.2927972010095459,
+      "all_automatic_inliers": {
+        "count": 79,
+        "min_px": 39.28830484146647,
+        "p5_px": 40.1282196278764,
+        "median_px": 41.679964593963746,
+        "p95_px": 42.511902090231935,
+        "max_px": 42.94119613628436
+      },
+      "manually_reviewed_subset": {
+        "count": 6,
+        "min_px": 40.46713451768676,
+        "p5_px": 40.87154786207364,
+        "median_px": 42.26772481241227,
+        "p95_px": 42.45495380474202,
+        "max_px": 42.498765029326705
+      },
+      "reviewed_pairs": [
+        {
+          "raw_match_index": 6,
+          "source_166_xy": [
+            21.249919891357422,
+            800.526611328125
+          ],
+          "target_xy": [
+            53.1975212097168,
+            869.4817504882812
+          ],
+          "homography_selection_error_px": 1.6619803819289196,
+          "manually_reviewed_identity": "Left scaffold upper horizontal intersection",
+          "epipolar_distance_px": 42.498765029326705,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -4.2889702660398346,
+            42.28178997009172
+          ]
+        },
+        {
+          "raw_match_index": 8,
+          "source_166_xy": [
+            22.7204532623291,
+            815.0552978515625
+          ],
+          "target_xy": [
+            54.13657760620117,
+            883.3431396484375
+          ],
+          "homography_selection_error_px": 0.8353125180640224,
+          "manually_reviewed_identity": "Left scaffold lower horizontal intersection",
+          "epipolar_distance_px": 42.32352013098796,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -3.573414253632627,
+            42.172396977763526
+          ]
+        },
+        {
+          "raw_match_index": 50,
+          "source_166_xy": [
+            169.47496032714844,
+            808.3258056640625
+          ],
+          "target_xy": [
+            201.96426391601562,
+            878.5717163085938
+          ],
+          "homography_selection_error_px": 1.144447423610726,
+          "manually_reviewed_identity": "Left beige roof ornament edge",
+          "epipolar_distance_px": 42.27372684953036,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -4.61606418646662,
+            42.0209463622028
+          ]
+        },
+        {
+          "raw_match_index": 61,
+          "source_166_xy": [
+            196.3636474609375,
+            823.1148681640625
+          ],
+          "target_xy": [
+            227.07421875,
+            891.11962890625
+          ],
+          "homography_selection_error_px": 1.5616537757134832,
+          "manually_reviewed_identity": "Left beige upper arched opening",
+          "epipolar_distance_px": 40.46713451768676,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -3.7195800625980535,
+            40.29582733026433
+          ]
+        },
+        {
+          "raw_match_index": 102,
+          "source_166_xy": [
+            317.57489013671875,
+            822.8519897460938
+          ],
+          "target_xy": [
+            337.5291442871094,
+            892.76611328125
+          ],
+          "homography_selection_error_px": 0.8818465328479288,
+          "manually_reviewed_identity": "Right beige upper dark opening",
+          "epipolar_distance_px": 42.084787895234285,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -4.633530782069263,
+            41.82893453912585
+          ]
+        },
+        {
+          "raw_match_index": 114,
+          "source_166_xy": [
+            331.86370849609375,
+            811.179931640625
+          ],
+          "target_xy": [
+            350.9087219238281,
+            881.634765625
+          ],
+          "homography_selection_error_px": 1.5564312771222035,
+          "manually_reviewed_identity": "Far right beige rounded roof corner",
+          "epipolar_distance_px": 42.261722775294174,
+          "target_error_to_nearest_epipolar_point_xy_px": [
+            -5.637949752449403,
+            41.88396751174217
+          ]
+        }
+      ],
+      "signed_epipolar_distance_range_px": [
+        -42.94119613628436,
+        -39.28830484146647
+      ]
+    }
+  ],
+  "numeric_checks": {
+    "synthetic_points_at_three_unfitted_depths_max_line_error_px": 4.547473508864641e-13,
+    "inverse_projection_roundtrip_max_error_px": 3.410605131648481e-13,
+    "passed": true
+  },
+  "limits": [
+    "No unique camera repair is inferred from these narrow-band facade points.",
+    "At F181, depth-only or palm-only changes cannot repair the measured error.",
+    "No local production render or motion acceptance was performed."
+  ]
+}

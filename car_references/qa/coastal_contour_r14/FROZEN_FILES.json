@@ -1,0 +1,72 @@
+{
+  "schema": "FROZEN_CONTOUR_DENSITY_NATIVE_CANDIDATE_R14",
+  "status": "FROZEN_PENDING_ROOT_INTEGRATION_AND_NATIVE_300_309_316",
+  "root_applies_integration_patch": true,
+  "existing_shared_files_unchanged_by_agent": true,
+  "files": [
+    {
+      "path": "car_references/video01/coastal_contour_density_r14.py",
+      "bytes": 14087,
+      "sha256": "f5dbd965cb58a3f4e4921a1ec6ab03aa019bbf47e74eb35807dc47d025418e61"
+    },
+    {
+      "path": "car_references/video01/data/coastal_contour_density_r14.json",
+      "bytes": 20233,
+      "sha256": "b669c73cd118e2879b3e2402faf5f1d6f7a2c49c2e0fd1940526e3b57f1134ee"
+    },
+    {
+      "path": "car_references/qa/coastal_contour_r14/CONTOUR_DENSITY_HANDOFF.md",
+      "bytes": 9710,
+      "sha256": "228d7492d0ff6ec608195fec41006b944b9237f5594eac1d2038bde89a9d8f4e"
+    },
+    {
+      "path": "car_references/qa/coastal_contour_r14/CONTOUR_DENSITY_INTEGRATION.patch",
+      "bytes": 7205,
+      "sha256": "3115164a61696ad8b3cc606c72eb8c94cc30609de3b17565f481a61fe338159b"
+    },
+    {
+      "path": "car_references/qa/coastal_contour_r14/CONTOUR_DENSITY_NUMERIC_AUDIT.json",
+      "bytes": 14774,
+      "sha256": "71d6af8dab685493888cc91c4760e5f7f2c30d8817b93c9a16c30c42f6561426"
+    },
+    {
+      "path": "car_references/qa/coastal_contour_r14/INTEGRATION_PRESERVATION_PROOF.json",
+      "bytes": 2698,
+      "sha256": "f669ea2fa422c6341330ccd8ebf7ee7ac31eb2a46ad268ce9c3beb2955b770dc"
+    },
+    {
+      "path": "car_references/qa/coastal_contour_r14/INTEGRATION_SOURCE_CONTRACT.json",
+      "bytes": 1078,
+      "sha256": "c6ca5690ce05650b9ce8518a2992ee72d091770de0f6fe53ac0168cf3cad73aa"
+    },
+    {
+      "path": "car_references/qa/coastal_contour_r14/SOURCE309_HOLDOUT_OPEN.json",
+      "bytes": 1523,
+      "sha256": "e3af9ccb28ca70e866eee45f202756a53e020feb7f55f7728de0f4120b529ee7"
+    },
+    {
+      "path": "car_references/qa/coastal_contour_r14/SPARSE_SOURCE_BOUNDARY_OBSERVATIONS.json",
+      "bytes": 23648,
+      "sha256": "6b39455ff3baca58110b43a3f01c66b27b53295dc4b1bddc98c2e410725e687c"
+    },
+    {
+      "path": "car_references/qa/coastal_contour_r14/audit_contour_density.py",
+      "bytes": 11906,
+      "sha256": "e8d4d66da01cfc9827d3d9819401553a8e8913da676b6cb2437481f4145bc9b2"
+    },
+    {
+      "path": "car_references/qa/r13_recovery/ACTUAL_R_COASTAL_F300_REVIEW.json",
+      "bytes": 11209,
+      "sha256": "38b17fb617caf77d5a80df40a427845f727a8b171d97917274f2684b0a3fc8ce"
+    }
+  ],
+  "native_canaries": [
+    300,
+    309,
+    316
+  ],
+  "native_pass": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "holdout309_is_open_not_pass": true
+}

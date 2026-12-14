@@ -1,0 +1,40 @@
+{
+  "schema": "S24_F560_PROCEDURAL_VIGNETTE_SMALL_PARAMETER_DIAGNOSTIC",
+  "frame": 560,
+  "timestamp_seconds": 23.333333333333332,
+  "native_sha256": "008e6272f494fb464a8b1edadee87e20888944bc19ec2f49876c70c9cee7f02d",
+  "reference_sha256": "c786540afc17e04914f37469a8d36847842a4930a7fb46ccc2c75d99c5f47fd0",
+  "sample_patch_count": 143,
+  "native_inverse_roundtrip_max_display_error_255": 0.12201619148254461,
+  "old_rgb_error_median_255": 46.00000000000001,
+  "candidate_rgb_error_median_255": 12.607153773307813,
+  "parameter_names": [
+    "generated_center_x",
+    "generated_center_y",
+    "radius_x",
+    "radius_y",
+    "inner_fraction",
+    "maximum_opacity"
+  ],
+  "candidate": [
+    0.5807110783889725,
+    0.47603251439086797,
+    0.776856902522644,
+    0.39839024941671947,
+    1.5314015738313035e-06,
+    0.9422919396384511
+  ],
+  "evaluation_count": 41,
+  "optimizer_success": true,
+  "background_approach": "Numerically invert unsaturated actual native AgX patches using the retained forward LUT and algebraically remove the known existing camera-only vignette; reuse that same underlying candidate scene with another analytic vignette. This is diagnostic, not new native rendering.",
+  "limits": [
+    "Source and native backgrounds differ; this is an initial effect-shape hypothesis, not recovered original compositing.",
+    "Patch layout excludes source title and the uncertain actor silhouette; no source image or mask is serialized for production.",
+    "F560 only; subsequent native560/576/598 and exact24fps motion still required.",
+    "The candidate does not recover medium extinction or solve later blue sky versus warm dust."
+  ],
+  "native_Blender_run": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "source_patch_RGB_not_distributed": true
+}

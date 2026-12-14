@@ -1,19 +1,20 @@
 {
-  "request_id": "v01_r13u_native_ui_outlines_fixed_left_bank",
+  "request_id": "v01_r13v_sparse_cloud_contours_upper_impact_dust",
   "stage": "env_canary",
   "frames": [
-    125,
-    141,
-    156,
-    166,
-    181,
-    360
+    300,
+    309,
+    316,
+    560,
+    562,
+    576,
+    598
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 6,
+  "max_parallel": 7,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -21,7 +22,7 @@
   "chunks": [
     {
       "frames": [
-        125
+        300
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -30,7 +31,7 @@
     },
     {
       "frames": [
-        141
+        309
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -39,7 +40,7 @@
     },
     {
       "frames": [
-        156
+        316
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -48,7 +49,7 @@
     },
     {
       "frames": [
-        166
+        560
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -57,7 +58,7 @@
     },
     {
       "frames": [
-        181
+        562
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -66,7 +67,16 @@
     },
     {
       "frames": [
-        360
+        576
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        598
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -80,19 +90,20 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "phone_native_outline_repair": [
-      125,
-      141,
-      360
+    "cloud": [
+      300,
+      309,
+      316
     ],
-    "phone_method": "Same glyph design/metrics/layout; licensed OFL derivative unions overlapping native outlines. Blender remains 4.3.2.",
-    "fixed_left_bank": [
-      156,
-      166,
-      181
+    "cloud_method": "Three sparse fixed nonconvex world volumes; shared material density for view/solar transport; retained light/camera/palette/drying. 309 is an explicitly unresolved holdout.",
+    "impact": [
+      560,
+      562,
+      576,
+      598
     ],
-    "bank_method": "Translate exactly eight retained palm roots in XY; one closed land extension reuses original bank material. Camera/mesh/yaw/scale/material/light unchanged. Late F181 world parallax remains open.",
-    "R04_front_shell": "Preserved inactive diagnostic source only; no U frame uses it. Physics and held-out silhouettes remain unresolved.",
+    "impact_method": "Existing short-flash vignette receives a bounded analytic shape correction; one world dust volume has higher initial vertical coverage, returning exactly to retained state606. No second overlay or source raster.",
+    "inactive_R04_front_shell": true,
     "visual_pass": false,
     "motion_pass": false,
     "complete_current_video_QA_rounds": 0

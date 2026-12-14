@@ -20,7 +20,7 @@ import json
 from pathlib import Path
 
 
-VERSION = 'V01_S24_POST_IMPACT_ATMOSPHERE_V2_C_IMAGE_REPAIR'
+VERSION = 'V01_S24_POST_IMPACT_ATMOSPHERE_R13_UPPER_DUST_CANDIDATE'
 FIRST_FRAME = 560
 LAST_FRAME = 622
 NEAR_CLEARANCE_M = 0.24
@@ -61,7 +61,7 @@ def crash_atmosphere_state(frame, reaction=(2.1, -.3, .14)):
     near_y = ry+NEAR_CLEARANCE_M
     lo = (rx-10., near_y, .02)
     hi = (rx+10., near_y+18., 6.50)
-    return {
+    state = {
         'frame': float(frame), 'reaction_world': [rx, ry, rz],
         'bounds_world_m': [list(lo), list(hi)],
         'center_world_m': [(a+b)*.5 for a, b in zip(lo, hi)],
@@ -77,6 +77,8 @@ def crash_atmosphere_state(frame, reaction=(2.1, -.3, .14)):
         'light_size_m': [2.8, 2.6], 'light_power_watts': power*.18,
         'near_clearance_from_actor_anchor_m': NEAR_CLEARANCE_M,
     }
+    from .impact_field_r13 import upper_dust_state
+    return upper_dust_state(state)
 
 
 def _smooth_range(value, lo, hi, start, end):

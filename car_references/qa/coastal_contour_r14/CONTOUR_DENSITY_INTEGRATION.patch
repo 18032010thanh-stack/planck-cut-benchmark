@@ -1,0 +1,115 @@
+--- a/car_references/video01/coastal_cloud_masses_r13.py
++++ b/car_references/video01/coastal_cloud_masses_r13.py
+@@ -1,13 +1,14 @@
+-"""Native low-cloud wrapper: one connected density, two optical moments.
+-
+-Actual I300/316 rejected the independent smooth lit/shaded ellipses. Their
+-same sparse observations now delimit connected finite parent volumes. Both
+-the camera depth and solar illumination come from this one advected density
+-field, with coherent volume erosion and locked licensed internal detail.
+-The same camera, solar direction, weather law, finite bank, RGB transfer,
+-opacity ceiling, physical illumination and high cirrus remain in use.
+-All production tables and packed images are baked only in GitHub Blender.
+-Reference images are neither loaded nor rasterized. Native quality is open.
++"""Native low-cloud wrapper: sparse nonconvex volumes and shared transport.
++
++Actual R300 still had smooth lobe footprints. R14 uses a few fixed world
++contours and clear bays with inferred physical thickness. One continuous
++humidity formation front and the retained drying law evolve material
++extinction. The SAME density supplies camera depth and solar illumination.
++The existing camera, solar direction, wind, RGB transfer, opacity ceiling,
++physical vehicle lighting and high cirrus remain unchanged. All production
++volume tables and packed images are built only in GitHub Blender. Sparse
++source measurements are specification; reference raster pixels are never
++loaded into this pipeline. Native quality and motion are not yet accepted.
+ """
+ from __future__ import annotations
+ 
+@@ -21,12 +22,15 @@
+ import numpy as np
+ 
+ 
+-SCHEMA = 'V01_S16_R13_CONNECTED_CLOUD_DENSITY_R02'
++SCHEMA = 'V01_S16_R14_SPARSE_CONTOUR_VOLUME_R01'
+ REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
+-STATUS = 'CHANGED_METHOD_CANDIDATE_PENDING_NATIVE_F300_F316_AND_F293_F332_MOTION'
++STATUS = 'SPARSE_CONTOUR_CANDIDATE_PENDING_NATIVE_F300_F309_F316_AND_SOURCE_FPS_MOTION'
+ DRY_FRONT_START_FRAME = 318.0
+ DRY_FRONT_SCALE_OUTPUT_FRAMES = 4.6
+ 
++# Historical R13 sparse centres retained for receipt/provenance compatibility.
++# They DO NOT construct R14 production density; the new helper reads fixed
++# nonconvex world contours from its SHA-locked JSON.
+ # Sparse semantic estimates from exact original frames, not pixel contours.
+ # Each tuple is (id, source frame, sunlit body cx/cy/width/height,
+ #               amber cap cx/cy/width/height, optical strength).
+@@ -57,17 +61,17 @@
+ 
+ 
+ def recipe_contract():
+-    from .coastal_connected_density_r13 import producer_contract
++    from .coastal_contour_density_r14 import producer_contract
+     return {
+-        'schema': SCHEMA, 'semantic_observations': MASS_OBSERVATIONS,
++        'schema': SCHEMA, 'sparse_geometry_source': producer_contract()['sparse_geometry_data_sha256'],
+         'observations_are_exact_masks': False,
+         'reference_sha256': REFERENCE_SHA256,
+-        'profile': 'Connected smooth union of three finite 3D lobes per parent with coherent density erosion',
++        'profile': 'Fixed sparse nonconvex Bezier contours and clear bays, finite thickness caps; no ellipse footprints',
+         'body_source': 'Camera optical depth and weighted solar transmission integrated through the SAME density',
+         'connected_density_producer': producer_contract(),
+         'detail_source': 'Exact licensed CloudLayers4K saturation modulates material extinction only',
+         'macro_support_depends_on_photographic_saturation': False,
+-        'transport': 'Existing one fixed world low-plane velocity and bank',
++        'transport': 'Existing fixed world low-plane velocity/bank, with one continuous world humidity formation front',
+         'raw_depth_is_integrated_material_extinction': True,
+         'output_R': 'effective depth/(1+effective depth); invert before weather evolution and slab transmission',
+         'output_G': 'Bounded sunlight moment divided by camera material optical depth; no independent shade mask',
+@@ -124,7 +128,7 @@
+     volume integral. Callers must supply the exact frame-bound native field.
+     Small synthetic transport audits use the connected helper directly.
+     """
+-    from .coastal_connected_density_r13 import integrate_optical
++    from .coastal_contour_density_r14 import integrate_optical
+     return integrate_optical(native_field.density, native_field.sunlight, native_field.bounds,
+                              r, f, native_field.camera, native_field.moisture)
+ 
+@@ -175,7 +179,7 @@
+ def validate_native_low_chain(nodes, frame, low_image, low_proof):
+     """Fail closed if the actual shader bypasses depth decode or weather law."""
+     from . import layered_cloud_refinement as layers
+-    from . import coastal_connected_density_r13 as connected
++    from . import coastal_contour_density_r14 as connected
+     layers._native_only()
+     module_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+     if (low_proof.get('schema') != SCHEMA
+@@ -275,7 +279,7 @@
+ def build_low_image(asset_root, source_contract, *, frame):
+     """Replace only the native low image; all image generation stays on GH."""
+     from . import layered_cloud_refinement as layers
+-    from . import coastal_connected_density_r13 as connected
++    from . import coastal_contour_density_r14 as connected
+     bpy = layers._native_only()
+     bake_started = time.monotonic()
+     source_contract = layers._cloud_source_contract(source_contract)
+@@ -348,7 +352,7 @@
+         'source_native_is_float': bool(source.is_float),
+         'recipe_sha256': layers.RECIPE_SHA256, 'mass_recipe_sha256': RECIPE_SHA256,
+         'mass_module_sha256': module_sha, 'mass_recipe': recipe_contract(),
+-        'method': 'One connected physical density; camera depth and sunlight moment from the same advected volume',
++        'method': 'Sparse nonconvex world volumes; camera depth and sunlight moment from the same formed/advected density',
+         'connected_density_field': field.proof,
+         'native_bake_before_image_pack_seconds': time.monotonic() - bake_started,
+         'native_Python_array_budget': {
+--- a/car_references/video01/coastal_radiance_refinement.py
++++ b/car_references/video01/coastal_radiance_refinement.py
+@@ -24,7 +24,8 @@
+     'coastal_atmosphere.py':'fb30e1cbdfa77d430b09549c8c2e949cd9e501b109a0157e481e1f04c6de13bb',
+     'coastal_palette.py':'99cbd310397fc7b26be690181e16b6e7b6e960ddee21526f2cc91e18dc079298',
+     'layered_cloud_refinement.py':'8f997690d1864594b5ab59a746e5d7e81a77d48e54fe03469301ff27795526d1',
+-    'coastal_cloud_masses_r13.py':'9d61f04bb9e71ba54729b80894f1fda8556dc7bbbb9e177b34ba498d52e5140b',
++    'coastal_cloud_masses_r13.py':'4a610ad18a365a4b9e16b53b7d97e7d8988278e2b05d82af21c2a54fcdff0c3d',
++    'coastal_contour_density_r14.py':'f5dbd965cb58a3f4e4921a1ec6ab03aa019bbf47e74eb35807dc47d025418e61',
+     'coastal_connected_density_r13.py':'f80d9ec6d9e030e35a6c0b6d8a3e9d80a775e28f9bc6b1c50afcbb3b62499e24',
+     'beach_camera_refinement.py':'ca9782cd56d428b4ed9fba3641403c52b49a5585684b2ed368b4f6730a0b7117',
+     'cloud_structure_refinement.py':'f450853cb22a61bffe0959e0f91bfd71020c1847e045de3129180a8e203c014d',

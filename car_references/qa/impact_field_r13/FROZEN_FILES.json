@@ -1,0 +1,33 @@
+{
+  "schema": "S24_R13_IMPACT_FIELD_FROZEN_FILES",
+  "source_images_or_pixel_masks_included": false,
+  "environment_hook": "_crash_atmosphere calls refine_impact_vignette after constructing the original vignette; the existing world-state factory calls upper_dust_state before constructing its single medium.",
+  "native_visual_pass": false,
+  "files": [
+    {
+      "path": "car_references/video01/impact_field_r13.py",
+      "sha256": "80aad41dd99849458271f2511f1028926da700b0f9c9a07cee299d58ecb6359d",
+      "bytes": 6175
+    },
+    {
+      "path": "car_references/video01/crash_atmosphere_refinement.py",
+      "sha256": "1c4c8e6485f0fdaccd9e055b9796744568d17081f2aced3ab67ea890e5993054",
+      "bytes": 15214
+    },
+    {
+      "path": "car_references/qa/impact_field_r13/UPPER_DUST_PREFLIGHT.json",
+      "sha256": "b8e8e0f0f366f59db9f1ad73bc8a24a9781f5790e6603873c10c0e6dbfb02668",
+      "bytes": 2205
+    },
+    {
+      "path": "car_references/qa/impact_field_r13/VIGNETTE_F560_PREFLIGHT.json",
+      "sha256": "6005d65827c7d04efd46fdfcc8ec264e17e123d9d5e31d51d19568bbfe41a3af",
+      "bytes": 1782
+    },
+    {
+      "path": "car_references/qa/impact_field_r13/CAUSE_AND_SCOPE.md",
+      "sha256": "19a1f2895003b271c71cabc74f29125abcf85c1e8327e8d1cb97686988e807ce",
+      "bytes": 3283
+    }
+  ]
+}

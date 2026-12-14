@@ -1,0 +1,84 @@
+{
+  "schema": "S24_R13_UPPER_WORLD_DUST_SCOPE_PREFLIGHT",
+  "checks": {
+    "before560_state_absent": true,
+    "actor_anchor_zero_all": true,
+    "F606_and_after_no_amendment": true,
+    "positive_finite_bounds": true,
+    "world_density_coefficient_unchanged": true
+  },
+  "F576_selected_ray_envelopes": [
+    {
+      "name": "sky_upper_center",
+      "pixel1080": [
+        510,
+        155
+      ],
+      "old_envelope_optical_depth_at_mid_noise": 0.41336108965502444,
+      "candidate_envelope_optical_depth_at_mid_noise": 1.532995599895815
+    },
+    {
+      "name": "sky_above_title",
+      "pixel1080": [
+        540,
+        260
+      ],
+      "old_envelope_optical_depth_at_mid_noise": 0.5601190955976528,
+      "candidate_envelope_optical_depth_at_mid_noise": 1.768605908139309
+    },
+    {
+      "name": "left_upper_building",
+      "pixel1080": [
+        180,
+        500
+      ],
+      "old_envelope_optical_depth_at_mid_noise": 1.200134728101362,
+      "candidate_envelope_optical_depth_at_mid_noise": 2.1125734842847885
+    },
+    {
+      "name": "right_dust",
+      "pixel1080": [
+        920,
+        940
+      ],
+      "old_envelope_optical_depth_at_mid_noise": 2.110994017544249,
+      "candidate_envelope_optical_depth_at_mid_noise": 2.110994017544249
+    },
+    {
+      "name": "ground",
+      "pixel1080": [
+        100,
+        1540
+      ],
+      "old_envelope_optical_depth_at_mid_noise": 0.17224125797853543,
+      "candidate_envelope_optical_depth_at_mid_noise": 0.17224125797853543
+    }
+  ],
+  "fixed_XY_bounds_m": [
+    [
+      -7.9,
+      -0.06,
+      0.02
+    ],
+    [
+      12.1,
+      17.94,
+      8.600000000000001
+    ]
+  ],
+  "F576_old_full_clear_m": [
+    1.7999999999999998,
+    5.5
+  ],
+  "F576_candidate_full_clear_m": [
+    3.9,
+    8.3
+  ],
+  "limits": [
+    "Optical depths use fixed mid-noise factor in an unoccluded ray through the inferred world box; actual Cycles noise, geometry occlusion and radiance are not recovered by this calculation.",
+    "No predicted source opacity or visual pass. Native560/562/576/598 and complete motion are required."
+  ],
+  "source_raster_in_production": false,
+  "native_Blender_executed": false,
+  "visual_pass": false
+}

@@ -529,7 +529,10 @@ def _crash_atmosphere(cam, frame, reaction):
     links.new(distance.outputs['Value'],radial.inputs['Value'])
     links.new(radial.outputs['Result'],mix.inputs[0])
     edge['reference_composite_role']='observed_camera_edge_darkening_in_front_of_scene_below_title'
-    return {'reference_frames':[534,549,558,560,570,586,598,622],
+    from .impact_field_r13 import refine_impact_vignette
+    impact_vignette=refine_impact_vignette(cam,frame,{'brief_impact_scattering_opacity':flash_opacity,
+        'vignette_max_opacity_candidate':opacity})
+    return {'impact_vignette_r13':impact_vignette,'reference_frames':[534,549,558,560,570,586,598,622],
             'world_volume_object':volume_obj.name if volume_obj else None,
             'brief_impact_scattering_opacity':flash_opacity,
             'density_candidate':density,'vignette_max_opacity_candidate':opacity,

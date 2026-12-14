@@ -1,4 +1,4 @@
-# CAR REFERENCES — R13U native UI and fixed bank verification
+# CAR REFERENCES — R13V cloud shape and impact-field verification
 
 ## Authorization and current gate
 
@@ -6,7 +6,17 @@ The user confirmed Stage 2 on 14 December 2026 (Asia/Bangkok). Continue autonomo
 
 **V01_ENV_OPEN. Complete current-video QA rounds: 0. No 90% similarity or complete visual/motion acceptance.** V01 has 623 frames; V02 has 1086; both are 24 fps with final target 1080×1920. Original video/audio and comparisons containing source frames remain private. Preserve original audio packets/tails. Do not claim audio listening when it has not occurred.
 
-## U candidate and exact native scope
+## V candidate and exact native scope
+
+Parent U is `06a153a47146c997b38e84fe0801640e17d84976`. V renders **300,309,316,560,562,576,598** only, at the retained 720×1280/32 samples/four threads with seven independent jobs. All are ordinary environment canaries. No final or motion acceptance is implied.
+
+- **Coastal cloud representation:** actual R300 failed with smooth connected lobes. The replacement uses three finite nonconvex world volumes with110 sparse contour controls and a broad open bay. The same material density supplies view and sunlight transport, with the retained camera/solar/palette/high cirrus/drying and licensed detail. One continuous world humidity-front inference forms the upper bank. No source raster or per-pixel geometry enters production. The mid-scene309 silhouette remains materially wrong in a numeric holdout and is deliberately a risk canary. Frozen scope: `qa/coastal_contour_r14/FROZEN_FILES.json`.
+- **Impact field:** the existing short-flash vignette gets six scalar shape parameters during560–569, preserving its underlying flash/color/layers. One existing world dust volume has increased early upper coverage, with its camera-independent height envelope returning to the retained state at606. Density coefficient, noise, material, light power, XY bounds, near-actor clearance and ground coverage remain unchanged. F560 photometric fitting is diagnostic only, not a render. Native560/562/576/598 must confirm shape, upper warmth, fragment visibility and clearing. Frozen scope: `qa/impact_field_r13/FROZEN_FILES.json`.
+- **S08 cause preserved, no camera change in V:** independent static source matches show about42px epipolar error at181 under the current relative camera. Adjusting only building depth cannot remove it. The current U bank candidate remains intact; a separate continuous camera/car correction is in preparation. See `qa/s08_world_motion_r13/FROZEN_FILES.json`.
+
+U run `49265670289`, T run `49263518484` and S run `49261551868` were still queued at the latest inspection. R125/R141/R300 and I576 have actual reviews. I594 has returned and its review is next. No queue outage or completion is inferred from these statuses.
+
+## Retained U candidate and exact native scope
 
 Parent T is `8f62ecd9f85041c6dc41251f02ee048214a050f5`. U renders only **125, 141, 156, 166, 181 and 360**, at 720×1280, 32 samples and four threads, alternating Ubuntu22/24 hosts under the same pinned Noble container. These are ordinary environment canaries; U requests no component decomposition or S23/S24 pose-only diagnostic.
 

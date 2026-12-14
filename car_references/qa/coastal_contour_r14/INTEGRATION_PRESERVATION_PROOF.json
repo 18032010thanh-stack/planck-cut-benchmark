@@ -1,0 +1,63 @@
+{
+  "schema": "CONTOUR_SHARED_PRESERVATION_R14",
+  "all_existing_radiance_functions_AST_exact": true,
+  "global_drying_weather_function_AST_exact": true,
+  "same_helpers_underlying_native_light_and_view": true,
+  "unchanged_files": {
+    "coastal_atmosphere.py": "fb30e1cbdfa77d430b09549c8c2e949cd9e501b109a0157e481e1f04c6de13bb",
+    "coastal_palette.py": "99cbd310397fc7b26be690181e16b6e7b6e960ddee21526f2cc91e18dc079298",
+    "layered_cloud_refinement.py": "8f997690d1864594b5ab59a746e5d7e81a77d48e54fe03469301ff27795526d1",
+    "beach_camera_refinement.py": "ca9782cd56d428b4ed9fba3641403c52b49a5585684b2ed368b4f6730a0b7117",
+    "coastal_connected_density_r13.py": "f80d9ec6d9e030e35a6c0b6d8a3e9d80a775e28f9bc6b1c50afcbb3b62499e24"
+  },
+  "existing_shared_production_files_not_mutated": true,
+  "data_pin": "b669c73cd118e2879b3e2402faf5f1d6f7a2c49c2e0fd1940526e3b57f1134ee",
+  "control_simplification_and_corner_rounding_deviations": [
+    {
+      "cloud": "early_forked_complex",
+      "loop": "outer",
+      "original_controls": 46,
+      "max_all_control_to_rounded_curve_px": 6.340831045187482,
+      "max_visible_pre_title_control_to_rounded_curve_px": 6.340831045187482,
+      "typical_observation_uncertainty_px": 12.0
+    },
+    {
+      "cloud": "late_branching_complex",
+      "loop": "outer",
+      "original_controls": 71,
+      "max_all_control_to_rounded_curve_px": 6.915115518404642,
+      "max_visible_pre_title_control_to_rounded_curve_px": 6.915115518404642,
+      "typical_observation_uncertainty_px": 12.0
+    },
+    {
+      "cloud": "late_branching_complex",
+      "loop": "clear_void",
+      "original_controls": 20,
+      "max_all_control_to_rounded_curve_px": 6.6769714499515525,
+      "max_visible_pre_title_control_to_rounded_curve_px": 6.6769714499515525,
+      "typical_observation_uncertainty_px": 12.0
+    },
+    {
+      "cloud": "late_right_branch",
+      "loop": "outer",
+      "original_controls": 13,
+      "max_all_control_to_rounded_curve_px": 5.540208786942362,
+      "max_visible_pre_title_control_to_rounded_curve_px": 5.540208786942362,
+      "typical_observation_uncertainty_px": 14.0
+    }
+  ],
+  "independent_source_review": {
+    "agent": "v01_spec_audit",
+    "scope": "Entire new helper plus NativeField and frame_contract APIs",
+    "no_concrete_native_blocker_found": true,
+    "points_checked": [
+      "cache includes frame and data/module SHA",
+      "same formation-scaled density enters camera and sunlight",
+      "bounds contain footprint with zero boundary guards",
+      "NativeField signature compatible"
+    ],
+    "review_is_not_native_runtime_or_visual_pass": true
+  },
+  "native_visual_pass": false,
+  "native_motion_pass": false
+}

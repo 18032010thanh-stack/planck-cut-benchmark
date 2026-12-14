@@ -1,0 +1,440 @@
+{
+  "schema": "SPARSE_NONCONVEX_CLOUD_NUMERIC_QA_R14_R01",
+  "status": "SPARSE_METHOD_CHECKS_PASS_NATIVE_VISUAL_AND_MOTION_PENDING",
+  "producer": {
+    "schema": "V01_S16_SPARSE_CONTOUR_VOLUME_TWO_MOMENTS_R14_R01",
+    "module_sha256": "f5dbd965cb58a3f4e4921a1ec6ab03aa019bbf47e74eb35807dc47d025418e61",
+    "sparse_geometry_data_sha256": "b669c73cd118e2879b3e2402faf5f1d6f7a2c49c2e0fd1940526e3b57f1134ee",
+    "unchanged_transport_module_sha256": "f80d9ec6d9e030e35a6c0b6d8a3e9d80a775e28f9bc6b1c50afcbb3b62499e24",
+    "grid_shape_RFZ": [
+      320,
+      320,
+      48
+    ],
+    "density_dtype": "float32",
+    "camera_quadrature_steps": 40,
+    "solar_solver": "DOMINANT_F_CHARACTERISTIC_BEER_LAMBERT",
+    "native_field_total_budget_seconds": 240.0,
+    "maximum_persistent_density_plus_light_bytes": 50331648,
+    "footprint": "Fixed sparse nonconvex quadratic-Bezier contours with explicit holes",
+    "sparse_source_control_count": 110,
+    "shape_from_ellipses_or_lobes": false,
+    "footprint_noise": false,
+    "fixed_geometry_continuous_material_formation": {
+      "schema": "CONTINUOUS_CURVED_WORLD_HUMIDITY_FRONT_R01",
+      "reference_frame": 300.0,
+      "normal_primary_axis": "Intrinsic world F, with smooth positive-R quadratic bend",
+      "base_threshold_F_over_H": 2.0,
+      "advance_F_over_H_per_output_frame": 0.075,
+      "positive_R_curvature": 12.0,
+      "positive_R_smoothing_over_H": 0.02,
+      "transition_width_F_over_H": 0.15,
+      "law": "smoothstep5((F+12*positive_R_smooth(R)^2 - (2-.075*(frame-300)))/.15)",
+      "physical_inference": "Coherent condensation front in compressed weather time; fixed contours move with retained wind, local material extinction evolves with front passage",
+      "source_support": "Source300 left-upper bank is mostly clear while low-left and central fork are present; source309/316 bank has developed. One static316 silhouette alone predicts false early upper support.",
+      "not_camera_or_pixel_mask": true,
+      "same_density_for_light_and_view": true,
+      "retained_global_drying_law_318_onward_exact": true,
+      "true_weather_seconds_or_front_m_per_s_unmeasured": true
+    },
+    "physical_thickness": "Finite rounded cap proportional to positive horizontal boundary distance",
+    "extinction_global_upper_before_detail": 40.0,
+    "licensed_density_gain": [
+      0.65,
+      1.35
+    ],
+    "independent_shaded_density_or_colour_ellipse": false,
+    "source_image_pixels_or_AI": false,
+    "per_pixel_reference_geometry": false,
+    "physical_scale_and_density_are_inferred": true
+  },
+  "checks": [
+    {
+      "name": "Sparse nonconvex fixed world geometry and explicit open bay",
+      "status": "PASS",
+      "controls": 110,
+      "maximum_anchor_reprojection_error_px": 5.796914039811764e-13,
+      "anchor_reprojection_is_not_holdout_accuracy": true,
+      "shapes": [
+        {
+          "id": "early_forked_complex",
+          "source_anchor": 300,
+          "sparse_outer_controls": 36,
+          "sparse_void_controls": [],
+          "outer_area_over_convex_hull": 0.714062908108762,
+          "void_outer_intersections": [],
+          "all_loops_without_self_intersection": true,
+          "intersecting_void_is_declared_open_bay": false,
+          "max_half_thickness_m_inferred": 50.0
+        },
+        {
+          "id": "late_branching_complex",
+          "source_anchor": 316,
+          "sparse_outer_controls": 50,
+          "sparse_void_controls": [
+            16
+          ],
+          "outer_area_over_convex_hull": 0.7307311419128744,
+          "void_outer_intersections": [
+            2
+          ],
+          "all_loops_without_self_intersection": true,
+          "intersecting_void_is_declared_open_bay": true,
+          "max_half_thickness_m_inferred": 50.0
+        },
+        {
+          "id": "late_right_branch",
+          "source_anchor": 316,
+          "sparse_outer_controls": 8,
+          "sparse_void_controls": [],
+          "outer_area_over_convex_hull": 0.8863788578243372,
+          "void_outer_intersections": [],
+          "all_loops_without_self_intersection": true,
+          "intersecting_void_is_declared_open_bay": false,
+          "max_half_thickness_m_inferred": 36.0
+        }
+      ]
+    },
+    {
+      "name": "Analytic signed distance, solid support and subtractive clear void",
+      "status": "PASS"
+    },
+    {
+      "name": "Sparse same-world rays preserve long branches and real clear gaps",
+      "status": "PASS",
+      "not_a_local_render_or_native_grid": true,
+      "witnesses": [
+        {
+          "frame": 300,
+          "source_pixel": [
+            200.0,
+            150.0
+          ],
+          "semantic_witness": "early_clear_bank",
+          "intrinsic_RF": [
+            0.00689568189526896,
+            1.7525451022705167
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 0.0,
+          "formation_fraction_at_midplane": 0.0,
+          "observed_cloud_support": false,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 300,
+          "source_pixel": [
+            250.0,
+            220.0
+          ],
+          "semantic_witness": "early_clear_bank",
+          "intrinsic_RF": [
+            0.034436215671071406,
+            1.9382066914315523
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 0.0,
+          "formation_fraction_at_midplane": 0.0,
+          "observed_cloud_support": false,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 300,
+          "source_pixel": [
+            50.0,
+            350.0
+          ],
+          "semantic_witness": "early_low_left_cloud",
+          "intrinsic_RF": [
+            -0.39616463501487553,
+            2.4005901757983947
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 2.7300794432499873,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": true,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 300,
+          "source_pixel": [
+            425.0,
+            60.0
+          ],
+          "semantic_witness": "early_white_fork",
+          "intrinsic_RF": [
+            0.30789967622871556,
+            1.5574131797975799
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 2.1208129694003817,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": true,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 300,
+          "source_pixel": [
+            562.0,
+            60.0
+          ],
+          "semantic_witness": "early_brown_cloud_is_not_cut_out",
+          "intrinsic_RF": [
+            0.46415716212082975,
+            1.55741317979758
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 1.7780768642753404,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": true,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 309,
+          "source_pixel": [
+            215.0,
+            70.0
+          ],
+          "semantic_witness": "middle_left_cloud_holdout",
+          "intrinsic_RF": [
+            -0.3750436446097483,
+            1.738535885849177
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 1.820750387783133,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": true,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 309,
+          "source_pixel": [
+            460.0,
+            230.0
+          ],
+          "semantic_witness": "middle_cloud_holdout",
+          "intrinsic_RF": [
+            -0.11328334097452865,
+            2.129176457799051
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 2.267559450042901,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": true,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 316,
+          "source_pixel": [
+            450.0,
+            258.0
+          ],
+          "semantic_witness": "late_long_left_branch",
+          "intrinsic_RF": [
+            -0.4742475530468422,
+            2.3420480785443223
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 2.1601012183827493,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": true,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 316,
+          "source_pixel": [
+            650.0,
+            130.0
+          ],
+          "semantic_witness": "late_brown_cloud_is_not_cut_out",
+          "intrinsic_RF": [
+            -0.20528795263357286,
+            1.992428832905084
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 1.8555688634044059,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": true,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 316,
+          "source_pixel": [
+            700.0,
+            130.0
+          ],
+          "semantic_witness": "late_large_clear_channel",
+          "intrinsic_RF": [
+            -0.14330975115985597,
+            1.9924288329050839
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 0.0,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": false,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 316,
+          "source_pixel": [
+            750.0,
+            110.0
+          ],
+          "semantic_witness": "late_large_clear_channel",
+          "intrinsic_RF": [
+            -0.08763077573531143,
+            1.9475832391463668
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 0.0,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": false,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 316,
+          "source_pixel": [
+            865.0,
+            215.0
+          ],
+          "semantic_witness": "late_right_shaded_branch",
+          "intrinsic_RF": [
+            0.10868057531570906,
+            2.2107606089868836
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 2.515958483516106,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": true,
+          "illumination_and_color_not_tested": true
+        },
+        {
+          "frame": 316,
+          "source_pixel": [
+            250.0,
+            150.0
+          ],
+          "semantic_witness": "late_open_left_sky",
+          "intrinsic_RF": [
+            -0.7102549205292289,
+            2.0395552594047803
+          ],
+          "geometric_density_ray_depth_65_sparse_steps": 0.0,
+          "formation_fraction_at_midplane": 1.0,
+          "observed_cloud_support": false,
+          "illumination_and_color_not_tested": true
+        }
+      ]
+    },
+    {
+      "name": "Continuous monotone world formation; exact retained dry weather/camera/solar/advection",
+      "status": "PASS",
+      "material_points": 13,
+      "weather_samples": 157,
+      "global_fraction_derivative_bound_per_output_frame": 0.9375,
+      "global_dry_weather_fractions": [
+        [
+          293.0,
+          1.0
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          309.0,
+          1.0
+        ],
+        [
+          316.0,
+          1.0
+        ],
+        [
+          329.0,
+          0.003285171294594102
+        ],
+        [
+          332.0,
+          9.489306571701992e-05
+        ]
+      ],
+      "weather_real_elapsed_seconds_unmeasured": true
+    },
+    {
+      "name": "Same unchanged light/view integrators and analytic native resource/radiance bounds",
+      "status": "PASS",
+      "fixed_volume_bounds_RFZ": [
+        [
+          -0.5828462807543698,
+          0.8571899668477277
+        ],
+        [
+          1.377571697100973,
+          2.913631479614245
+        ],
+        [
+          0.97,
+          1.0299999999999998
+        ]
+      ],
+      "density_upper": 54.0,
+      "raw_material_depth_global_bound": 113.74384506160975,
+      "rational_R8_global_bound": 0.9912849355931634,
+      "maximum_R8_after_rounding": 253,
+      "persistent_density_plus_sunlight_bytes": 39321600,
+      "transient_2D_footprint_distance_bytes": 2457600,
+      "retained_native_field_budget_seconds": 240.0,
+      "radiance_bound": {
+        "schema": "S16_RGB_HALO_INTERVAL_BOUND_R01",
+        "camera_value_upper": 9.785089917607213,
+        "legacy_scalar_branch_upper": 9.777113640000001,
+        "threshold_preserved": 10.0,
+        "minimum_headroom": 0.21491008239278742,
+        "worst_candidate_interval": {
+          "time_interval": [
+            309.0,
+            309.25
+          ],
+          "world_z_interval": [
+            0.05768711921325181,
+            0.06
+          ],
+          "component_bounds": [
+            9.785089917607213,
+            4.860848864306884,
+            0.7278201934589712
+          ],
+          "low_alpha_upper": 1.6243662490608737e-35,
+          "clear_upper": [
+            7.2423064,
+            3.5919542,
+            0.5350634514212829
+          ],
+          "halo_upper": [
+            0.009338081101125016,
+            0.013710081139765422,
+            0.006420917900767989
+          ]
+        },
+        "time_intervals": 156,
+        "altitude_intervals": 211,
+        "high_transmission_at_multiplier_upper": 0.8541666666666666,
+        "covers_all_optical_channels_and_convex_interpolants": true,
+        "bound_uses_same_optical_channel_ranges_and_bank": true,
+        "lower_hemisphere_bound": "No clouds; altitude clamp at0 and halo no larger than Z0 interval while solar elevation positive, zero afterward",
+        "not_a_sampled_render_maximum": true
+      },
+      "unchanged_transport_module_sha256": "f80d9ec6d9e030e35a6c0b6d8a3e9d80a775e28f9bc6b1c50afcbb3b62499e24"
+    }
+  ],
+  "no_Blender_locally": true,
+  "no_production_density_grid_or_image_locally": true,
+  "no_reference_image_pixels_in_audit_or_production": true,
+  "native_canaries": [
+    300,
+    309,
+    316
+  ],
+  "source_fps_motion_after_improvement": [
+    293,
+    332
+  ],
+  "open": [
+    "Native macro silhouette, finite thickness and low-grid sampling",
+    "Native sunlight moment/contrast with new volume shape",
+    "Unmeasured continuation beyond image and behind title",
+    "Source309 internal cloud gaps are not all represented by sparse boundary",
+    "Weather formation clock is inferred, not measured meteorology",
+    "Clear-sky palette mismatch316 and high-cirrus stripe morphology remain"
+  ],
+  "visual_pass": false,
+  "motion_pass": false
+}

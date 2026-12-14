@@ -1,0 +1,39 @@
+{
+  "schema": "COASTAL_CONTOUR_SOURCE309_HOLDOUT_R14",
+  "frame": 309,
+  "timestamp_seconds": 12.875,
+  "source_full_frame_sha256": "bace45d8b832b6d5025c1831e090e847c3252789cc924295f71cef679f401e68",
+  "status": "OPEN_NOT_PASS",
+  "method": "Approximate source-only left cloud envelope at selected horizontal rows, independently read before comparing fixed-world predicted boundary. White edges are soft; not used to fit the candidate. Boundary is outer cloudy support, not a dark internal pocket.",
+  "rows": [
+    {
+      "source_y": 70.0,
+      "observed_left_x": 174.0,
+      "uncertainty_px": 15.0,
+      "world_contour_projected_left_x": 153.01255233016556
+    },
+    {
+      "source_y": 165.0,
+      "observed_left_x": 186.0,
+      "uncertainty_px": 15.0,
+      "world_contour_projected_left_x": 262.9638835204387
+    },
+    {
+      "source_y": 230.0,
+      "observed_left_x": 211.0,
+      "uncertainty_px": 15.0,
+      "world_contour_projected_left_x": 249.62700825630793
+    }
+  ],
+  "these_are_midplane_curve_projections_not_native_silhouette": true,
+  "native_3D_thickness_can_change_edges": true,
+  "limitation": "One fixed source316 outline transported with prior wind does not explain every source309 cloud fragment. New silhouette method and humidity front need native evidence; later cloud identity/deformation must not be declared solved.",
+  "no_optimizer_or_followup_shape_tuning_performed": true,
+  "next_native_frames": [
+    300,
+    309,
+    316
+  ],
+  "visual_pass": false,
+  "motion_pass": false
+}
