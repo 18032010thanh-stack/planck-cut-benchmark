@@ -1,3 +1,7 @@
+# Astra Drawn • 14/12/2026
+
+[Xem cảnh Blender, hướng dẫn dựng và ghi chú diễn xuất](stage/DRAWN.md). Tài liệu phía dưới mô tả phiên bản Astra trước đó.
+
 # ASTRA • Every Guy’s Dream House
 
 Bản dựng lại 23 cảnh. Mở `delivery/Astra.mp4` để xem. Có chuyển trắng ngắn ở F0362–0363 và đảo tương phản ở F0589–0597.
