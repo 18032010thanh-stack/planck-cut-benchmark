@@ -1,0 +1,29 @@
+{
+  "schema": "dream-house.scoped-native-review/v1",
+  "scene": "S10",
+  "run_id": 49183110712,
+  "source_commit": "b2307acca52bcca708b04a734fb29ce925f613f0",
+  "artifact_id": 16707135678,
+  "actual_frames": [
+    224,
+    236,
+    248
+  ],
+  "scoped_gate": "CAMERA_CAR_CONTACT_AND_GEOMETRY_PASS",
+  "native_cost_seconds": [
+    75.66,
+    74.08,
+    72.67
+  ],
+  "decision": "Render remaining46 native frames once; preserve3actualcanaries. Finishing/wholefilmreview remains open.",
+  "actual_findings": [
+    "Camera projection follows measured architecture atthree nativepositions; car sitsatleft withoutwallintersection.",
+    "Native roofapertures and clutter arepresent. Existing assetandlightingdifferences remainvisible versusreference.",
+    "Reference islowercontrast/hazier; tone finishing mustbe reviewed in assembledfilm. No90percent claim."
+  ],
+  "preserved_source_helpers": {
+    "production/environment_workshop.py": "33b7fb8558cbdd70e13418f6b729e1a446e27f868c6f131da9c58b50458b4c7d",
+    "production/environment_s10_car.py": "c3a8ff4de293e117dd972766031d023a289ad01f96cb4bb265f62d6b6d79a46f",
+    "production/environment_s10_camera.py": "9adfc2bf785c6fa85607cf39bb8e52443d6b545eb4543a3b80abd195a90283ac"
+  }
+}
