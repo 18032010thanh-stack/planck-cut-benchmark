@@ -335,6 +335,12 @@ class SteelKnifeController:
                     ob.location=hit-rotation@Vector((-half_length,width*.5,back))
                     ob.rotation_euler=rotation.to_euler()
                 st['motion_mode']='R11_source_micro_Z_heel'
+                if wall_micro:
+                    from cutter_projection_r27 import fit_steel
+                    measured=fit_steel(film,ob,float(frame),owner,plane,basis,half_length,back)
+                    if measured is not None:
+                        width,roll=measured
+                        st['motion_mode']='R27_source_both_Z_heel_corners'
             elif axis==1:
                 # Y55 anchors measured on the source S1194/1197/1200;
                 # normalize to owner progress for matching repeated fiber passes.

@@ -967,6 +967,8 @@ class Film:
     cutter.location=Vector(beam_state['edge_center'])-.055*Vector(beam_state['sweep_basis'])
    if beam_state['mode']=='source_timed_keys':
     preserve_measured_projection(cutter,self.cam,self.film,frame,'beam',beam_state['owner_cut'])
+   from cutter_projection_r27 import fit_late_beam
+   if latebeam:fit_late_beam(self,cutter,frame,display_count,stage)
   if cutter==self.beam and not controlled_beam and not final:
    self.beam.scale=(1.,1.,1.)
    if stage in ('chains_transition','molecules','atom'):

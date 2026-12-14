@@ -51,6 +51,24 @@ KEYS={
  (2169,640,310,230,311,780,374))}
 EXIT={'strawberry':2115,'watermelon':2160}
 TERMINAL={'strawberry':2140,'watermelon':2184}
+# R27: source-connected orange silhouette measured by its enclosing circle.
+# Round, coherent contour through S2134/W2179; beyond this, the interior
+# becomes a volume and the same circle fit no longer has a reliable contour.
+# Keep the calibrated physical sphere through the next cut rather than
+# returning prematurely to the generic native trajectory at S2124/W2169.
+LOWER_TAIL={
+ 'strawberry':((2120,304,770,394),(2121,300,768,399),
+ (2122,297,767,406),(2123,300,768,412),(2124,307,777,423),
+ (2125,320,785,433),(2126,334,800,444),(2127,350,814,456),
+ (2128,367,828,468),(2129,382,841,480),(2130,396,850,493),
+ (2131,400,858,499),(2132,402,858,507),(2133,400,857,514),
+ (2134,398,856,520),(2135,397,855,526)),
+ 'watermelon':((2165,304,769,393),(2166,301,766,399),
+ (2167,298,764,406),(2168,301,768,413),(2169,310,776,423),
+ (2170,323,788,434),(2171,339,801,446),(2172,355,818,460),
+ (2173,372,832,472),(2174,382,845,488),(2175,395,854,494),
+ (2176,399,860,505),(2177,399,858,510),(2178,396,858,515),
+ (2179,395,857,521),(2180,392,856,526))}
 
 def ease(x):
     x=max(0.,min(1.,float(x)));return x*x*(3.-2.*x)
@@ -81,7 +99,15 @@ def _role(ob):
 def _anchor(film,frame,role):
     keys=KEYS[film];t=max(keys[0][0],min(keys[-1][0],frame))
     cols=(1,2,3) if role=='upper' else (4,5,6)
-    return tuple(curve_value(tuple((row[0],row[c]) for row in keys),t) for c in cols)
+    normal=tuple(curve_value(tuple((row[0],row[c]) for row in keys),t) for c in cols)
+    if role=='lower':
+        tail=LOWER_TAIL[film]
+        if frame>=tail[0][0]-3:
+            t2=max(tail[0][0],min(tail[-1][0],frame))
+            fitted=tuple(curve_value(tuple((row[0],row[c]) for row in tail),t2) for c in (1,2,3))
+            q=ease((frame-tail[0][0]+3)/3.)
+            return tuple(a+(b-a)*q for a,b in zip(normal,fitted))
+    return normal
 
 def _fit(ob,cam,target,weight):
     from mathutils import Vector,Matrix
@@ -124,10 +150,12 @@ def apply(shot,stage,count,frame):
             for ob in candidates:
                 _remember(ob);ob.hide_render=True
             continue
-        if frame>end or not candidates:continue
+        if not candidates or (role=='upper' and frame>end):continue
         ob=next((o for o in active if o.get('secondary_nucleon') or o.get('micro_role')=='single_nucleon'),candidates[0])
         weight=ease((frame-(start-4))/4.)
-        if role=='lower':weight*=1.-ease((frame-(end-8))/8.)
+        if role=='lower':
+            tail_end=LOWER_TAIL[film][-1][0]
+            weight*=1.-ease((frame-tail_end)/max(1.,TERMINAL[film]-tail_end))
         _fit(ob,shot.cam,_anchor(film,frame,role),weight)
         if role=='upper' and weight>=.99:
             for duplicate in candidates:

@@ -187,7 +187,21 @@ def _nucleon_material(name, warm=True):
     final=_node(ns,'ShaderNodeMixRGB','R26_NUCLEON_ROUND_SHADING')
     final.blend_type='MULTIPLY';final.inputs[0].default_value=1.
     ls.new(tint.outputs[0],final.inputs[1]);ls.new(falloff,final.inputs[2])
-    ls.new(final.outputs[0],p.inputs['Emission Color'])
+    # R26 actual center medians match within a few RGB levels, but the
+    # opaque spheres lack the source's soft irregular interior detail.
+    # Add subtle native 3D noise only when per-object contrast is enabled.
+    coords=_node(ns,'ShaderNodeTexCoord','R27_NUCLEON_NATIVE_COORDS')
+    mottling=_node(ns,'ShaderNodeTexNoise','R27_NUCLEON_SOFT_MOTTLING')
+    mottling.noise_dimensions='3D'
+    mottling.inputs['Scale'].default_value=5.5
+    mottling.inputs['Detail'].default_value=2.0
+    mottling.inputs['Roughness'].default_value=.6
+    ls.new(coords.outputs['Generated'],mottling.inputs['Vector'])
+    perturb=_math(ns,ls,'MULTIPLY',_math(ns,ls,'SUBTRACT',mottling.outputs['Fac'],.5),_math(ns,ls,'MULTIPLY',contrast,.64))
+    grain=_node(ns,'ShaderNodeMixRGB','R27_NUCLEON_NATIVE_DETAIL')
+    grain.blend_type='MULTIPLY';grain.inputs[0].default_value=1.
+    ls.new(final.outputs[0],grain.inputs[1]);ls.new(_math(ns,ls,'ADD',1.,perturb),grain.inputs[2])
+    ls.new(grain.outputs[0],p.inputs['Emission Color'])
     out=_node(ns,'ShaderNodeOutputMaterial');ls.new(p.outputs[0],out.inputs['Surface'])
     mat.diffuse_color=target+(1,)
     mat['R04_source_pixel_target']='warm246,212,192' if warm else 'cool208,216,232'

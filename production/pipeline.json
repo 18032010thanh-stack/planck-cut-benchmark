@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R26-native-nucleon-remnant-and-surface-optics",
+  "request_id": "R27-native-cutter-projection-and-nucleon-continuity",
   "fps": 60,
   "size": [
     1080,
@@ -113,9 +113,14 @@
         2114,
         2115,
         2116,
+        2122,
         2123,
         2124,
         2125,
+        2129,
+        2130,
+        2131,
+        2132,
         2139,
         2140,
         2141,
@@ -172,6 +177,9 @@
         1140,
         1141,
         1160,
+        1161,
+        1162,
+        1163,
         1180,
         1200,
         1230,
@@ -244,9 +252,14 @@
         2159,
         2160,
         2161,
+        2167,
         2168,
         2169,
         2170,
+        2174,
+        2175,
+        2176,
+        2177,
         2183,
         2184,
         2185,
@@ -298,7 +311,7 @@
   },
   "limits": {
     "max_parallel": 20,
-    "max_qa_jobs": 6,
+    "max_qa_jobs": 10,
     "chunk_frames": 4,
     "chunk_timeout_seconds": 6300
   },
@@ -309,32 +322,52 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "R25 first actual renders: 13 native frames verified against SHA/plan; W2152-2161 shows exact upper exit W2160 and improved main spheres, but missing orange remnant particles and flat selected sphere. Source W2158 center235/189/164 vs R25 245/212/193; S2113 234/191/163. Add scoped native remnant meshes to existing discarded owner parents and measured per-object color/facing control. Remnant ownership/depth and occluded landmarks are hypotheses, not approval. Preserve all other R25 geometry/camera and R20 volume controls. R25 integrated QA remains running; focused R26 uses only 20 changed-region frames in six jobs.",
+  "notes": "Actual R26 20/20 native frames and six clips passed technical QA. Lower selected color matches source medians (e.g. S2113 RGB235/192/165 vs234/191/164), restored two visible remnant objects. But S2124 source lower center307/777 diameter423 vs R26 202/760 d376, W2169 center310/776 vs R26 167/745. Premature R25 calibration fade fixed using measured continuous source silhouette through the next cut, then smooth handoff to volume. Fit source 20 consecutive late-beam leading-edge observations in actual X cut plane (exact start S2115/W2160). Correct likely wrong near/far Z steel heel anchor by solving both native corner rays for owners S48/W57; partially occluded endpoints estimated. Subtle native 3D surface detail; not a visual acceptance claim. Only 40 targeted frames, 10 jobs; no full production authorization.",
   "canary_batch_frames": 5,
   "canary_priority_frames": {
     "strawberry": [
-      2107,
-      2108,
-      2109,
+      1068,
+      1069,
+      1070,
+      1071,
       2113,
       2114,
       2115,
       2116,
+      2122,
       2123,
       2124,
-      2125
+      2125,
+      2129,
+      2130,
+      2131,
+      2132,
+      2139,
+      2140,
+      2141,
+      2142
     ],
     "watermelon": [
-      2152,
-      2153,
-      2154,
+      1160,
+      1161,
+      1162,
+      1163,
       2158,
       2159,
       2160,
       2161,
+      2167,
       2168,
       2169,
-      2170
+      2170,
+      2174,
+      2175,
+      2176,
+      2177,
+      2183,
+      2184,
+      2185,
+      2186
     ]
   },
   "paired_benchmarks": false,
@@ -345,131 +378,204 @@
   },
   "canary_frames": {
     "strawberry": [
-      2107,
-      2108,
-      2109,
+      1068,
+      1069,
+      1070,
+      1071,
       2113,
       2114,
       2115,
       2116,
+      2122,
       2123,
       2124,
-      2125
+      2125,
+      2129,
+      2130,
+      2131,
+      2132,
+      2139,
+      2140,
+      2141,
+      2142
     ],
     "watermelon": [
-      2152,
-      2153,
-      2154,
+      1160,
+      1161,
+      1162,
+      1163,
       2158,
       2159,
       2160,
       2161,
+      2167,
       2168,
       2169,
-      2170
+      2170,
+      2174,
+      2175,
+      2176,
+      2177,
+      2183,
+      2184,
+      2185,
+      2186
     ]
   },
   "motion_ranges": {
     "strawberry": [
       [
-        2107,
-        2109
+        1068,
+        1071
       ],
       [
         2113,
         2116
       ],
       [
-        2123,
+        2122,
         2125
+      ],
+      [
+        2129,
+        2132
+      ],
+      [
+        2139,
+        2142
       ]
     ],
     "watermelon": [
       [
-        2152,
-        2154
+        1160,
+        1163
       ],
       [
         2158,
         2161
       ],
       [
-        2168,
+        2167,
         2170
+      ],
+      [
+        2174,
+        2177
+      ],
+      [
+        2183,
+        2186
       ]
     ]
   },
   "review_scope": {
     "reference_runs": [
       49219531355,
-      49217668212
+      49221024321
     ],
-    "expected_unique_native_frames": 20,
-    "expected_jobs": 6,
-    "motion_native_frames": 20,
+    "expected_unique_native_frames": 40,
+    "expected_jobs": 10,
+    "motion_native_frames": 40,
     "native_motion_windows": {
       "strawberry": [
         [
-          2107,
-          2109
+          1068,
+          1071
         ],
         [
           2113,
           2116
         ],
         [
-          2123,
+          2122,
           2125
+        ],
+        [
+          2129,
+          2132
+        ],
+        [
+          2139,
+          2142
         ]
       ],
       "watermelon": [
         [
-          2152,
-          2154
+          1160,
+          1163
         ],
         [
           2158,
           2161
         ],
         [
-          2168,
+          2167,
           2170
+        ],
+        [
+          2174,
+          2177
+        ],
+        [
+          2183,
+          2186
         ]
       ]
     },
     "new_identity_required": true,
     "no_full_production_authorization": true,
     "source_observations": [
-      "S2114/W2159 last visible upper + bottom departing remnant; absent S2115/W2160.",
-      "Right orange remnant visible until roughly S2127/W2171; reconstruct native discarded Y owner, exact depth unverified.",
-      "W2158 selected circle center RGB235/189/164 versus R25 245/212/193; source annulus229/182/151."
+      "R26 measured center color S2113 within 1 RGB level/channel of source; W2158 within3.",
+      "R26 lower sphere centroid jumps at S2124/W2169 as calibration fades; source contour measured through S2135/W2180.",
+      "Source X beam leading edge y at x540: S2115=206, S2124=1427; W2160=200, W2169=1457. Ten consecutive source line fits per film.",
+      "S1068/W1161 steel visible source, insufficient in R25. Actual Z heel two-corner native fit; hidden corners and exit tail estimated."
     ]
   },
   "qa_motion_chunk_frames": 4,
   "qa_measured_frame_seconds": {
     "strawberry": {
-      "2107": 18,
-      "2108": 18,
-      "2109": 18,
-      "2113": 18,
-      "2114": 18,
-      "2115": 18,
-      "2116": 18,
-      "2123": 18,
-      "2124": 18,
-      "2125": 18
+      "1068": 95,
+      "1069": 95,
+      "1070": 95,
+      "1071": 95,
+      "2113": 30,
+      "2114": 30,
+      "2115": 30,
+      "2116": 30,
+      "2122": 30,
+      "2123": 30,
+      "2124": 30,
+      "2125": 30,
+      "2129": 30,
+      "2130": 30,
+      "2131": 30,
+      "2132": 30,
+      "2139": 30,
+      "2140": 30,
+      "2141": 30,
+      "2142": 30
     },
     "watermelon": {
-      "2152": 18,
-      "2153": 18,
-      "2154": 18,
-      "2158": 18,
-      "2159": 18,
-      "2160": 18,
-      "2161": 18,
-      "2168": 18,
-      "2169": 18,
-      "2170": 18
+      "1160": 95,
+      "1161": 95,
+      "1162": 95,
+      "1163": 95,
+      "2158": 30,
+      "2159": 30,
+      "2160": 30,
+      "2161": 30,
+      "2167": 30,
+      "2168": 30,
+      "2169": 30,
+      "2170": 30,
+      "2174": 30,
+      "2175": 30,
+      "2176": 30,
+      "2177": 30,
+      "2183": 30,
+      "2184": 30,
+      "2185": 30,
+      "2186": 30
     }
   },
   "qa_balance_stills": true,
