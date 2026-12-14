@@ -1,0 +1,88 @@
+name: EP04 Chocolate food continuation proof
+on:
+  push:
+    branches: [planck-chocolate-ep04-20261214]
+    paths:
+      - chocolate_next/food_sequence.py
+      - chocolate_next/section_domains.py
+      - .github/workflows/planck-chocolate-food.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ep04-chocolate-food-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify license, source and exact domains
+        run: |
+          python3 -m py_compile chocolate/*.py chocolate_next/*.py
+          python3 chocolate_next/section_domains.py
+          python3 chocolate/asset_intake.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chocolate-food-input-${{ github.run_id }}
+          path: chocolate-input/
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/planck-blender
+          key: planck-blender-4.3.2-linux-x64-4da1c956673c0485
+      - run: bash production/pipeline_tools/setup_blender.sh
+      - name: Validate all 1055 native food frame states and independent seeks
+        run: |
+          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python chocolate_next/food_sequence.py -- --asset chocolate-input/chocolate.glb --lock chocolate-input/asset_lock.json --output food-validation --validate-only
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: chocolate-food-state-proof-${{ github.run_id }}
+          path: food-validation/
+          retention-days: 7
+          if-no-files-found: warn
+  visual-proof:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - id: seam-and-solid
+            frames: "451,452,453,477,586,796,797,798"
+          - id: granules-and-crystals
+            frames: "1000,1219,1220,1221,1380,1506"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: chocolate-food-input-${{ github.run_id }}
+          path: chocolate-input
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/planck-blender
+          key: planck-blender-4.3.2-linux-x64-4da1c956673c0485
+      - run: bash production/pipeline_tools/setup_blender.sh
+      - name: Render native macro-to-food seam and subsequent risk frames
+        env:
+          FRAMES: ${{ matrix.frames }}
+        run: |
+          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python chocolate_next/food_sequence.py -- --asset chocolate-input/chocolate.glb --lock chocolate-input/asset_lock.json --output food-proof --frames "$FRAMES"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: chocolate-food-${{ matrix.id }}-${{ github.run_id }}
+          path: food-proof/
+          retention-days: 7
+          if-no-files-found: warn
