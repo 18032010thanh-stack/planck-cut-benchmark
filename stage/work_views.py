@@ -10,6 +10,7 @@ import ink, warehouse, structure
 import meshink as m
 from mathutils import Vector as V
 from motion_master.action_templates import solve_pose, projected_joint_pole
+from motion_master.solve import add, sub, mul, unit, solve_joint
 from motion_master.drawing_views import draw_work_head
 
 VERSION = 's12-explicit-work-views-05-candidate'
@@ -20,8 +21,10 @@ VIEW_RULES = (
     ((284,285),'raised_calm','front, chin slightly raised; closed mouth; free arm down'),
     ((286,287),'overhead_away','upward/away left head; sleeve occludes mouth'),
     ((288,289),'overhead_away','same higher airborne held view, no readable front smile'),
+    ((296,297),'wheel_high_rear','raised wheel-operating palm; source-hidden opposite hand relaxed'),
     ((298,299),'kneel_rear','broad rear folded kneel, short nape, both real engine palms'),
     ((303,305),'push_down','downward three-quarter closed face; real floor and car palms'),
+    ((308,309),'stand_away','away-left low handwork at real stand; two observed small palm patches'),
     ((310,311),'low_down','front three-quarter down gaze, closed mouth, compact low elbows'),
     ((312,314),'crouch_rear','rear crouch; physical flywheel occlusion is an environment gate'),
     ((320,321),'kneel_rear_threequarter','rear/right small cheek; near free hand down, far cabinet palm'),
@@ -157,6 +160,7 @@ def _family(pose,key):
     evidence=[_floor(xy) if str(i) not in cfg.get('unweighted_foot_offsets',{}) else None for i,xy in enumerate(cfg['floor_pixels'])]
     origin=evidence[0][0]
     for k in ('hip','chest','head'):p[k]=list(origin+V(cfg[k+'_offset']))
+    p['origin']=list(origin)
     p['feet']=[list(e[0]) if e is not None else [float(origin[j])+cfg['unweighted_foot_offsets'][str(i)][j] for j in range(3)] for i,e in enumerate(evidence)]
     for k in ('shoulder_axis','knee_hints','elbow_hints','look','direction','head_tilt','neck_axis',
               'hand_modes','contact_hands','foot_profile','template_id','template_version','support_points'):
@@ -199,8 +203,40 @@ def _family(pose,key):
     return p
 
 
+def _surface_pixel(name,xy):
+    """First real polygon on the observed palm ray; never a screen clamp."""
+    root=m.scene.objects[name];D=(m.cast(*xy,1)-m.eye).normalized();hits=[]
+    for ob in [root,*root.children_recursive]:
+        if ob.type!='MESH' or ob.hide_render:continue
+        inv=ob.matrix_world.inverted_safe();hit,co,no,index=ob.ray_cast(inv@m.eye,(inv.to_3x3()@D).normalized())
+        if hit:
+            point=ob.matrix_world@co;normal=(inv.to_3x3().transposed()@no).normalized()
+            hits.append(((point-m.eye).length,point,normal,ob.name))
+    if not hits:raise ValueError(('measured palm ray misses physical target',name,xy))
+    _,point,normal,obj=min(hits,key=lambda row:row[0])
+    return list(point),dict(object=obj,point=list(point),normal=list(normal),reference_pixel=list(xy),
+                           projected_pixel=list(m.screen(point)),status='ACTUAL_SURFACE_NATIVE_QA_PENDING')
+
+
+def _solve_work(p):
+    axis=p.get('work_shoulder_axis')
+    if axis is None:return solve_pose(p)
+    # An independently turned shoulder girdle is a normal torso twist. The
+    # original hip axes, leg chains, pelvis, soles and chest stay exact.
+    base=copy.deepcopy(p)
+    old_axis=p.get('shoulder_axis') or ((1,0,0) if p['look']!='side' else unit((.34,.94,0)))
+    base['grips']=[add(add(p['chest'],mul(old_axis,(2*i-1)*.148)),(0,0,-.5)) for i in range(2)]
+    J=solve_pose(base)
+    for i in range(2):
+        A=add(p['chest'],mul(axis,(2*i-1)*.148));P=p['grips'][i]
+        W=sub(P,mul(unit(sub(P,A)),.061))
+        E=solve_joint(A,W,.333,.318,p['elbow_hints'][i])
+        for key,value in [('shoulder',A),('elbow',E),('wrist',W),('palm',P)]:J[key+str(i)]=value
+    return J
+
+
 def _pole(p,kind,i,xy):
-    J=solve_pose(p);upper,lower=(.333,.318) if kind=='elbow' else (.451,.442)
+    J=_solve_work(p);upper,lower=(.333,.318) if kind=='elbow' else (.451,.442)
     a=J[('shoulder' if kind=='elbow' else 'hip')+str(i)]
     b=J[('wrist' if kind=='elbow' else 'ankle')+str(i)]
     hints=p.get(kind+'_hints') or [(-.62,-.22,-1),(.62,-.22,-1)]
@@ -220,6 +256,27 @@ def _retarget(f,pose):
         p['hand_modes'][0]='loose';_pole(p,'elbow',0,(80,503))
         p['head_tilt']=-.14
         p['observation']+='; source free sleeve descends behind car; free endpoint depth inferred'
+    elif kind=='wheel_high_rear':
+        palm,evidence=_surface_pixel('V4 cleanup control flywheel',(284,472))
+        p['grips'][1]=palm;p['grips'][0]=list(V(p['chest'])+V((-.12,.10,-.52)))
+        p['hand_modes']=['loose','grip'];p['contact_hands']=[1];p['contact_targets']={'1':evidence['object']}
+        p['elbow_hints']=[(0,1,-1),(1,0,-1)];_pole(p,'elbow',0,(266,499));_pole(p,'elbow',1,(280,478))
+        p['contact_evidence']={'raised_operating_palm':evidence,'other_hand':'SOURCE_HIDDEN_RELAXED_UNLOADED_INFERENCE'}
+        p['sweep_contact_surface']=True
+        p['observation']='Source raised wheel-operating hand; earlier low hub contact withdrawn. Actual visible rim polygon is bound at284,472,1px from source blur estimate; opposite hidden hand has no claimed load.'
+    elif kind=='stand_away':
+        contacts=[_surface_pixel('V2 rear flywheel stand',xy) for xy in ((287,498),(297,494))]
+        p['grips']=[q[0] for q in contacts];p['contact_targets']={str(i):q[1]['object'] for i,q in enumerate(contacts)}
+        p['contact_hands']=[0,1];p['hand_modes']=['grip','grip']
+        p['shoulder_axis']=p.get('shoulder_axis') or list(unit((.34,.94,0)))
+        p['work_shoulder_axis']=(1,0,0);p['elbow_hints']=[(0,1,-1),(0,1,-1)]
+        p['look']='back';p['head']=list(m.cast(312,478,m.depth(V(p['head']))))
+        _pole(p,'elbow',0,(308,498));_pole(p,'elbow',1,(316,494))
+        p['contact_evidence']={'low_stand_palms':[q[1] for q in contacts],
+                               'source_uncertainty_px':3,'second_small_palm_patch':'source-visible but blurred'}
+        p['view_retarget']['independent_girdle']='shoulders rotate to worldX; original hips, legs, soles, pelvis and chest exact'
+        p['sweep_contact_surface']=True
+        p['observation']='Source low stand work with rear-left lowered head. Two realstand palms, fixed333/318/61mm arms and independent shoulder girdle; original lower body/chest retained, no reach clamp.'
     elif kind=='kneel_rear':
         p=_family(p,'kneel299');p['arm_order']='behind_torso'
         _pole(p,'elbow',0,(446,562));_pole(p,'elbow',1,(472,561))
@@ -241,6 +298,7 @@ def _retarget(f,pose):
 
 def _head(kind):
     """Authored view drawings. No source pixels, raster or generated imagery."""
+    kind={'wheel_high_rear':'crouch_rear','stand_away':'kneel_rear_threequarter'}.get(kind,kind)
     if kind=='raised_calm':
         # Raised chin, closed half-lidded front. Reuse the original character
         # vocabulary, with a measured wider cheek and no effort mouth.
@@ -322,10 +380,12 @@ def _view_scope(spec,structure_module,previous_scope):
         # Both views terminate at the original structural contact pixel. A
         # folded plantar view replaces the unrelated flat side-running shoe.
         if index==0:
-            ink.push(0,0,.47 if kind=='kneel_rear_threequarter' else .04)
-            ink.p('M-43 -3 Q-59 -24 -49 -75 L-30 -127 Q-19 -150 8 -151 Q48 -145 53 -112 L50 -39 Q47 -11 20 -4 L-43 -3Z','e8e6dd',5)
-            ink.p('M-35 -11 Q-50 -27 -41 -73 L-22 -125 Q-13 -140 8 -141',None,2,'6c6868')
-            ink.pop()
+            if kind=='kneel_rear_threequarter':
+                ink.p('M-58 -3 Q-69 -16 -55 -44 L-6 -119 Q16 -147 40 -126 Q69 -105 48 -69 L13 -9 Q-1 -2 -58 -3Z','e8e6dd',5)
+                ink.p('M-49 -12 Q-58 -22 -47 -42 L1 -115 Q17 -135 37 -119',None,2,'6c6868')
+            else:
+                ink.p('M-43 -3 Q-59 -24 -49 -75 L-30 -127 Q-19 -150 8 -151 Q48 -145 53 -112 L50 -39 Q47 -11 20 -4 L-43 -3Z','e8e6dd',5)
+                ink.p('M-35 -11 Q-50 -27 -41 -73 L-22 -125 Q-13 -140 8 -141',None,2,'6c6868')
         else:
             ink.p('M-45 -3 L-51 -34 Q-41 -64 -10 -68 L31 -45 39 -9 Q0 -1 -45 -3Z','e8e6dd',5)
             ink.p('M-42 -13 Q-5 -7 31 -18',None,2,'6c6868')
@@ -346,33 +406,48 @@ def _push(f,notes,original_library):
     seed=dict(template_id='original.fixed_palm_car_push',grips=[list(q[0]) for q in contacts],
               contact_targets={str(i):q[1] for i,q in enumerate(contacts)},phase=0,
               support_points=['sole0','sole1'],contact_evidence={})
-    p=_family(seed,'push303');p['drawing_view']={'id':'work.v05.push_down','source_hold':[303,305],
+    p=_family(seed,'push303')
+    p['grips'][1],near_evidence=_surface_pixel(name,(62,594))
+    p['contact_targets']['1']=near_evidence['object']
+    p['contact_evidence']['near_palm']=near_evidence
+    p['view_retarget']['fixed_car_palms_preserved']=False
+    p['view_retarget']['old_near_palm_withdrawn']='Old26.1,574.6 physical point was41px away from source-visible near palm62,594; samecar unchanged'
+    p['view_retarget']['far_palm_preserved']=True
+    _pole(p,'elbow',1,(94,564))
+    p['arm_order']='near_arm1'
+    p['drawing_view']={'id':'work.v05.push_down','source_hold':[303,305],
         'mouth':'closed','source_view':'downward three-quarter, short neck','no_blink':True,'neck_before_collar':[p['chest'],p['head']]}
     p['view_retarget']['neck_garment_order']='Actual neck path before native hoodie/collar; no mask or skin erasure'
     original_library(f,notes,p,c['action_id'],name,force=-structure.Y)
-    notes[-1]['mesh']=[q[1] for q in contacts]
+    notes[-1]['mesh']=[contacts[0][1],near_evidence['object']]
+    notes[-1]['native_2d_head_view']['physical_head_anchor_unchanged']=False
     notes[-1]['source_work_view']={'version':VERSION,'hold':[303,305],'family':'push_down',
-                                  'scope':'physical source sole bottoms + fixed car palms + native down view',
+                                  'scope':'physical source sole bottoms, same-car corrected visible near palm, preserved far palm, native down view',
                                   'native_visual_status':'PENDING'}
 
 
 def act(f,notes):
-    """Drop-in S12 work adapter. Outside the18 revised positions, exact bypass."""
+    """Drop-in S12 work adapter. Outside the22 revised positions, exact bypass."""
     rule=_rule(f)
     if rule is None:return warehouse.work(f,notes)
     original_library=warehouse.library_pose;original_scope=warehouse.scoped_work_head
-    original_push=warehouse.pushcar
+    original_push=warehouse.pushcar;original_solve=warehouse.solve_pose
     def library(fr,ns,pose,*args,**kwargs):
         p=_retarget(fr,pose)
+        args=list(args)
+        if rule[1]=='wheel_high_rear':args[1]='V4 cleanup control flywheel'
+        elif rule[1]=='stand_away':args[1]='V2 rear flywheel stand'
         answer=original_library(fr,ns,p,*args,**kwargs)
+        if ns[-1].get('native_2d_head_view'):
+            ns[-1]['native_2d_head_view']['physical_head_anchor_unchanged']=rule[1] not in ('kneel_rear','kneel_rear_threequarter','stand_away')
         ns[-1]['source_work_view']={'version':VERSION,'hold':list(rule[0]),'family':rule[1],
             'source_sha256':SOURCE_SHA256,'source_view':rule[2],'mouth':'closed_or_source_occluded',
             'native_visual_status':'PENDING'}
         return answer
     try:
-        warehouse.library_pose=library
+        warehouse.library_pose=library;warehouse.solve_pose=_solve_work
         warehouse.scoped_work_head=lambda spec,mod:_view_scope(spec,mod,original_scope)
         if rule[1]=='push_down':warehouse.pushcar=lambda fr,ns:_push(fr,ns,original_library)
         return warehouse.work(f,notes)
     finally:
-        warehouse.library_pose=original_library;warehouse.scoped_work_head=original_scope;warehouse.pushcar=original_push
+        warehouse.library_pose=original_library;warehouse.scoped_work_head=original_scope;warehouse.pushcar=original_push;warehouse.solve_pose=original_solve

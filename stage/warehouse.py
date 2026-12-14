@@ -286,9 +286,12 @@ def sweep_grasp_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,l
    p('M-13 -45 L-10 -28 M3 -47 L4 -28 M17 -44 L15 -32 M-24 -19 Q-4 -33 10 -18 L3 -12 -12 -15',None,2.8)
   pop()
  for i in (1,0):drawleg(i)
- drawarm(1)
- if arm_order=='behind_torso':drawarm(0)
- elif arm_order!='standard':raise ValueError(('unknown arm draw order',arm_order))
+ if arm_order=='near_arm1':
+  drawarm(0)
+ else:
+  drawarm(1)
+  if arm_order=='behind_torso':drawarm(0)
+  elif arm_order!='standard':raise ValueError(('unknown arm draw order',arm_order))
  use_surface([hip,chest,facecenter,*K1,*feet])
  a,b=P(hip),P(chest);theta=atan2(b[0]-a[0],a[1]-b[1]);height=math.dist(a,b)/s
  push(*a,theta,s,s)
@@ -308,11 +311,13 @@ def sweep_grasp_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,l
  else:ink.face('back' if look=='back' else expression,.04,.28,0,0,0)
  pop()
  if arm_order=='standard':drawarm(0)
+ elif arm_order=='near_arm1':drawarm(1)
  cel.done()
  notes[-1]['native_contact_surface']={'profile':'sweep.common_body_independent_arms.v03',
   'body_controls':'head torso legs share pelvis chest head knees soles surface; native paint order retained',
   'hand_controls':'own shoulder elbow wrist palm plus original contact relief',
   'no_source_pixels':True,'native_2d_paths':True}
+ if arm_order=='near_arm1':notes[-1]['native_contact_surface']['arm_order']='near_arm1'
 
 
 def library_pose(f,notes,pose,label,target,support='V2 foundation floor',contract_id=None,force=-Z):

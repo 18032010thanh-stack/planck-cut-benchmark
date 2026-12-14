@@ -1,0 +1,2379 @@
+{
+  "status": "PHYSICAL_GEOMETRY_AND_NATIVE_VECTOR_PASS_ACTUAL_NATIVE_REQUIRED",
+  "exact_native_scope": [
+    294,
+    296,
+    298,
+    303,
+    308,
+    310,
+    312,
+    320,
+    323,
+    324
+  ],
+  "work_view_freeze": {
+    "name": "S12 late22 work-view/contact candidate",
+    "source_file": "stage/work_views.py",
+    "source_sha256": "868e9cb15a89f793d5bf3758ad14c42e6c0cd0551003d5ea93a93ee027094e24",
+    "api": "work_views.act(frame, notes); entire S12 delegates unchanged frames to warehouse.work",
+    "dispatch_owned_by_root": [
+      "stage/build.py",
+      "production/render.py"
+    ],
+    "changed_actor_positions": [
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      296,
+      297,
+      298,
+      299,
+      303,
+      304,
+      305,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      320,
+      321
+    ],
+    "native_2d_only": true,
+    "source_files_edited_by_this_freeze": [
+      "stage/work_views.py"
+    ],
+    "dependencies_sha256": {
+      "stage/work_views.py": "868e9cb15a89f793d5bf3758ad14c42e6c0cd0551003d5ea93a93ee027094e24",
+      "stage/warehouse.py": "83515c163059cff2dcf2f1dd3c8f57955b8cc0df78b3b1ab325a7b0fc736fc0d",
+      "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+      "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+      "motion_master/action_templates.py": "32f760e2667ee243f39530db85dca10c5fc22376f02f9c796df4a6d3755ccfb9",
+      "motion_master/solve.py": "e4ad3f8f53de951e8a1ba40f53a1898cd91b1fefda4ae182b54c217b900468c2",
+      "motion_master/reference_contracts.json": "33b3193f93008938e4581dc0e3b0db0892033626add493d024429c3c166a3f2d",
+      "motion_master/drawing_views.py": "a641be5fed8769d2717db71d19a413b8cf585a487ed0e918defeb614f81bcc59",
+      "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+      "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+      "production/environment.py": "8321b6f0f33b3d1c7b705c4429aef6ca01c636fb52c91aef917eb9505300d2a5",
+      "production/environment_assets.py": "073d762833fcfa256245966b187a7d98af20c586a4119e903c5ba564d4c95f6a",
+      "production/environment_workshop.py": "33b7fb8558cbdd70e13418f6b729e1a446e27f868c6f131da9c58b50458b4c7d",
+      "production/environment_s12_aperture.py": "a000362d47e4ea19ca36abffac92d9956a755fcebf2f868638bff2e03bf260fa",
+      "production/environment_s12_car.py": "ab3a43a01e14a0d5998f7e4683b163b5131ade9b2a8c21ba749e7d981b658981",
+      "production/environment_s12_flywheel.py": "09e4328a2e2c80a9b43861a72b3f162e6163391b0e7eb7c61f27edfaecc3ffa7",
+      "production/environment_s12_structure.py": "df8faf1a3889e05c965fa8ab348a32146882cd96f3e900b8e8f961c719f429b0"
+    },
+    "required_new_dependencies": [
+      "stage/work_views.py",
+      "motion_master/drawing_views.py",
+      "production/environment_s12_flywheel.py",
+      "production/environment_s12_structure.py"
+    ],
+    "writer_requires": "warehouse.sweep_grasp_pose common BODY(head+torso+legs), independent arm surfaces, arm_order=near_arm1 default preserving opt-in for303\u2013305",
+    "physical_contacts": [
+      {
+        "frame": 296,
+        "hand": 1,
+        "object": "V2 rear lathe large flywheel",
+        "point": [
+          0.433436,
+          10.137995,
+          1.641362
+        ],
+        "normal": [
+          0.8742328882217407,
+          -0.31020721793174744,
+          -0.3734811246395111
+        ],
+        "reference_pixel": [
+          284,
+          472
+        ],
+        "projected_pixel": [
+          284.0000231221273,
+          472.00004595517754
+        ],
+        "palm_surface_error_m": 6.780839141265284e-07,
+        "pixel_error": 5.144425247913371e-05
+      },
+      {
+        "frame": 297,
+        "hand": 1,
+        "object": "V2 rear lathe large flywheel",
+        "point": [
+          0.433436,
+          10.137995,
+          1.641362
+        ],
+        "normal": [
+          0.8742328882217407,
+          -0.31020721793174744,
+          -0.3734811246395111
+        ],
+        "reference_pixel": [
+          284,
+          472
+        ],
+        "projected_pixel": [
+          284.0000231221273,
+          472.00004595517754
+        ],
+        "palm_surface_error_m": 6.780839141265284e-07,
+        "pixel_error": 5.144425247913371e-05
+      },
+      {
+        "frame": 303,
+        "hand": 1,
+        "object": "Object_4",
+        "point": [
+          -1.420665,
+          4.814486,
+          0.767924
+        ],
+        "normal": [
+          0.8385511636734009,
+          0.11099474132061005,
+          0.5333969593048096
+        ],
+        "reference_pixel": [
+          62,
+          594
+        ],
+        "projected_pixel": [
+          62.00002717372638,
+          593.9999257671614
+        ],
+        "palm_surface_error_m": 6.48429514580562e-07,
+        "pixel_error": 7.905014698452015e-05
+      },
+      {
+        "frame": 304,
+        "hand": 1,
+        "object": "Object_4",
+        "point": [
+          -1.420665,
+          4.814486,
+          0.767924
+        ],
+        "normal": [
+          0.8385511636734009,
+          0.11099474132061005,
+          0.5333969593048096
+        ],
+        "reference_pixel": [
+          62,
+          594
+        ],
+        "projected_pixel": [
+          62.00002717372638,
+          593.9999257671614
+        ],
+        "palm_surface_error_m": 6.48429514580562e-07,
+        "pixel_error": 7.905014698452015e-05
+      },
+      {
+        "frame": 305,
+        "hand": 1,
+        "object": "Object_4",
+        "point": [
+          -1.420665,
+          4.814486,
+          0.767924
+        ],
+        "normal": [
+          0.8385511636734009,
+          0.11099474132061005,
+          0.5333969593048096
+        ],
+        "reference_pixel": [
+          62,
+          594
+        ],
+        "projected_pixel": [
+          62.00002717372638,
+          593.9999257671614
+        ],
+        "palm_surface_error_m": 6.48429514580562e-07,
+        "pixel_error": 7.905014698452015e-05
+      },
+      {
+        "frame": 308,
+        "hand": 0,
+        "object": "V2 rear flywheel stand",
+        "point": [
+          0.499586,
+          10.213013,
+          1.127193
+        ],
+        "normal": [
+          -0.8845450282096863,
+          -0.4664548933506012,
+          0.0
+        ],
+        "reference_pixel": [
+          287,
+          498
+        ],
+        "projected_pixel": [
+          286.9999718816894,
+          497.99999563001575
+        ],
+        "palm_surface_error_m": 5.061749204457171e-07,
+        "pixel_error": 2.8455863232733468e-05
+      },
+      {
+        "frame": 308,
+        "hand": 1,
+        "object": "V2 rear flywheel stand",
+        "point": [
+          0.686815,
+          10.097582,
+          1.212068
+        ],
+        "normal": [
+          0.09244754165410995,
+          -0.9957176446914673,
+          0.0
+        ],
+        "reference_pixel": [
+          297,
+          494
+        ],
+        "projected_pixel": [
+          296.99998318787505,
+          494.000006024013
+        ],
+        "palm_surface_error_m": 4.4245562129814877e-07,
+        "pixel_error": 1.785878713161922e-05
+      },
+      {
+        "frame": 309,
+        "hand": 0,
+        "object": "V2 rear flywheel stand",
+        "point": [
+          0.499586,
+          10.213013,
+          1.127193
+        ],
+        "normal": [
+          -0.8845450282096863,
+          -0.4664548933506012,
+          0.0
+        ],
+        "reference_pixel": [
+          287,
+          498
+        ],
+        "projected_pixel": [
+          286.9999718816894,
+          497.99999563001575
+        ],
+        "palm_surface_error_m": 5.061749204457171e-07,
+        "pixel_error": 2.8455863232733468e-05
+      },
+      {
+        "frame": 309,
+        "hand": 1,
+        "object": "V2 rear flywheel stand",
+        "point": [
+          0.686815,
+          10.097582,
+          1.212068
+        ],
+        "normal": [
+          0.09244754165410995,
+          -0.9957176446914673,
+          0.0
+        ],
+        "reference_pixel": [
+          297,
+          494
+        ],
+        "projected_pixel": [
+          296.99998318787505,
+          494.000006024013
+        ],
+        "palm_surface_error_m": 4.4245562129814877e-07,
+        "pixel_error": 1.785878713161922e-05
+      }
+    ],
+    "geometry": {
+      "frames": 73,
+      "errors": 0,
+      "max_limb_error_m": 7.727732278528521e-07,
+      "unchanged_notes_poses": 51,
+      "early_R6T_actor_frames_exact": 11,
+      "early_R6T_native_path_frames_exact": 6,
+      "source_hold_groups": 10,
+      "all_source_holds_exact": true
+    },
+    "native_vector": {
+      "frames": 22,
+      "errors": 0,
+      "body_depth_probes": 809,
+      "blocking_body_self_occlusions": 0,
+      "head_environment_finite_samples_all_clear": false,
+      "late16_head_environment_finite_samples_all_clear": true,
+      "preserved_early_foliage_samples": {
+        "288": 2,
+        "289": 1
+      }
+    },
+    "source_contract_overrides": "SOURCE_CONTRACT_OVERRIDES.json",
+    "required_native_representatives": [
+      296,
+      298,
+      303,
+      308,
+      310,
+      312,
+      320
+    ],
+    "environment_state_controls": [
+      294,
+      324
+    ],
+    "subsequent_temporal_gate": "Render all changed environment positions294\u2013323 and all corresponding holds before sequence acceptance. Root may reuse verified early284\u2013289 actor output only when native tool/environment closure remains compatible.",
+    "release_status": null,
+    "visual_similarity_percent": null,
+    "known_limits": [
+      "All new late work-view/body/contact candidates still require actual GitHub native images. Geometry does not establish likeness.",
+      "Fixed-bone inferred elbow/knee projections retain residuals;303near elbow10.96px, source-hidden far elbow20.98px; observed source garment outlines are not exact skeletal joints. No length clamp/stretch is used.",
+      "298/299far heel is raised/unweighted; onlynear toe andknees carry claimed floor support.",
+      "320/321visible nape remains a native image gate; finite connected shapes are not proof of source contour match.",
+      "R6T286/288retained airborne leg/shoe silhouette differs from source; not changed in this frozen wrapper.",
+      "R6T overhead brush is edge-on/narrow versus source broad face; root owns separate bounded prop correction.",
+      "Three-angle template reuse and full motion/audio release evidence have not been established by this packet."
+    ]
+  },
+  "wheel_freeze": {
+    "status": "FROZEN_COMPONENT_CANDIDATE_GEOMETRY_PASS_NATIVE_PENDING",
+    "source_sha256": "09e4328a2e2c80a9b43861a72b3f162e6163391b0e7eb7c61f27edfaecc3ffa7",
+    "immutable_snapshot": "/workspace/scratch/68bf490aa6ef/analysis_visual/s12_occluder312/environment_s12_flywheel.frozen.py",
+    "api": "prepare_s12_flywheel(scene,scene_id)",
+    "version": "s12-flywheel-source-layout-02-candidate",
+    "changed_frames": [
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323
+    ],
+    "changed_objects": 9,
+    "preserve_original_early263293": true,
+    "restore_original_components324": true,
+    "original_hide_cut324_preserved": true,
+    "mesh_material_camera_lights_exact": true,
+    "actual_physical_contact_surfaces": [
+      {
+        "frame": 296,
+        "source_pixel": [
+          285,
+          472
+        ],
+        "candidate_count": 38,
+        "nearest": [
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              284,
+              472
+            ],
+            "world": [
+              0.4334355294704437,
+              10.137994766235352,
+              1.6413624286651611
+            ],
+            "normal": [
+              0.8742328882217407,
+              -0.31020721793174744,
+              -0.3734811246395111
+            ],
+            "distance": 8.234194229781425,
+            "depth": 8.228121757507324,
+            "face": 139,
+            "source_pixel_error": 1.0
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              284,
+              471.5
+            ],
+            "world": [
+              0.43288272619247437,
+              10.129912376403809,
+              1.6511000394821167
+            ],
+            "normal": [
+              0.47763603925704956,
+              -0.8470640182495117,
+              -0.2331232875585556
+            ],
+            "distance": 8.226165638343932,
+            "depth": 8.2199068069458,
+            "face": 138,
+            "source_pixel_error": 1.118033988749895
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              284.5,
+              471
+            ],
+            "world": [
+              0.44348621368408203,
+              10.142624855041504,
+              1.6610428094863892
+            ],
+            "normal": [
+              0.8742330074310303,
+              -0.3102070987224579,
+              -0.37348106503486633
+            ],
+            "distance": 8.239621285545871,
+            "depth": 8.232815742492676,
+            "face": 139,
+            "source_pixel_error": 1.118033988749895
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              284,
+              472.5
+            ],
+            "world": [
+              0.43431565165519714,
+              10.151185035705566,
+              1.631635308265686
+            ],
+            "normal": [
+              0.9213026762008667,
+              -0.3151092827320099,
+              -0.22783181071281433
+            ],
+            "distance": 8.247352738143498,
+            "depth": 8.241451263427734,
+            "face": 147,
+            "source_pixel_error": 1.118033988749895
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              284,
+              471
+            ],
+            "world": [
+              0.43266791105270386,
+              10.127102851867676,
+              1.6608659029006958
+            ],
+            "normal": [
+              0.47763603925704956,
+              -0.8470640182495117,
+              -0.2331232875585556
+            ],
+            "distance": 8.223432639928923,
+            "depth": 8.216972351074219,
+            "face": 138,
+            "source_pixel_error": 1.4142135623730951
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              283.5,
+              472
+            ],
+            "world": [
+              0.42292630672454834,
+              10.127005577087402,
+              1.6412545442581177
+            ],
+            "normal": [
+              0.4776361882686615,
+              -0.8470638990402222,
+              -0.2331232726573944
+            ],
+            "distance": 8.222560878362538,
+            "depth": 8.216817855834961,
+            "face": 138,
+            "source_pixel_error": 1.5
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              283.5,
+              471.5
+            ],
+            "world": [
+              0.4227152466773987,
+              10.124199867248535,
+              1.6510202884674072
+            ],
+            "normal": [
+              0.4776361882686615,
+              -0.8470638990402222,
+              -0.2331232726573944
+            ],
+            "distance": 8.219820583010183,
+            "depth": 8.213887214660645,
+            "face": 138,
+            "source_pixel_error": 1.5811388300841898
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              283.5,
+              472.5
+            ],
+            "world": [
+              0.42310163378715515,
+              10.129241943359375,
+              1.6314775943756104
+            ],
+            "normal": [
+              0.507016658782959,
+              -0.8501237034797668,
+              -0.14221063256263733
+            ],
+            "distance": 8.224742799573267,
+            "depth": 8.219179153442383,
+            "face": 146,
+            "source_pixel_error": 1.5811388300841898
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              284.5,
+              470.5
+            ],
+            "world": [
+              0.4426113963127136,
+              10.129754066467285,
+              1.670716404914856
+            ],
+            "normal": [
+              0.4344719350337982,
+              -0.8425686955451965,
+              -0.3182956278324127
+            ],
+            "distance": 8.226816924463693,
+            "depth": 8.219805717468262,
+            "face": 130,
+            "source_pixel_error": 1.5811388300841898
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              284,
+              470.5
+            ],
+            "world": [
+              0.4324531555175781,
+              10.124295234680176,
+              1.670624852180481
+            ],
+            "normal": [
+              0.47763603925704956,
+              -0.8470640182495117,
+              -0.2331232875585556
+            ],
+            "distance": 8.220713517783347,
+            "depth": 8.21403980255127,
+            "face": 138,
+            "source_pixel_error": 1.8027756377319946
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              283.5,
+              471
+            ],
+            "world": [
+              0.4227464199066162,
+              10.125247955322266,
+              1.660814642906189
+            ],
+            "normal": [
+              -0.6419267058372498,
+              -0.730468213558197,
+              0.23312297463417053
+            ],
+            "distance": 8.220953158448228,
+            "depth": 8.214815139770508,
+            "face": 137,
+            "source_pixel_error": 1.8027756377319946
+          },
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              283.5,
+              473
+            ],
+            "world": [
+              0.4232446849346161,
+              10.130962371826172,
+              1.6216936111450195
+            ],
+            "normal": [
+              0.507016658782959,
+              -0.8501237034797668,
+              -0.14221063256263733
+            ],
+            "distance": 8.226419004762032,
+            "depth": 8.221022605895996,
+            "face": 146,
+            "source_pixel_error": 1.8027756377319946
+          }
+        ],
+        "global_physical_hits": [
+          {
+            "name": "V2 rear lathe large flywheel",
+            "xy": [
+              284,
+              472
+            ],
+            "world": [
+              0.4334355294704437,
+              10.137994766235352,
+              1.6413624286651611
+            ],
+            "normal": [
+              0.8742328882217407,
+              -0.31020721793174744,
+              -0.3734811246395111
+            ],
+            "distance": 8.234194229781425,
+            "depth": 8.228121757507324,
+            "face": 139
+          },
+          {
+            "name": "V2 restrained physical warehouse dust",
+            "xy": [
+              284,
+              472
+            ],
+            "world": [
+              0.9306981563568115,
+              17.89999771118164,
+              1.6947200298309326
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "distance": 16.012291854383857,
+            "depth": 16.000484466552734,
+            "face": 4
+          },
+          {
+            "name": "V2 back wall",
+            "xy": [
+              284,
+              472
+            ],
+            "world": [
+              0.9371044635772705,
+              17.999996185302734,
+              1.6954073905944824
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "distance": 16.11249760482139,
+            "depth": 16.100616455078125,
+            "face": 53
+          }
+        ]
+      },
+      {
+        "frame": 308,
+        "source_pixel": [
+          287,
+          498
+        ],
+        "candidate_count": 74,
+        "nearest": [
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              287,
+              498
+            ],
+            "world": [
+              0.49958640336990356,
+              10.2130126953125,
+              1.1271929740905762
+            ],
+            "normal": [
+              -0.8845450282096863,
+              -0.4664548933506012,
+              0.0
+            ],
+            "distance": 8.325908673730536,
+            "depth": 8.311454772949219,
+            "face": 3,
+            "source_pixel_error": 0.0
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              287.5,
+              498
+            ],
+            "world": [
+              0.5083057880401611,
+              10.196477890014648,
+              1.1281194686889648
+            ],
+            "normal": [
+              -0.8845450282096863,
+              -0.4664548933506012,
+              0.0
+            ],
+            "distance": 8.3100161928749,
+            "depth": 8.295185089111328,
+            "face": 3,
+            "source_pixel_error": 0.5
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              287,
+              497.5
+            ],
+            "world": [
+              0.4995546042919159,
+              10.213072776794434,
+              1.1370983123779297
+            ],
+            "normal": [
+              -0.8845450282096863,
+              -0.4664548933506012,
+              0.0
+            ],
+            "distance": 8.32542780039743,
+            "depth": 8.311391830444336,
+            "face": 3,
+            "source_pixel_error": 0.5
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              287,
+              498.5
+            ],
+            "world": [
+              0.4996183514595032,
+              10.21295166015625,
+              1.1172863245010376
+            ],
+            "normal": [
+              -0.8845450282096863,
+              -0.4664548933506012,
+              0.0
+            ],
+            "distance": 8.326400469139227,
+            "depth": 8.311516761779785,
+            "face": 3,
+            "source_pixel_error": 0.5
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              286.5,
+              498
+            ],
+            "world": [
+              0.49335092306137085,
+              10.265447616577148,
+              1.1242836713790894
+            ],
+            "normal": [
+              -0.9957176446914673,
+              -0.09244754165410995,
+              0.0
+            ],
+            "distance": 8.37785298767802,
+            "depth": 8.3637056350708,
+            "face": 2,
+            "source_pixel_error": 0.5
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              287.5,
+              497.5
+            ],
+            "world": [
+              0.5082738399505615,
+              10.196538925170898,
+              1.1380064487457275
+            ],
+            "normal": [
+              -0.8845450282096863,
+              -0.4664548933506012,
+              0.0
+            ],
+            "distance": 8.309537368585376,
+            "depth": 8.295123100280762,
+            "face": 3,
+            "source_pixel_error": 0.7071067811865476
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              287.5,
+              498.5
+            ],
+            "world": [
+              0.5083376169204712,
+              10.196416854858398,
+              1.1182332038879395
+            ],
+            "normal": [
+              -0.8845450282096863,
+              -0.4664548933506012,
+              0.0
+            ],
+            "distance": 8.3105071617101,
+            "depth": 8.295246124267578,
+            "face": 3,
+            "source_pixel_error": 0.7071067811865476
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              286.5,
+              497.5
+            ],
+            "world": [
+              0.49333032965660095,
+              10.265671730041504,
+              1.1342436075210571
+            ],
+            "normal": [
+              -0.9957176446914673,
+              -0.09244754165410995,
+              0.0
+            ],
+            "distance": 8.377533455632195,
+            "depth": 8.363805770874023,
+            "face": 2,
+            "source_pixel_error": 0.7071067811865476
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              286.5,
+              498.5
+            ],
+            "world": [
+              0.4933716058731079,
+              10.265225410461426,
+              1.114324927330017
+            ],
+            "normal": [
+              -0.9957176446914673,
+              -0.09244754165410995,
+              0.0
+            ],
+            "distance": 8.378186562670171,
+            "depth": 8.363606452941895,
+            "face": 2,
+            "source_pixel_error": 0.7071067811865476
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              288,
+              498
+            ],
+            "world": [
+              0.5169910192489624,
+              10.180007934570312,
+              1.1290433406829834
+            ],
+            "normal": [
+              -0.8845450282096863,
+              -0.4664548933506012,
+              0.0
+            ],
+            "distance": 8.294198124305868,
+            "depth": 8.278979301452637,
+            "face": 3,
+            "source_pixel_error": 1.0
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              287,
+              497
+            ],
+            "world": [
+              0.49952271580696106,
+              10.213132858276367,
+              1.1470046043395996
+            ],
+            "normal": [
+              -0.8845450282096863,
+              -0.4664548933506012,
+              0.0
+            ],
+            "distance": 8.32495817322147,
+            "depth": 8.311328887939453,
+            "face": 3,
+            "source_pixel_error": 1.0
+          },
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              287,
+              499
+            ],
+            "world": [
+              0.4996502101421356,
+              10.212890625,
+              1.1073806285858154
+            ],
+            "normal": [
+              -0.8845450282096863,
+              -0.4664548933506012,
+              0.0
+            ],
+            "distance": 8.326904415878074,
+            "depth": 8.311578750610352,
+            "face": 3,
+            "source_pixel_error": 1.0
+          }
+        ],
+        "global_physical_hits": [
+          {
+            "name": "V2 rear flywheel stand",
+            "xy": [
+              287,
+              498
+            ],
+            "world": [
+              0.49958640336990356,
+              10.2130126953125,
+              1.1271929740905762
+            ],
+            "normal": [
+              -0.8845450282096863,
+              -0.4664548933506012,
+              0.0
+            ],
+            "distance": 8.325908673730536,
+            "depth": 8.311454772949219,
+            "face": 3
+          },
+          {
+            "name": "body.001",
+            "xy": [
+              287,
+              498
+            ],
+            "world": [
+              0.5920022130012512,
+              11.50623607635498,
+              1.0558139085769653
+            ],
+            "normal": [
+              -0.49482017755508423,
+              -0.8689953684806824,
+              0.0
+            ],
+            "distance": 9.624393224168184,
+            "depth": 9.607684135437012,
+            "face": 4356
+          },
+          {
+            "name": "V2 restrained physical warehouse dust",
+            "xy": [
+              287,
+              498
+            ],
+            "world": [
+              1.0489109754562378,
+              17.899999618530273,
+              0.7029126882553101
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "distance": 16.044168569070393,
+            "depth": 16.016315460205078,
+            "face": 4
+          },
+          {
+            "name": "V2 back wall",
+            "xy": [
+              287,
+              498
+            ],
+            "world": [
+              1.056057095527649,
+              17.999998092651367,
+              0.6973931789398193
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "distance": 16.144573792171474,
+            "depth": 16.116546630859375,
+            "face": 53
+          }
+        ]
+      }
+    ],
+    "contact_rebind_required": [
+      296,
+      297,
+      308,
+      309
+    ],
+    "motion_agent_pure_fit": "/workspace/scratch/68bf490aa6ef/analysis_motion/s12_work_views/NEW_CONTACT_FIT.json",
+    "motion_fit_sha256": "7f914a1e18a19f637ced7fd58cef6a76b9b49d6d90303b6992d0cced4ed4c972",
+    "native_first_gate": [
+      296,
+      308,
+      312
+    ],
+    "native_expansion_after_gate": [
+      294,
+      295,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      309,
+      310,
+      311,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323
+    ],
+    "proofs": {
+      "COMPONENT_SCOPE_VERIFIED.json": "53f3ff6022aade1f282f854909b3ed540b1a48dfbbd93510e45bbbdc17e4fcce",
+      "COMPONENT_RESTORE_WARM_PROOF.json": "7fa8f6f7b8903ca6cc01bfa6f32ae09d7f47a2685c459103905ca7179df17a2c",
+      "COMPONENT_REFERENCE_CONTRACT.json": "6909db4c2ddf2ca57ce8dbcc1223b9394e8b5c160cf456c950114b159973e679",
+      "COMPONENT_CONTACTS_FINAL.json": "875bda02d8c349a3b2d0ee4abe9374a5f7b8a8da2d16bc855e89a21b8ba1ad46"
+    },
+    "no_local_render": true,
+    "limits": [
+      "Fixed machine profile retains reference camera drift residual ofapproximately4px early ininterval.",
+      "Mechanical proportions and unseen connections areexplicitA+B inference.",
+      "Strictactorproof andnewnativeimagesmustremainboundto thishelper; earlier294323actualsbecomestale.",
+      "Geometrypassisnotvisualpassandnot90percentclaim."
+    ]
+  },
+  "native_source_contract_overrides": {
+    "status": "REFERENCE_CONTRACT_CANDIDATE_NATIVE_PENDING",
+    "runtime": "stage/work_views.py",
+    "runtime_sha256": "868e9cb15a89f793d5bf3758ad14c42e6c0cd0551003d5ea93a93ee027094e24",
+    "scope": [
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      296,
+      297,
+      298,
+      299,
+      303,
+      304,
+      305,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      320,
+      321
+    ],
+    "families": [
+      {
+        "range": [
+          284,
+          285
+        ],
+        "family": "raised_calm",
+        "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "source_jpeg_sha256": {
+          "284": "ba92b6dfd5a3a92012eb6b030e94381638c83310d02ed306f1f36bbaeabfa91c",
+          "285": "cdbbce3c777156aefea226f9be1e3680295b83af55da54651f11efb878b2a9e6"
+        },
+        "runtime_template_id": "broom.overhead_planted_endgrip.v04",
+        "drawing_view": {
+          "id": "work.v05.raised_calm",
+          "source_hold": [
+            284,
+            285
+          ],
+          "mouth": "closed_or_source_occluded",
+          "source_view": "front, chin slightly raised; closed mouth; free arm down",
+          "no_blink": true
+        },
+        "source_observation": "Raised overhead broom behind car; lower body intentionally car-occluded; source free sleeve descends behind car; free endpoint depth inferred",
+        "source_rule": {
+          "version": "s12-explicit-work-views-05-candidate",
+          "hold": [
+            284,
+            285
+          ],
+          "family": "raised_calm",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "source_view": "front, chin slightly raised; closed mouth; free arm down",
+          "mouth": "closed_or_source_occluded",
+          "native_visual_status": "PENDING"
+        },
+        "actual_contact_evidence": {},
+        "retarget_decisions_and_limits": {
+          "overhead_end_grip": {
+            "grip_reference_pixel": [
+              124,
+              459
+            ],
+            "socket_reference_pixel": [
+              123,
+              377
+            ],
+            "fixed_shaft_length_m": 1.58,
+            "shaft_length_error_m": 1.1366379393251691e-08,
+            "loaded_hand": 1,
+            "second_grip_spacing_m": null,
+            "grip_depth_offset_m": 0.13,
+            "depth_branch": 1,
+            "elbow_fits": {
+              "1": {
+                "reference_pixel": [
+                  116,
+                  476
+                ],
+                "residual_px": 0.00019006260674385935,
+                "status": "FIXED_BONE_REFERENCE_FIT_NATIVE_ART_PENDING"
+              }
+            },
+            "measured_joint_uncertainty_px": 5,
+            "tool_visible": true,
+            "body_head_soles_unchanged": true,
+            "visibility_evidence": "Source shaft ends at visible loaded hand; brush/socket above it. No handle below the grip.",
+            "status": "REFERENCE_AND_PHYSICAL_GEOMETRY_ONLY_NATIVE_QA_REQUIRED"
+          },
+          "visible_joint_poles": {
+            "elbow0": {
+              "reference_pixel": [
+                80,
+                503
+              ],
+              "residual_px": 3.6231912683145358,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            }
+          }
+        },
+        "support_points": [
+          "sole0",
+          "sole1"
+        ],
+        "contact_hands": [
+          1
+        ],
+        "contact_targets": {},
+        "native_vector_head_bounds_540": [
+          81.69681654989894,
+          449.5576685042203,
+          109.4488453505195,
+          480.4220188039668
+        ],
+        "head_environment_blocked_samples": {},
+        "head_environment_ray_sample_count": 155,
+        "all_world_joints_exact_in_hold": true,
+        "visual_approval": null,
+        "release_approval": null
+      },
+      {
+        "range": [
+          286,
+          287
+        ],
+        "family": "overhead_away",
+        "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "source_jpeg_sha256": {
+          "286": "1331dada3a55546212931aa7f4c2e3e0785e300a3fe8fb611ce28cdfcfb8207b",
+          "287": "8669734f50fdac5895976a8e1a45ab4e666171db39dfc5b97fb468dbb9015aca"
+        },
+        "runtime_template_id": "broom.overhead_airborne_endgrip.v04",
+        "drawing_view": {
+          "id": "work.v05.overhead_away",
+          "source_hold": [
+            286,
+            287
+          ],
+          "mouth": "closed_or_source_occluded",
+          "source_view": "upward/away left head; sleeve occludes mouth",
+          "no_blink": true
+        },
+        "source_observation": "Reference end-grip broom: one fixed1.58m shaft ends at the loaded palm; an airborne second hand holds the same shaft80mm above it. Body/support family is inherited; reference binding owns observed socket ray and fixed-bone elbow poles. The old1.8m nominal guess was rejected by source scale and real beam clearance.",
+        "source_rule": {
+          "version": "s12-explicit-work-views-05-candidate",
+          "hold": [
+            286,
+            287
+          ],
+          "family": "overhead_away",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "source_view": "upward/away left head; sleeve occludes mouth",
+          "mouth": "closed_or_source_occluded",
+          "native_visual_status": "PENDING"
+        },
+        "actual_contact_evidence": {},
+        "retarget_decisions_and_limits": {
+          "overhead_end_grip": {
+            "grip_reference_pixel": [
+              241,
+              396
+            ],
+            "socket_reference_pixel": [
+              194,
+              333
+            ],
+            "fixed_shaft_length_m": 1.58,
+            "shaft_length_error_m": 7.502640175793829e-08,
+            "loaded_hand": 0,
+            "second_grip_spacing_m": 0.08,
+            "grip_depth_offset_m": 0.06,
+            "depth_branch": 0,
+            "elbow_fits": {
+              "0": {
+                "reference_pixel": [
+                  251,
+                  400
+                ],
+                "residual_px": 3.377456697212526,
+                "status": "FIXED_BONE_REFERENCE_FIT_NATIVE_ART_PENDING"
+              },
+              "1": {
+                "reference_pixel": [
+                  254,
+                  401
+                ],
+                "residual_px": 0.2890034526670219,
+                "status": "FIXED_BONE_REFERENCE_FIT_NATIVE_ART_PENDING"
+              }
+            },
+            "measured_joint_uncertainty_px": 5,
+            "tool_visible": true,
+            "body_head_soles_unchanged": true,
+            "visibility_evidence": "Source shaft ends at visible loaded hand; brush/socket above it. No handle below the grip.",
+            "status": "REFERENCE_AND_PHYSICAL_GEOMETRY_ONLY_NATIVE_QA_REQUIRED"
+          }
+        },
+        "support_points": [],
+        "contact_hands": [
+          0,
+          1
+        ],
+        "contact_targets": {},
+        "native_vector_head_bounds_540": [
+          250.19779839293338,
+          381.51169814275573,
+          267.61975556284364,
+          398.8668687925554
+        ],
+        "head_environment_blocked_samples": {},
+        "head_environment_ray_sample_count": 57,
+        "all_world_joints_exact_in_hold": true,
+        "visual_approval": null,
+        "release_approval": null
+      },
+      {
+        "range": [
+          288,
+          289
+        ],
+        "family": "overhead_away",
+        "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "source_jpeg_sha256": {
+          "288": "296de49e3fb7562db48453fa0404aa1efc554ea230f422eecad20ec458ff7f68",
+          "289": "a8535aebe9edf1d4c27e170244f83919b60e11e916a5e173d20c007480817949"
+        },
+        "runtime_template_id": "broom.overhead_airborne_endgrip.v04",
+        "drawing_view": {
+          "id": "work.v05.overhead_away",
+          "source_hold": [
+            288,
+            289
+          ],
+          "mouth": "closed_or_source_occluded",
+          "source_view": "same higher airborne held view, no readable front smile",
+          "no_blink": true
+        },
+        "source_observation": "Reference end-grip broom: one fixed1.58m shaft ends at the loaded palm; an airborne second hand holds the same shaft80mm above it. Body/support family is inherited; reference binding owns observed socket ray and fixed-bone elbow poles. The old1.8m nominal guess was rejected by source scale and real beam clearance.",
+        "source_rule": {
+          "version": "s12-explicit-work-views-05-candidate",
+          "hold": [
+            288,
+            289
+          ],
+          "family": "overhead_away",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "source_view": "same higher airborne held view, no readable front smile",
+          "mouth": "closed_or_source_occluded",
+          "native_visual_status": "PENDING"
+        },
+        "actual_contact_evidence": {},
+        "retarget_decisions_and_limits": {
+          "overhead_end_grip": {
+            "grip_reference_pixel": [
+              240,
+              377
+            ],
+            "socket_reference_pixel": [
+              188,
+              314
+            ],
+            "fixed_shaft_length_m": 1.58,
+            "shaft_length_error_m": 2.070619953276065e-07,
+            "loaded_hand": 0,
+            "second_grip_spacing_m": 0.08,
+            "grip_depth_offset_m": -0.05,
+            "depth_branch": 0,
+            "elbow_fits": {
+              "0": {
+                "reference_pixel": [
+                  250,
+                  381
+                ],
+                "residual_px": 0.5827546163323045,
+                "status": "FIXED_BONE_REFERENCE_FIT_NATIVE_ART_PENDING"
+              },
+              "1": {
+                "reference_pixel": [
+                  253,
+                  382
+                ],
+                "residual_px": 0.8891772399167663,
+                "status": "FIXED_BONE_REFERENCE_FIT_NATIVE_ART_PENDING"
+              }
+            },
+            "measured_joint_uncertainty_px": 5,
+            "tool_visible": true,
+            "body_head_soles_unchanged": true,
+            "visibility_evidence": "Source shaft ends at visible loaded hand; brush/socket above it. No handle below the grip.",
+            "status": "REFERENCE_AND_PHYSICAL_GEOMETRY_ONLY_NATIVE_QA_REQUIRED"
+          }
+        },
+        "support_points": [],
+        "contact_hands": [
+          0,
+          1
+        ],
+        "contact_targets": {},
+        "native_vector_head_bounds_540": [
+          249.1977983929334,
+          362.51169814275573,
+          266.61975556284364,
+          379.86686879255547
+        ],
+        "head_environment_blocked_samples": {
+          "V2 irregular olive brown leaf clusters 1": 1,
+          "V2 irregular olive brown leaf clusters 0": 1
+        },
+        "head_environment_ray_sample_count": 57,
+        "all_world_joints_exact_in_hold": true,
+        "visual_approval": null,
+        "release_approval": null
+      },
+      {
+        "range": [
+          296,
+          297
+        ],
+        "family": "wheel_high_rear",
+        "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "source_jpeg_sha256": {
+          "296": "f97fd12994810d61e5b6d835a0becf245c113ad05a37f17176d73426866c0d06",
+          "297": "65a13bdc007650b39e35a51532b55f8d90a9e7ba4f077f3af6b6036dc5516872"
+        },
+        "runtime_template_id": "standing.handwork.v02",
+        "drawing_view": {
+          "id": "work.v05.wheel_high_rear",
+          "source_hold": [
+            296,
+            297
+          ],
+          "mouth": "closed_or_source_occluded",
+          "source_view": "raised wheel-operating palm; source-hidden opposite hand relaxed",
+          "no_blink": true
+        },
+        "source_observation": "Source raised wheel-operating hand; earlier low hub contact withdrawn. Actual visible rim polygon is bound at284,472,1px from source blur estimate; opposite hidden hand has no claimed load.",
+        "source_rule": {
+          "version": "s12-explicit-work-views-05-candidate",
+          "hold": [
+            296,
+            297
+          ],
+          "family": "wheel_high_rear",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "source_view": "raised wheel-operating palm; source-hidden opposite hand relaxed",
+          "mouth": "closed_or_source_occluded",
+          "native_visual_status": "PENDING"
+        },
+        "actual_contact_evidence": {
+          "raised_operating_palm": {
+            "object": "V2 rear lathe large flywheel",
+            "point": [
+              0.4334355294704437,
+              10.137994766235352,
+              1.6413624286651611
+            ],
+            "normal": [
+              0.8742328882217407,
+              -0.31020721793174744,
+              -0.3734811246395111
+            ],
+            "reference_pixel": [
+              284,
+              472
+            ],
+            "projected_pixel": [
+              284.00000042626914,
+              472.00001994947473
+            ],
+            "status": "ACTUAL_SURFACE_NATIVE_QA_PENDING"
+          },
+          "other_hand": "SOURCE_HIDDEN_RELAXED_UNLOADED_INFERENCE"
+        },
+        "retarget_decisions_and_limits": {
+          "visible_joint_poles": {
+            "elbow0": {
+              "reference_pixel": [
+                266,
+                499
+              ],
+              "residual_px": 2.9813497376313594,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            },
+            "elbow1": {
+              "reference_pixel": [
+                280,
+                478
+              ],
+              "residual_px": 1.5767950822398553,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            }
+          }
+        },
+        "support_points": [
+          "sole0",
+          "sole1"
+        ],
+        "contact_hands": [
+          1
+        ],
+        "contact_targets": {
+          "1": "V2 rear lathe large flywheel"
+        },
+        "native_vector_head_bounds_540": [
+          261.87382368312655,
+          462.6324446669907,
+          279.0087906285518,
+          479.0827291189386
+        ],
+        "head_environment_blocked_samples": {},
+        "head_environment_ray_sample_count": 57,
+        "all_world_joints_exact_in_hold": true,
+        "visual_approval": null,
+        "release_approval": null
+      },
+      {
+        "range": [
+          298,
+          299
+        ],
+        "family": "kneel_rear",
+        "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "source_jpeg_sha256": {
+          "298": "50cf2c62641bf09bc644cbb270cca2fcd5a37f70dfe1e74f2ec95280793262f3",
+          "299": "e9b8addea41d8732298ca2aca6784fa1dc86a5cf2a472f9c2642e982d123942d"
+        },
+        "runtime_template_id": "kneel.folded_rear_work.v05",
+        "drawing_view": {
+          "id": "work.v05.kneel_rear",
+          "source_hold": [
+            298,
+            299
+          ],
+          "mouth": "closed_or_source_occluded",
+          "source_view": "broad rear folded kneel, short nape, both real engine palms",
+          "no_blink": true
+        },
+        "source_observation": "Measured source held work view; fixed bones, actual upward floor, original apparatus palms; hidden joint depth remains an anatomical inference.",
+        "source_rule": {
+          "version": "s12-explicit-work-views-05-candidate",
+          "hold": [
+            298,
+            299
+          ],
+          "family": "kneel_rear",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "source_view": "broad rear folded kneel, short nape, both real engine palms",
+          "mouth": "closed_or_source_occluded",
+          "native_visual_status": "PENDING"
+        },
+        "actual_contact_evidence": {
+          "soles": [
+            {
+              "object": "V2 foundation floor",
+              "point": [
+                1.9645735025405884,
+                6.286784648895264,
+                -2.9802322387695312e-08
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "reference_pixel": [
+                451,
+                625
+              ],
+              "role": "VISIBLE_SOLE_BOTTOM",
+              "status": "ACTUAL_UPWARD_SURFACE_NATIVE_QA_PENDING"
+            }
+          ],
+          "unweighted_far_heel": {
+            "point": [
+              1.8385851786074092,
+              6.296926520175879,
+              0.19970996462885804
+            ],
+            "reference_pixel": [
+              439,
+              606
+            ],
+            "status": "VISIBLE_RAISED_HEEL_NOT_A_GROUND_CONTACT",
+            "depth_inference": "fixed-leg fold; actual supported knees and near toe carry weight"
+          },
+          "loaded_knees": [
+            {
+              "object": "V2 foundation floor",
+              "point": [
+                2.257458448410034,
+                6.617634296417236,
+                -2.9802322387695312e-08
+              ],
+              "joint": [
+                2.257458448410034,
+                6.617634296417236,
+                0.08799996972084045
+              ],
+              "clothing_radius_m": 0.088,
+              "status": "GEOMETRY_CONTACT_NATIVE_QA_PENDING"
+            },
+            {
+              "object": "V2 foundation floor",
+              "point": [
+                2.0154621601104736,
+                6.6553497314453125,
+                -1.4901161193847656e-07
+              ],
+              "joint": [
+                2.0154621601104736,
+                6.6553497314453125,
+                0.08799996972084045
+              ],
+              "clothing_radius_m": 0.088,
+              "status": "GEOMETRY_CONTACT_NATIVE_QA_PENDING"
+            }
+          ]
+        },
+        "retarget_decisions_and_limits": {
+          "profile": "kneel299",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "old_sole_center_contract_withdrawn": false,
+          "fixed_car_palms_preserved": false,
+          "body_scale_changed": false,
+          "reference_uncertainty_px": 5,
+          "hidden_joint_depth": "20 percent physical inference, not a measured reference joint",
+          "joint_fit_limits": null,
+          "visible_joint_poles": {
+            "elbow0": {
+              "reference_pixel": [
+                446,
+                562
+              ],
+              "residual_px": 6.951965132671595,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            },
+            "elbow1": {
+              "reference_pixel": [
+                472,
+                561
+              ],
+              "residual_px": 12.663278079023131,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            }
+          }
+        },
+        "support_points": [
+          "knee0",
+          "knee1",
+          "sole0"
+        ],
+        "contact_hands": [
+          0,
+          1
+        ],
+        "contact_targets": {
+          "0": "V2 near engine block",
+          "1": "V2 near engine block"
+        },
+        "native_vector_head_bounds_540": [
+          437.94937217113653,
+          499.9394169329212,
+          471.514917978403,
+          532.1466978701626
+        ],
+        "head_environment_blocked_samples": {},
+        "head_environment_ray_sample_count": 222,
+        "all_world_joints_exact_in_hold": true,
+        "visual_approval": null,
+        "release_approval": null
+      },
+      {
+        "range": [
+          303,
+          305
+        ],
+        "family": "push_down",
+        "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "source_jpeg_sha256": {
+          "303": "50cf00fe5a0b1da8131ccbb7cc61a6d5bb285eb946275ad3eef6770b2f5bb297",
+          "304": "75b481cbeb8c1b432f49af16896947c9327666281f24a057893faf0be6a33cc0",
+          "305": "c8d0fa33e421f05d7950a9e613c991ef1fb0745f74b6fe0b6e374529381b211b"
+        },
+        "runtime_template_id": "push.down_closed_reference.v05",
+        "drawing_view": {
+          "id": "work.v05.push_down",
+          "source_hold": [
+            303,
+            305
+          ],
+          "mouth": "closed",
+          "source_view": "downward three-quarter, short neck",
+          "no_blink": true,
+          "neck_before_collar": [
+            [
+              -1.057126760482788,
+              4.477414131164551,
+              1.1584609746932983
+            ],
+            [
+              -1.288793921470642,
+              4.40486478805542,
+              1.3757070302963257
+            ]
+          ]
+        },
+        "source_observation": "Measured source held work view; fixed bones, actual upward floor, original apparatus palms; hidden joint depth remains an anatomical inference.",
+        "source_rule": {
+          "version": "s12-explicit-work-views-05-candidate",
+          "hold": [
+            303,
+            305
+          ],
+          "family": "push_down",
+          "scope": "physical source sole bottoms, same-car corrected visible near palm, preserved far palm, native down view",
+          "native_visual_status": "PENDING"
+        },
+        "actual_contact_evidence": {
+          "soles": [
+            {
+              "object": "V2 foundation floor",
+              "point": [
+                -1.1964685916900635,
+                4.89686393737793,
+                8.940696716308594e-08
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "reference_pixel": [
+                100,
+                699
+              ],
+              "role": "VISIBLE_SOLE_BOTTOM",
+              "status": "ACTUAL_UPWARD_SURFACE_NATIVE_QA_PENDING"
+            },
+            {
+              "object": "V2 foundation floor",
+              "point": [
+                -0.9265209436416626,
+                4.957761764526367,
+                8.940696716308594e-08
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "reference_pixel": [
+                141,
+                694
+              ],
+              "role": "VISIBLE_SOLE_BOTTOM",
+              "status": "ACTUAL_UPWARD_SURFACE_NATIVE_QA_PENDING"
+            }
+          ],
+          "near_palm": {
+            "object": "Object_4",
+            "point": [
+              -1.4206650257110596,
+              4.814485549926758,
+              0.7679235339164734
+            ],
+            "normal": [
+              0.8385511636734009,
+              0.11099474132061005,
+              0.5333969593048096
+            ],
+            "reference_pixel": [
+              62,
+              594
+            ],
+            "projected_pixel": [
+              61.99999251134216,
+              594.0000146947062
+            ],
+            "status": "ACTUAL_SURFACE_NATIVE_QA_PENDING"
+          }
+        },
+        "retarget_decisions_and_limits": {
+          "profile": "push303",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "old_sole_center_contract_withdrawn": true,
+          "fixed_car_palms_preserved": false,
+          "body_scale_changed": false,
+          "reference_uncertainty_px": 5,
+          "hidden_joint_depth": "20 percent physical inference, not a measured reference joint",
+          "joint_fit_limits": {
+            "knee0": {
+              "target": [
+                108,
+                638
+              ],
+              "pole": [
+                -0.1629096387735466,
+                0.9556650568358438,
+                0.24528503569850355
+              ],
+              "joint": [
+                -1.201146470139597,
+                5.069500017177012,
+                0.48386343984812086
+              ],
+              "residual_px": 15.886344590879531,
+              "angle_rad": -0.19055065891152267,
+              "status": "FIXED_BONE_REFERENCE_FIT_NATIVE_ART_PENDING"
+            },
+            "knee1": {
+              "target": [
+                139,
+                635
+              ],
+              "pole": [
+                -0.24217120062275208,
+                0.9630428775230293,
+                0.11790473120743786
+              ],
+              "joint": [
+                -1.0204011642287532,
+                5.1739238181068306,
+                0.45092934532035156
+              ],
+              "residual_px": 13.803636065339187,
+              "angle_rad": -0.2341461466298067,
+              "status": "FIXED_BONE_REFERENCE_FIT_NATIVE_ART_PENDING"
+            },
+            "elbow0": {
+              "target": [
+                35,
+                565
+              ],
+              "pole": [
+                -0.3469303971488664,
+                0.8529722398239948,
+                0.3899713548759282
+              ],
+              "joint": [
+                -1.4138619227798297,
+                4.595398668885614,
+                1.122963517238343
+              ],
+              "residual_px": 20.980502668249045,
+              "angle_rad": -1.1944791045074008,
+              "status": "FIXED_BONE_REFERENCE_FIT_NATIVE_ART_PENDING"
+            },
+            "elbow1": {
+              "target": [
+                90,
+                573
+              ],
+              "pole": [
+                0.3690114785369374,
+                0.31067496446718135,
+                -0.8759632384759641
+              ],
+              "joint": [
+                -1.231936687377006,
+                4.654004678285439,
+                1.000310804407524
+              ],
+              "residual_px": 12.79614295402,
+              "angle_rad": 0.4550925103596951,
+              "status": "FIXED_BONE_REFERENCE_FIT_NATIVE_ART_PENDING"
+            }
+          },
+          "old_near_palm_withdrawn": "Old26.1,574.6 physical point was41px away from source-visible near palm62,594; samecar unchanged",
+          "far_palm_preserved": true,
+          "visible_joint_poles": {
+            "elbow1": {
+              "reference_pixel": [
+                94,
+                564
+              ],
+              "residual_px": 10.958801355062237,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            }
+          },
+          "neck_garment_order": "Actual neck path before native hoodie/collar; no mask or skin erasure"
+        },
+        "support_points": [
+          "sole0",
+          "sole1"
+        ],
+        "contact_hands": [
+          0,
+          1
+        ],
+        "contact_targets": {
+          "0": "Object_4",
+          "1": "Object_4"
+        },
+        "native_vector_head_bounds_540": [
+          15.413627316852885,
+          472.74979550718325,
+          86.27273839416671,
+          547.4617580647302
+        ],
+        "head_environment_blocked_samples": {},
+        "head_environment_ray_sample_count": 1000,
+        "all_world_joints_exact_in_hold": true,
+        "visual_approval": null,
+        "release_approval": null
+      },
+      {
+        "range": [
+          308,
+          309
+        ],
+        "family": "stand_away",
+        "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "source_jpeg_sha256": {
+          "308": "c8ebe4a43267eaa950e395401dc33e45d087baeffec21569097c60a4053b6b86",
+          "309": "094baa4cd8c944762302f51daf14a25b088f9f5fb9edc7b9187efe74b02421c3"
+        },
+        "runtime_template_id": "standing.handwork.v02",
+        "drawing_view": {
+          "id": "work.v05.stand_away",
+          "source_hold": [
+            308,
+            309
+          ],
+          "mouth": "closed_or_source_occluded",
+          "source_view": "away-left low handwork at real stand; two observed small palm patches",
+          "no_blink": true
+        },
+        "source_observation": "Source low stand work with rear-left lowered head. Two realstand palms, fixed333/318/61mm arms and independent shoulder girdle; original lower body/chest retained, no reach clamp.",
+        "source_rule": {
+          "version": "s12-explicit-work-views-05-candidate",
+          "hold": [
+            308,
+            309
+          ],
+          "family": "stand_away",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "source_view": "away-left low handwork at real stand; two observed small palm patches",
+          "mouth": "closed_or_source_occluded",
+          "native_visual_status": "PENDING"
+        },
+        "actual_contact_evidence": {
+          "low_stand_palms": [
+            {
+              "object": "V2 rear flywheel stand",
+              "point": [
+                0.49958640336990356,
+                10.2130126953125,
+                1.1271929740905762
+              ],
+              "normal": [
+                -0.8845450282096863,
+                -0.4664548933506012,
+                0.0
+              ],
+              "reference_pixel": [
+                287,
+                498
+              ],
+              "projected_pixel": [
+                286.9999929470483,
+                497.99999563001575
+              ],
+              "status": "ACTUAL_SURFACE_NATIVE_QA_PENDING"
+            },
+            {
+              "object": "V2 rear flywheel stand",
+              "point": [
+                0.6868151426315308,
+                10.09758186340332,
+                1.2120676040649414
+              ],
+              "normal": [
+                0.09244754165410995,
+                -0.9957176446914673,
+                0.0
+              ],
+              "reference_pixel": [
+                297,
+                494
+              ],
+              "projected_pixel": [
+                296.9999892877693,
+                494.00002432369564
+              ],
+              "status": "ACTUAL_SURFACE_NATIVE_QA_PENDING"
+            }
+          ],
+          "source_uncertainty_px": 3,
+          "second_small_palm_patch": "source-visible but blurred"
+        },
+        "retarget_decisions_and_limits": {
+          "visible_joint_poles": {
+            "elbow0": {
+              "reference_pixel": [
+                308,
+                498
+              ],
+              "residual_px": 5.501634033758513,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            },
+            "elbow1": {
+              "reference_pixel": [
+                316,
+                494
+              ],
+              "residual_px": 0.06938277698057485,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            }
+          },
+          "independent_girdle": "shoulders rotate to worldX; original hips, legs, soles, pelvis and chest exact"
+        },
+        "support_points": [
+          "sole0",
+          "sole1"
+        ],
+        "contact_hands": [
+          0,
+          1
+        ],
+        "contact_targets": {
+          "0": "V2 rear flywheel stand",
+          "1": "V2 rear flywheel stand"
+        },
+        "native_vector_head_bounds_540": [
+          301.6723338900914,
+          466.1799337430674,
+          321.34529488898943,
+          487.29669738503986
+        ],
+        "head_environment_blocked_samples": {},
+        "head_environment_ray_sample_count": 74,
+        "all_world_joints_exact_in_hold": true,
+        "visual_approval": null,
+        "release_approval": null
+      },
+      {
+        "range": [
+          310,
+          311
+        ],
+        "family": "low_down",
+        "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "source_jpeg_sha256": {
+          "310": "b33b4a56199c164efb0f2be1414c58768f87f2ef1ec0286601ad3731d4d8a4e6",
+          "311": "63c533ef8e4172b3462a2a465f25c6c1e7d7d6b3998acbcb7cb1b108febc9922"
+        },
+        "runtime_template_id": "machine.kneel_handwork.v02",
+        "drawing_view": {
+          "id": "work.v05.low_down",
+          "source_hold": [
+            310,
+            311
+          ],
+          "mouth": "closed_or_source_occluded",
+          "source_view": "front three-quarter down gaze, closed mouth, compact low elbows",
+          "no_blink": true
+        },
+        "source_observation": "F310 low handwork at visible machine/tub; bind hands to actual object",
+        "source_rule": {
+          "version": "s12-explicit-work-views-05-candidate",
+          "hold": [
+            310,
+            311
+          ],
+          "family": "low_down",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "source_view": "front three-quarter down gaze, closed mouth, compact low elbows",
+          "mouth": "closed_or_source_occluded",
+          "native_visual_status": "PENDING"
+        },
+        "actual_contact_evidence": {},
+        "retarget_decisions_and_limits": {
+          "visible_joint_poles": {
+            "elbow0": {
+              "reference_pixel": [
+                342,
+                534
+              ],
+              "residual_px": 0.1467978010182011,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            },
+            "elbow1": {
+              "reference_pixel": [
+                357,
+                535
+              ],
+              "residual_px": 3.5283109756379605,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            }
+          }
+        },
+        "support_points": [
+          "knee0",
+          "knee1",
+          "sole0",
+          "sole1"
+        ],
+        "contact_hands": [
+          0,
+          1
+        ],
+        "contact_targets": {
+          "0": "V4 cleanup tub folded rim.002",
+          "1": "V4 cleanup tub folded rim.002"
+        },
+        "native_vector_head_bounds_540": [
+          341.11480391684495,
+          490.79391765331883,
+          362.2813639943048,
+          519.179258495814
+        ],
+        "head_environment_blocked_samples": {},
+        "head_environment_ray_sample_count": 115,
+        "all_world_joints_exact_in_hold": true,
+        "visual_approval": null,
+        "release_approval": null
+      },
+      {
+        "range": [
+          312,
+          314
+        ],
+        "family": "crouch_rear",
+        "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "source_jpeg_sha256": {
+          "312": "7d7aa6221fd05b47579725e8bbc216d0c49639433f4be1b09458ef2ca7135161",
+          "313": "3dfc6753a6afa028b5560110d295d1eab964f7f28d676cf312dd562d13049cb1",
+          "314": "926605a53eeeac8e11e0852b11ac9308720cab46be9593bc0c86e110c8f83340"
+        },
+        "runtime_template_id": "floor_work.low_crouch.v02",
+        "drawing_view": {
+          "id": "work.v05.crouch_rear",
+          "source_hold": [
+            312,
+            314
+          ],
+          "mouth": "closed_or_source_occluded",
+          "source_view": "rear crouch; physical flywheel occlusion is an environment gate",
+          "no_blink": true
+        },
+        "source_observation": "F352-353 low floor-work hold; long tool not visible",
+        "source_rule": {
+          "version": "s12-explicit-work-views-05-candidate",
+          "hold": [
+            312,
+            314
+          ],
+          "family": "crouch_rear",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "source_view": "rear crouch; physical flywheel occlusion is an environment gate",
+          "mouth": "closed_or_source_occluded",
+          "native_visual_status": "PENDING"
+        },
+        "actual_contact_evidence": {},
+        "retarget_decisions_and_limits": {},
+        "support_points": [
+          "sole0",
+          "sole1"
+        ],
+        "contact_hands": [
+          0,
+          1
+        ],
+        "contact_targets": {
+          "0": "body.001",
+          "1": "body.001"
+        },
+        "native_vector_head_bounds_540": [
+          266.6908949920234,
+          490.02404022292257,
+          282.179638120816,
+          504.9186673552756
+        ],
+        "head_environment_blocked_samples": {},
+        "head_environment_ray_sample_count": 48,
+        "all_world_joints_exact_in_hold": true,
+        "visual_approval": null,
+        "release_approval": null
+      },
+      {
+        "range": [
+          320,
+          321
+        ],
+        "family": "kneel_rear_threequarter",
+        "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "source_jpeg_sha256": {
+          "320": "2980d1f5dce02689ec274612c7b335923ada362c05cc29cca006537a62b1633a",
+          "321": "3637701d08bd3d4172526e18bb3759fd419d32046ee46a2638e054aab34e355f"
+        },
+        "runtime_template_id": "kneel.folded_rear_work.v05",
+        "drawing_view": {
+          "id": "work.v05.kneel_rear_threequarter",
+          "source_hold": [
+            320,
+            321
+          ],
+          "mouth": "closed_or_source_occluded",
+          "source_view": "rear/right small cheek; near free hand down, far cabinet palm",
+          "no_blink": true
+        },
+        "source_observation": "Measured source held work view; fixed bones, actual upward floor, original apparatus palms; hidden joint depth remains an anatomical inference.",
+        "source_rule": {
+          "version": "s12-explicit-work-views-05-candidate",
+          "hold": [
+            320,
+            321
+          ],
+          "family": "kneel_rear_threequarter",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "source_view": "rear/right small cheek; near free hand down, far cabinet palm",
+          "mouth": "closed_or_source_occluded",
+          "native_visual_status": "PENDING"
+        },
+        "actual_contact_evidence": {
+          "soles": [
+            {
+              "object": "V2 foundation floor",
+              "point": [
+                1.5233227014541626,
+                7.547905445098877,
+                -2.9802322387695312e-08
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "reference_pixel": [
+                376,
+                592
+              ],
+              "role": "VISIBLE_SOLE_BOTTOM",
+              "status": "ACTUAL_UPWARD_SURFACE_NATIVE_QA_PENDING"
+            },
+            {
+              "object": "V2 foundation floor",
+              "point": [
+                2.174410820007324,
+                8.009674072265625,
+                -2.682209014892578e-07
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "reference_pixel": [
+                411,
+                583
+              ],
+              "role": "VISIBLE_SOLE_BOTTOM",
+              "status": "ACTUAL_UPWARD_SURFACE_NATIVE_QA_PENDING"
+            }
+          ],
+          "loaded_knees": [
+            {
+              "object": "V2 foundation floor",
+              "point": [
+                1.9459344148635864,
+                7.676910400390625,
+                8.940696716308594e-08
+              ],
+              "joint": [
+                1.9459344148635864,
+                7.676910400390625,
+                0.08799996972084045
+              ],
+              "clothing_radius_m": 0.088,
+              "status": "GEOMETRY_CONTACT_NATIVE_QA_PENDING"
+            },
+            {
+              "object": "V2 foundation floor",
+              "point": [
+                2.041994333267212,
+                7.588119029998779,
+                -2.9802322387695312e-08
+              ],
+              "joint": [
+                2.041994333267212,
+                7.588119029998779,
+                0.08799996972084045
+              ],
+              "clothing_radius_m": 0.088,
+              "status": "GEOMETRY_CONTACT_NATIVE_QA_PENDING"
+            }
+          ]
+        },
+        "retarget_decisions_and_limits": {
+          "profile": "kneel320",
+          "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+          "old_sole_center_contract_withdrawn": false,
+          "fixed_car_palms_preserved": false,
+          "body_scale_changed": false,
+          "reference_uncertainty_px": 5,
+          "hidden_joint_depth": "20 percent physical inference, not a measured reference joint",
+          "joint_fit_limits": null,
+          "visible_joint_poles": {
+            "elbow0": {
+              "reference_pixel": [
+                409,
+                550
+              ],
+              "residual_px": 2.4805591615917457,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            },
+            "elbow1": {
+              "reference_pixel": [
+                419,
+                548
+              ],
+              "residual_px": 8.861070108325956,
+              "status": "FIXED_BONE_PROJECTION_ONLY"
+            }
+          }
+        },
+        "support_points": [
+          "knee0",
+          "knee1",
+          "sole0",
+          "sole1"
+        ],
+        "contact_hands": [
+          1
+        ],
+        "contact_targets": {
+          "1": "R03 window machine cast lower cabinet"
+        },
+        "native_vector_head_bounds_540": [
+          397.73150815262227,
+          499.48264529926394,
+          423.55586467037807,
+          527.2046896639596
+        ],
+        "head_environment_blocked_samples": {},
+        "head_environment_ray_sample_count": 130,
+        "all_world_joints_exact_in_hold": true,
+        "visual_approval": null,
+        "release_approval": null
+      }
+    ],
+    "no_global_reference_contract_edits": true,
+    "requires_integration": "Master closure must pin exact wrapper, corrected writer and physical environment helper; these local recipes are candidates until actual image/sequence evidence is attached.",
+    "release": null
+  },
+  "domain": "Measured full wheel state294323 and specific head/contact/foot-role corrections.324 is unchanged hidden-wheel control.",
+  "excluded": "Early overhead-head density/view and airborne legs, plus grounded sheet fragments, are separate active repairs; this snapshot renders no early frames and exports no Master.",
+  "final_release": "OPEN"
+}
