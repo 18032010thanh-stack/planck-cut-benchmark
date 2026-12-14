@@ -52,7 +52,7 @@ class _Boxes:
         return out
 
 
-def _masonry(name, c1, c2, brick=True):
+def _masonry(name, c1, c2, brick=True, facing_y=False):
     old = bpy.data.materials.get(name)
     if old:
         return old
@@ -63,17 +63,17 @@ def _masonry(name, c1, c2, brick=True):
     sep = nt.nodes.new('ShaderNodeSeparateXYZ')
     vec = nt.nodes.new('ShaderNodeCombineXYZ')
     nt.links.new(geo.outputs['Position'],sep.inputs['Vector'])
-    nt.links.new(sep.outputs['Y'],vec.inputs['X'])
+    nt.links.new(sep.outputs['X' if facing_y else 'Y'],vec.inputs['X'])
     nt.links.new(sep.outputs['Z'],vec.inputs['Y'])
-    nt.links.new(sep.outputs['X'],vec.inputs['Z'])
+    nt.links.new(sep.outputs['Y' if facing_y else 'X'],vec.inputs['Z'])
     weather = nt.nodes.new('ShaderNodeTexNoise')
     weather.inputs['Scale'].default_value = 1.35
-    weather.inputs['Detail'].default_value = 7.
+    weather.inputs['Detail'].default_value = 5.
     weather.inputs['Roughness'].default_value = .78
     nt.links.new(geo.outputs['Position'],weather.inputs['Vector'])
     stains = nt.nodes.new('ShaderNodeValToRGB')
     stains.color_ramp.elements[0].position = .22
-    stains.color_ramp.elements[0].color = (*[v*.43 for v in c1],1.)
+    stains.color_ramp.elements[0].color = (*[v*.80 for v in c1],1.)
     stains.color_ramp.elements[1].position = .77
     stains.color_ramp.elements[1].color = (*c2,1.)
     nt.links.new(weather.outputs['Fac'],stains.inputs['Fac'])
@@ -83,15 +83,15 @@ def _masonry(name, c1, c2, brick=True):
         mortar.inputs['Scale'].default_value = 1.0
         mortar.inputs['Color1'].default_value = (*c1,1.)
         mortar.inputs['Color2'].default_value = (*c2,1.)
-        mortar.inputs['Mortar'].default_value = (.12,.12,.105,1.)
-        mortar.inputs['Mortar Size'].default_value = .012
+        mortar.inputs['Mortar'].default_value = (.24,.24,.22,1.)
+        mortar.inputs['Mortar Size'].default_value = .008
         mortar.inputs['Mortar Smooth'].default_value = .009
         mortar.inputs['Brick Width'].default_value = .46
         mortar.inputs['Row Height'].default_value = .19
         nt.links.new(vec.outputs['Vector'],mortar.inputs['Vector'])
         mix = nt.nodes.new('ShaderNodeMixRGB')
-        mix.blend_type = 'MULTIPLY'
-        mix.inputs[0].default_value = .62
+        mix.blend_type = 'MIX'
+        mix.inputs[0].default_value = .30
         nt.links.new(mortar.outputs['Color'],mix.inputs[1])
         nt.links.new(stains.outputs['Color'],mix.inputs[2])
         nt.links.new(mix.outputs['Color'],bs.inputs['Base Color'])
@@ -99,8 +99,8 @@ def _masonry(name, c1, c2, brick=True):
     else:
         nt.links.new(stains.outputs['Color'],bs.inputs['Base Color'])
     bump = nt.nodes.new('ShaderNodeBump')
-    bump.inputs['Strength'].default_value = .5
-    bump.inputs['Distance'].default_value = .028
+    bump.inputs['Strength'].default_value = .26
+    bump.inputs['Distance'].default_value = .012
     nt.links.new(relief,bump.inputs['Height'])
     nt.links.new(bump.outputs['Normal'],bs.inputs['Normal'])
     return mat
@@ -128,7 +128,7 @@ def _window(batch,side,y,z,w,h,mats,rng):
         batch.add((x-side*.135,yy,z),(.06,.055,h+.09),frame)
     for zz in (z-h*.5,z+h*.5,z-.04):
         batch.add((x-side*.139,y,zz),(.065,w+.07,.05),frame)
-    batch.add((x-side*.17,y,z-h*.5-.055),(.29,w+.27,.1),mats['stone_trim'])
+    batch.add((x-side*.12,y,z-h*.5-.055),(.17,w+.20,.085),mats['stone_trim'])
     if rng.random()<.5:
         for k in range(5):
             batch.add((x-side*.118,y,z+h*.34-k*.14),(.018,w-.04,.025),mats['blind'])
@@ -139,7 +139,8 @@ def _building(batch,side,y0,y1,height,style,mats,rng):
     low = min(road_z(y0),road_z(y1))-.45
     top = max(road_z(y0),road_z(y1))+height
     depth = 7.2+rng.random()*4.
-    wallmat = mats['walls'][style%len(mats['walls'])]
+    residential = side < 0 and y0 >= -19. and y1 <= 40.
+    wallmat = mats['walls'][1 if residential else style%len(mats['walls'])]
     batch.add((side*(FACADE_X+depth*.5),yc,(low+top)*.5),
               (depth,y1-y0,top-low),wallmat)
     batch.add((side*(FACADE_X-.025),yc,top-.15),(.25,y1-y0+.08,.35),mats['roof_edge'])
@@ -156,7 +157,14 @@ def _building(batch,side,y0,y1,height,style,mats,rng):
                 _window(batch,side,y,z,.88+(style%3)*.08,1.65,mats,rng)
         # Ground floor bays follow sidewalk elevations; their lintels stay local.
         z=road_z(y)+1.55
-        if (col+style)%3:
+        if residential:
+            # Source queue wall: masonry and small lower windows, with sparse doors.
+            if col == ncols//2:
+                batch.add((side*(FACADE_X-.07),y,road_z(y)+1.18),
+                          (.045,.91,2.12),mats['shop_frame'])
+            else:
+                _window(batch,side,y,road_z(y)+1.35,.74,1.10,mats,rng)
+        elif (col+style)%3:
             batch.add((side*(FACADE_X-.09),y,z),(.065,spacing*.76,2.62),mats['shutter'])
             for k in range(19):
                 batch.add((side*(FACADE_X-.14),y,z-1.24+k*.136),(.018,spacing*.75,.014),mats['shutter_dark'])
@@ -167,8 +175,9 @@ def _building(batch,side,y0,y1,height,style,mats,rng):
             batch.add((side*(FACADE_X-.15),y,z+1.34),(.09,spacing*.75,.09),mats['shop_frame'])
     # Scuffed shop fascia and stone base register across shots.
     fascia_z=max(road_z(y0),road_z(y1))+3.0
-    batch.add((side*(FACADE_X-.13),yc,fascia_z),(.23,y1-y0,.72),
-              mats['fascia_green'] if style%2 else mats['fascia_stone'])
+    batch.add((side*(FACADE_X-.08),yc,fascia_z),
+              (.12,y1-y0,.14 if residential else .72),
+              mats['stone_trim'] if residential else mats['fascia_green'] if style%2 else mats['fascia_stone'])
     return {'side':side,'range':[y0,y1],'top':top}
 
 
@@ -261,6 +270,53 @@ def _fire_escape(batch,side,y,mats,parent):
                 batch.add((x,p.y,p.z),(.68,.15,.045),mats['iron'])
 
 
+def _junction_frontages(batch,mats):
+    """Bounded junction massing observed in F80/F280; depths are inferred.
+
+    Both near corners leave the hero lane open. The central return is low
+    enough for the existing airborne launch to clear it by over two metres.
+    Existing side blocks, cinema marquees and the cross street are retained.
+    """
+    blocks=[('left commercial corner',.6,17.,-28.85,6.0,10.0,1),
+            ('right cinema corner',-17.,-4.1,-28.85,6.5,14.5,2),
+            ('low central return',-4.1,.6,-46.,5.0,5.3,0)]
+    front_walls=[_masonry('Junction brown brick',(.32,.30,.27),(.43,.41,.36),True,True),
+                 mats['walls'][1],
+                 _masonry('Junction gray brick',(.30,.30,.27),(.43,.42,.38),True,True)]
+    for name,x0,x1,y,depth,height,style in blocks:
+        ground=road_z(y)
+        width=x1-x0
+        xc=(x0+x1)*.5
+        top=ground+height
+        batch.add((xc,y-depth*.5,ground+height*.5-.15),
+                  (width,depth,height+.30),front_walls[style])
+        batch.add((xc,y+.06,top-.12),(width+.10,.22,.24),mats['roof_edge'])
+        batch.add((xc,y-depth*.5,top+.025),(width+.1,depth+.1,.05),mats['roof'])
+        cols=max(2,int(width/2.65))
+        spacing=width/(cols+1)
+        for col in range(cols):
+            x=x0+(col+1)*spacing
+            # Front-facing shop bays, unlike the street's longitudinal walls.
+            w=min(1.72,spacing*.78)
+            batch.add((x,y+.035,ground+1.43),(w,.065,2.55),mats['shop_glass'])
+            for xx in (x-w*.5,x+w*.5):
+                batch.add((xx,y+.08,ground+1.43),(.065,.08,2.62),mats['shop_frame'])
+            for level in range(max(1,int((height-3.4)/2.8))):
+                z=ground+4.25+level*2.8
+                if z+.78>top-.35:
+                    continue
+                batch.add((x,y+.035,z),(.99,.055,1.56),mats['recess'])
+                batch.add((x,y+.07,z),(.82,.025,1.40),mats['panes'][(col+level)%len(mats['panes'])])
+                for xx in (x-.44,x+.44):
+                    batch.add((xx,y+.09,z),(.045,.065,1.48),mats['frame'])
+                for zz in (z-.73,z+.73,z-.06):
+                    batch.add((x,y+.09,zz),(.92,.065,.05),mats['frame'])
+                batch.add((x,y+.12,z-.81),(1.13,.20,.12),mats['stone_trim'])
+        batch.add((xc,y+.08,ground+3.02),(width,.16,.48),mats['fascia_stone'])
+        # A narrow opposite sidewalk locates the facing frontage at the junction.
+        batch.add((xc,y+.45,ground+.085),(width,.9,.17),mats['concrete'])
+
+
 def build_city():
     root=empty('UPHILL_CITY_ENVIRONMENT')
     root['authorship']='Original native geometry and procedural materials; no source video pixels or game rips.'
@@ -271,13 +327,13 @@ def build_city():
     rng=random.Random(414)
     batch=_Boxes()
     mats={
-        'asphalt':noisy_material('Street asphalt worn gray',[(.19,.195,.19),(.29,.285,.27)],38.,.97,.009),
-        'concrete':noisy_material('Sidewalk old concrete',[(.29,.29,.27),(.49,.475,.43)],8.,.94,.017),
+        'asphalt':noisy_material('Street asphalt worn gray',[(.28,.285,.28),(.40,.395,.375)],38.,.97,.009),
+        'concrete':noisy_material('Sidewalk old concrete',[(.38,.38,.35),(.58,.565,.52)],8.,.94,.012),
         'seam':material('Sidewalk joints',(.19,.19,.175),.95),
-        'yellow':noisy_material('Faded double yellow paint',[(.40,.34,.08),(.62,.53,.19)],40.,.92,.002),
-        'frame':material('Window painted gray frame',(.24,.25,.23),.74),
+        'yellow':noisy_material('Faded double yellow paint',[(.52,.45,.17),(.68,.60,.29)],40.,.92,.002),
+        'frame':material('Window painted gray frame',(.32,.33,.31),.82),
         'recess':material('Window deep recess',(.022,.026,.025),.9),
-        'stone_trim':noisy_material('Stone lintels and sills',[(.25,.25,.23),(.39,.37,.33)],10.,.9,.008),
+        'stone_trim':noisy_material('Stone lintels and sills',[(.32,.32,.29),(.49,.47,.43)],10.,.9,.006),
         'blind':material('Old pale window blinds',(.17,.18,.17),.85),
         'roof_edge':material('Blackened cornice',(.095,.105,.102),.91),
         'roof':noisy_material('Tar rooftop',[(.10,.10,.095),(.18,.18,.165)],20.,.95,.01),
@@ -287,8 +343,8 @@ def build_city():
         'shutter_dark':material('Steel shutter ribs',(.055,.075,.072),.8),
         'fascia_green':noisy_material('Faded green shop fascia',[(.035,.07,.065),(.10,.15,.13)],9.,.92,.006),
         'fascia_stone':noisy_material('Stone shop fascia',[(.19,.20,.17),(.34,.34,.28)],6.,.9,.01),
-        'marquee_red':noisy_material('Weathered theater red enamel',[(.24,.025,.025),(.46,.055,.045)],7.,.66,.006),
-        'marquee_cream':noisy_material('Old cream marquee lightbox',[(.29,.31,.21),(.58,.58,.39)],12.,.79,.006),
+        'marquee_red':noisy_material('Weathered theater red enamel',[(.34,.05,.04),(.54,.10,.08)],7.,.72,.006),
+        'marquee_cream':noisy_material('Old cream marquee lightbox',[(.43,.45,.36),(.66,.65,.51)],12.,.86,.006),
         'marquee_rib':material('Marquee dark horizontal strips',(.16,.20,.15),.78),
         'marquee_bottom':material('Marquee underside',(.064,.062,.05),.95),
         'sign_border':material('Theater sign dull brass border',(.35,.28,.065),.64,.12),
@@ -305,10 +361,10 @@ def build_city():
                            material('Traffic green lens',(.015,.085,.055),.35)]
     mats['panes']=[material('Window pane %d'%i,c,.42,.1) for i,c in enumerate(
         ((.035,.043,.042),(.07,.085,.085),(.115,.135,.135),(.045,.049,.044),(.155,.17,.16)))]
-    mats['walls']=[_masonry('Weathered brown brick',(.25,.205,.17),(.42,.36,.29),True),
-                   _masonry('Weathered gray stone',(.29,.28,.24),(.50,.48,.42),False),
-                   _masonry('Dark city brick',(.19,.19,.175),(.34,.32,.27),True),
-                   _masonry('Old beige plaster',(.31,.285,.23),(.48,.44,.35),False)]
+    mats['walls']=[_masonry('Weathered brown brick',(.32,.30,.27),(.43,.41,.36),True),
+                   _masonry('Weathered gray stone',(.32,.33,.30),(.50,.50,.46),False),
+                   _masonry('Dark city brick',(.30,.30,.27),(.43,.42,.38),True),
+                   _masonry('Old beige plaster',(.34,.33,.29),(.49,.47,.42),False)]
 
     road=_strip('Sloped street contact surface',-3.6,3.6,-100.,145.,0.,mats['asphalt'],root)
     road['contact_surface']=True
@@ -340,6 +396,7 @@ def build_city():
         for i,(a,b) in enumerate(spans):
             height=15.+(i%4)*2.5+(1.0 if side>0 else 0.)
             buildings.append(_building(batch,side,a,b,height,(i+(side>0))%4,mats,rng))
+    _junction_frontages(batch,mats)
     near_marquee=_marquee('Near right theater',-1,-12.1,10.4,mats,root,batch)
     far_marquee=_marquee('Far left theater',1,-34.8,10.8,mats,root,batch)
     # Additional canopy visible in the reverse, downhill queue view.
@@ -370,6 +427,18 @@ def build_city():
         z=road_z(y)+.17
         batch.add((x,y,z+.36),(.44,.44,.72),mats['pole'])
         batch.add((x,y,z+.75),(.48,.48,.06),mats['iron'])
+    # The low curb shot includes a small stone lamp foot at its right edge.
+    # Keep the whole foot on the sidewalk rather than across the driving lane.
+    lx,ly=-3.86,-4.05
+    lz=road_z(ly)+.17
+    batch.add((lx,ly,lz+.020),(.30,.30,.040),mats['stone_trim'])
+    batch.add((lx,ly,lz+.135),(.25,.25,.190),mats['concrete'])
+    batch.add((lx,ly,lz+.245),(.28,.28,.030),mats['stone_trim'])
+    for side in (-1,1):
+        batch.add((lx+side*.126,ly,lz+.135),(.004,.16,.12),mats['stone_trim'])
+        batch.add((lx,ly+side*.126,lz+.135),(.16,.004,.12),mats['stone_trim'])
+    rod('Curb foreground lamp post',(lx,ly,lz+.26),(lx,ly,lz+5.3),.024,mats['pole'],parent=root)
+    line('Curb foreground lamp arm',[(lx,ly,lz+5.3),(lx+.28,ly,lz+5.58),(lx+1.25,ly,lz+5.63)],.022,mats['pole'],root)
     objs=batch.flush(root)
     # Sparse treetops at the long approach, needed behind cabin side glass.
     leaves=noisy_material('Street tree leaves',[(.032,.061,.017),(.105,.17,.048)],5.,.95,.03)

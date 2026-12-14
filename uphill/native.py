@@ -176,18 +176,31 @@ def setup_scene(samples=32):
     s.render.image_settings.color_depth = '8'
     s.render.film_transparent = False
     s.view_settings.view_transform = 'AgX'
-    s.view_settings.look = 'AgX - Medium High Contrast'
+    s.view_settings.look = 'AgX - Medium Low Contrast'
     world = bpy.data.worlds.new('Overcast daylight')
     world.use_nodes = True
-    world.node_tree.nodes.get('Background').inputs['Color'].default_value = (.57,.66,.78,1.)
-    world.node_tree.nodes.get('Background').inputs['Strength'].default_value = .65
+    # The source has a pale sky and bright, diffuse street-level illumination.
+    # Keep the visible sky independent of the stronger overcast lighting.
+    nt = world.node_tree
+    illumination = nt.nodes.get('Background')
+    illumination.inputs['Color'].default_value = (.83,.86,.90,1.)
+    illumination.inputs['Strength'].default_value = 2.4
+    visible_sky = nt.nodes.new('ShaderNodeBackground')
+    visible_sky.inputs['Color'].default_value = (.57,.68,.83,1.)
+    visible_sky.inputs['Strength'].default_value = .65
+    rays = nt.nodes.new('ShaderNodeLightPath')
+    sky_mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(rays.outputs['Is Camera Ray'],sky_mix.inputs[0])
+    nt.links.new(illumination.outputs['Background'],sky_mix.inputs[1])
+    nt.links.new(visible_sky.outputs['Background'],sky_mix.inputs[2])
+    nt.links.new(sky_mix.outputs[0],nt.nodes.get('World Output').inputs['Surface'])
     s.world = world
     sun_data = bpy.data.lights.new('Overcast sun','SUN')
-    sun_data.energy = 1.7
-    sun_data.angle = math.radians(18.)
+    sun_data.energy = .9
+    sun_data.angle = math.radians(40.)
     sun = bpy.data.objects.new('Overcast sun',sun_data)
     s.collection.objects.link(sun)
-    sun.rotation_euler = (math.radians(27), math.radians(-30), math.radians(-40))
+    sun.rotation_euler = (math.radians(12), math.radians(-6), math.radians(-20))
     s['project'] = 'driving-manual-uphill'
     s['stage'] = 'environment-only-candidate'
     s['source_raster_used'] = False

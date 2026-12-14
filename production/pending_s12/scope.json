@@ -1,0 +1,55 @@
+{
+  "project": "Dream House",
+  "status": "Prepared only; native visual validation pending",
+  "base_branch": "pip-dream-house-master-20261214",
+  "base_commit": "e8e6ad4ee1dec33a6530d3c460f6ba31d61839c3",
+  "apply_after": "Uphill environment review and freeze",
+  "scope": [
+    [
+      263,
+      283
+    ],
+    [
+      303,
+      305
+    ],
+    [
+      312,
+      314
+    ],
+    [
+      320,
+      321
+    ]
+  ],
+  "canaries": [
+    281,
+    303,
+    312,
+    320
+  ],
+  "remaining_positions": 25,
+  "patches": [
+    {
+      "file": "s12_f263_f283_garment_candidate.patch",
+      "sha256": "5a89787c872b13da06e047377788b0ac07a10b76876ae99c54d1c89def557f0b"
+    },
+    {
+      "file": "s12_f303_f305_push_candidate.patch",
+      "sha256": "5437081a1927948d656205c5add89180cf692b97b30115bed71e646bf8570903"
+    },
+    {
+      "file": "s12_f312_f320_candidate.patch",
+      "sha256": "3edda2d29d6168aeacddefe8ab77efc3aa109a78a629179c6c9230ac63c91cf7"
+    }
+  ],
+  "completion_package": {
+    "file": "dream_completion_pending_package.zip",
+    "sha256": "18a0412bcd91573fdc06e0cd565cae63f3a29b930801cf6b5ab7ff1b558b7677",
+    "frames_bound": 570,
+    "frames_pending": 29,
+    "total_frames": 599,
+    "contains_reference_media": false,
+    "contains_signed_download_urls": false
+  }
+}

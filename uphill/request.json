@@ -1,6 +1,6 @@
 {
   "schema": "uphill.environment.request/v1",
-  "id": "uphill-e01b-six-view-native-canary",
+  "id": "uphill-e02-visible-defect-repair",
   "authorized": true,
   "authorization_basis": "User confirmed Stage 2 with a dot in this conversation on 2026-12-14; public GitHub free hosted rendering only.",
   "stage": "canary",
@@ -11,48 +11,68 @@
     {
       "id": "opening-cabin",
       "frames": [
-        1
-      ]
+        1,
+        66
+      ],
+      "runner": "ubuntu-22.04"
     },
     {
       "id": "gear-closeup",
       "frames": [
         40
-      ]
+      ],
+      "runner": "ubuntu-22.04"
     },
     {
       "id": "rear-street",
       "frames": [
         80
       ],
-      "archive_scene": true
+      "archive_scene": true,
+      "runner": "ubuntu-22.04"
     },
     {
       "id": "curb-camera",
       "frames": [
         129
-      ]
+      ],
+      "runner": "ubuntu-24.04"
     },
     {
       "id": "traffic-overhead",
       "frames": [
         240
-      ]
+      ],
+      "runner": "ubuntu-24.04"
     },
     {
       "id": "rear-queue",
       "frames": [
         280
-      ]
+      ],
+      "runner": "ubuntu-24.04"
     }
   ],
   "review_gate": "Actual native images must be inspected against the reference before a 454-frame production batch.",
   "reference_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
-  "runner_change": {
-    "supersedes_run": 49235706133,
-    "reason": "Initial plan has not been assigned a runner after approximately nine minutes. Bounded attempt on another free Linux pool; same six positions and render settings.",
-    "plan": "ubuntu-slim",
-    "render": "ubuntu-24.04",
-    "cancels_only": "Same unique branch+old commit concurrency group from E01."
-  }
+  "supersedes": {
+    "run_id": 49237066968,
+    "completed_frames": [
+      80,
+      129,
+      280
+    ],
+    "reason": "Three actual exterior canaries exposed shared lighting/roof and framing defects. Replace the still-unassigned old interior/overhead jobs with corrected source."
+  },
+  "changes": [
+    "Separate diffuse illumination from visible sky; lighten weathered street surfaces",
+    "Fit cabin fixtures under original curved roof; remove protruding duplicate headliner",
+    "Enlarge and raise the rear queue in camera composition",
+    "Bounded city junction and vehicle refinements from actual render",
+    "Move the gear closeup camera 25 cm ahead of the blocking passenger backrest",
+    "Keep the following queue behind the moving hero before the stop",
+    "Lower and move closer the rear-quarter camera from actual F80",
+    "Restore the curb-shot stone lamp foot",
+    "Lift the driver-front camera out of the dashboard; include F66 in canary output"
+  ]
 }

@@ -1,0 +1,121 @@
+--- a/stage/structure.py
++++ b/stage/structure.py
+@@ -85,6 +85,72 @@
+    p=q.matrix_world@co;h.append(((p-pt).length,p,q.name))
+  if h:return min(h,key=lambda a:a[0])[1:]
+  raise ValueError((name,m.scene.frame_current))
++# Authored garment widths in the existing 520-art-units/metre convention.
++# The rear view exposes a small white heel; front views expose the shoe top.
++_SWEEP_GARMENT_PROFILES = {
++    'front': (58, 54, 54, 108),
++    'rear': (54, 51, 51, 28),
++    'far_front': (56, 51, 52, 80),
++    'threequarter': (62, 60, 62, 70),
++}
++
++
++def _sweep_leg_xy(point):
++    return V(m.screen(point))
++
++
++def _sweep_leg_normal(a, b):
++    delta=b-a
++    return V((-delta.y, delta.x)).normalized()
++
++
++def _sweep_leg_pair(point):
++    return f'{point.x:.6f} {point.y:.6f}'
++
++
++def draw_sweep_leg(hip, knee, ankle, sole, scale, profile, index):
++    """One contour follows both solved leg segments; no drawn knee seam."""
++    view=profile.split('.')[1]
++    wh,wk,wc,cuff_height=_SWEEP_GARMENT_PROFILES[view]
++    h,k,a,f=map(_sweep_leg_xy,(hip,knee,ankle,sole))
++    up=(a-f).normalized()
++    angle=math.atan2(up.x,-up.y)
++    # The rounded shoes are drawn behind the trouser hem. Their lowest outline
++    # remains at the original sole guide, including the four-unit half stroke.
++    ink.push(f.x,f.y,angle,scale,scale)
++    if view=='rear':
++        ink.p('M-53 -43 Q0 -38 51 -44 L58 -20 Q54 -5 18 -4 L-32 -5 Q-60 -7 -58 -23Z','e1e2dc',8)
++    elif view=='threequarter':
++        ink.p('M-58 -96 Q-9 -90 47 -99 L62 -55 Q72 -28 39 -10 Q1 -4 -43 -8 Q-83 -13 -83 -35 Q-80 -59 -58 -96Z','e1e2dc',8)
++        ink.p('M-58 -90 Q-50 -69 -59 -47 Q-68 -23 -37 -11 Q-78 -15 -77 -35 Q-76 -59 -58 -90Z','b8b9b5')
++    else:
++        ink.push(0,0,0,1,cuff_height/108)
++        ink.p('M-50 -116 Q-7 -105 47 -117 L56 -63 Q63 -31 27 -7 Q3 -4 -20 -7 Q-53 -12 -59 -48Z','e1e2dc',8)
++        ink.p('M-47 -108 L-32 -105 Q-43 -70 -32 -40 Q-25 -18 -8 -8 Q-48 -14 -53 -48Z','b8b9b5')
++        ink.pop()
++    ink.pop()
++
++    cuff=f+up*cuff_height*scale
++    n0=_sweep_leg_normal(h,k);n1=_sweep_leg_normal(k,cuff)
++    middle=n0+n1
++    nk=middle.normalized() if middle.length>1e-6 else n1
++    # The far/near side retains the existing painted order and body surface.
++    width_factor=.94 if index==0 else 1.
++    wh,wk,wc=[w*scale*width_factor for w in (wh,wk,wc)]
++    hl,hr=h+n0*wh,h-n0*wh
++    kl,kr=k+nk*wk,k-nk*wk
++    cl,cr=cuff+n1*wc,cuff-n1*wc
++    # Round only the knee corner; a single outline avoids the old capsule seam.
++    left_in=hl.lerp(kl,.72);left_out=kl.lerp(cl,.30)
++    right_in=cr.lerp(kr,.70);right_out=kr.lerp(hr,.28)
++    hem=cuff-up*7*scale
++    path=(f'M{_sweep_leg_pair(hl)} L{_sweep_leg_pair(left_in)} Q{_sweep_leg_pair(kl)} {_sweep_leg_pair(left_out)} '
++          f'L{_sweep_leg_pair(cl)} Q{_sweep_leg_pair(hem)} {_sweep_leg_pair(cr)} L{_sweep_leg_pair(right_in)} '
++          f'Q{_sweep_leg_pair(kr)} {_sweep_leg_pair(right_out)} L{_sweep_leg_pair(hr)} Z')
++    ink.p(path,'767577' if index==0 else '676668',7*scale)
++
++
++
+ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='side',bend=0,mode='grip',support='V2 foundation floor',force=-Z,elbows=None,knees=None,neck=None,free=False,pose_joints=None,hand_modes=None,expression='mad',neck_axis=None,binding=None,contact_hands=(0,1),foot_frames=None,foot_profile='standard',arm_order='standard'):
+  # In metres. Solve a shoulder girdle in the frontal or turned plane, two-link elbows,
+  # an ankle offset from the sole and knees biased to the force direction.
+@@ -130,6 +196,9 @@
+   taper(x,y,s*(ra+5),s*(rb+5),ink.K)
+   taper(x,y,s*ra,s*rb,c)
+  def drawleg(i):
++  if foot_profile.startswith('s12_sweep_soft.'):
++   draw_sweep_leg(H[i],K1[i],ankles[i],feet[i],s,foot_profile,i)
++   return
+   color='767577' if not i else '676668'
+   bar(H[i],K1[i],47,39,color)
+   bar(K1[i],ankles[i],38,32,color)
+--- a/stage/warehouse.py
++++ b/stage/warehouse.py
+@@ -286,6 +286,9 @@
+   taper(x,y,s*ra,s*rb,c)
+  def drawleg(i):
+   use_surface([hip,chest,facecenter,*K1,*feet])
++  if foot_profile.startswith('s12_sweep_soft.'):
++   structure_module.draw_sweep_leg(H[i],K1[i],ankles[i],feet[i],s,foot_profile,i)
++   return
+   color='767577' if not i else '676668'
+   bar(H[i],K1[i],47,39,color)
+   bar(K1[i],ankles[i],38,32,color)
+@@ -557,8 +560,12 @@
+  return {'mode':mode,'shaft_length_error_m':abs((socket-top).length-L),'grips':evidence,'bristle_contact':contact}
+ def sweep(f,notes,origin=None,d=1,base=0):
+  c=exposure(f);params=c['params'];rear=params['rear'];spec=params['measured_binding']
++ if 281<=f<=283:
++  # Source near knee bends inward; the old near-straight guide was too lateral.
++  spec=dict(spec,knees=[spec['knees'][0],[473,615]])
+  pose=sample_action('broom.floor_sweep_loaded.v02',params['phase'],-1 if rear else 1)
+  pose['look']='back' if rear else 'front';feet=[];contacts=[]
++ if 263<=f<=283:pose['foot_profile']='s12_sweep_soft.'+('rear' if rear else 'threequarter' if f>=279 else 'far_front' if f>=273 else 'front')+'.v01'
+  if spec.get('head_view'):pose['drawing_view']=spec['head_view']
+  for i,xy in enumerate(spec['soles']):
+   foot,mesh,normal=projected_debris_support(*xy)
+@@ -607,6 +614,10 @@
+  pose['contact_evidence']={'soles':contacts}
+  target=draw_broom(f,pose)
+  library_pose(f,notes,pose,c['action_id'],target,support=contacts[0]['object'],force=X*(-1 if rear else 1))
++ if 263<=f<=283:
++  notes[-1]['early_sweep_garment']={'profile':pose['foot_profile'],'source_hold':c['frame_range'],
++   'guides':'solved hip/knee/ankle/sole; continuous native filled contour',
++   'near_knee_revision_281_283':281<=f<=283,'native_visual_status':'PENDING_GITHUB'}
+  notes[-1]['brush']=list(pose['tool']['brush']);notes[-1]['tool_contact']=tool_evidence['bristle_contact']
+  notes[-1]['tool_head_geometry']=pose['tool_head_evidence']
+  if pose.get('sweep_grasp_view'):

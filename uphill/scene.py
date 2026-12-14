@@ -115,10 +115,13 @@ def evaluate(ctx, frame, key=False):
     flight=0. if frame<397 else 6.+(frame-397)*.42
     _set_car(cars['hero'],y,airborne=flight,tilt=math.radians(-10) if frame>=397 else None)
     # There is no rollback invented during the source's held traffic beat.
-    _set_car(cars['pickup'],5.2)
-    _set_car(cars['skyline'],10.25)
+    # The following queue approaches with the hero, then holds after the stop.
+    # Fixed final queue positions intersected the hero during the opening drive.
+    queue_offset=max(0.,y) if frame<=83 else 0.
+    _set_car(cars['pickup'],5.2+queue_offset)
+    _set_car(cars['skyline'],10.25+queue_offset)
     for index,root in enumerate(cars['traffic']):
-        _set_car(root,15.3+5.05*index)
+        _set_car(root,15.3+5.05*index+queue_offset)
     for wheel in cars.get('hero_wheels',[]):
         base=list(wheel.get('base_rotation',[0.,0.,0.]))
         base[0]+=(14.-y)/.32
@@ -144,13 +147,13 @@ def evaluate(ctx, frame, key=False):
     if name=='cabin_two_shot_moving':
         _camera_local(c,cars['hero'],(-.67,-.32,1.12),(.15,.11,.79),23)
     elif name=='gear_closeup':
-        _camera_local(c,cars['hero'],(-.27,.43,.94),(0,-.13,.56),38,math.radians(-15))
+        _camera_local(c,cars['hero'],(-.27,.18,.94),(0,-.13,.56),38,math.radians(-15))
     elif name=='backseat_to_dashboard':
         _camera_local(c,cars['hero'],(0,.91,1.10),(0,-.62,.91),23)
     elif name in ['driver_front_stop','driver_front_held']:
-        _camera_local(c,cars['hero'],(.4,-.84,1.00),(.4,.31,.94),29)
+        _camera_local(c,cars['hero'],(.4,-.84,1.08),(.4,.31,.94),29)
     elif name=='exterior_rear_right_high_advance':
-        _camera_world(c,(-3.9,5.3,3.2),(-1.55,-.5,.92),35)
+        _camera_world(c,(-4.8,3.4,2.4),(-1.5,.5,.3),35)
     elif name=='exterior_left_side_slope_hold':
         _camera_world(c,(4.1,-.1,1.05),(-1.7,-.1,.75),40,math.radians(-6))
     elif name=='passenger_tilted_close':
@@ -168,7 +171,7 @@ def evaluate(ctx, frame, key=False):
     elif name=='magenta_coupe_anime_cabin':
         _camera_local(c,cars['skyline'],(.65,-.44,1.05),(-.34,.21,.81),34)
     elif name=='rear_queue_pickup_speaker_deck':
-        _camera_world(c,(.75,13.5,3.2),(-1.55,1.9,.45),32)
+        _camera_world(c,(.75,13.5,3.2),(-.92,6.8,-.50),45)
     elif name=='driver_front_close_radialblur':
         _camera_local(c,cars['hero'],(.4,-.65,1.09),(.4,.29,1.02),40)
     elif name=='passenger_close_radialblur':

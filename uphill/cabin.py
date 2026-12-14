@@ -222,13 +222,14 @@ def build_cabin(root):
         cube('Door latch',(x-side*.033,-.24,.79),(.025,.11,.025),chrome,.004,root)
         for j in range(4):
             line('Door trim groove',[(x-side*.024,-.33,.53+j*.043),(x-side*.024,.55,.53+j*.043)],.0015,black,root)
-    cube('Headliner',(0,.25,1.365),(1.34,1.49,.028),leather,.03,root)
-    for x in [-.34,.34]:
-        cube('Sun visor',(x,-.45,1.33),(.48,.22,.025),black,.024,root)
-    cube('Roof light housing',(0,-.41,1.326),(.18,.16,.026),dark,.01,root)
-    cube('Roof light lens',(0,-.41,1.309),(.11,.095,.006),material('Cabin.Roof light',(.24,.18,.15),.24),.004,root)
-    rod('Mirror stalk',(0,-.62,1.34),(0,-.55,1.21),.011,black,16,root)
-    mirror=cube('Interior rear view mirror',(0,-.55,1.19),(.26,.035,.095),black,.016,root)
-    cube('Mirror glass',(0,-.528,1.19),(.235,.007,.074),material('Cabin.Mirror silver',(.65,.67,.69),.06,1.),.01,root)
+    # The licensed body already has the curved roof underside. A separate flat
+    # sheet protruded above and beside it in the first GitHub exterior render.
+    for x in [-.28,.28]:
+        cube('Sun visor',(x,.035,1.280),(.37,.15,.018),black,.018,root)
+    cube('Roof light housing',(0,.05,1.311),(.18,.16,.020),dark,.01,root)
+    cube('Roof light lens',(0,.05,1.298),(.11,.095,.006),material('Cabin.Roof light',(.24,.18,.15),.24),.004,root)
+    rod('Mirror stalk',(0,-.12,1.31),(0,-.21,1.21),.011,black,16,root)
+    mirror=cube('Interior rear view mirror',(0,-.21,1.20),(.26,.035,.095),black,.016,root)
+    cube('Mirror glass',(0,-.188,1.20),(.235,.007,.074),material('Cabin.Mirror silver',(.65,.67,.69),.06,1.),.01,root)
     return {'steering':steering,'steering_grips':wheel_anchors,'gear':gear,'gear_grip':grip,
             'driver':driver,'passenger':passenger,'pedals':pedals}

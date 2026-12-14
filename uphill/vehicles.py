@@ -172,7 +172,9 @@ def _hero(asset_dir):
             c=sum(coords,Vector())/len(coords)
             # Remove the source cabin and source spoiler for editable replacements.
             inside=all(abs(v.x)<.675 and -.94<v.y<1.31 and .20<v.z<1.25 for v in coords)
-            old_spoiler=all(v.y>1.95 and v.z>1.025 for v in coords)
+            # Remove complete original wing supports, including triangles whose
+            # feet start at the trunk. Sixteen such triangles survived E01B.
+            old_spoiler=all(v.y>1.95 for v in coords) and any(v.z>1.00 for v in coords)
             if inside or old_spoiler:
                 discard.append(p.index);continue
             rgb=(.3,.1,.1)
@@ -274,20 +276,34 @@ def _pickup():
     cube('Pickup.Hood',(0,-1.49,.79),(1.64,1.08,.20),paint,.055,root)
     cube('Pickup.Front nose',(0,-2.056,.61),(1.68,.14,.43),paint,.04,root)
     # Cab frame uses trapezoid panels, with real window openings.
-    mesh('Pickup.Cab roof',[(-.67,-.98,1.51),(.67,-.98,1.51),(.69,.13,1.51),(-.69,.13,1.51),
-                            (-.70,-1.0,1.46),(.70,-1.0,1.46),(.72,.16,1.46),(-.72,.16,1.46)],
-         [(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],paint,root)
+    # Shallow crowned compact-pickup roof: the reference has rounded shoulders,
+    # while the first canary's eight-vertex cap read as a rectangular slab.
+    roof_vertices=[]
+    roof_faces=[]
+    cross=[(-1.,-.043),(-.92,-.020),(-.68,-.004),(0.,0.),(.68,-.004),(.92,-.020),(1.,-.043)]
+    sections=[(-1.04,.62,1.490),(-.98,.67,1.530),(-.80,.70,1.548),
+              (-.40,.71,1.552),(.02,.70,1.543),(.15,.68,1.526),(.20,.62,1.482)]
+    for j,(y,width,z) in enumerate(sections):
+        roof_vertices.extend((x*width,y,z+drop) for x,drop in cross)
+        if j:
+            for i in range(len(cross)-1):
+                a=(j-1)*len(cross)+i
+                roof_faces.append((a,a+1,a+1+len(cross),a+len(cross)))
+    roof=mesh('Pickup.Cab roof',roof_vertices,roof_faces,paint,root)
+    shell=roof.modifiers.new('Roof thin shell','SOLIDIFY');shell.thickness=.022;shell.offset=-1
+    edge=roof.modifiers.new('Roof rounded hem','BEVEL');edge.width=.008;edge.segments=3
+    for p in roof.data.polygons:p.use_smooth=True
     for side in [-1,1]:
         for ytop,ybottom in [(-.98,-1.21),(.12,.20)]:
             rod('Pickup.Cab pillar',(side*.78,ybottom,.88),(side*.67,ytop,1.49),.032,paint,12,root)
-        window=[(side*.78,-1.17,.94),(side*.67,-.955,1.45),(side*.68,.075,1.45),(side*.78,.14,.94)]
+        window=[(side*.78,-1.17,.94),(side*.67,-.955,1.485),(side*.68,.075,1.485),(side*.78,.14,.94)]
         mesh('Pickup.Side glass',window,[(0,1,2,3)],glass,root)
         line('Pickup.Window seal',window,.01,rubber,root,True)
         cube('Pickup.Handle',(side*.822,-.04,.90),(.025,.17,.031),rubber,.008,root)
         cube('Pickup.Mirror',(side*.91,-1.03,1.03),(.17,.18,.10),paint,.035,root)
-    mesh('Pickup.Windshield',[(-.75,-1.21,.96),(.75,-1.21,.96),(.65,-.98,1.46),(-.65,-.98,1.46)],[(0,1,2,3)],glass,root)
+    mesh('Pickup.Windshield',[(-.75,-1.21,.96),(.75,-1.21,.96),(.65,-.98,1.485),(-.65,-.98,1.485)],[(0,1,2,3)],glass,root)
     cube('Pickup.Rear cab wall',(0,.19,1.08),(1.52,.085,.42),paint,.025,root)
-    mesh('Pickup.Rear cab glass',[(-.59,.239,1.10),(.59,.239,1.10),(.59,.17,1.43),(-.59,.17,1.43)],[(0,1,2,3)],glass,root)
+    mesh('Pickup.Rear cab glass',[(-.59,.239,1.10),(.59,.239,1.10),(.59,.17,1.47),(-.59,.17,1.47)],[(0,1,2,3)],glass,root)
     for x in [-.42,.42]:
         cube('Pickup.Seat',(x,-.32,.62),(.46,.49,.14),rubber,.05,root)
         cube('Pickup.Seatback',(x,-.01,.93),(.46,.14,.52),rubber,.06,root)
@@ -300,15 +316,18 @@ def _pickup():
     cube('Pickup.Tailgate handle',(0,2.24,1.0),(.22,.018,.04),rubber,.01,root)
     speakerbox=material('Pickup.Speaker box carpet',(.025,.025,.027),.92)
     cone=material('Pickup.Subwoofer graphite',(.036,.038,.041),.63,.1)
+    dustcap=material('Pickup.Subwoofer metallic dustcap',(.26,.28,.30),.27,.72)
+    baffle=material('Pickup.Individual speaker baffles',(.045,.046,.048),.65)
     cube('Pickup.Quad sub enclosure',(0,1.25,.83),(1.37,1.67,.38),speakerbox,.025,root)
     for x in [-.34,.34]:
         for y in [.87,1.62]:
+            cube('Pickup.Speaker baffle',(x,y,1.022),(.65,.72,.012),baffle,.008,root)
             _torus('Pickup.Subwoofer surround',(x,y,1.035),.253,.028,rubber,root,axis='Z')
             bpy.ops.mesh.primitive_cone_add(vertices=64,radius1=.235,radius2=.09,depth=.075,location=(x,y,1.015))
             o=finish(bpy.context.object,'Pickup.Subwoofer cone',cone,root)
             for p in o.data.polygons:p.use_smooth=True
             _torus('Pickup.Subwoofer trim',(x,y,1.032),.285,.008,alloy,root,axis='Z')
-            rod('Pickup.Subwoofer center',(x,y,1.04),(x,y,1.061),.087,cone,48,root)
+            rod('Pickup.Subwoofer center',(x,y,1.04),(x,y,1.061),.087,dustcap,48,root)
     for y in [-1.36,1.39]:
         for x in [-.76,.76]:
             _wheel('Pickup.Wheel',x,y,root,.32,alloy)
@@ -341,6 +360,30 @@ def _skyline(asset_dir):
             elif slot.material and slot.material.name.startswith('Material.006'):
                 slot.material=_glass('Skyline.Window glass',.20)
         for p in ob.data.polygons:p.use_smooth=True
+    # Retain the verified -Y front. Add only the reference-visible square tuner
+    # bonnet and two vent banks; the original headlamps and taillamps stay put.
+    body=next(o for o in objects if any(s.material and s.material.name=='Skyline.Sakura pink' for s in o.material_slots))
+    pink=bpy.data.materials['Skyline.Sakura pink']
+    vent=material('Skyline.Hood vent recess',(.012,.014,.016),.57)
+    body.data.update()
+    def bonnet_z(x,y):
+        hit,point,normal,index=body.ray_cast(Vector((x,y,1.45)),Vector((0,0,-1)),distance=.9)
+        if not hit:raise RuntimeError('Tuner bonnet must sit on the verified R34 hood')
+        return point.z
+    corners=[(-.38,-1.92),(.38,-1.92),(.38,-1.14),(-.38,-1.14)]
+    lower=[(x,y,bonnet_z(x,y)+.002) for x,y in corners]
+    upper=[(x,y,.832 if y<-1.5 else .968) for x,y in corners]
+    panel=mesh('Skyline.Square tuner bonnet',lower+upper,
+               [(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],pink,root)
+    edge=panel.modifiers.new('Bonnet manufactured edge','BEVEL');edge.width=.007;edge.segments=2
+    for side in [-1,1]:
+        for j in range(6):
+            y=-1.76+j*.105
+            corners=[(side*.45,y-.022),(side*.61,y-.022),(side*.61,y+.022),(side*.45,y+.022)]
+            pts=[(x,yy,bonnet_z(x,yy)+.004) for x,yy in corners]
+            mesh('Skyline.Hood louver recess',pts,[(0,1,2,3)],vent,root)
+            a,b=pts[2],pts[3]
+            line('Skyline.Hood louver lip',[(a[0],a[1],a[2]+.004),(b[0],b[1],b[2]+.004)],.006,pink,root)
     return root
 
 

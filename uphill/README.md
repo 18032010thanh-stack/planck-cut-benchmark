@@ -12,7 +12,7 @@ an editable detailed cabin, procedural street materials, physical camera moves,
 vehicle/controls animation, and a frame-exact finishing script. It has no actor
 drawings, actor shadows, actor reflections, or reference-video image planes.
 
-The six-view E01 request is a visual canary, **not an approved master**. No visual
+The seven-view E02 request is a visual canary, **not an approved master**. No visual
 similarity percentage is assigned from code, geometry, hashes or job success.
 Only free GitHub-hosted runners are authorized. `render.py` refuses production
 rendering outside GitHub Actions.
@@ -47,3 +47,28 @@ and control states, native image hashes and finished image hashes.
 Do not mix older output by download order. Do not label an environment or action
 library as final from a successful render run. Retain the last reviewed version
 when making a scoped repair.
+
+The worker matrix is written directly in the workflow to avoid a separate
+runner allocation before the six canary workers can start. Update that matrix and
+its `EXPECTED_REQUEST_SHA256` together with each new request. Each worker still
+validates the complete bounded request before installing render dependencies.
+
+## First observed repair
+
+E01B run `49237066968`, successful `rear-queue` job, produced actual F0280
+(artifact `16727993699`). Building took 12.072 s; rendering and finishing took
+85.108 s. The image exposed underlit street-level surfaces, undersized/low queue
+framing, a cabin ceiling protruding outside the hero roof, and an empty distant
+junction. The subsequent F0080/F0129 images confirmed the same illumination
+issue; F0080 also required a closer, lower rear-quarter camera. E02 corrects those visible defects, fits fixtures below the measured
+original curved roof, moves the gear camera clear of its seat-back blocker,
+keeps following cars behind the moving hero, and makes bounded pickup/bonnet
+refinements. A foreground lamp foot restores the curb-shot landmark. The R34's
+existing forward direction was verified and retained. No visual acceptance is
+claimed for these changes until their GitHub images are inspected.
+
+`native_equivalence.py` supports exact native-state reuse for the later complete
+environment film. It compares every actual alias state at runtime and finishes
+every output frame separately. A source-bound 454-frame equivalence manifest
+must be regenerated after these repairs before reuse is enabled. Motion blur
+and animated sample seeds invalidate point-frame reuse and are rejected.

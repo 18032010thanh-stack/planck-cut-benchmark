@@ -1,4 +1,5 @@
 """GitHub-only native worker. A completed job does not approve image quality."""
+from collections import Counter
 import hashlib
 import json
 import os
@@ -30,10 +31,17 @@ def main():
         from uphill.prepare_assets import prepare
         from uphill.scene import build,evaluate,bake_timeline
         from uphill.finish import process_frame
+        from uphill.native_equivalence import load_equivalence, encode_state
         import bpy
         start=time.monotonic()
         assets=prepare(ROOT/'uphill-assets')
         ctx=build(assets,samples=request.get('samples',32))
+        equivalence=load_equivalence(ROOT,request)
+        representatives=equivalence['mapping'] if equivalence else {f:f for f in job['frames']}
+        remaining=Counter(representatives[f] for f in job['frames'])
+        native_cache={}
+        if equivalence:
+            report['native_equivalence']={k:v for k,v in equivalence.items() if k!='mapping'}
         report['build_seconds']=round(time.monotonic()-start,3)
         if job.get('archive_scene',False):
             bake_timeline(ctx)
@@ -44,15 +52,33 @@ def main():
         for f in job['frames']:
             start=time.monotonic()
             state=evaluate(ctx,f)
-            native=output/('native_F%04d.png'%f)
-            ctx['scene'].render.filepath=str(native)
-            bpy.ops.render.render(write_still=True)
-            raw_sha=sha(native)
+            representative=representatives[f]
+            signature=encode_state(ctx) if equivalence else b''
+            if representative in native_cache:
+                cached=native_cache[representative]
+                if signature!=cached['signature']:
+                    raise RuntimeError('Native alias changed visibly; regenerate equivalence: '+str(f))
+                native,raw_sha=cached['path'],cached['sha256']
+                reused=True
+            else:
+                if representative!=f:
+                    raise RuntimeError('Representative must render before its aliases')
+                native=output/('native_F%04d.png'%representative)
+                ctx['scene'].render.filepath=str(native)
+                bpy.ops.render.render(write_still=True)
+                raw_sha=sha(native)
+                native_cache[representative]={'path':native,'sha256':raw_sha,'signature':signature}
+                reused=False
             dest=output/('F%04d.png'%f)
             process_frame(native,dest,f)
             report['frames'].append(dict(state,file=dest.name,sha256=sha(dest),native_sha256=raw_sha,
+                native_representative_frame=representative,native_reused=reused,
+                native_state_sha256=hashlib.sha256(signature).hexdigest() if equivalence else None,
                 render_and_finish_seconds=round(time.monotonic()-start,3)))
-            if not request.get('retain_native',False):native.unlink()
+            remaining[representative]-=1
+            if remaining[representative]==0:
+                if not request.get('retain_native',False):native.unlink()
+                del native_cache[representative]
             (output/'receipt.json').write_text(json.dumps(report,indent=2)+'\n')
             print(json.dumps({'frame':f,'elapsed':report['frames'][-1]['render_and_finish_seconds']}),flush=True)
         shutil.copy2(assets/'asset_receipt.json',output/'asset_receipt.json')

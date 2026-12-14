@@ -10,34 +10,26 @@ concurrency:
   group: uphill-environment-${{ github.ref }}-6726540530e8e1822cbcea7e8fab92904f3b36f0
   cancel-in-progress: true
 jobs:
-  plan:
-    runs-on: ubuntu-slim
-    timeout-minutes: 5
-    outputs:
-      matrix: ${{ steps.plan.outputs.matrix }}
-      parallel: ${{ steps.plan.outputs.parallel }}
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout: uphill
-      - id: plan
-        run: python3 uphill/plan.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: uphill-lock-${{ github.run_id }}-${{ github.run_attempt }}
-          path: uphill-render-lock.json
-          retention-days: 30
-          if-no-files-found: error
   render:
-    needs: plan
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+      max-parallel: 6
+      matrix:
+        include:
+          - id: opening-cabin
+            runner: ubuntu-22.04
+          - id: gear-closeup
+            runner: ubuntu-22.04
+          - id: rear-street
+            runner: ubuntu-22.04
+          - id: curb-camera
+            runner: ubuntu-24.04
+          - id: traffic-overhead
+            runner: ubuntu-24.04
+          - id: rear-queue
+            runner: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -46,6 +38,10 @@ jobs:
           sparse-checkout: |
             uphill
             fonts
+      - name: Validate the bounded request
+        env:
+          EXPECTED_REQUEST_SHA256: 7b425fbdaf5ac93318c9ec898a2cdfd5fc8f34cb72d2ab293db00fb2b76a823c
+        run: python3 uphill/plan.py
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
