@@ -8,7 +8,7 @@ from PIL import Image
 from frontplan import need
 packet=sys.argv[-1]
 assert re.fullmatch(r'\d\d_\d+-\d+',packet)
-k='S'+packet[:2];a,b=map(int,packet[3:].split('-'));frames=range(a,b+1)
+k='S'+packet[:2];a,b=map(int,packet[3:].split('-'));frames=list(range(a,b+1))
 sc=open_source(k,'native5');configure(sc);root=Path('src');root.mkdir(exist_ok=True)
 fore=int(k[1:])<=9
 sources={}
