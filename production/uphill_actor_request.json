@@ -2,7 +2,7 @@
   "schema": "uphill.native-actor-worker/v1",
   "status": "READY",
   "authorized": true,
-  "id": "uphill-m01-native-actor-canaries",
+  "id": "uphill-m01b-native-actor-canaries",
   "actor_free": false,
   "frame_count": 454,
   "fps": 24,
@@ -118,7 +118,7 @@
     "production/uphill_actor/exterior_occupants.py": "84f7aa76be5862ddb253c3924fdc76d98770f69951fa17b1cee381f25be474e2",
     "production/uphill_actor/girl_pickup.py": "53c02d4d2725668741bd2df255c72573ebcd82ffbfdbcaad7e64e082b3b61eac",
     "production/uphill_actor/hands_fragments.py": "b4704cc7a876f95f69288343252d513e828bb1059ffab8c832187dd961342836",
-    "production/uphill_actor_requirements.txt": "7fbae7d754ab103dea5dc4754a4784387c9924de718fd5c7357e0633dd894b65",
+    "production/uphill_actor_requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
     "production/uphill_actor_worker.py": "7963812b2056c42a884c0320d1794c2d05dbb9803f3d8484436a0775b81b1aea",
     "uphill/__init__.py": "37eb3a68ae18aef0c136d582ca18789f45a5e9138143a947fa628fd81845baf2",
     "uphill/assemble_run.py": "17b475527d86df21d60a78b792efba9509d94811625398c2ffb4e7d084d0a61e",
@@ -1221,5 +1221,11 @@
   },
   "production_scope": "Actual scoped contact, view and optics canaries only; new Uphill identities not approved by the Dream Master alone",
   "reference_pixels_used": false,
-  "qa_rule": "One actual whole-film review after production; initial native risk canaries and finite concrete repairs"
+  "qa_rule": "One actual whole-film review after production; initial native risk canaries and finite concrete repairs",
+  "recovery_basis": {
+    "prior_run": 49356048580,
+    "prior_source": "46e88591ccd915c371f23c3efcb5c1374ce0b3d9",
+    "observed_failure": "Frozen meshink -> figure -> edit import requires imageio_ffmpeg. No actor function or render reached.",
+    "change": "Pin imageio-ffmpeg0.6.0 import dependency; no native source, camera, drawing or encoding behavior change"
+  }
 }

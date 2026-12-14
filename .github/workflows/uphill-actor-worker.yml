@@ -27,7 +27,7 @@ jobs:
           - id: m01-queue
           - id: m01-impact
     env:
-      UPHILL_ACTOR_REQUEST_SHA256: "efc746b214ac07d97b8b993fc8ebf7e18292229aa91c0c065fbf63241c9c7810"
+      UPHILL_ACTOR_REQUEST_SHA256: "4d944c4e7b9b38f890c5e31d5ec4b3f698fbf217ab133b8546f6e24b9d380488"
       ACTOR_JOB_ID: ${{ matrix.id }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -45,10 +45,10 @@ jobs:
           python-version: '3.11'
           cache: pip
           cache-dependency-path: production/uphill_actor_requirements.txt
-      - name: Install native PNG dependencies only
+      - name: Install native drawing dependencies
         run: python -m pip install --disable-pip-version-check -q -r production/uphill_actor_requirements.txt
       - name: Require Cairo runtime without apt installation
-        run: python -c "import cairocffi,numpy,PIL,shapely,mapbox_earcut; print('PNG dependencies importable')"
+        run: python -c "import cairocffi,numpy,PIL,shapely,mapbox_earcut,imageio_ffmpeg; print('PNG dependencies importable')"
       - name: Render and finish the exact bounded actor job
         env:
           GH_TOKEN: ${{ github.token }}
