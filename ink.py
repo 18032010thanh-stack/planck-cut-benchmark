@@ -154,7 +154,19 @@ def face(mood,op,turn,blink,look,brow,green=False,profile=None):
     if u>.39:p('M2 18 L7 33 Q6 41 -6 42',None,1.5)
     p('M-12 42 Q-1 45 10 42 Q2 50 -12 42',K)
     push(0,54+spec.get('mouth_y',0),0, .87 if green else 1,1)
-    if viseme=='half_ah':
+    if viseme=='s06_open':
+        # S06's measured open-teeth exposure; source mouth state, not an
+        # inferred phoneme or a change to the shared speech defaults.
+        p('M-36 -7 Q-7 -11 32 -6 Q43 -1 32 15 Q8 25 -27 15 Q-40 10 -36 -7Z','33070f',4.5)
+        p('M-30 -5 Q-5 -8 28 -4 Q34 1 26 7 Q6 13 -25 6 Q-32 3 -30 -5Z',W)
+        p('M-13 16 Q0 12 16 16 Q0 20 -13 16Z','de6972')
+    elif viseme=='s06_teeth':
+        p('M-38 -7 Q-8 -11 32 -6 Q43 -2 35 12 Q9 24 -27 15 Q-40 10 -38 -7Z','33070f',4.5)
+        p('M-32 -5 Q-7 -8 29 -4 Q36 0 30 8 Q8 18 -25 10 Q-34 5 -32 -5Z',W)
+    elif viseme=='s06_narrow':
+        p('M-29 1 Q-4 -5 27 -1 Q32 1 26 5 Q3 12 -25 8 Q-31 6 -29 1Z','33070f',3.2)
+        p('M-25 1 Q-4 -2 24 0 L20 3 Q0 7 -22 5Z',W)
+    elif viseme=='half_ah':
         p('M-23 -1 Q-6 -5 23 0 L26 4 Q5 17 -18 8 Q-22 5 -23 -1Z','33070f',3.4)
         p('M-18 0 Q-4 -2 18 1 L12 3 Q0 5 -16 2Z',W)
         p('M-8 9 Q1 5 12 9 Q0 12 -8 9Z','dc6770')
@@ -213,7 +225,26 @@ def face(mood,op,turn,blink,look,brow,green=False,profile=None):
 def hand(x,y,a=0,kind='palm',side=1,g=False,s=1):
     c=BR if g else SK;h=BS if g else SH
     push(x,y,a,side*s,s)
-    if kind in ('cup','cup_tucked','cup_upright'):
+    if kind=='s06_palm_near':
+        # Adjacent extended fingers, opposed thumb and a relaxed palm.
+        # These four S06 views do not replace the shared S04 cup drawings.
+        p('M-16 10 Q-35 0 -40 -21 L-55 -61 -46 -69 -42 -75 -30 -83 -10 -54 Q-1 -39 6 -38 L5 -65 16 -69 23 -39 Q29 -16 12 9Z',c,3.8)
+        p('M-46 -69 L-21 -33 -11 -17 M-49 -50 L-38 -58 M-39 -32 L-26 -40',None,2.8)
+    elif kind=='s06_palm_far':
+        # More upright oblique view of the same relaxed hand anatomy.
+        p('M-16 9 Q-38 3 -42 -23 L-52 -68 -41 -76 -25 -43 -37 -88 -23 -100 -5 -64 Q0 -49 6 -47 L5 -82 20 -84 27 -51 Q32 -19 17 8Z',c,3.8)
+        p('M-37 -88 L-24 -76 M-46 -58 L-32 -66 M-33 -40 L-17 -48 -5 -20',None,2.8)
+    elif kind=='s06_cup_near':
+        # Palm-visible cup: an open thumb opposes three grouped curled
+        # finger contours. The previous closed fist was the wrong view.
+        p('M-15 8 Q-34 2 -41 -18 L-50 -44 -50 -65 -40 -66 -39 -78 -26 -77 Q-25 -60 -14 -46 L0 -39 5 -35 -3 -65 10 -72 23 -44 Q32 -22 16 7 Q0 14 -15 8Z',c,4)
+        p('M-40 -66 L-34 -49 -43 -46 -42 -30 M-39 -78 L-26 -77 -23 -61 -34 -60 M-34 -49 Q-24 -48 -21 -31 L-18 -17 M-21 -31 Q-7 -36 -5 -17 L-5 -8',None,2.8)
+    elif kind=='s06_cup_far':
+        # Back/edge cup with curled knuckles; not the former two upright
+        # prongs. Fixed drawn view and connected wrist, never a pixel warp.
+        p('M11 10 Q25 8 27 -10 L22 -30 17 -44 Q14 -48 11 -41 L8 -23 5 -59 Q2 -69 -6 -64 L-12 -59 -11 -40 -18 -72 Q-22 -83 -29 -76 L-29 -48 -32 -88 Q-32 -99 -40 -95 L-46 -72 -43 -42 Q-39 -17 -15 7 Q0 16 11 10Z',c,4)
+        p('M8 -23 Q4 -37 5 -52 M-11 -40 L-16 -65 M-29 -48 L-33 -77',None,2.8)
+    elif kind in ('cup','cup_tucked','cup_upright'):
         # Three-quarter palm-up question: fingers curl together around the
         # palm, with the thumb opposing them. This is not a camera-facing fan.
         if kind=='cup_tucked':
@@ -333,6 +364,8 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
     if not legs:legs=[((-64,620),(-86,804)),((66,623),(81,804))]
     if pose=='lean':legs=[((-90,611),(-147,761)),((55,613),(44,805))]
     for i,(e,b) in enumerate(legs):leg(((i*2-1)*43,hip-9),e,b,i*2-1,back,torso_profile)
+    s06_cross=torso_profile in ('s06_cross_first','s06_cross_hold')
+    s06_cloth=torso_profile=='s06_hoodie' or s06_cross
     if torso_profile=='relaxed_hoodie':
         p('M-70 407 L-84 491 -2 478 91 488 105 425Z','6b696a')
     else:p('M-89 414 L-85 485 -4 467 76 480 89 411Z','6b696a')
@@ -353,7 +386,16 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         if pose=='head':arms=[((-172,170),(-109,12),'spread',.49),((177,170),(107,11),'spread',-.49)]
         if pose=='run':arms=[((-136-15*sin(phase),252),(-127-24*sin(phase),287-73*sin(phase)),'grip',pi),((141+12*sin(phase),251),(139+24*sin(phase),287+73*sin(phase)),'grip',pi)]
     for j,(e,b,kind,r) in enumerate(arms):arm(a[j],e,b,j*2-1,g,kind,r,hand_scale=hand_scale)
-    if torso_profile=='relaxed_hoodie':
+    if s06_cloth:
+        # Long hoodie hem below the unchanged hip434/leg guides. This is
+        # clothing coverage, not elongation of the spine or limb skeleton.
+        d=77 if s06_cross else 50
+        push(10 if s06_cross else 5,0)
+        p(f'M-92 123 Q-16 92 92 123 L118 187 96 258 90 {429+d} C77 {472+d} -73 {472+d} -91 {430+d} L-95 269 -119 184Z',G if g else R)
+        p(f'M-92 126 L-31 110 14 166 C-22 234 4 {365+d} -19 {453+d} Q-81 {450+d} -87 {425+d} L-91 263 -112 169Z',GL if g else L)
+        p(f'M-96 242 L-90 {425+d} C-73 {472+d} 74 {472+d} 90 {429+d} L95 239 M-92 123 L-50 106 M50 105 L92 123',None,9)
+        pop()
+    elif torso_profile=='relaxed_hoodie':
         # A held three-quarter hoodie view: the hem descends toward the far
         # pocket and the loose trousers remain underneath it. The head/neck
         # transform is unchanged; this is not a whole-figure stretch.
@@ -366,7 +408,10 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         p('M-96 242 L-90 425 C-73 472 74 472 90 429 L95 239 M-92 123 L-50 106 M50 105 L92 123',None,9)
     if not back:
         nt=min(57,57+head_offset[1])
-        if hood_profile=='open_fold':
+        if s06_cross:
+            hx=head_offset[0]
+            p(f'M{-40+hx} {nt+5} L-24 111 Q-2 137 15 139 Q39 130 57 109 L{38+hx} {nt}Z',BR if g else SK,5)
+        elif hood_profile=='open_fold':
             p(f'M-40 {nt+5} L-39 111 Q-17 137 0 139 Q24 130 42 109 L38 {nt}Z',BR if g else SK,5)
         else:
             p(f'M-40 {nt+5} L-39 114 1 164 42 109 38 {nt}Z',BR if g else SK,5)
@@ -387,7 +432,7 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
     elif hood_profile=='open_fold':
         # The hood wraps around the neck in soft asymmetric folds. The dark
         # opening is a narrow slit, not a large flat triangle on the chest.
-        push(turn*28,0)
+        push(turn*28+(15 if s06_cross else 0),0)
         p('M-44 76 Q-64 76 -78 92 Q-83 107 -72 138 Q-52 158 -3 174 L-11 133 Q-37 116 -44 76Z',L,4)
         p('M44 78 Q66 77 82 94 L76 127 Q53 154 -3 174 L9 131 Q39 114 44 78Z',R,4)
         p('M-25 116 Q-11 128 -5 149 L-3 172 7 144 15 124 Q1 132 -25 116Z',B)
@@ -397,19 +442,22 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         p('M-46 75 L-80 91 -76 134 Q-51 159 0 176 L-9 123 Q-43 107 -46 75Z',L,4)
         p('M44 78 L82 95 78 134 Q52 156 0 176 L10 126 Q43 108 44 78Z',R,4)
         p('M-38 109 L-13 126 0 174 25 123 63 105 39 131 0 177 -27 152 -25 132Z',B)
-    if arms and any(b[2] in ('gesture','cup','cup_tucked','cup_upright','edge','palm_up') for b in arms):
+    cap_kinds=('gesture','cup','cup_tucked','cup_upright','edge','palm_up','s06_palm_near','s06_palm_far','s06_cup_near','s06_cup_far')
+    if arms and any(b[2] in cap_kinds for b in arms):
         for side,item in zip((-1,1),arms):
-            if item[2] in ('gesture','cup','cup_tucked','cup_upright','edge','palm_up'):
+            if item[2] in cap_kinds:
                 push(0,0,0,side,1)
                 p('M87 149 Q126 170 140 211 L91 249 81 202Z',(G if side>0 else GL) if g else (R if side>0 else L))
                 p('M95 239 Q103 220 116 205',None,5)
                 pop()
     if pose=='cross':
+        if s06_cross:push(-3 if torso_profile=='s06_cross_first' else -18,-11 if torso_profile=='s06_cross_first' else -23)
         p('M-166 219 L30 164 Q75 159 79 208 L-129 289 Q-188 312 -183 253 Q-182 231 -166 219Z',L,10)
         p('M-101 204 Q-112 176 -66 176 L59 172 Q90 173 110 209 L74 225Z',SK,4)
         p('M47 177 Q77 184 87 204 M63 179 Q91 190 96 204',None,3)
         p('M-54 161 C-103 146 -127 219 -82 236 L108 307 Q170 326 177 268 Q187 206 120 213Z',R,10)
         p('M-52 167 Q-96 157 -96 203 L-80 220 111 296 Q159 311 171 266 Q177 225 117 218Z',L)
+        if s06_cross:pop()
     push(turn*6+head_offset[0],breath+nod+head_offset[1],tilt,head_scale[0],head_scale[1])
     face(mood,op,turn,blink,look,brow,g,face_profile)
     pop();pop();pop();pop()

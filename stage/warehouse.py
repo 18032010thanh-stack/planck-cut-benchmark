@@ -283,7 +283,7 @@ def beam(f,notes):
  c=exposure(f)
  front='RESTORED V2 structural concrete beam.002';rear='RESTORED V2 structural concrete beam.003'
  if f<=337:
-  pose=placed(sample_action('support.beam_pullup_hold.v02'),(-1.195,9.47,4.8))
+  pose=placed(sample_action('support.beam_pullup_clearance.v03' if f>=336 else 'support.beam_pullup_hold.v02'),(-1.195,9.47,4.8))
   bind_grips(pose,front)
   return library_pose(f,notes,pose,c['action_id'],front,support=front)
  if f==338:
@@ -303,7 +303,7 @@ def beam(f,notes):
  xy=c['visible_landmarks']['loaded_hand']
  loaded,mesh=surface(rear,m.eye,m.cast(*xy,1))
  if loaded is None:raise ValueError(('source loaded hand has no real beam face',f,xy))
- pose=placed(sample_action('support.one_hand_hang.v02'),tuple(loaded))
+ pose=placed(sample_action('support.one_hand_hang_away.v03'),tuple(loaded))
  pose['contact_targets']={'0':mesh}
  pose['contact_evidence']={'loaded_palm':{'reference_pixel':xy,'point':v(loaded),'mesh':mesh,'projected_pixel':list(m.screen(loaded)),'status':'ACTUAL_BEAM_RAY_CONTACT_NATIVE_ART_PENDING'}}
  return library_pose(f,notes,pose,c['action_id'],rear,support=rear)

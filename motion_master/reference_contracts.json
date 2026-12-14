@@ -3482,7 +3482,7 @@
           ]
         ]
       },
-      "silhouette_target": "rear; Head above beam, torso occluded, legs below; held",
+      "silhouette_target": "rear; head above foreground beam, torso occluded, two separated unsupported feet with approximately4\u20136px air gap to the projected rear beam",
       "gaze_expression": {
         "view": "rear",
         "expression": "observed at source scale; hidden features not asserted"
@@ -3504,8 +3504,28 @@
       "adapter": "beam",
       "params": {},
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
-      "candidate_template_id": "support.beam_pullup_hold.v02",
-      "binding_revision": "R6B source-led semantic repair; native verification pending"
+      "candidate_template_id": "support.beam_pullup_clearance.v03",
+      "binding_revision": "R6G bounded native review: preserve actual foreground palms, restore measured head placement and rear-beam image clearance; native pending",
+      "native_review_correction": {
+        "supersedes": "R6B native337 sole/rear-beam image tangent",
+        "evidence": "analysis_motion/r6b_beam_native/F0337_CONTACT_DETAIL.png",
+        "head_target_px": [
+          201,
+          267
+        ],
+        "shoe_centers_px": [
+          [
+            189,
+            359
+          ],
+          [
+            212,
+            359
+          ]
+        ],
+        "support_invariant": "two foreground beam palms exact; rear beam is not a support",
+        "status": "CANDIDATE_NOT_NATIVE_ACCEPTED"
+      }
     },
     {
       "id": "DH.EXP.0338-0338",
@@ -3719,12 +3739,16 @@
         "loaded_hand": [
           225,
           375
+        ],
+        "free_hand_edge": [
+          223,
+          416
         ]
       },
-      "silhouette_target": "right profile; Same pose across3 frames while wall material changes",
+      "silhouette_target": "rear/away; straight loaded overhead arm; free sleeve mostly behind torso and small hand edge near hip; same pose across3 frames while wall state changes",
       "gaze_expression": {
-        "view": "right profile",
-        "expression": "observed at source scale; hidden features not asserted"
+        "view": "rear/away with tilted-down nape; hair covers facial features",
+        "expression": "facial features not visible; do not invent gaze, eyes or mouth"
       },
       "support_contact": "one hand on beam; other loose; feet unsupported",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
@@ -3734,7 +3758,7 @@
           345
         ]
       ],
-      "occlusion": "Same pose across3 frames while wall material changes",
+      "occlusion": "Free arm is drawn before the torso and held behind it by real pose projection; small hand edge near(223,416). No alpha/pixel mask.",
       "observation_confidence": {
         "visible_pose": "high",
         "measured_xy_uncertainty_px": 5,
@@ -3743,8 +3767,15 @@
       "adapter": "beam",
       "params": {},
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
-      "candidate_template_id": "support.one_hand_hang.v02",
-      "binding_revision": "R6B source-led semantic repair; native verification pending"
+      "candidate_template_id": "support.one_hand_hang_away.v03",
+      "binding_revision": "R6G direct source343\u2013345 view correction; actual loaded chain fixed; native pending",
+      "native_review_correction": {
+        "withdrawn_inference": "right-facing profile/visible expressive face and outward free elbow",
+        "evidence": "analysis_motion/r6b_beam_native/SOURCE_343_345_HELD_VIEW.png",
+        "invariants": "loaded palm/shoulder/elbow/wrist, head center, chest, hip, both feet and camera exact",
+        "hidden_joint_confidence": "free forearm depth inferred; distal source hand edge uncertain within3px",
+        "status": "CANDIDATE_NOT_NATIVE_ACCEPTED"
+      }
     },
     {
       "id": "DH.EXP.0346-0348",

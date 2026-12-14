@@ -158,6 +158,15 @@ def sample_action(action, phase=0., direction=1):
                 hand_modes=('press','press'),knee_hints=[(0,1,0),(0,1,0)],
                 support_points=('palm0','palm1'),
                 observation='Body behind beam; head above top, legs below soffit; palms bear weight')
+    elif action == 'support.beam_pullup_clearance.v03':
+        p=sample_action('support.beam_pullup_hold.v02',phase,d)
+        # One coherent336–337 body placement resolves the native rear-beam
+        # tangent. The observed head rises with the body; both real loaded
+        # palm anchors stay fixed. Unsupported feet never bind that rear beam.
+        for k in ('hip','chest','head'):p[k]=add(p[k],(.065*d,0,.11))
+        p['feet']=[add(p['feet'][0],(0,0,.11)),add(p['feet'][1],(.14*d,0,.11))]
+        p['derived_from']='support.beam_pullup_hold.v02'
+        p['observation']='Measured336–337 rear pull-up hold: source head and two separated airborne soles; fixed foreground palms, positive projected air gap above unrelated rear beam'
     elif action == 'support.beam_seated_compact.v02':
         import math
         # Seat local origin is an actual point on the beam top near its front
@@ -188,6 +197,17 @@ def sample_action(action, phase=0., direction=1):
                 support_points=('palm0',),
                 observation='One loaded overhead arm nearly straight; other hand low beside hip; two unsupported dangling legs. Bent-arm/tucked-knee native R3 interpretation rejected')
         p['shoulder_axis']=(d,0,0)
+    elif action == 'support.one_hand_hang_away.v03':
+        p=sample_action('support.one_hand_hang.v02',phase,d)
+        # Source343–345 shows hair/nape and a mostly occluded free sleeve,
+        # not a visible side face and outward bent free arm. Preserve the
+        # loaded chain, head center, torso and soles exactly; only free-arm
+        # depth/pose and the native2D back drawing view change.
+        p.update(look='back',head_tilt=.60*d)
+        p['grips'][1]=(-.07*d,.16,-1.235)
+        p['elbow_hints'][1]=(-.15*d,1,-.4)
+        p['derived_from']='support.one_hand_hang.v02'
+        p['observation']='Away-facing held one-hand hang; loaded chain unchanged, hair covers facial features, low free sleeve behind torso with only small distal hand edge; no invented visible gaze/expression'
     elif action == 'work.wall_and_head.v02':
         p=_pose((0,0,.86),(0,0,1.35),[(-.13,-.06,0),(.16,.06,0)],
                 [(-.64,-.02,1.48),(.155,.065,1.735)],head=(.01,0,1.615),look='back',
