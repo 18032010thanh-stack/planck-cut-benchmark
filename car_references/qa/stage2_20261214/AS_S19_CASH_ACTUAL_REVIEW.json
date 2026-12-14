@@ -1,0 +1,140 @@
+{
+  "schema": "CAR_V01_AS_S19_CASH_ACTUAL_REVIEW",
+  "run_id": 49368873242,
+  "producer_sha": "addcbbcea5a0c47080001ce44d3d21c0636884e2",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actual_reviewed_frames": [
+    401,
+    410,
+    422
+  ],
+  "review_method": "Root directly inspected source/native paired actual PNGs,720x1280 each, at allthree canaries. Source/native cash position, long-axis inclination and visible size are now close.",
+  "resolved_environment_P1": "AO cash was displaced from the observed owner grip. AS rigid world pose restores that registration without moving source hand drawings, camera or mesh.",
+  "scoped_cash_geometry_visual_pass": true,
+  "actual_source_hand_ray_hits_mesh_allthree": true,
+  "remaining_P2": [
+    "Native paper appears lighter and pinker than source warm/dark bundle.",
+    "Cabin model trim, mirror and gear detail differ."
+  ],
+  "not_claimed": [
+    "Whole hand/finger grip: no actors in these environment frames.",
+    "Continuous cash motion over all393..422: these are three actual canaries.",
+    "Allthree actual saved/reopened scenes: only401 has per-frame snapshot;410422 are render/resource checks.",
+    "Full environment or full video acceptance."
+  ],
+  "whole_hand_contact_pass": false,
+  "full_motion_pass": false,
+  "whole_environment_pass": false,
+  "complete_current_video_QA_rounds": 0,
+  "frame_records_sha256": "a02b05737ca843d34f88a47e3a3210ca05008a2b30cc078b58c7b70385df0b47",
+  "frames": [
+    {
+      "frame": 401,
+      "native_png_sha256": "dbc76ea43d523958ecfb6d2f8474aa637c67fd502d359a0ec2486b8b330f1e4c",
+      "native_probe": {
+        "schema": "V01_S19_R20_ACTUAL_CASH_RAY_PROBE",
+        "frame": 401,
+        "revision": "V01_S19_RIGID_HELD_CASH_R20",
+        "matrix_max_error": 1.1920928955078125e-07,
+        "proper_rotation_determinant": 1.0,
+        "unchanged_uniform_scale": [
+          1.600000023841858,
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "native_face": "V01 USD100 obverse",
+        "native_polygon": 0,
+        "source_hand_canvas": [
+          350.8869907298551,
+          414.81199303899456
+        ],
+        "paper_hit_local_m": [
+          0.012407973408699036,
+          0.0031250715255737305,
+          -0.006356537342071533
+        ],
+        "paper_hit_world_m": [
+          2.0426230430603027,
+          0.1034633070230484,
+          1.2528516054153442
+        ],
+        "nearest_paper_edge_local_m": 0.020739026591300967,
+        "actual_native_mesh_ray_hit": true,
+        "whole_hand_contact_or_visual_pass": false
+      },
+      "has_per_frame_scene_snapshot": true
+    },
+    {
+      "frame": 410,
+      "native_png_sha256": "b81972cdff1ef3160ebb6ed0582b351925c0da7b981fa09ce342313254e8304b",
+      "native_probe": {
+        "schema": "V01_S19_R20_ACTUAL_CASH_RAY_PROBE",
+        "frame": 410,
+        "revision": "V01_S19_RIGID_HELD_CASH_R20",
+        "matrix_max_error": 1.1920928955078125e-07,
+        "proper_rotation_determinant": 1.0,
+        "unchanged_uniform_scale": [
+          1.600000023841858,
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "native_face": "V01 USD100 obverse",
+        "native_polygon": 0,
+        "source_hand_canvas": [
+          352.0,
+          414.0
+        ],
+        "paper_hit_local_m": [
+          0.008690446615219116,
+          0.0031249523162841797,
+          -0.007340297102928162
+        ],
+        "paper_hit_world_m": [
+          2.036153554916382,
+          0.10100258141756058,
+          1.2524720430374146
+        ],
+        "nearest_paper_edge_local_m": 0.024456553384780887,
+        "actual_native_mesh_ray_hit": true,
+        "whole_hand_contact_or_visual_pass": false
+      },
+      "has_per_frame_scene_snapshot": false
+    },
+    {
+      "frame": 422,
+      "native_png_sha256": "3d944cfbaa9b9d6767551d9995008de72bc05dfe8de51eabca5a2092799b9f88",
+      "native_probe": {
+        "schema": "V01_S19_R20_ACTUAL_CASH_RAY_PROBE",
+        "frame": 422,
+        "revision": "V01_S19_RIGID_HELD_CASH_R20",
+        "matrix_max_error": 1.1920928955078125e-07,
+        "proper_rotation_determinant": 1.0,
+        "unchanged_uniform_scale": [
+          1.600000023841858,
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "native_face": "V01 USD100 obverse",
+        "native_polygon": 0,
+        "source_hand_canvas": [
+          353.6792306249901,
+          413.1787756677373
+        ],
+        "paper_hit_local_m": [
+          0.0030855685472488403,
+          0.003125309944152832,
+          -0.009754478931427002
+        ],
+        "paper_hit_world_m": [
+          2.0066897869110107,
+          0.0920056477189064,
+          1.248853087425232
+        ],
+        "nearest_paper_edge_local_m": 0.030061431452751163,
+        "actual_native_mesh_ray_hit": true,
+        "whole_hand_contact_or_visual_pass": false
+      },
+      "has_per_frame_scene_snapshot": false
+    }
+  ]
+}
