@@ -386,6 +386,10 @@ def act(f,notes):
  elif f<=531:
   for i in range(2):
    p=V((-1.946-.594*i,5.23,.004))
+   if 506<=f<=531:
+    from production.environment_s19_camera import ACTOR_ROOTS,VERSION
+    if m.scene.get('master_s19_camera_revision')!=VERSION:raise ValueError('S19 fixed roots require their pinned physical camera candidate')
+    p=V(ACTOR_ROOTS[i])
    # S19 is one held drawing: the Host has a closed smile, the Guest shows
    # teeth, and neither actor blinks or breathes through the camera move.
    held=506<=f<=531

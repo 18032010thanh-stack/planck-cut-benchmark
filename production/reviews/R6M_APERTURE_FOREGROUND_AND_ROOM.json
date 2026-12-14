@@ -1,0 +1,245 @@
+{
+  "status": "ROOT_CAUSE_METHOD_CHANGES_NATIVE_QA_PENDING",
+  "frozen_files": {
+    "production/environment_s13_sunlight.py": "17831c3d815e2c35b045e213d8a846c798e0a5057e780a0772e7b4397b74e3ea",
+    "production/environment_s17_surface.py": "c63cbd820406aff00c9eda9017e8b8cb7320fe818c58575f0cff7b7b5a5fcdc6",
+    "production/environment_s19_camera.py": "67bc41924af21f75bed4bf8729b6ec27a46995017a0f000acb77c55b41943e7b",
+    "stage/pair.py": "bfe2383bce06b572dccc221eeb8a300432ca864c43cf427e2794d60790dcc7ab"
+  },
+  "S13": {
+    "method": "Existing aperture occlusion + steep44.4167deg sun replaces disproven12.35deg direction; energy11.5083 preserves unobstructed floor irradiance5.498, disc.00918 and7AREAhalf retained.",
+    "direction_fit_sha256": "c08215aefc9c1865fffe5beb35ea248b73cbdc157e5eab33cc3d4b33259558b0",
+    "invariance_sha256": "5895d887bd7c9597699cc57c5cff240ba79d4f534079f47bfc8c783150413f21",
+    "limits": "Finite visibility is not actualGI/renderquality; inspect352357."
+  },
+  "S17": {
+    "status": "GEOMETRY_ONLY_PASS",
+    "visual_gate": "NATIVE_PENDING",
+    "preparation": {
+      "version": "s17-apron-weathered-shutter-01-candidate",
+      "frames": [
+        446,
+        475
+      ],
+      "extended_existing_slab_to_world_y_m": -27.0,
+      "hidden_unmatched_decoration": [
+        "V2 double yellow road marking",
+        "V2 double yellow road marking.001",
+        "V2 faded red curb segment",
+        "V2 faded red curb segment.001",
+        "V2 faded red curb segment.002",
+        "V2 faded red curb segment.003",
+        "V2 faded red curb segment.004",
+        "V2 faded red curb segment.005",
+        "V2 faded red curb segment.006",
+        "V2 faded red curb segment.007",
+        "V2 faded red curb segment.008",
+        "V2 faded red curb segment.009",
+        "V2 faded red curb segment.010",
+        "V2 faded red curb segment.011",
+        "V2 road curb"
+      ],
+      "shutter_material_objects": 89,
+      "preserved": "Camera, fixed2Dactor, cars, shutter lift, building-edge slab and sole support.",
+      "source_patch_luma_F461_p10_p50_p90": [
+        45.1,
+        67.1,
+        92.1
+      ],
+      "previous_native_patch_luma_F461_p10_p50_p90": [
+        40.5,
+        41.6,
+        43.5
+      ],
+      "unseen_apron_extent_and_material_parameters": "bounded physical inference; native gate required",
+      "visual_gate": "REQUIRES_NATIVE_F0461_F0475"
+    },
+    "all30objecttransforms_preserved": true,
+    "changed_meshes": [
+      "V2 front sidewalk"
+    ],
+    "foreground_rays": [
+      [
+        446,
+        60,
+        700,
+        "V2 front sidewalk"
+      ],
+      [
+        446,
+        60,
+        850,
+        "V2 front sidewalk"
+      ],
+      [
+        446,
+        60,
+        950,
+        "V2 front sidewalk"
+      ],
+      [
+        446,
+        270,
+        700,
+        "V2 front sidewalk"
+      ],
+      [
+        446,
+        270,
+        850,
+        "V2 front sidewalk"
+      ],
+      [
+        446,
+        270,
+        950,
+        "V2 front sidewalk"
+      ],
+      [
+        446,
+        480,
+        700,
+        "V2 front sidewalk"
+      ],
+      [
+        446,
+        480,
+        850,
+        "V2 front sidewalk"
+      ],
+      [
+        446,
+        480,
+        950,
+        "V2 front sidewalk"
+      ],
+      [
+        461,
+        60,
+        700,
+        "V2 front sidewalk"
+      ],
+      [
+        461,
+        60,
+        850,
+        "V2 front sidewalk"
+      ],
+      [
+        461,
+        60,
+        950,
+        "V2 front sidewalk"
+      ],
+      [
+        461,
+        270,
+        700,
+        "V2 front sidewalk"
+      ],
+      [
+        461,
+        270,
+        850,
+        "V2 front sidewalk"
+      ],
+      [
+        461,
+        270,
+        950,
+        "V2 front sidewalk"
+      ],
+      [
+        461,
+        480,
+        700,
+        "V2 front sidewalk"
+      ],
+      [
+        461,
+        480,
+        850,
+        "V2 front sidewalk"
+      ],
+      [
+        461,
+        480,
+        950,
+        "V2 front sidewalk"
+      ],
+      [
+        475,
+        60,
+        700,
+        "V2 front sidewalk"
+      ],
+      [
+        475,
+        60,
+        850,
+        "V2 front sidewalk"
+      ],
+      [
+        475,
+        60,
+        950,
+        "V2 front sidewalk"
+      ],
+      [
+        475,
+        270,
+        700,
+        "V2 front sidewalk"
+      ],
+      [
+        475,
+        270,
+        850,
+        "V2 front sidewalk"
+      ],
+      [
+        475,
+        270,
+        950,
+        "V2 front sidewalk"
+      ],
+      [
+        475,
+        480,
+        700,
+        "V2 front sidewalk"
+      ],
+      [
+        475,
+        480,
+        850,
+        "V2 front sidewalk"
+      ],
+      [
+        475,
+        480,
+        950,
+        "V2 front sidewalk"
+      ]
+    ],
+    "errors": [],
+    "helper_sha256": "c63cbd820406aff00c9eda9017e8b8cb7320fe818c58575f0cff7b7b5a5fcdc6",
+    "render_performed": false,
+    "scene_saved": false
+  },
+  "S19": {
+    "method": "Fixedoriginalcarsandfacade, source-fittedcamera track,constantnative2Dactorroots andthreewholeexistingpendantgroups.",
+    "preflight_sha256": "149da366fff4145d152a9808ca2431ec005af89fe185c7104c2102e276ae59c8",
+    "known_risk": "NativeGTRwingendplateoccludes2of25Hosttorso rays; bounded3/5pxrootshifts madeitworseandwere rejected. Nativecanary determinesvisibleextent.",
+    "residuals_px": {
+      "vanishing_y": -23.5,
+      "shutter_right": -30.3,
+      "GTR_right": -1.2,
+      "NSX_left": 6.4
+    },
+    "proof_scope": "1286nonpendantobjecttransforms and allmesh/actorheight/drawingstyleunchanged."
+  },
+  "no_local_render": true,
+  "no_visual_pass": true,
+  "no_similarity_score": true
+}

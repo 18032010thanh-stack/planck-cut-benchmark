@@ -203,9 +203,14 @@ def render_job():
     if scene_id == 'S17':
         from production.environment_s17_camera import prepare_s17_camera
         prepare_s17_camera(scene, scene_id)
+        from production.environment_s17_surface import prepare_s17_surface
+        prepare_s17_surface(scene, scene_id)
     if scene_id == 'S18':
         from production.environment_s18_car import prepare_s18_car
         prepare_s18_car(scene, scene_id)
+    if scene_id == 'S19':
+        from production.environment_s19_camera import prepare_s19_camera
+        prepare_s19_camera(scene, scene_id)
     first, last = manifest[scene_id]['frames']
     if scene_id == 'S08':
         first = 141
@@ -278,8 +283,11 @@ def render_job():
         deps['production/environment_s15_visibility.py'] = file_hash(ROOT / 'production/environment_s15_visibility.py')
     if scene_id == 'S17':
         deps['production/environment_s17_camera.py'] = file_hash(ROOT / 'production/environment_s17_camera.py')
+        deps['production/environment_s17_surface.py'] = file_hash(ROOT / 'production/environment_s17_surface.py')
     if scene_id == 'S18':
         deps['production/environment_s18_car.py'] = file_hash(ROOT / 'production/environment_s18_car.py')
+    if scene_id == 'S19':
+        deps['production/environment_s19_camera.py'] = file_hash(ROOT / 'production/environment_s19_camera.py')
     if mode == 'matte':
         deps['production/semantic_matte.py'] = file_hash(ROOT / 'production/semantic_matte.py')
     if mode == 'background':
