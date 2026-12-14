@@ -1,0 +1,34 @@
+name: Dream House | Environment keys
+on:
+  push:
+    branches: [dream-house-new-character-20261214]
+    paths: ['dream/plates.py', '.github/workflows/dream-plates.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plates:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ['01','02','03','06','07','08','R01','R02','R03']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/dreamhouse/blender-4.3.2-linux-x64
+          key: dreamhouse-blender-4.3.2-4da1c956-linux-x64
+      - run: bash infra/setup_blender.sh
+      - run: python3 dream/plates.py "${{ matrix.group }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: plates-${{ matrix.group }}
+          path: plates
+          if-no-files-found: error
+          retention-days: 90
