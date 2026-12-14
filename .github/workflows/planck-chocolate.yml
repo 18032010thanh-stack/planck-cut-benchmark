@@ -1,0 +1,48 @@
+name: EP04 Chocolate asset and native opening
+on:
+  push:
+    branches: [planck-chocolate-ep04-20261214]
+    paths:
+      - chocolate/**
+      - .github/workflows/planck-chocolate.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ep04-chocolate-intake-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify source provenance and acquire existing model
+        run: |
+          python3 -m py_compile chocolate/*.py
+          python3 chocolate/asset_intake.py
+          python3 -c "import sys; sys.path.insert(0,'chocolate'); from episode_profile import assign_story; p=assign_story((.19,.125,.0149)); print(p['total_cuts'],p['final_size_m'])"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chocolate-licensed-input-${{ github.run_id }}
+          path: chocolate-input/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/planck-blender
+          key: planck-blender-4.3.2-linux-x64-4da1c956673c0485
+      - run: bash production/pipeline_tools/setup_blender.sh
+      - name: Validate actual macro geometry and first cuts in Blender
+        run: |
+          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python chocolate/native_opening.py -- --asset chocolate-input/chocolate.glb --lock chocolate-input/asset_lock.json --output chocolate-proof
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: chocolate-native-opening-${{ github.run_id }}
+          path: chocolate-proof/
+          if-no-files-found: warn
+          retention-days: 7
