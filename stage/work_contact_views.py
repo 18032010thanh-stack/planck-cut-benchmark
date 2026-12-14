@@ -1,0 +1,151 @@
+"""One final physical-contact owner for four bounded S12 work exposures.
+
+The underlying held drawing/view and floor supports remain owned by work_views.
+This adapter runs after that retarget, corrects actual apparatus contacts and
+one colliding far-knee hinge, and then calls the original native 2D draw once.
+"""
+import copy
+import warehouse, work_views
+import meshink as m
+from mathutils import Vector as V
+
+VERSION = 's12-visible-machine-contacts-01-candidate'
+GROUPS = (((298, 299), 'engine'), ((312, 314), 'rear_crouch'),
+          ((320, 321), 'cabinet'), ((322, 324), 'pipe'))
+CHANGED_FRAMES = tuple(frame for interval, _ in GROUPS
+                       for frame in range(interval[0], interval[1]+1))
+PIPE_LATERAL_METRES = -.09
+
+
+def _group(frame):
+    return next((row for row in GROUPS if row[0][0] <= frame <= row[0][1]), None)
+
+
+def _contacts(pose, target, pixels, indices):
+    records = []
+    for index, pixel in zip(indices, pixels):
+        point, evidence = work_views._surface_pixel(target, pixel)
+        pose['grips'][index] = point
+        pose.setdefault('contact_targets', {})[str(index)] = evidence['object']
+        # These ray coordinates select a real native surface.  A selection
+        # is not automatically a measured source-pixel correspondence.
+        evidence['native_binding_ray_pixel'] = evidence.pop('reference_pixel')
+        evidence['inference'] = 'physical near-surface binding; source view and uncertainty reported separately'
+        evidence['hand'] = index
+        records.append(evidence)
+    pose.setdefault('contact_evidence', {})['corrected_machine_palms'] = records
+    return records
+
+
+def _retarget(frame, pose):
+    group = _group(frame)
+    if group is None:
+        return pose
+    p = copy.deepcopy(pose)
+    kind = group[1]
+    if kind in ('engine', 'cabinet'):
+        if m.scene.get('master_s12_machine_contacts_revision') != 's12-machine-contact-layout-01-candidate':
+            raise ValueError('Machine contact pose requires its exact physical apparatus calibration')
+    if kind == 'engine':
+        _contacts(p, 'V4 cleanup control engine', ((440, 548), (464, 564)), (0, 1))
+        p['arm_order'] = 'behind_torso'
+        p['source_hidden_hands'] = [0, 1]
+        p['contact_evidence']['hand_observation'] = (
+            'Source hands mostly hidden by the rear torso/machinery; these are '
+            'explicit physical near-face inferences, not measured visible palms.')
+        work_views._pole(p, 'elbow', 0, (446, 562))
+        work_views._pole(p, 'elbow', 1, (472, 561))
+    elif kind == 'rear_crouch':
+        p['sweep_contact_surface'] = True
+        _contacts(p, 'body.001', ((284, 519), (283, 518)), (0, 1))
+        p['knee_hints'] = copy.deepcopy(p['knee_hints'])
+        # The fixed hip/ankle hinge stays96mm to the left of the CNC's first
+        # solid atx=.504m.  Reference knee estimate280,531 is within2.88px.
+        p['knee_hints'][1] = [.414939655108799, -.9043108280988986,
+                             .10023476842530825]
+        work_views._pole(p, 'elbow', 0, (278, 519))
+        work_views._pole(p, 'elbow', 1, (280, 518))
+    elif kind == 'cabinet':
+        _contacts(p, 'R03 window machine cast lower cabinet', ((426, 551),), (1,))
+        work_views._pole(p, 'elbow', 1, (419, 548))
+    elif kind == 'pipe':
+        offset = V((PIPE_LATERAL_METRES, 0., 0.))
+        for key in ('hip', 'chest', 'head', 'origin'):
+            if key in p:
+                p[key] = list(V(p[key])+offset)
+        p['feet'] = [list(V(point)+offset) for point in p['feet']]
+        # One real lateral stance adjustment for the entire held exposure,
+        # not a camera-depth or per-frame drawing offset.
+        floor = m.scene.objects['V2 foundation floor']
+        inv = floor.matrix_world.inverted_safe()
+        supports = []
+        for point in map(V, p['feet']):
+            okay, co, normal, _ = floor.ray_cast(inv@(point+V((0, 0, 1))),
+                                                (inv.to_3x3()@V((0, 0, -1))).normalized())
+            actual = floor.matrix_world@co
+            normal = (inv.to_3x3().transposed()@normal).normalized()
+            if not okay or normal.z < .9 or (actual-point).length > 1e-5:
+                raise ValueError('Pipe stance lost its actual upward floor support')
+            supports.append({'object': floor.name, 'point': list(actual),
+                             'pixel': list(m.screen(actual)), 'normal': list(normal)})
+        p.setdefault('contact_evidence', {})['pipe_stance'] = {
+            'constant_world_offset_m': list(offset), 'source_hold': [322, 324],
+            'source_red_silhouette_x_bounds_px': [177, 194],
+            'prior_clipped_native_red_bounds_px': [180, 191],
+            'supports': supports, 'native_shoe_tip_residual':
+            'Far drawn toe has a small contact/occlusion at lower pipe; exact native canary review required.'}
+        p['sweep_contact_surface'] = True
+        _contacts(p, 'EnvironmentMaster.PipeRiser', ((192, 491), (192, 487)), (0, 1))
+        work_views._pole(p, 'elbow', 0, (188, 494))
+        work_views._pole(p, 'elbow', 1, (188, 489))
+    p['contact_evidence']['final_contact_owner'] = {
+        'version': VERSION, 'source_hold': list(group[0]), 'family': kind,
+        'hips_chest_head_soles_preserved': kind != 'pipe',
+        'relative_body_anatomy_preserved': True,
+        'fixed_bone_lengths_preserved': True,
+        'geometry_status': 'CANDIDATE_NATIVE_VISUAL_QA_REQUIRED'}
+    p['observation'] += '; final contact adapter binds actual visible near surfaces and clears real apparatus solids'
+    return p
+
+
+def act(frame, notes):
+    # Parent-owned adapter retains its303--305/310--311 repairs and delegates
+    # everything else to the same source-held work_views implementation.
+    from prop_work_views import act as previous_act
+    group = _group(frame)
+    if group is None:
+        return previous_act(frame, notes)
+    original_library = warehouse.library_pose
+    original_bind = warehouse.bind_grips
+    before = len(notes)
+
+    def seed_bind(pose, target, indices=None):
+        # The inner held-view adapter solves fixed arms before invoking our
+        # final library hook.  Give it the same real target first; an obsolete
+        # nearest-surface seed must not fail that strict solve prematurely.
+        if group[1] == 'engine' and target == 'V2 near engine block':
+            _contacts(pose, 'V4 cleanup control engine',
+                      ((440, 548), (464, 564)), (0, 1))
+            return pose
+        result = original_bind(pose, target, indices)
+        if group[1] == 'cabinet' and target == 'R03 window machine cast lower cabinet':
+            _contacts(result, target, ((426, 551),), (1,))
+        return result
+
+    def final_library(f, ns, pose, *args, **kwargs):
+        answer = original_library(f, ns, _retarget(f, pose), *args, **kwargs)
+        ns[-1]['final_machine_contact_owner'] = {
+            'version': VERSION, 'family': group[1],
+            'source_hold': list(group[0]), 'native_visual_status': 'PENDING'}
+        return answer
+
+    try:
+        warehouse.library_pose = final_library
+        warehouse.bind_grips = seed_bind
+        answer = previous_act(frame, notes)
+        if len(notes) != before+1:
+            raise ValueError('Exactly one final native actor pose is required')
+        return answer
+    finally:
+        warehouse.library_pose = original_library
+        warehouse.bind_grips = original_bind

@@ -136,9 +136,9 @@ def overhead_broom_head(f,t):
  mount=origin+head_depth*(-depth*.5+backing_thickness)
  prop(f,'overhead brush angled mount',socket,mount,.012,(.035,.030,.024))
  center=origin+head_up*((low+high)*.5)+head_depth*(-depth*.5+backing_thickness*.5)
- board=prop(f,'overhead broom backed panel',center,center,0,(.13,.125,.11),(width,backing_thickness,height))
+ board=prop(f,'overhead broom backed panel',center,center,0,(.36,.345,.31),(width,backing_thickness,height))
  board.rotation_euler=rotation.to_euler()
- palette=[mat('Stage backed brush weathered gray rear',(.13,.125,.11)),
+ palette=[mat('Stage backed brush weathered gray rear',(.36,.345,.31)),
           mat('Stage backed brush dark working face',(.018,.013,.009)),
           mat('Stage backed brush worn edge',(.045,.032,.021))]
  board.data.materials.clear()

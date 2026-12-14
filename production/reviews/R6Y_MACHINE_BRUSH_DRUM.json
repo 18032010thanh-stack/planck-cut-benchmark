@@ -1,0 +1,108 @@
+{
+  "status": "COMPOSED_FINITE_GEOMETRY_PASS_NATIVE_REQUIRED",
+  "actual_frames": [
+    286,
+    288,
+    298,
+    310,
+    312,
+    320,
+    323
+  ],
+  "source_parent": "d8b153ae3e877136be53df14c6a82666c6c585eb",
+  "machine_source_pins": {
+    "production/environment_s12_machine_contacts.py": "2fede27e893ef6afc8a00205387188201c08f45f7544ea5190b5fc86ebe93ff4",
+    "stage/work_contact_views.py": "7ba4e3ecfb11924801ef6a0eddcf1c079c87e25367c6507dd430c2668f1f5788"
+  },
+  "machine_actor_scope": [
+    298,
+    299,
+    312,
+    313,
+    314,
+    320,
+    321,
+    322,
+    323,
+    324
+  ],
+  "machine_environment_consistency_interval": [
+    263,
+    321
+  ],
+  "evidence": {
+    "machine_native73": 73,
+    "machine_outside63_bit_exact": true,
+    "machine_structural_crossings": 0,
+    "independent_base_support_clearance": "PASS",
+    "drum02_fixed_arm_error_m": 5.231653240622691e-07,
+    "drum02_actual_lowerbody_clearance_m": 0.21518177301025432,
+    "drum02_hands": [
+      {
+        "hand": 0,
+        "drawn_bounds": [
+          357.88671874999994,
+          540.6328125,
+          366.53125,
+          548.91796875
+        ],
+        "sample_count": 142,
+        "scene_visible_count": 58,
+        "visible_bounds": [
+          359.11,
+          541.11,
+          365.61,
+          543.61
+        ],
+        "blocked_by": {
+          "EnvironmentMaster.CleanupDrum.Shell": 84
+        }
+      },
+      {
+        "hand": 1,
+        "drawn_bounds": [
+          341.67968750000006,
+          541.9375,
+          350.24609375000006,
+          550.87109375
+        ],
+        "sample_count": 140,
+        "scene_visible_count": 30,
+        "visible_bounds": [
+          342.61,
+          542.61,
+          348.61,
+          544.61
+        ],
+        "blocked_by": {
+          "EnvironmentMaster.CleanupDrum.Shell": 98,
+          "EnvironmentMaster.CleanupDrum.RollingHoop0": 12
+        }
+      }
+    ]
+  },
+  "brush_back_material": {
+    "old_linear_rgb": [
+      0.13,
+      0.125,
+      0.11
+    ],
+    "new_linear_rgb": [
+      0.36,
+      0.345,
+      0.31
+    ],
+    "reason": "Actual camera sees gray rear, but median source/native luma131.7/78.2 at286 and118.6/80.1 at288. A single constant physical rear-face albedo is corrected; dark front and geometry unchanged."
+  },
+  "drum02_method": "Source remeasurement corrects arm assignment: left shoulder/elbow crosses to right palm. Both knees/soles remain physically supported after rigid[-.025,-.16,0] metre stance calibration; fixed0.452216762m spine and strict arms; head sourceprojection remains within1.1px. Independent cast cover hidden294\u2013311 because six source samples show clear floor; original312 removal preserved.",
+  "native_risks": [
+    "Machine contact-local cuff/finger wrap and1px pipe far-toe contact require actual image review.",
+    "Corrected drum forearms/palms require real image gate; tiny source-left shoe crescent still absent.",
+    "New static machine geometry changes visible environment263\u2013321, so older integrated frames in that range cannot be retained as matching this production version.",
+    "Brush gray-back material response remains unproven until these two native canaries.",
+    "303push torso/girdle remains open; unfinished candidate not included.",
+    "Garment21 unfinished edits are excluded."
+  ],
+  "final_master": "OPEN_NO_EXPORT",
+  "native_evidence_is_not_final_similarity": true
+}

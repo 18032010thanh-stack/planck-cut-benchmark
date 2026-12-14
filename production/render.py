@@ -122,6 +122,7 @@ def source_dependencies(scene_id):
     if scene_id == 'S12':
         files.append('stage/work_views.py')
         files.append('stage/prop_work_views.py')
+        files.append('stage/work_contact_views.py')
         files.append('production/environment_s12_debris_contact.py')
     # Runtime dependency closure only. Review evidence is not a drawing input.
     if scene_id in ('S11', 'S12', 'S13'):
@@ -195,6 +196,8 @@ def render_job():
         prepare_s12_structure(scene, scene_id)
         from production.environment_s12_cleanup_drum import prepare_s12_cleanup_drum
         prepare_s12_cleanup_drum(scene, scene_id)
+        from production.environment_s12_machine_contacts import prepare_s12_machine_contacts
+        prepare_s12_machine_contacts(scene, scene_id)
     if scene_id == 'S10':
         from production.environment_s10_car import prepare_s10_car
         prepare_s10_car(scene, scene_id)
@@ -285,6 +288,7 @@ def render_job():
         deps['production/environment_s12_flywheel.py'] = file_hash(ROOT / 'production/environment_s12_flywheel.py')
         deps['production/environment_s12_structure.py'] = file_hash(ROOT / 'production/environment_s12_structure.py')
         deps['production/environment_s12_cleanup_drum.py'] = file_hash(ROOT / 'production/environment_s12_cleanup_drum.py')
+        deps['production/environment_s12_machine_contacts.py'] = file_hash(ROOT / 'production/environment_s12_machine_contacts.py')
     if scene_id == 'S10':
         deps['production/environment_s10_car.py'] = file_hash(ROOT / 'production/environment_s10_car.py')
         deps['production/environment_s10_camera.py'] = file_hash(ROOT / 'production/environment_s10_camera.py')

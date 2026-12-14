@@ -8,7 +8,7 @@ Early263--293 layout and the original removal cut are preserved.
 """
 import math
 
-VERSION = 's12-horizontal-cleanup-drum-01-candidate'
+VERSION = 's12-horizontal-cleanup-drum-02-candidate'
 ROOT_NAME = 'EnvironmentMaster.CleanupDrum'
 BODY_NAME = ROOT_NAME + '.Shell'
 CENTER_XY = (1.427331627850322, 8.049342089669816)
@@ -119,6 +119,23 @@ def prepare_s12_cleanup_drum(scene, scene_id):
             if curve.data_path in ('hide_render', 'hide_viewport'):
                 for point in curve.keyframe_points:
                     point.interpolation = 'CONSTANT'
+    # Actual source294/298/303/308/310 shows clear floor beneath the drum.
+    # This inherited discarded cover incorrectly appeared as a rusty tray.
+    # Preserve its early layout and original removal312, remove only294--311.
+    cover = scene.objects['V2 discarded near cast iron cover']
+    original_cover = {}
+    for value in (263, 293, 294, 311, 312, 335):
+        scene.frame_set(value)
+        original_cover[value] = (cover.hide_render, cover.hide_viewport)
+    for value in (263, 293, 294, 311, 312, 335):
+        hidden = (True, True) if value in (294, 311) else original_cover[value]
+        cover.hide_render, cover.hide_viewport = hidden
+        cover.keyframe_insert('hide_render', frame=value)
+        cover.keyframe_insert('hide_viewport', frame=value)
+    for curve in cover.animation_data.action.fcurves:
+        if curve.data_path in ('hide_render', 'hide_viewport'):
+            for point in curve.keyframe_points:
+                point.interpolation = 'CONSTANT'
     root = bpy.data.objects.new(ROOT_NAME, None)
     scene.collection.objects.link(root)
     root.location = (*CENTER_XY, RADIUS + HOOP_RELIEF)
