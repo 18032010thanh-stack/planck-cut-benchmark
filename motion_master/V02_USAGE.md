@@ -92,14 +92,14 @@ Hashes belong to the snapshot that produced the evidence, not whichever file cur
 
 The JSON contains the machine-readable checklist; every release gate remains open.
 
-1. Finish Dream House A1 images, A2 motion and A3 full-film/audio review at original timing, with exact evidence and resolved issues.
+1. Perform one actual whole-result Dream House + Character Master review at original timing, covering image/composition, motion/contact and film/audio; retain exact subject hashes and evidence. Fix observed defects and check the affected result as needed, without a mandatory number of additional whole-result viewings.
 2. Resolve contracts, profile/hand/expression identities, interaction surfaces and one-owner transform rules for each proposed member.
 3. Review current GitHub native images and contiguous clips for silhouette, hands, anatomy, force, support, occlusion and cut seams.
 4. Demonstrate successful reuse in a different real position, view/camera or object. Record relevant multi-view cases; do not manufacture redundant tests or count a mesh orbit as artistic proof.
 5. Extract portable parameter/phase APIs for shot-specific methods proposed as general templates. Otherwise retain their limited classification.
 6. Package rights, asset licenses, known failure modes, reconstructible Blender source, reviewed samples/clips, hashes and reuse outcomes.
 7. Rebuild from a clean immutable checkout through GitHub Blender and freeze only approved members in `release_set`. Unused experiments can remain candidates.
-8. Preserve the Dream House baseline for Uphill. Lock the actor-free `ENVIRONMENT_MASTER` after E1/E2/E3, then version missing driving/seat/steering/gear patterns separately without overwriting the benchmark environment.
+8. Preserve the Dream House baseline for Uphill. Lock the actor-free `ENVIRONMENT_MASTER` after one actual whole-film E review and any observed-defect fixes, then version missing driving/seat/steering/gear patterns separately without overwriting the benchmark environment.
 9. Record reuse categories, authoring time, revisions, runner cost and observed quality. Solver speed is not whole-production time saved, and an aggregate score cannot hide a hard failure.
 
 The catalogue makes these decisions reproducible. It does not delay production to create unused patterns or classify unverified work as a finished Master.

@@ -286,6 +286,9 @@ def sweep_grasp_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,l
   taper(x,y,s*ra,s*rb,c)
  def drawleg(i):
   use_surface([hip,chest,facecenter,*K1,*feet])
+  if foot_profile.startswith('s12_sweep_soft.'):
+   structure_module.draw_sweep_leg(H[i],K1[i],ankles[i],feet[i],s,foot_profile,i)
+   return
   color='767577' if not i else '676668'
   bar(H[i],K1[i],47,39,color)
   bar(K1[i],ankles[i],38,32,color)
@@ -557,8 +560,12 @@ def reference_floor_broom(pose,spec,depth):
  return {'mode':mode,'shaft_length_error_m':abs((socket-top).length-L),'grips':evidence,'bristle_contact':contact}
 def sweep(f,notes,origin=None,d=1,base=0):
  c=exposure(f);params=c['params'];rear=params['rear'];spec=params['measured_binding']
+ if 281<=f<=283:
+  # Source near knee bends inward; the old near-straight guide was too lateral.
+  spec=dict(spec,knees=[spec['knees'][0],[473,615]])
  pose=sample_action('broom.floor_sweep_loaded.v02',params['phase'],-1 if rear else 1)
  pose['look']='back' if rear else 'front';feet=[];contacts=[]
+ if 263<=f<=283:pose['foot_profile']='s12_sweep_soft.'+('rear' if rear else 'threequarter' if f>=279 else 'far_front' if f>=273 else 'front')+'.v01'
  if spec.get('head_view'):pose['drawing_view']=spec['head_view']
  for i,xy in enumerate(spec['soles']):
   foot,mesh,normal=projected_debris_support(*xy)
@@ -607,6 +614,10 @@ def sweep(f,notes,origin=None,d=1,base=0):
  pose['contact_evidence']={'soles':contacts}
  target=draw_broom(f,pose)
  library_pose(f,notes,pose,c['action_id'],target,support=contacts[0]['object'],force=X*(-1 if rear else 1))
+ if 263<=f<=283:
+  notes[-1]['early_sweep_garment']={'profile':pose['foot_profile'],'source_hold':c['frame_range'],
+   'guides':'solved hip/knee/ankle/sole; continuous native filled contour',
+   'near_knee_revision_281_283':281<=f<=283,'native_visual_status':'PENDING_GITHUB'}
  notes[-1]['brush']=list(pose['tool']['brush']);notes[-1]['tool_contact']=tool_evidence['bristle_contact']
  notes[-1]['tool_head_geometry']=pose['tool_head_evidence']
  if pose.get('sweep_grasp_view'):

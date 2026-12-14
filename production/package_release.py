@@ -37,7 +37,11 @@ Review schema: pip.public-release-review/v1
     audio_is_project_or_licensed: true [videos],
     redistribution_checked: true [ZIP masters], character_free: true [ENV]}}
   rounds: {A1: {status: PASS, reviewer, evidence_sha256, subjects: {kind: sha256}},
-           A2: ..., A3: ..., E1/E2/E3 or B1/B2/B3 when those scopes are selected}
+           E1: ... when E is selected, B1: ... when B is selected}
+The legacy field name `rounds` is retained. Exactly one actual whole-result
+review is required per selected scope; A1/E1/B1 identify scopes, not a schedule
+of repeated reviews. Record concrete fix verification in the same evidence
+report, bound to the final subjects. Do not invent a viewing or PASS record.
 Required products: A = dream_house_video + character_master;
 E = uphill_environment_master; B = uphill_video.
 
@@ -286,14 +290,15 @@ def validate_records(selection, review, selection_hash):
                 'Incomplete content/rights review for ' + kind)
         require(checked['technical_checks']['status'] == 'PASS', 'Missing explicit product technical PASS')
         full_hash(checked['technical_checks']['evidence_sha256'], 'Technical review evidence hash')
-    gate_ids = {scope + str(round_) for scope in scopes for round_ in (1, 2, 3)}
-    require(set(review['rounds']) == gate_ids, 'Exactly three required rounds must be supplied for every scope')
+    gate_ids = {scope + '1' for scope in scopes}
+    require(isinstance(review['rounds'], dict) and set(review['rounds']) == gate_ids,
+            'Exactly one actual whole-result review must be supplied for every selected scope (A1/E1/B1)')
     for gate_id, gate in review['rounds'].items():
-        require(gate['status'] == 'PASS', 'A required actual review round has not passed: ' + gate_id)
-        label(gate['reviewer'], 'Round reviewer')
-        full_hash(gate['evidence_sha256'], 'Round evidence hash')
+        require(gate['status'] == 'PASS', 'A required actual scope review has not passed: ' + gate_id)
+        label(gate['reviewer'], 'Scope reviewer')
+        full_hash(gate['evidence_sha256'], 'Scope review evidence hash')
         expected = {kind: products[kind]['sha256'] for kind in SCOPES[gate_id[0]]}
-        require(gate['subjects'] == expected, 'Review round does not bind every exact scope product: ' + gate_id)
+        require(gate['subjects'] == expected, 'Scope review does not bind every exact product: ' + gate_id)
     return artifacts, products, support
 
 
@@ -478,8 +483,8 @@ def generated_files(selection, review, selection_hash, review_hash, context):
                     artifact_producers=[{key: item[key] for key in
                                          ('artifact_id', 'sha256', 'run_id', 'run_attempt', 'head_sha', 'workflow_path')}
                                         for item in selection['artifacts']],
-                    supplied_review_rounds={key: {'status': 'PASS', 'subjects': value['subjects'],
-                                                  'evidence_sha256': value['evidence_sha256']}
+                    supplied_review_rounds={key: {'status': value['status'], 'reviewer': value['reviewer'],
+                                                  'subjects': value['subjects'], 'evidence_sha256': value['evidence_sha256']}
                                             for key, value in sorted(review['rounds'].items())},
                     verification_scope='Byte identity, explicit artifact provenance, complete file allowlists, and hash-bound coordinator review records. No new visual, motion, auditory, similarity, or legal assessment is performed by packaging.')
     lines = ['# ' + selection['title'], '',

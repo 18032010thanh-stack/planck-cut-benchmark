@@ -1,8 +1,8 @@
 """One final physical-contact owner for four bounded S12 work exposures.
 
-The underlying held drawing/view and floor supports remain owned by work_views.
-This adapter runs after that retarget, corrects actual apparatus contacts and
-one colliding far-knee hinge, and then calls the original native 2D draw once.
+The underlying held drawing/view remains owned by work_views. This adapter runs
+after that retarget, corrects actual apparatus contacts and two shot-specific
+body problems, then calls the original native 2D draw once.
 """
 import copy
 import warehouse, work_views
@@ -37,6 +37,71 @@ def _contacts(pose, target, pixels, indices):
     return records
 
 
+# Shot-specific candidates. These are held S12 repairs, not new general templates.
+HELD_BODY_REVISION = 's12-five-held-body-repairs-01-candidate'
+
+
+def _rear_squat_312(p):
+    """A supported rear squat, with the existing upper-body/contact placement.
+
+    The generic floor-work action arrived with its side-view hip axis and a
+    ground-level knee pole.  For this rear exposure the two soles carry weight;
+    neither knee is a support. The far knee is occluded and its depth is inferred.
+    """
+    old_axis = p.get('work_shoulder_axis', p['shoulder_axis'])
+    soles = [work_views._floor(xy) for xy in ((258, 545), (275, 546))]
+    p['feet'] = [list(row[0]) for row in soles]
+    p['work_shoulder_axis'] = list(old_axis)
+    p['shoulder_axis'] = [1., 0., 0.]
+    p['knee_targets'] = None
+    p['knee_hints'] = [
+        [-.049847427293561695, -.9178175799781128, .39386053861149073],
+        [.23788535487915113, -.7184376591342736, .6536496675373483],
+    ]
+    p['foot_frames'] = [
+        {'up': [0.,0.,1.], 'forward': [-1.,0.,0.]},
+        {'up': [0.,0.,1.], 'forward': [1.,0.,0.]},
+    ]
+    p['support_points'] = ['sole0', 'sole1']
+    p['derived_from'] = p['template_id']
+    p['template_id'] = 'shot_specific.s12.rear_squat_312.v01'
+    p['template_version'] = '0.2.1-candidate'
+    p['held_body_revision'] = HELD_BODY_REVISION
+    p.setdefault('contact_evidence', {})['squat_soles'] = [row[1] for row in soles]
+    p.setdefault('view_retarget', {})['rear_squat_312'] = {
+        'source_hold': [312,314],
+        'sole_bottom_targets_540': [[258,545],[275,546]],
+        'observation_uncertainty_px': 4,
+        'near_knee_target_540': [278,525],
+        'far_knee_depth': 'occluded anatomical inference; unweighted knee',
+        'unchanged': ['pelvis','chest','head','upper-arm girdle','apparatus palms','camera'],
+        'native_visual_status': 'PENDING_GITHUB',
+    }
+    p['observation'] = ('Held rear deep squat on two floor-supported soles; '
+                        'raised knees, fixed thigh/shin lengths, unchanged upper body. '
+                        'Far-knee depth is inferred; only S12 F312-314.')
+    return p
+
+
+def _free_hand_320(p):
+    """Let the relaxed near hand lie in front of its own thigh in 3D."""
+    p['grips'][0] = list(m.cast(413,562,m.depth(V(p['chest']))-.24))
+    p['hand_modes'][0] = 'loose'
+    p['contact_hands'] = [1]
+    work_views._pole(p,'elbow',0,(409,550))
+    p['held_body_revision'] = HELD_BODY_REVISION
+    p.setdefault('view_retarget', {})['free_hand_320'] = {
+        'source_hold': [320,321],
+        'palm_target_540': [413,562],
+        'elbow_target_540': [409,550],
+        'depth_from_chest_m': -.24,
+        'depth_status': 'anatomical near-arm inference, not a loaded contact',
+        'unchanged': ['floor soles','supported knees','pelvis','chest','head','far cabinet palm','camera'],
+        'native_visual_status': 'PENDING_GITHUB',
+    }
+    return p
+
+
 def _retarget(frame, pose):
     group = _group(frame)
     if group is None:
@@ -56,18 +121,15 @@ def _retarget(frame, pose):
         work_views._pole(p, 'elbow', 0, (446, 562))
         work_views._pole(p, 'elbow', 1, (472, 561))
     elif kind == 'rear_crouch':
+        p = _rear_squat_312(p)
         p['sweep_contact_surface'] = True
         _contacts(p, 'body.001', ((284, 519), (283, 518)), (0, 1))
-        p['knee_hints'] = copy.deepcopy(p['knee_hints'])
-        # The fixed hip/ankle hinge stays96mm to the left of the CNC's first
-        # solid atx=.504m.  Reference knee estimate280,531 is within2.88px.
-        p['knee_hints'][1] = [.414939655108799, -.9043108280988986,
-                             .10023476842530825]
         work_views._pole(p, 'elbow', 0, (278, 519))
         work_views._pole(p, 'elbow', 1, (280, 518))
     elif kind == 'cabinet':
         _contacts(p, 'R03 window machine cast lower cabinet', ((426, 551),), (1,))
         work_views._pole(p, 'elbow', 1, (419, 548))
+        p = _free_hand_320(p)
     elif kind == 'pipe':
         offset = V((PIPE_LATERAL_METRES, 0., 0.))
         for key in ('hip', 'chest', 'head', 'origin'):
@@ -99,8 +161,8 @@ def _retarget(frame, pose):
         work_views._pole(p, 'elbow', 0, (188, 494))
         work_views._pole(p, 'elbow', 1, (188, 489))
     p['contact_evidence']['final_contact_owner'] = {
-        'version': VERSION, 'source_hold': list(group[0]), 'family': kind,
-        'hips_chest_head_soles_preserved': kind != 'pipe',
+        'version': p.get('held_body_revision', VERSION), 'source_hold': list(group[0]), 'family': kind,
+        'hips_chest_head_soles_preserved': kind not in ('pipe','rear_crouch'),
         'relative_body_anatomy_preserved': True,
         'fixed_bone_lengths_preserved': True,
         'geometry_status': 'CANDIDATE_NATIVE_VISUAL_QA_REQUIRED'}
@@ -135,7 +197,7 @@ def act(frame, notes):
     def final_library(f, ns, pose, *args, **kwargs):
         answer = original_library(f, ns, _retarget(f, pose), *args, **kwargs)
         ns[-1]['final_machine_contact_owner'] = {
-            'version': VERSION, 'family': group[1],
+            'version': (HELD_BODY_REVISION if group[1] in ('rear_crouch','cabinet') else VERSION), 'family': group[1],
             'source_hold': list(group[0]), 'native_visual_status': 'PENDING'}
         return answer
 

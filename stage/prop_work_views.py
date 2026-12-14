@@ -105,13 +105,24 @@ def act(frame, notes):
         result = original_family(pose, key)
         if key != 'push303':
             return result
-        angle = math.radians(117)
+        # The held source presents both diagonal push sleeves. The old117deg
+        # girdle projected almost edge-on, forcing arm0 across the chest.
+        angle = math.radians(-5)
         result['work_shoulder_axis'] = [math.cos(angle), math.sin(angle), 0]
-        work_views._pole(result, 'elbow', 0, (35, 565))
-        result.setdefault('view_retarget', {})['arm0_face_obstruction_repair'] = {
-            'method': 'independent shoulder-girdle turn and actual fixed-bone elbow fit',
-            'axis_degrees': 117, 'source_far_elbow': [35, 565],
-            'unchanged': ['head', 'hip', 'hip axes', 'legs', 'soles', 'chest', 'car palms'],
+        result['work_shoulder_center'] = list(V(result['chest'])+V((
+            -.0543212890625, .0019631385803222656, .023951172828674316)))
+        # Fit against the same final near contact that _push records next;
+        # its obsolete seed is unreachable under the corrected girdle.
+        result['grips'][1], _ = work_views._surface_pixel('V2 original sourced wreck 0',(62,594))
+        work_views._pole(result, 'elbow', 0, (36, 569))
+        result.setdefault('view_retarget', {})['diagonal_push_girdle'] = {
+            'version': 's12-push-diagonal-01-candidate', 'source_hold': [303,305],
+            'method': 'fixed-width shoulder girdle and fixed-arm elbow fit',
+            'axis_degrees': -5, 'source_far_elbow': [36,569],
+            'near_elbow': [94,564], 'girdle_center_reference_540': [88,541],
+            'shoulder_center_uncertainty_px': 8,
+            'depth': 'bounded anatomical shoulder placement; no cel-depth offset',
+            'unchanged': ['head','chest','hip','hip axes','legs','soles','both actual car palms'],
             'native_visual_gate': 'PENDING_GITHUB'}
         return result
 

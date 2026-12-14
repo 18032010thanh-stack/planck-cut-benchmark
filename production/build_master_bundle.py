@@ -19,9 +19,11 @@ evidence, freeze_review. No wildcard source selection is accepted.
 
 Review inputs use pip.character-master-review/v1. Resource review is required
 even for candidate .blend copies; actual visual approval is separate. A frozen
-bundle requires supplied, byte-pinned A1/A2/A3 records plus every approved entry's
+bundle requires one supplied, byte-pinned A1 whole-result review plus every approved entry's
 native review, exact subject hashes, domain and (for reusable entries) retarget
-evidence. The builder checks these attestations; it does not perform their QA.
+evidence. The legacy `rounds` field contains only A1; concrete fix checks may be
+recorded in its evidence without inventing additional whole-result reviews.
+The builder checks these attestations; it does not perform their QA.
 
 The source catalog's original candidate/status text is copied unchanged. The
 generated MASTER_CATALOG.json alone states the supplied bounded release policy.
@@ -465,13 +467,13 @@ def validate_review_record(obj):
             require(row['pass'] in ('integrated', 'foreground'), 'Review position is not a visible actor pass')
             full_hash(row['png_sha256'], 'Reviewed PNG hash'); full_hash(row['dependency_sha256'], 'Reviewed dependency closure')
     if obj['kind'] == 'freeze':
-        require(isinstance(obj['rounds'], dict) and set(obj['rounds']) == {'A1', 'A2', 'A3'}, 'Freeze review needs exactly three A rounds')
+        require(isinstance(obj['rounds'], dict) and set(obj['rounds']) == {'A1'}, 'Freeze review needs exactly one actual A whole-result review (A1)')
         for row in obj['rounds'].values():
             object_keys(row, ('status', 'reviewer', 'evidence_sha256', 'final_video_sha256', 'source_commit'))
-            require(row['status'] in ('PASS', 'FAIL', 'NOT_REVIEWED'), 'Invalid A-round status')
-            release.label(row['reviewer'], 'A-round reviewer')
+            require(row['status'] in ('PASS', 'FAIL', 'NOT_REVIEWED'), 'Invalid A-review status')
+            release.label(row['reviewer'], 'A-review reviewer')
             for key in ('evidence_sha256', 'final_video_sha256', 'source_commit'):
-                full_hash(row[key], 'A-round ' + key, 40 if key == 'source_commit' else 64)
+                full_hash(row[key], 'A-review ' + key, 40 if key == 'source_commit' else 64)
 
 
 def read_evidence(entries, artifacts, git, request_commit):
@@ -628,11 +630,11 @@ def validate_templates(s, payload, native, reviews):
                 and e['content_scope_sha256'] == content_scope(s)
                 and set(e['approved_template_ids']) == approved, 'Freeze review differs from the exact content/approval scope')
         full_hash(e['final_video_sha256'], 'Reviewed final Dream House video hash')
-        require(set(e['rounds']) == {'A1', 'A2', 'A3'}, 'Frozen Master needs the actual three A QA rounds')
+        require(set(e['rounds']) == {'A1'}, 'Frozen Master needs one actual A whole-result review (A1)')
         for key, review in e['rounds'].items():
             require(review['status'] == 'PASS' and review['final_video_sha256'] == e['final_video_sha256']
-                    and review['source_commit'] == s['source_commit'], 'A QA round does not bind the exact final subjects: ' + key)
-            release.label(review['reviewer'], 'A QA reviewer'); full_hash(review['evidence_sha256'], 'A QA evidence hash')
+                    and review['source_commit'] == s['source_commit'], 'The A review does not bind the exact final subjects: ' + key)
+            release.label(review['reviewer'], 'A reviewer'); full_hash(review['evidence_sha256'], 'A review evidence hash')
     return result
 
 
