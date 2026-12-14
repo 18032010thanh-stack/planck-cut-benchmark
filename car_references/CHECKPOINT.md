@@ -1,4 +1,4 @@
-# CAR REFERENCES — R13O preserved research and native-motion checkpoint
+# CAR REFERENCES — R13P native-only morph and complete S23 diagnostic checkpoint
 
 ## Authorization and completion state
 
@@ -8,7 +8,7 @@ The user confirmed Stage2 on14December2026 (Asia/Bangkok). Continue autonomously
 
 ## Current production and native queue
 
-N source`0bc17d83a707c3105be55aa70a478dca16464376` remains the latest active production source. This O checkpoint adds inactive candidates, reviewed numerical research and infrastructure preparation only; it does not alter the active builder, rendering settings or render request.
+N source`0bc17d83a707c3105be55aa70a478dca16464376` remains the latest active production source. The O research checkpoint and this P native-only postprocess diagnostic do not alter the active builder, rendering settings or production render request. P triggers one dedicated F147 classical morph operator job using exact existing R12S components, with no new Blender render.
 
 | Batch | Source / run | Purpose and latest observed state |
 |---|---|---|
@@ -25,7 +25,9 @@ Job endpoints have shown native jobs completing even when run-level status is st
 
 Original F source`9071eb2e8446868e9f75761c3f078b081e809a13`, run49226258338, and its exact-production-source replay`a3659887810811dc433ad6544cf2b2666910b6ab`, run49232113702, supply the492–536 cut/turn diagnostic. Original/replay plans retain distinct identities; all829 production hashes and normalized production fields match. The replay adds only a transport workflow. Never relabel receipts or claim cross-runtime pixel equivalence.
 
-Root has reviewed all20 exact paired496–515 frames and all8 paired520–527 frames at24fps sampling. The later turn still lags source yaw/lateral progression. Old road/curb topology, traffic separation and van/context scale differ. Projection overlap around526–527 is a warning for metric footprint checking, not proof of collision. The broad gray wake remains. N515 measures volume direct/indirect and road/light context in the same render before any smoke-density/light change. Newly downloaded516–519,528–531 and replay532–535 fill the diagnostic through535; final536 and full contiguous assembly/review remain pending. See the two `ACTUAL_F496_F515_*` and `ACTUAL_F520_F527_*` reviews in `qa/departure_r13`.
+Root has now verified and reviewed all45 exact paired492–536 frames at24fps, including the complete34-frame S23 and both editorial cuts499→500/533→534. The native-only diagnostic is1.875seconds, SHA256`2f0355b0149acb3abbaeb34fe37b7163257774484a9fc5f641509669e4ec368a`. Its private comparison is SHA256`dd3100aacd08a72dec80dbd494ca09f7f027ad2f54b34c0708ee4acca5ca4043`. All twelve selected successful chunks have verified PNG/receipt/plan identities, including replay runtime/source-closure proof. This is F evidence, not current N environment acceptance. The full turn still fails yaw/lateral progression, road/context/traffic alignment and smoke appearance. The late vehicle projection overlap is a warning for shared-ground metric footprints, not proof of collision. Source and native cuts occur at the same frames. No global similarity score or whole-current-video QA pass is assigned. See `qa/departure_r13/ACTUAL_F492_F536_COMPLETE_S23_MOTION_REVIEW.json`.
+
+Both remaining original F chunks had already started by09:00UTC after the exact replay completed. Connector cancellation was unavailable; the optional browser read found a signed-out public session and no cancellation control. No cancellation or sign-in was claimed. Reuse the verified replay artifacts; do not download or rerender the original duplicates again.
 
 The licensed E46 reference has bolted wider fenders/track. The inactive rear derivative uses a fixed inferred+0.12m each side, source-triangle-mounted closed flares, unchanged wheelbase/radius and carrier-mounted nonspinning calipers. No active hook exists. Two joint metric solves improved backgrounds but failed whole-car front-wheel regions; they remain rejected/inactive. The latest failed solve misses front-ground witnesses by over100px at508/512. New work changes the correspondence method to visible curved-window contours and front-contact image regions, rather than another unconstrained corner fit. Do not activate old road/traffic patches or known-bad sparse poses. Frozen research and helper contracts are in `qa/departure_r13/JOINT_CAMERA_WIDEBODY_READONLY_FROZEN_FILES.json` and `qa/widebody_r13/FROZEN_FILES.json`.
 
@@ -33,7 +35,7 @@ Rear lamps still differ at32/329/500: upper native reflector grid is too discret
 
 ## Other protected/current scopes
 
-- **S07:** the current fixed20cm rigid phone motion already exists and must be retained. Actual R12S125/141/147 proved capture bytes and saved-scene reproduction. Source145–147 has spatial deformation/occlusion that a uniform crossfade cannot express. A classical native-only bidirectional morph is being prepared as an inactive operator, with existing weights initially and title applied once. Its algorithm is an inference; no source pixels or learned image model are inputs.
+- **S07:** the current fixed20cm rigid phone motion already exists and must be retained. Actual R12S125/141/147 proved capture bytes and saved-scene reproduction. Source145–147 has spatial deformation/occlusion that a uniform crossfade cannot express. A classical native-only bidirectional DIS morph now has a dedicated single GitHub postprocess request, using exact R12S147 native RGB A/B, incoming weight.64 and the original title once. Source/runtime/archive/baseline-SHA binding and numerical transport checks are frozen in `qa/transition_morph_r13/FROZEN_FILES.json`. Existing camera/world/phone capture remain explicitly R12S; current L equivalence is not claimed. Actual GitHub morph appearance and current continuous motion remain open. No source pixels or learned image model are inputs.
 - **S08/S15:** K/L bounded common-world candidates preserve the physical prior outside fixed frusta; no camera-ray-only illumination trick. Paint/road/SUN/exposure stay fixed. Existing road darkness remains open and K181/L290 components must decide causes. Do not repeat rejected G or ungrounded coat/IOR reductions.
 - **S16:** I329 proves preserved high-cirrus/native capture behavior, not correct cirrus morphology or road brightness. Both visibly differ from source. Lower-cloud300/316 and complete293–332 still need review. Do not label preserved cirrus as accepted.
 - **S19:** N changes only the clean gear-knob object's material from active metallic1/rough1 to dielectric0/inferred rough.35. Geometry/UV/pigment/IOR stay fixed; actual401/410/422 needed. Existing camera fit is useful but not full motion acceptance.
