@@ -118,7 +118,7 @@
         "three_quarter_dialogue": "figure.dialogue_head",
         "side": "figure.prof g=True"
       },
-      "known_open_issue": "S15 red sleeve caps identified in actual F423; candidate correction must pass native review.",
+      "known_open_issue": "S15 green sleeve-cap root cause corrected in native drawing source; actual R6A native visual verification pending.",
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "source": {
@@ -1035,5 +1035,42 @@
     "No broad view coverage is inferred from a mirrored face/hand.",
     "Point/flat/gesture/soft_down entries are indexed source functions without a claimed verified production binding.",
     "No quantitative whole-video similarity score is assigned by this catalog."
+  ],
+  "shot_specific_variants": [
+    {
+      "id": "head.profile.quiet_highfive.v01",
+      "status": "CANDIDATE",
+      "entrypoint": "figure.prof",
+      "selector": {
+        "mood": "smug",
+        "open_": 0
+      },
+      "scene": "S23",
+      "reason": "Reference high-five is quiet with a restrained closed expression; generic smiling/open-mouth default changed identity.",
+      "reuse_scope": "Not automatically approved for speaking shots; choose actual phoneme/expression."
+    },
+    {
+      "id": "leg.highfive_contour.v01",
+      "status": "GEOMETRY_PASS",
+      "entrypoint": "figure.highfive_leg",
+      "via": "figure.sidebody leg_profile=highfive",
+      "scene": "S23",
+      "reason": "Broader trouser and shoe silhouette while retaining ankle/sole geometry.",
+      "geometry_evidence": "R6 art proof compares288 existing world landmarks with maximum delta0.0; native visual review pending.",
+      "reuse_scope": "Shot/view-specific contour; not a global leg or limb scale."
+    },
+    {
+      "id": "arm.guest.highfive_near_foreshortened.v01",
+      "status": "GEOMETRY_PASS",
+      "entrypoint": "stage.pair.five",
+      "scene": "S23",
+      "reason": "Reference near upper arm is strongly foreshortened and free hand belongs on the outside of the torso.",
+      "bone_lengths_art_units": [
+        181,
+        171
+      ],
+      "method": "Hidden depth inference preserves upper/forearm lengths; only measured XY vector paths appear in Blender output.",
+      "reuse_scope": "Shot-specific measured held view families; no arbitrary camera/view approval."
+    }
   ]
 }

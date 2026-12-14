@@ -2,7 +2,7 @@ from structure import *
 from figure import kneel
 import figure
 from pathlib import Path
-from motion_master.action_templates import sample_action,solve_pose,placed,rotated
+from motion_master.action_templates import sample_action,solve_pose,placed,rotated,projected_joint_pole,LENGTHS
 _contracts=json.loads((Path(__file__).parents[1]/'motion_master/reference_contracts.json').read_text())['contracts']
 _frame_contract={f:c for c in _contracts for f in range(c['frame_range'][0],c['frame_range'][1]+1)}
 def exposure(f):return _frame_contract[f]
@@ -20,8 +20,31 @@ def left_wall_target(pose):
    point,_=nearest(o.name,V(pose['grips'][0]));candidates.append(((point-V(pose['grips'][0])).length,o.name))
  if not candidates:raise ValueError(('active physical left wall missing',m.scene.frame_current))
  return min(candidates)[1]
+def visible_wall_contact(xy):
+ """Contact the first real wall/pier face on the measured camera ray.
+
+ The earlier nearest-left-wall binding could put a palm behind an intervening
+ pilaster. This owns only a hand target, never camera, actor depth or geometry.
+ """
+ candidates=[];ray=m.cast(*xy,1)
+ for o in m.scene.objects:
+  if o.type!='MESH' or o.hide_render:continue
+  if not any(t in o.name.lower() for t in ('wall','pilaster','pier')):continue
+  point,mesh=surface(o.name,m.eye,ray)
+  if point is not None:candidates.append(((point-m.eye).length,point,mesh))
+ if not candidates:raise ValueError(('measured wall contact has no physical face',m.scene.frame_current,xy))
+ _,point,mesh=min(candidates,key=lambda x:x[0])
+ return point,mesh
 def draw_broom(f,pose):
  t=pose['tool'];top=V(t['top']);brush=V(t['brush'])
+ if t.get('profile')=='house_sweep_broom.v02':
+  socket=V(t['socket']);shaft=prop(f,'dark ash floor handle',top,socket,.018,(.15,.14,.10))
+  # A socket joins an angled handle to a broad, upright bristle head. The
+  # bristle block does not rotate to the diagonal shaft during a return stroke.
+  h=t['bristle_height_m'];width=t['head_width_m'];center=brush+X*.035
+  prop(f,'floor broom wood rail',center+Z*(h-.022),center+Z*(h-.022),0,(.22,.20,.13),(width,.075,.045))
+  prop(f,'floor broom dark bristles',center+Z*(h*.47),center+Z*(h*.47),0,(.08,.075,.055),(width*.97,.07,h*.94))
+  return shaft.name
  axis=(brush-top).normalized()
  shaft=prop(f,'ash handle',top,brush-axis*.055,.021,(.43,.235,.067))
  for name,offset,rgb,size in [('broom shoe',.105,(.145,.075,.04),(.39,.085,.06)),('broom bristles',.045,(.25,.18,.11),(.37,.08,.09))]:
@@ -46,13 +69,20 @@ def library_pose(f,notes,pose,label,target,support='V2 foundation floor',contrac
               owner='motion_master.action_templates + warehouse binding',status='CANDIDATE_AWAITING_NATIVE_VISUAL_QA',
               contact_hands=pose['contact_hands'],reason_for_deviation=pose['observation'])
  binding['contact_targets']=pose.get('contact_targets',{str(i):target for i in pose['contact_hands']})
+ if pose.get('derived_from'):binding['derived_from']=pose['derived_from'];binding['reuse_mode']='A+B'
  if stance:binding['stance_retarget']=stance
  world_pose(f,notes,label,target,V(pose['hip']),V(pose['chest']),list(map(V,pose['feet'])),list(map(V,pose['grips'])),
             pose['direction'],pose['look'],pose['head_tilt'],support=support,force=force,neck=V(pose['head']),
             pose_joints=J,hand_modes=pose['hand_modes'],expression=pose['expression'],neck_axis=pose['neck_axis'],
-            binding=binding,contact_hands=pose['contact_hands'],foot_frames=pose.get('foot_frames'),foot_profile=pose.get('foot_profile','standard'))
+            binding=binding,contact_hands=pose['contact_hands'],foot_frames=pose.get('foot_frames'),foot_profile=pose.get('foot_profile','standard'),arm_order=pose.get('arm_order','standard'))
  notes[-1]['projected_landmarks_540x960']={k:[round(x,3) for x in m.screen(V(v))] for k,v in J.items()}
  notes[-1]['support_points']=pose['support_points']
+ if pose.get('contact_evidence'):notes[-1]['contact_evidence']=pose['contact_evidence']
+ if pose.get('view_retarget'):notes[-1]['view_retarget']=pose['view_retarget']
+ if pose.get('source_hidden_hands'):
+  gaps={str(i):m.depth(V(pose['grips'][i]))-.030-m.depth(V(pose['chest'])) for i in pose['source_hidden_hands']}
+  if min(gaps.values())<=.02:raise ValueError(('source-hidden grip would be drawn ahead of torso contact depth',f,gaps))
+  notes[-1]['rear_arm_occlusion']={'draw_order':pose.get('arm_order'),'hidden_hands':pose['source_hidden_hands'],'depth_gap_after_contact_zone_m':gaps,'status':'DEPTH_ORDER_GEOMETRY_ONLY_NATIVE_OCCLUSION_PENDING'}
  if pose.get('foot_frames'):
   notes[-1]['rigid_foot_frames']=pose['foot_frames']
   notes[-1]['foot_drawing_profile']=pose['foot_profile']
@@ -112,15 +142,115 @@ def jackpot(f,notes):
   'free_sole':{'projected_pixel':list(shoe_xy) if shoe_xy else None,'target':sole_support,'point':v(sole) if sole is not None else None,'normal':v(sole_normal) if sole_normal is not None else None,'status':'DRAWING_POINT_TIED_TO_UPWARD_PHYSICAL_SURFACE_NATIVE_QA_PENDING' if sole is not None else 'NOT_VISIBLE' if shoe_xy is None else 'CONTACT_UNVERIFIED'}}
  notes[-1]['local_art_landmarks_540x960']={'head_anchor':list(drawn_xy((6,0))),'pelvis_anchor':list(drawn_xy((0,336))),'loaded_knee':list(drawn_xy(knee_local)),'free_sole':list(shoe_xy) if shoe_xy else None}
  notes[-1]['support_retarget_scope']='measured 2D exposure placement with real support; camera unchanged; world head/hip/joint reconstructions are diagnostic, not fixed-limb art certification'
+def shaft_grip(top,socket,xy):
+ """One measured hand center selects a point on the same physical shaft.
+
+ Small perpendicular error is retained: a visible hand center is not the
+ cylinder center. An out-of-segment observation is an error, not a clamp.
+ """
+ a=V(m.screen(top));b=V(m.screen(socket));pnt=V(xy);axis=b-a
+ fraction=(pnt-a).dot(axis)/axis.length_squared
+ if not 0<=fraction<=1:raise ValueError(('hand observation outside shaft',xy,fraction))
+ z0=m.depth(top);z1=m.depth(socket)
+ u=fraction*z0/((1-fraction)*z1+fraction*z0)
+ point=top.lerp(socket,u)
+ return tuple(point),{'reference_hand_center':xy,'shaft_pixel':list(m.screen(point)),
+                      'perpendicular_error_px':(pnt-(a+axis*fraction)).length,'fraction':u}
+def reference_floor_broom(pose,spec,depth):
+ t=spec['tool'];L=t['shaft_length_m'];h=t['bristle_height_m'];mode=t['mode'];contact=None
+ def grip_set(top,socket):
+  grips=[];evidence=[]
+  for i,xy in enumerate(t['hands']):
+   if xy is None:
+    frac=t['hidden_fraction'] if mode=='rear_upper' else t['hidden_fractions'][i]
+    grips.append(tuple(top.lerp(socket,frac)))
+    evidence.append({'source_visibility':'OCCLUDED_NO_MEASURED_HAND_TARGET','fraction':frac})
+   else:
+    pt,row=shaft_grip(top,socket,xy);grips.append(pt);evidence.append(row)
+  return grips,evidence
+ if mode in ('planted','outside_crop_ground'):
+  if mode=='planted':
+   brush,mesh,normal=projected_debris_support(*t['brush'])
+   if brush is None:raise ValueError(('broom has no upward physical contact',t['brush']))
+   socket=brush+Z*h
+  else:
+   socket=m.ground(*t['socket'],h);brush,mesh=support_surface(socket-Z*h)
+   socket=brush+Z*h;normal=Z
+  ray=m.cast(*t['top'],1)-m.eye;off=m.eye-socket
+  aa=ray.dot(ray);bb=2*ray.dot(off);cc=off.dot(off)-L*L;discriminant=bb*bb-4*aa*cc
+  if discriminant<0:raise ValueError(('fixed shaft cannot reach observed top ray',mode,discriminant))
+  solutions=[]
+  for sign in (-1,1):
+   distance=(-bb+sign*sqrt(discriminant))/(2*aa)
+   if distance<=0:continue
+   candidate_top=m.eye+ray*distance;candidate_grips,evidence=grip_set(candidate_top,socket)
+   check=dict(pose);check['grips']=candidate_grips
+   try:solve_pose(check);unreachable=False
+   except ValueError:unreachable=True
+   solutions.append((unreachable,abs(distance-depth),candidate_top,candidate_grips,evidence))
+  if not solutions:raise ValueError(('no positive fixed-shaft solution',mode))
+  failed,_,top,grips,evidence=min(solutions,key=lambda x:(x[0],x[1]))
+  if failed:raise ValueError(('fixed shaft contact has no reachable body binding',mode))
+  contact={'object':mesh,'point':v(brush),'normal':v(normal),'status':'PHYSICAL_UPWARD_SURFACE_NATIVE_BRISTLE_ART_PENDING',
+           'source_visibility':'VISIBLE' if mode=='planted' else 'OUTSIDE_CROP_PHYSICAL_INFERENCE'}
+ else:
+  if mode=='return_plane':
+   z=L/(m.unit*math.dist(t['top'],t['socket']));top=m.cast(*t['top'],z);socket=m.cast(*t['socket'],z)
+  elif mode=='rear_upper':
+   z=depth+t['depth_offset'];top=m.cast(*t['top'],z)
+   ray=m.cast(*t['visible_hand'],z)-top;socket=top+ray.normalized()*L
+  elif mode=='rear_lower':
+   z=depth+t['depth_offset'];socket=m.cast(*t['socket'],z)
+   a,b=t['segment'];axis=m.cast(*b,z)-m.cast(*a,z);top=socket-axis.normalized()*L
+  else:raise ValueError(('unknown measured broom exposure',mode))
+  brush=socket-Z*h
+  # A return may lift the brush. Only a nearby real surface gets a rigid
+  # vertical retarget; otherwise no floor-contact claim is manufactured.
+  physical,mesh,normal=projected_debris_support(*m.screen(brush))
+  if physical is not None:
+   physical,mesh=support_surface(brush,mesh)
+   delta=physical.z-brush.z
+   if abs(delta)<=.04:
+    shift=Z*delta;top+=shift;socket+=shift;brush+=shift
+    contact={'object':mesh,'point':v(brush),'normal':v(normal),'rigid_vertical_retarget_m':delta,
+             'status':'NEARBY_PHYSICAL_SURFACE_RETARGET_NATIVE_BRISTLE_ART_PENDING','source_visibility':'PARTLY_OCCLUDED'}
+   elif delta>.04:raise ValueError(('broom penetrates actual support; repair tool binding',mode,delta))
+  grips,evidence=grip_set(top,socket)
+  if contact is None:contact={'point':v(brush),'status':'LIFTED_OR_OCCLUDED_RETURN_CONTACT_UNVERIFIED','source_visibility':'CROPPED_OR_OCCLUDED' if mode.startswith('rear') else 'VISIBLE_RETURN_NO_PROVED_GROUND_CONTACT'}
+ pose['grips']=grips
+ pose['tool']={'top':tuple(top),'socket':tuple(socket),'brush':tuple(brush),'profile':t['profile'],
+               'shaft_length_m':L,'bristle_height_m':h,'head_width_m':t['head_width_m']}
+ return {'mode':mode,'shaft_length_error_m':abs((socket-top).length-L),'grips':evidence,'bristle_contact':contact}
 def sweep(f,notes,origin=None,d=1,base=0):
- c=exposure(f);params=c['params'];rear=params['rear']
- pose=sample_action('broom.floor_sweep.v02',params['phase'],-1 if rear else 1)
- pose['look']='back' if rear else 'front'
- pose=placed(pose,tuple(on_floor(params['root_xy'])))
+ c=exposure(f);params=c['params'];rear=params['rear'];spec=params['measured_binding']
+ pose=sample_action('broom.floor_sweep_loaded.v02',params['phase'],-1 if rear else 1)
+ pose['look']='back' if rear else 'front';feet=[];contacts=[]
+ for i,xy in enumerate(spec['soles']):
+  foot,mesh,normal=projected_debris_support(*xy)
+  if foot is None:raise ValueError(('measured sole has no physical upward support',f,i,xy))
+  feet.append(tuple(foot));contacts.append({'role':'sole'+str(i),'point':v(foot),'object':mesh,'normal':v(normal),'projected_pixel':list(m.screen(foot)),'reference_pixel':xy})
+ pose['feet']=feet;depth=sum(m.depth(V(ft)) for ft in feet)/2
+ offsets=spec.get('depth_offsets',{'pelvis':0,'chest':-.04,'head':-.08})
+ for name,xy in spec['body'].items():pose['hip' if name=='pelvis' else name]=tuple(m.cast(*xy,depth+offsets[name]))
+ pose['neck_axis']=tuple((V(pose['head'])-V(pose['chest'])).normalized());pose['head_tilt']=spec['tilt']
+ if spec.get('shoulder_axis'):pose['shoulder_axis']=tuple(V(spec['shoulder_axis']).normalized())
+ pose['arm_order']=spec.get('arm_order','standard');pose['source_hidden_hands']=spec.get('hidden_hands',[])
+ tool_evidence=reference_floor_broom(pose,spec,depth)
+ joints=solve_pose(pose);fits={}
+ for kind,field,upper,lower in [('elbow','elbows',.333,.318),('knee','knees',.451,.442)]:
+  hints=list(pose[kind+'_hints'])
+  for i,xy in enumerate(spec[field]):
+   if xy is None:continue
+   aa=joints[('shoulder' if kind=='elbow' else 'hip')+str(i)];bb=joints[('wrist' if kind=='elbow' else 'ankle')+str(i)]
+   fit=projected_joint_pole(aa,bb,upper,lower,xy,lambda point:m.screen(V(point)),hints[i],angle_limit=pi)
+   hints[i]=fit['pole'];fits[kind+str(i)]={'reference_pixel':xy,'residual_px':fit['residual_px'],'angle_rad':fit['angle_rad'],'arc_limit_rad':pi,'status':fit['status']}
+  pose[kind+'_hints']=hints
+ pose['view_retarget']={'method':'fixed-bone IK circle; measured body anchors near actual support depth; no image warp',
+                        'reference_uncertainty_px':spec['measurement_uncertainty_px'],'joint_fits':fits,'tool':tool_evidence}
+ pose['contact_evidence']={'soles':contacts}
  target=draw_broom(f,pose)
- library_pose(f,notes,pose,c['action_id'],target,force=X*(-1 if rear else 1))
- notes[-1]['brush']=list(pose['tool']['brush'])
- notes[-1]['tool_contact']={'object':'V2 foundation floor','point':list(pose['tool']['brush']),'role':'bristle support'}
+ library_pose(f,notes,pose,c['action_id'],target,support=contacts[0]['object'],force=X*(-1 if rear else 1))
+ notes[-1]['brush']=list(pose['tool']['brush']);notes[-1]['tool_contact']=tool_evidence['bristle_contact']
 def pushcar(f,notes):
  big=303<=f<=305
  if f<303:
@@ -156,16 +286,16 @@ def beam(f,notes):
   ch=b-Z*.44;hip=ch-Z*.51+X*.057;feet=[hip+V((-.34,-.28,-.53)),hip+V((.24,.1,-.766))]
   return world_pose(f,notes,c['action_id'],rear,hip,ch,feet,g,1,'back',-.14,'hook',rear,Z)
  if f<=342:
-  seat=V((-1.033,14.36,4.86));ch=seat+Z*.35
-  feet=[seat+V((-.12,-.23,-.52)),seat+V((.14,-.23,-.52))]
-  g=[ch+V((-.15,-.05,-.21)),ch+V((.15,-.05,-.21))]
-  return world_pose(f,notes,c['action_id'],rear,seat,ch,feet,g,1,'front',0,'loose',rear,-Z,neck=seat+Z*.59,contact_hands=())
- loaded=nearest(rear,V((-1.0,14.35,4.55)))[0]
- ch=loaded+X*.22-Z*.48-Y*.12;hip=ch-X*.28-Z*.46
- feet=[hip+V((-.22,-.08,-.77)),hip+V((.31,-.078,-.53))]
- g=[loaded,ch+X*.24-Z*.39-Y*.10]
- world_pose(f,notes,c['action_id'],rear,hip,ch,feet,g,1,'side',.14,'hook',rear,-Z,
-            neck=ch+X*.05+Z*.23,hand_modes=['hook','loose'],expression='effort',contact_hands=(0,))
+  seat,mesh=nearest(rear,V((-1.033,14.38,4.8)))
+  pose=placed(sample_action('support.beam_seated_compact.v02'),tuple(seat))
+  return library_pose(f,notes,pose,c['action_id'],rear,support=rear)
+ xy=c['visible_landmarks']['loaded_hand']
+ loaded,mesh=surface(rear,m.eye,m.cast(*xy,1))
+ if loaded is None:raise ValueError(('source loaded hand has no real beam face',f,xy))
+ pose=placed(sample_action('support.one_hand_hang.v02'),tuple(loaded))
+ pose['contact_targets']={'0':mesh}
+ pose['contact_evidence']={'loaded_palm':{'reference_pixel':xy,'point':v(loaded),'mesh':mesh,'projected_pixel':list(m.screen(loaded)),'status':'ACTUAL_BEAM_RAY_CONTACT_NATIVE_ART_PENDING'}}
+ return library_pose(f,notes,pose,c['action_id'],rear,support=rear)
 def work(f,notes):
  c=exposure(f);a=c['adapter'];before=len(notes)
  if a=='jackpot':jackpot(f,notes)
@@ -191,7 +321,7 @@ def tools(f,notes):
   pose=rotated(sample_action('machine.kneel_handwork.v02'),0,look='back')
   pose=placed(pose,tuple(on_floor((447,624))));target='V2 near engine block'
  elif f<=307:
-  pose=placed(sample_action('standing.handwork.v02'),tuple(on_floor((195,537))))
+  pose=placed(sample_action('standing.low_handwork.v02'),tuple(on_floor((195,537))))
   target='EnvironmentMaster.SecondPipeRiser'
  elif f<=309:
   pose=placed(sample_action('standing.handwork.v02',direction=-1),(1.12,9.72,0));target='V2 rear lathe large flywheel'
@@ -205,7 +335,7 @@ def tools(f,notes):
   pose=placed(pose,tuple(on_floor((267,544))));target='body.001'
   pose['contact_hands']=[0,1];pose['hand_modes']=['grip','grip']
  elif f<=316:
-  pose=placed(sample_action('standing.relaxed.v02'),tuple(on_floor((148,624))))
+  pose=placed(sample_action('standing.relaxed_drape.v02'),tuple(on_floor((148,624))))
   target='actor.free_hands'
  elif f<=319:
   pose=placed(sample_action('kneel.folded_reach_back.v02'),tuple(on_floor((331,545))));target='body.001'
@@ -242,8 +372,8 @@ def vines(f,notes):
   origin=m.cast(*head,8.75)-V(pose['head'])
   pose=placed(pose,tuple(origin));support='AIRBORNE_NO_PLANTED_SUPPORT'
  else:
-  pose=sample_action('broom.overhead_planted.v02',phase=1)
-  pose=placed(pose,tuple(on_floor((280,592) if f<=291 else (290,604))));support='V2 foundation floor'
+  pose=sample_action('broom.overhead_landed.v02',phase=c['params']['landed_phase'])
+  pose=placed(pose,tuple(on_floor(c['params']['root_xy'])));support='V2 foundation floor'
  target=draw_broom(f,pose)
  library_pose(f,notes,pose,c['action_id'],target,support=support)
  notes[-1]['tool_contact']={'object':'V2 wispy mixed vine stems 0' if f<=287 else 'V2 wispy mixed vine stems 1','point':list(pose['tool']['brush']),'status':'CONTACT_PROJECTION_CANDIDATE_NEEDS_NATIVE_QA'}
@@ -258,17 +388,22 @@ def finish_work(f,notes):
   pose['grips']=[(-.28,-.11,1.27),(-.15,.11,1.21)];pose['contact_hands']=[]
   pose['hand_modes']=['loose','loose'];pose=placed(pose,tuple(on_floor(xy)))
  elif f<=334:
-  pose=placed(sample_action('standing.single_contact.v02',direction=-1),tuple(on_floor(xy)))
-  target=left_wall_target(pose);bind_grips(pose,target)
+  pose=placed(sample_action('standing.single_contact_drape.v02',direction=-1),tuple(on_floor(xy)))
+  contact,target=visible_wall_contact(c['visible_landmarks']['hand'])
+  pose['grips'][0]=tuple(contact);pose['contact_targets']={'0':target}
+  pose['contact_evidence']={'loaded_palm':{'reference_pixel':c['visible_landmarks']['hand'],'point':v(contact),'mesh':target,'projected_pixel':list(m.screen(contact)),'status':'FIRST_VISIBLE_PHYSICAL_WALL_FACE_NATIVE_ART_PENDING'}}
  elif f<=348:
   pose=rotated(sample_action('floor_work.low_crouch.v02'),0,look='back');pose=placed(pose,tuple(on_floor(xy)))
  elif f<=351 or f>=357:
-  pose=placed(sample_action('work.hand_to_head.v02'),tuple(on_floor(xy)));target='actor.head'
+  action='work.upright_hand_to_head.v02' if f<=351 else 'work.hand_to_head.v02'
+  pose=placed(sample_action(action),tuple(on_floor(xy)));target='actor.head'
  elif f<=353:
   pose=placed(sample_action('floor_work.low_crouch.v02'),tuple(on_floor(xy)))
  else:
-  pose=placed(sample_action('work.wall_and_head.v02'),tuple(on_floor(xy)))
-  target=left_wall_target(pose);bind_grips(pose,target,(0,));pose['contact_targets']['1']='actor.head'
+  pose=placed(sample_action('work.upright_wall_and_head.v02'),tuple(on_floor(xy)))
+  contact,target=visible_wall_contact(c['visible_landmarks']['wall_hand'])
+  pose['grips'][0]=tuple(contact);pose['contact_targets']={'0':target,'1':'actor.head'}
+  pose['contact_evidence']={'loaded_palm':{'reference_pixel':c['visible_landmarks']['wall_hand'],'point':v(contact),'mesh':target,'projected_pixel':list(m.screen(contact)),'status':'FIRST_VISIBLE_PHYSICAL_WALL_FACE_NATIVE_ART_PENDING'}}
  library_pose(f,notes,pose,c['action_id'],target)
 def slip(f,notes):
  # Distinct source exposures: held lunge, backward slip, supine impact, white

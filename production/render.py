@@ -171,6 +171,11 @@ def render_job():
     if scene_id == 'S12':
         from production.environment_s12_car import prepare_s12_car
         prepare_s12_car(scene, scene_id)
+    if scene_id == 'S10':
+        from production.environment_s10_car import prepare_s10_car
+        prepare_s10_car(scene, scene_id)
+        from production.environment_s10_camera import prepare_s10_camera
+        prepare_s10_camera(scene, scene_id)
     first, last = manifest[scene_id]['frames']
     if scene_id == 'S08':
         first = 141
@@ -221,6 +226,9 @@ def render_job():
         deps['production/environment_s13_daylight.py'] = file_hash(ROOT / 'production/environment_s13_daylight.py')
     if scene_id == 'S12':
         deps['production/environment_s12_car.py'] = file_hash(ROOT / 'production/environment_s12_car.py')
+    if scene_id == 'S10':
+        deps['production/environment_s10_car.py'] = file_hash(ROOT / 'production/environment_s10_car.py')
+        deps['production/environment_s10_camera.py'] = file_hash(ROOT / 'production/environment_s10_camera.py')
     if mode == 'matte':
         deps['production/semantic_matte.py'] = file_hash(ROOT / 'production/semantic_matte.py')
     if mode == 'background':

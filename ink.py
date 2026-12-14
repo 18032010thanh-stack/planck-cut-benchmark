@@ -105,6 +105,15 @@ def face(mood,op,turn,blink,look,brow,green=False,profile=None):
     skin=BR if green else SK;sh=BS if green else SH
     spec=FACE_PROFILES.get(profile,{})
     if mood=='back':
+        if profile=='rear_opening':
+            # S01 rear three-quarter view: short crown, a tall exposed skin
+            # band and the small right ear. The generic back view stays intact.
+            p('M-81 -5 L118 14 115 64 Q111 87 103 100 Q75 100 43 81 L18 73 -4 68 -38 42 -78 25Z',skin,7)
+            p('M-84 -78 Q-41 -99 43 -99 L104 -59 Q126 -41 129 -20 L121 28 Q66 7 17 6 L-78 6Z','2b1711',9)
+            p('M-81 -74 Q-42 -94 39 -94 L99 -57 Q61 -72 36 -55 L12 7 -78 1Z','351d17')
+            p('M114 23 Q104 24 101 44 Q100 52 103 50 Q111 36 114 23Z',skin,2.7)
+            p('M109 29 Q104 39 103 46',None,1.4)
+            return
         p('M-73 -35 L-64 67 Q-36 99 0 98 Q47 100 69 67 L75 -35Z',skin,5)
         p('M-81 -77 L-46 -115 51 -115 86 -77 74 13 Q29 31 -68 22Z','2b1711',7)
         p('M-76 -76 L-43 -109 23 -110 -6 -73 -13 20 -66 18Z','351d17')
@@ -240,6 +249,12 @@ def hand(x,y,a=0,kind='palm',side=1,g=False,s=1):
         # than the edge-on hanging hand, while the four fingers remain distinct.
         p('M-28 -11 L27 -10 Q38 6 35 30 L34 49 Q30 56 23 50 L21 28 17 69 Q14 80 7 75 L5 34 0 73 Q-4 82 -10 75 L-11 32 -19 69 Q-24 76 -30 69 L-27 27 -36 57 Q-43 62 -43 52 L-36 17Z',c,3.8)
         p('M-29 16 L-27 42 M-12 22 L-11 48 M5 23 L6 49 M21 22 L23 40',None,2,h)
+    elif kind=='tucked_rear':
+        # Rear view under an oversized hoodie cuff. The palm and folded
+        # fingers are inside the sleeve; its lower thumb/knuckle edge is seen.
+        # arm() draws this view before the sleeve, so the cuff really occludes it.
+        p('M-14 -18 L13 -14 Q23 -6 27 2 L34 15 Q27 23 13 27 L15 14 Q15 6 10 -1Z',c,3)
+        p('M16 13 L25 17',None,1.7,h)
     elif kind=='hang':
         p('M-18 -7 L18 -5 23 31 14 35 6 17 Q0 28 12 52 L3 60 -5 56 -16 42 -21 17Z',c,3)
         p('M-15 19 L-9 41 2 55 -3 53 -13 40Z',h)
@@ -267,6 +282,7 @@ def taper(a,b,ra,rb,c,rounded=True):
     ctx.line_to(0,ra);ctx.arc(0,0,ra,pi/2,pi*1.5);ctx.close_path();paint(c,0,None);pop()
 def arm(a,e,b,side,g,kind,rot,front=False,hand_scale=1):
     skin=BR if g else SK;colr=G if g else (L if side<0 else R)
+    if kind=='tucked_rear':hand(*b,rot,kind,-side,g,hand_scale)
     for outer in [True,False]:
         d=5 if outer else 0;c=K if outer else colr
         if g:
@@ -283,7 +299,7 @@ def arm(a,e,b,side,g,kind,rot,front=False,hand_scale=1):
             taper((e[0]+8,e[1]),(b[0]+10,b[1]-3),9,4,L,False)
         else:
             taper((e[0]-7,e[1]),(b[0]-7,b[1]),10,7,R,False)
-    if kind:
+    if kind and kind!='tucked_rear':
         if not g and kind!='hang':el(*b,29,21,K)
         hand(*b,rot,kind,-side,g,(.94 if g else 1)*hand_scale)
 def leg(a,e,b,side,back=False):

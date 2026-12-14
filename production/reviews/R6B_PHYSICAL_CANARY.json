@@ -1,0 +1,33 @@
+{
+  "schema": "dream-house.scoped-canary-review/v1",
+  "visual_gate": "OPEN",
+  "whole_video_similarity": "NOT_ASSIGNED",
+  "scope": [
+    "S10 bounded car and source architecture camera path",
+    "S13 measured action poses with physical sun/window transmission",
+    "S08/S09 moving clean background positions not eligible for a held-frame substitution",
+    "S01 exact rear-view proportions and held hanging/folded hand exposures"
+  ],
+  "source_motion_freeze": {
+    "frame_count": 104,
+    "status": "FROZEN_CANDIDATE_GEOMETRY_ONLY_AWAITING_NATIVE_QA",
+    "file_sha256": {
+      "stage/warehouse.py": "145232e7887f1a94a253ccf9484d6adc98c68dad713966fb21acdb42b307ee37",
+      "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+      "motion_master/action_templates.py": "9f2b2aa1b1628728c926112ed4356c2bf03ab3e4f8bd9f4d8bafef2353aaeb72",
+      "motion_master/reference_contracts.json": "7ad72a8e61751f2c376b03fc476b358eb20831699aef77536fbf3efbacb91940",
+      "motion_master/library_v02.json": "230c763af8ef5b4f54a8a51ca22bf627899e6760b968287417c7c28e27b6dd1f",
+      "motion_master/V02_USAGE.md": "0ca9c08881735050f3eded79aebe7e54d3b9c9fe25c14d456e80cdd7cf88fac6"
+    },
+    "max_limb_error_m": 6.251951666369493e-07,
+    "normalized_template_samples": 54,
+    "S11_unchanged": true
+  },
+  "S10_camera": "Only EulerX/Z after224 change; translation, roll and22mm lens remain exact. Multi-anchor236/248 max residual below2px. Native confirmation required.",
+  "S10_car": "Bounded actual-car root pose; no architecture collision in geometry check. Some rubble overlap candidates remain subject to actual native inspection.",
+  "S13_daylight": "Native MNEE flags and low sun direction; no camera/asset geometry changes. Render time and noise unmeasured until this actual canary.",
+  "background_coverage": "S08 has four distinct moving states181\u2013184 after held141\u2013180. S09 has nine distinct states185\u2013193; P4 covers188 and held194\u2013199. Missing exact states rendered here.",
+  "S12_status": "Semantic code travels in this source snapshot; S12 rendering waits for actual aperture-occluder diagnosis so it does not create another superseded environment batch.",
+  "library_exports": "Candidate only until native comparison and complete sequence review.",
+  "S01": "Opt-in rear_opening head and tucked_rear hand; no change to generic back profile or S23 action. F6/10 actual-native verification required."
+}

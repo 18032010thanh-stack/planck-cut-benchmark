@@ -582,33 +582,36 @@
       "visible_landmarks": {
         "head": [
           350,
-          473
+          476
         ],
         "shoe_centers": [
           [
             328,
-            711
+            710
           ],
           [
             385,
             715
           ]
         ],
-        "upper_hand": [
-          307,
-          508
+        "visible_hand_centers": [
+          [
+            303,
+            511
+          ],
+          [
+            316,
+            556
+          ]
         ],
-        "lower_hand": [
-          322,
-          554
-        ]
+        "hidden_hands": []
       },
       "silhouette_target": "front three-quarter; Held illustration; small global drift/scale from camera is not a new gesture.",
       "gaze_expression": {
         "view": "front three-quarter",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "two soles on rubble; brush head reaches floor",
+      "support_contact": "Each drawn sole is tied to an actual upward debris/floor surface at its measured pixel; both grips are on one real shaft. Bristle contact is certified geometrically only when physically bound; cropped/lifted contact remains inferred or unverified.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -626,12 +629,98 @@
       "params": {
         "root_xy": [
           356.5,
-          713.0
+          712.5
         ],
         "phase": 0,
-        "rear": false
+        "rear": false,
+        "measured_binding": {
+          "soles": [
+            [
+              328,
+              710
+            ],
+            [
+              385,
+              715
+            ]
+          ],
+          "body": {
+            "pelvis": [
+              344,
+              583
+            ],
+            "chest": [
+              344,
+              515
+            ],
+            "head": [
+              350,
+              476
+            ]
+          },
+          "knees": [
+            [
+              322,
+              642
+            ],
+            [
+              372,
+              645
+            ]
+          ],
+          "elbows": [
+            [
+              300,
+              522
+            ],
+            [
+              362,
+              551
+            ]
+          ],
+          "tilt": 0.16,
+          "tool": {
+            "mode": "planted",
+            "top": [
+              296,
+              474
+            ],
+            "brush": [
+              330,
+              730
+            ],
+            "hands": [
+              [
+                303,
+                511
+              ],
+              [
+                316,
+                556
+              ]
+            ],
+            "profile": "house_sweep_broom.v02",
+            "shaft_length_m": 1.34,
+            "bristle_height_m": 0.28,
+            "head_width_m": 0.4
+          },
+          "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
+          "measurement_uncertainty_px": 5,
+          "source_review": "analysis_visual/native_review_49174693161/remaining_actions + full original exposure representatives; updated after actual R3 native mismatch",
+          "depth_offsets": {
+            "pelvis": 0.18,
+            "chest": -0.04,
+            "head": -0.08
+          },
+          "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
+          "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+        }
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
+      "binding_revision": "R6B source-first sweep, fixed limb IK and actual support rays; candidate only",
+      "drawing_occlusion": "standard native draw order",
+      "candidate_template_id": "broom.floor_sweep_loaded.v02"
     },
     {
       "id": "DH.EXP.0266-0267",
@@ -657,34 +746,37 @@
       },
       "visible_landmarks": {
         "head": [
-          354,
-          471
+          353,
+          472
         ],
         "shoe_centers": [
           [
-            327,
-            713
+            318,
+            708
           ],
           [
-            378,
-            715
+            379,
+            718
           ]
         ],
-        "left_hand": [
-          339,
-          566
+        "visible_hand_centers": [
+          [
+            347,
+            577
+          ],
+          [
+            398,
+            601
+          ]
         ],
-        "right_hand": [
-          397,
-          589
-        ]
+        "hidden_hands": []
       },
       "silhouette_target": "front three-quarter; New arm/shaft exposure; do not invent continuous grip separation.",
       "gaze_expression": {
         "view": "front three-quarter",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "same feet/rubble",
+      "support_contact": "Each drawn sole is tied to an actual upward debris/floor surface at its measured pixel; both grips are on one real shaft. Bristle contact is certified geometrically only when physically bound; cropped/lifted contact remains inferred or unverified.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -701,13 +793,99 @@
       "adapter": "sweep",
       "params": {
         "root_xy": [
-          352.5,
-          714.0
+          348.5,
+          713.0
         ],
         "phase": 1,
-        "rear": false
+        "rear": false,
+        "measured_binding": {
+          "soles": [
+            [
+              318,
+              708
+            ],
+            [
+              379,
+              718
+            ]
+          ],
+          "body": {
+            "pelvis": [
+              353,
+              591
+            ],
+            "chest": [
+              356,
+              514
+            ],
+            "head": [
+              353,
+              472
+            ]
+          },
+          "knees": [
+            [
+              320,
+              650
+            ],
+            [
+              377,
+              655
+            ]
+          ],
+          "elbows": [
+            [
+              317,
+              551
+            ],
+            [
+              400,
+              558
+            ]
+          ],
+          "tilt": 0.03,
+          "tool": {
+            "mode": "return_plane",
+            "top": [
+              315,
+              552
+            ],
+            "socket": [
+              513,
+              662
+            ],
+            "hands": [
+              [
+                347,
+                577
+              ],
+              [
+                398,
+                601
+              ]
+            ],
+            "profile": "house_sweep_broom.v02",
+            "shaft_length_m": 1.34,
+            "bristle_height_m": 0.28,
+            "head_width_m": 0.4
+          },
+          "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
+          "measurement_uncertainty_px": 5,
+          "source_review": "analysis_visual/native_review_49174693161/remaining_actions + full original exposure representatives; updated after actual R3 native mismatch",
+          "depth_offsets": {
+            "pelvis": 0.13,
+            "chest": 0.12,
+            "head": -0.08
+          },
+          "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
+          "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+        }
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
+      "binding_revision": "R6B source-first sweep, fixed limb IK and actual support rays; candidate only",
+      "drawing_occlusion": "standard native draw order",
+      "candidate_template_id": "broom.floor_sweep_loaded.v02"
     },
     {
       "id": "DH.EXP.0268-0270",
@@ -733,22 +911,28 @@
       },
       "visible_landmarks": {
         "head": [
-          404,
-          463
+          391,
+          466
         ],
         "shoe_centers": [
           [
-            384,
-            602
+            369,
+            610
           ],
           [
-            417,
-            604
+            406,
+            612
           ]
         ],
-        "upper_hand": [
-          428,
-          490
+        "visible_hand_centers": [
+          null,
+          [
+            419,
+            486
+          ]
+        ],
+        "hidden_hands": [
+          0
         ]
       },
       "silhouette_target": "back; Back of head; no profile eye.",
@@ -756,7 +940,7 @@
         "view": "back",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "floor/rubble",
+      "support_contact": "Each drawn sole is tied to an actual upward debris/floor surface at its measured pixel; both grips are on one real shaft. Bristle contact is certified geometrically only when physically bound; cropped/lifted contact remains inferred or unverified.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -773,13 +957,99 @@
       "adapter": "sweep",
       "params": {
         "root_xy": [
-          400.5,
-          603.0
+          387.5,
+          611.0
         ],
         "phase": 0,
-        "rear": true
+        "rear": true,
+        "measured_binding": {
+          "soles": [
+            [
+              369,
+              610
+            ],
+            [
+              406,
+              612
+            ]
+          ],
+          "body": {
+            "pelvis": [
+              395,
+              542
+            ],
+            "chest": [
+              395,
+              492
+            ],
+            "head": [
+              391,
+              466
+            ]
+          },
+          "knees": [
+            [
+              374,
+              580
+            ],
+            [
+              406,
+              582
+            ]
+          ],
+          "elbows": [
+            null,
+            [
+              431,
+              503
+            ]
+          ],
+          "tilt": -0.06,
+          "hidden_hands": [
+            0
+          ],
+          "arm_order": "behind_torso",
+          "depth_offsets": {
+            "pelvis": -0.13,
+            "chest": 0,
+            "head": 0
+          },
+          "tool": {
+            "mode": "rear_upper",
+            "top": [
+              431,
+              455
+            ],
+            "visible_hand": [
+              419,
+              486
+            ],
+            "hidden_fraction": 0.65,
+            "depth_offset": 0.12,
+            "hands": [
+              null,
+              [
+                419,
+                486
+              ]
+            ],
+            "profile": "house_sweep_broom.v02",
+            "shaft_length_m": 1.34,
+            "bristle_height_m": 0.28,
+            "head_width_m": 0.4
+          },
+          "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
+          "measurement_uncertainty_px": 5,
+          "source_review": "analysis_visual/native_review_49174693161/remaining_actions + full original exposure representatives; updated after actual R3 native mismatch",
+          "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
+          "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+        }
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
+      "binding_revision": "R6B source-first sweep, fixed limb IK and actual support rays; candidate only",
+      "drawing_occlusion": "Both arm paths precede torso; actual shaft contacts remain behind torso depth; native occlusion still pending",
+      "candidate_template_id": "broom.floor_sweep_loaded.v02"
     },
     {
       "id": "DH.EXP.0271-0272",
@@ -805,18 +1075,26 @@
       },
       "visible_landmarks": {
         "head": [
-          389,
-          461
+          390,
+          466
         ],
         "shoe_centers": [
           [
-            366,
-            603
+            372,
+            611
           ],
           [
-            405,
-            606
+            406,
+            611
           ]
+        ],
+        "visible_hand_centers": [
+          null,
+          null
+        ],
+        "hidden_hands": [
+          0,
+          1
         ]
       },
       "silhouette_target": "back; Changes to lower shaft exposure while orientation stays back.",
@@ -824,7 +1102,7 @@
         "view": "back",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "floor/rubble",
+      "support_contact": "Each drawn sole is tied to an actual upward debris/floor surface at its measured pixel; both grips are on one real shaft. Bristle contact is certified geometrically only when physically bound; cropped/lifted contact remains inferred or unverified.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -841,13 +1119,97 @@
       "adapter": "sweep",
       "params": {
         "root_xy": [
-          385.5,
-          604.5
+          389.0,
+          611.0
         ],
         "phase": 1,
-        "rear": true
+        "rear": true,
+        "measured_binding": {
+          "soles": [
+            [
+              372,
+              611
+            ],
+            [
+              406,
+              611
+            ]
+          ],
+          "body": {
+            "pelvis": [
+              391,
+              544
+            ],
+            "chest": [
+              390,
+              492
+            ],
+            "head": [
+              390,
+              466
+            ]
+          },
+          "knees": [
+            null,
+            null
+          ],
+          "elbows": [
+            null,
+            null
+          ],
+          "tilt": 0,
+          "hidden_hands": [
+            0,
+            1
+          ],
+          "arm_order": "behind_torso",
+          "depth_offsets": {
+            "pelvis": 0,
+            "chest": 0,
+            "head": 0
+          },
+          "tool": {
+            "mode": "rear_lower",
+            "socket": [
+              305,
+              556
+            ],
+            "segment": [
+              [
+                355,
+                540
+              ],
+              [
+                300,
+                562
+              ]
+            ],
+            "hidden_fractions": [
+              0.16,
+              0.29
+            ],
+            "depth_offset": 0.18,
+            "hands": [
+              null,
+              null
+            ],
+            "profile": "house_sweep_broom.v02",
+            "shaft_length_m": 1.34,
+            "bristle_height_m": 0.28,
+            "head_width_m": 0.4
+          },
+          "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
+          "measurement_uncertainty_px": 5,
+          "source_review": "analysis_visual/native_review_49174693161/remaining_actions + full original exposure representatives; updated after actual R3 native mismatch",
+          "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
+          "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+        }
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
+      "binding_revision": "R6B source-first sweep, fixed limb IK and actual support rays; candidate only",
+      "drawing_occlusion": "Both arm paths precede torso; actual shaft contacts remain behind torso depth; native occlusion still pending",
+      "candidate_template_id": "broom.floor_sweep_loaded.v02"
     },
     {
       "id": "DH.EXP.0273-0275",
@@ -874,29 +1236,36 @@
       "visible_landmarks": {
         "head": [
           292,
-          462
+          467
         ],
         "shoe_centers": [
           [
-            285,
-            548
+            282,
+            538
           ],
           [
-            306,
-            550
+            300,
+            537
           ]
         ],
-        "upper_hand": [
-          278,
-          477
-        ]
+        "visible_hand_centers": [
+          [
+            276,
+            478
+          ],
+          [
+            280,
+            491
+          ]
+        ],
+        "hidden_hands": []
       },
       "silhouette_target": "front; Scale much smaller than previous group.",
       "gaze_expression": {
         "view": "front",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "floor/rubble",
+      "support_contact": "Each drawn sole is tied to an actual upward debris/floor surface at its measured pixel; both grips are on one real shaft. Bristle contact is certified geometrically only when physically bound; cropped/lifted contact remains inferred or unverified.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -913,13 +1282,106 @@
       "adapter": "sweep",
       "params": {
         "root_xy": [
-          295.5,
-          549.0
+          291.0,
+          537.5
         ],
         "phase": 0,
-        "rear": false
+        "rear": false,
+        "measured_binding": {
+          "soles": [
+            [
+              282,
+              538
+            ],
+            [
+              300,
+              537
+            ]
+          ],
+          "body": {
+            "pelvis": [
+              291,
+              502
+            ],
+            "chest": [
+              289,
+              480
+            ],
+            "head": [
+              292,
+              467
+            ]
+          },
+          "knees": [
+            null,
+            null
+          ],
+          "elbows": [
+            null,
+            null
+          ],
+          "tilt": 0.14,
+          "tool": {
+            "mode": "planted",
+            "top": [
+              275,
+              462
+            ],
+            "brush": [
+              287,
+              538
+            ],
+            "hands": [
+              [
+                276,
+                478
+              ],
+              [
+                280,
+                491
+              ]
+            ],
+            "profile": "house_sweep_broom.v02",
+            "shaft_length_m": 1.34,
+            "bristle_height_m": 0.28,
+            "head_width_m": 0.4
+          },
+          "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
+          "measurement_uncertainty_px": 3,
+          "source_review": "analysis_visual/native_review_49174693161/remaining_actions + full original exposure representatives; updated after actual R3 native mismatch",
+          "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
+          "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification.",
+          "measurement_adjustments": {
+            "scope": "one held exposure family, not per-frame variation",
+            "observed_tool_top": [
+              275,
+              461
+            ],
+            "observed_bristle_contact": [
+              287,
+              539
+            ],
+            "bound_tool_top": [
+              275,
+              462
+            ],
+            "bound_bristle_contact": [
+              287,
+              538
+            ],
+            "maximum_shift_px": 1,
+            "measurement_uncertainty_px": 3,
+            "reason": "Fixed 1.34 m shaft and native upward debris contact jointly constrain the tiny source drawing; distribute the required correction by one pixel at each uncertain endpoint. Both source hand centers, body anchors, sole supports and all bone/tool lengths remain unchanged.",
+            "evidence": "analysis_motion/semantic_r5/PLANTED_273_UNCERTAINTY_GATE.json",
+            "visual_status": "NATIVE_CANARY_REQUIRED"
+          }
+        }
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
+      "binding_revision": "R6B source-first sweep, fixed limb IK and actual support rays; candidate only",
+      "drawing_occlusion": "standard native draw order",
+      "candidate_template_id": "broom.floor_sweep_loaded.v02"
     },
     {
       "id": "DH.EXP.0276-0278",
@@ -945,30 +1407,37 @@
       },
       "visible_landmarks": {
         "head": [
-          297,
-          460
+          294,
+          467
         ],
         "shoe_centers": [
           [
-            286,
-            545
+            282,
+            538
           ],
           [
-            310,
-            550
+            300,
+            537
           ]
         ],
-        "grips": [
-          295,
-          496
-        ]
+        "visible_hand_centers": [
+          [
+            290,
+            499
+          ],
+          [
+            303,
+            504
+          ]
+        ],
+        "hidden_hands": []
       },
       "silhouette_target": "front; Same depth/location family as273\u2013275.",
       "gaze_expression": {
         "view": "front",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "floor/rubble",
+      "support_contact": "Each drawn sole is tied to an actual upward debris/floor surface at its measured pixel; both grips are on one real shaft. Bristle contact is certified geometrically only when physically bound; cropped/lifted contact remains inferred or unverified.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -985,13 +1454,82 @@
       "adapter": "sweep",
       "params": {
         "root_xy": [
-          298.0,
-          547.5
+          291.0,
+          537.5
         ],
         "phase": 1,
-        "rear": false
+        "rear": false,
+        "measured_binding": {
+          "soles": [
+            [
+              282,
+              538
+            ],
+            [
+              300,
+              537
+            ]
+          ],
+          "body": {
+            "pelvis": [
+              294,
+              501
+            ],
+            "chest": [
+              294,
+              481
+            ],
+            "head": [
+              294,
+              467
+            ]
+          },
+          "knees": [
+            null,
+            null
+          ],
+          "elbows": [
+            null,
+            null
+          ],
+          "tilt": 0.02,
+          "tool": {
+            "mode": "return_plane",
+            "top": [
+              284,
+              491
+            ],
+            "socket": [
+              341,
+              526
+            ],
+            "hands": [
+              [
+                290,
+                499
+              ],
+              [
+                303,
+                504
+              ]
+            ],
+            "profile": "house_sweep_broom.v02",
+            "shaft_length_m": 1.34,
+            "bristle_height_m": 0.28,
+            "head_width_m": 0.4
+          },
+          "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
+          "measurement_uncertainty_px": 3,
+          "source_review": "analysis_visual/native_review_49174693161/remaining_actions + full original exposure representatives; updated after actual R3 native mismatch",
+          "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
+          "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+        }
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
+      "binding_revision": "R6B source-first sweep, fixed limb IK and actual support rays; candidate only",
+      "drawing_occlusion": "standard native draw order",
+      "candidate_template_id": "broom.floor_sweep_loaded.v02"
     },
     {
       "id": "DH.EXP.0279-0280",
@@ -1017,30 +1555,37 @@
       },
       "visible_landmarks": {
         "head": [
-          463,
-          465
+          460,
+          477
         ],
         "shoe_centers": [
           [
-            455,
-            665
+            449,
+            648
           ],
           [
-            509,
-            669
+            488,
+            679
           ]
         ],
-        "grips": [
-          435,
-          507
-        ]
+        "visible_hand_centers": [
+          [
+            418,
+            499
+          ],
+          [
+            419,
+            531
+          ]
+        ],
+        "hidden_hands": []
       },
       "silhouette_target": "front three-quarter; Larger right figure, front face visible.",
       "gaze_expression": {
         "view": "front three-quarter",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "floor/rubble",
+      "support_contact": "Each drawn sole is tied to an actual upward debris/floor surface at its measured pixel; both grips are on one real shaft. Bristle contact is certified geometrically only when physically bound; cropped/lifted contact remains inferred or unverified.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -1057,13 +1602,97 @@
       "adapter": "sweep",
       "params": {
         "root_xy": [
-          482.0,
-          667.0
+          468.5,
+          663.5
         ],
         "phase": 0,
-        "rear": false
+        "rear": false,
+        "measured_binding": {
+          "soles": [
+            [
+              449,
+              648
+            ],
+            [
+              488,
+              679
+            ]
+          ],
+          "body": {
+            "pelvis": [
+              469,
+              568
+            ],
+            "chest": [
+              462,
+              511
+            ],
+            "head": [
+              460,
+              477
+            ]
+          },
+          "knees": [
+            null,
+            null
+          ],
+          "elbows": [
+            [
+              444,
+              510
+            ],
+            [
+              464,
+              536
+            ]
+          ],
+          "tilt": 0.12,
+          "shoulder_axis": [
+            0.65,
+            0.76,
+            0
+          ],
+          "tool": {
+            "mode": "planted",
+            "top": [
+              418,
+              479
+            ],
+            "brush": [
+              424,
+              651
+            ],
+            "hands": [
+              [
+                418,
+                499
+              ],
+              [
+                419,
+                531
+              ]
+            ],
+            "profile": "house_sweep_broom.v02",
+            "shaft_length_m": 1.34,
+            "bristle_height_m": 0.28,
+            "head_width_m": 0.4
+          },
+          "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
+          "measurement_uncertainty_px": 5,
+          "source_review": "analysis_visual/native_review_49174693161/remaining_actions + full original exposure representatives; updated after actual R3 native mismatch",
+          "elbow_confidence": [
+            "partly occluded, +/-7px",
+            "visible sleeve centerline, +/-5px"
+          ],
+          "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
+          "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+        }
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
+      "binding_revision": "R6B source-first sweep, fixed limb IK and actual support rays; candidate only",
+      "drawing_occlusion": "standard native draw order",
+      "candidate_template_id": "broom.floor_sweep_loaded.v02"
     },
     {
       "id": "DH.EXP.0281-0283",
@@ -1089,34 +1718,37 @@
       },
       "visible_landmarks": {
         "head": [
-          475,
-          462
+          459,
+          476
         ],
         "shoe_centers": [
           [
-            454,
-            662
+            442,
+            648
           ],
           [
-            507,
-            671
+            490,
+            680
           ]
         ],
-        "near_hand": [
-          472,
-          557
+        "visible_hand_centers": [
+          [
+            449,
+            553
+          ],
+          [
+            481,
+            579
+          ]
         ],
-        "far_hand": [
-          496,
-          577
-        ]
+        "hidden_hands": []
       },
       "silhouette_target": "front three-quarter; Same exposure while floor state changes.",
       "gaze_expression": {
         "view": "front three-quarter",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "floor, initially debris; debris clears by283",
+      "support_contact": "Each drawn sole is tied to an actual upward debris/floor surface at its measured pixel; both grips are on one real shaft. Bristle contact is certified geometrically only when physically bound; cropped/lifted contact remains inferred or unverified.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -1133,13 +1765,105 @@
       "adapter": "sweep",
       "params": {
         "root_xy": [
-          480.5,
-          666.5
+          466.0,
+          664.0
         ],
         "phase": 1,
-        "rear": false
+        "rear": false,
+        "measured_binding": {
+          "soles": [
+            [
+              442,
+              648
+            ],
+            [
+              490,
+              680
+            ]
+          ],
+          "body": {
+            "pelvis": [
+              473,
+              570
+            ],
+            "chest": [
+              468,
+              511
+            ],
+            "head": [
+              459,
+              476
+            ]
+          },
+          "knees": [
+            [
+              443,
+              607
+            ],
+            [
+              483,
+              624
+            ]
+          ],
+          "elbows": [
+            [
+              440,
+              539
+            ],
+            [
+              500,
+              548
+            ]
+          ],
+          "tilt": 0.1,
+          "shoulder_axis": [
+            0.65,
+            0.76,
+            0
+          ],
+          "tool": {
+            "mode": "outside_crop_ground",
+            "top": [
+              430,
+              532
+            ],
+            "socket": [
+              570,
+              662
+            ],
+            "hands": [
+              [
+                449,
+                553
+              ],
+              [
+                481,
+                579
+              ]
+            ],
+            "inference": "Socket lies beyond right crop by half the broom-head width; hidden floor contact is physical inference, not source-visible evidence",
+            "profile": "house_sweep_broom.v02",
+            "shaft_length_m": 1.34,
+            "bristle_height_m": 0.28,
+            "head_width_m": 0.4
+          },
+          "body_anchor_policy": "Head and shoulder-girdle observations; pelvis is inferred beneath the hoodie hem, accounting for native drawn garment padding. All body points are inferred in scene metres on a coherent depth near actual supports.",
+          "measurement_uncertainty_px": 5,
+          "source_review": "analysis_visual/native_review_49174693161/remaining_actions + full original exposure representatives; updated after actual R3 native mismatch",
+          "depth_offsets": {
+            "pelvis": -0.1,
+            "chest": -0.04,
+            "head": -0.08
+          },
+          "hidden_depth_policy": "One bounded anatomical pelvis/torso lean relative to actual sole-depth mean; source XY and physical soles unchanged. Parameters fit fixed limb lengths, not cel-depth tricks or scene occlusion bypass.",
+          "shaft_calibration": "One fixed 1.34m floor-broom shaft across all8 groups, chosen from measured263/266/279/281 elbow/shaft constraints. Metric length is inferred; original pixels and native canaries decide acceptance.",
+          "joint_fit_policy": "Measured visible sleeve/knee centerline targets fit on strict fixed-bone hinge circles. Hidden targets are null; nonzero residuals remain explicit. This is not visual certification."
+        }
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_REMEASURED_NATIVE_REVISION_PENDING",
+      "binding_revision": "R6B source-first sweep, fixed limb IK and actual support rays; candidate only",
+      "drawing_occlusion": "standard native draw order",
+      "candidate_template_id": "broom.floor_sweep_loaded.v02"
     },
     {
       "id": "DH.EXP.0284-0285",
@@ -1401,8 +2125,16 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "vines",
-      "params": {},
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "params": {
+        "landed_phase": 0,
+        "root_xy": [
+          280,
+          592
+        ]
+      },
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "binding_revision": "R6B source-led semantic repair; native verification pending",
+      "candidate_template_id": "broom.overhead_landed.v02"
     },
     {
       "id": "DH.EXP.0292-0293",
@@ -1470,8 +2202,16 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "vines",
-      "params": {},
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "params": {
+        "landed_phase": 1,
+        "root_xy": [
+          290,
+          604
+        ]
+      },
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "binding_revision": "R6B source-led semantic repair; native verification pending",
+      "candidate_template_id": "broom.overhead_landed.v02"
     },
     {
       "id": "DH.EXP.0294-0295",
@@ -1851,7 +2591,9 @@
       },
       "adapter": "tools",
       "params": {},
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "candidate_template_id": "standing.low_handwork.v02",
+      "binding_revision": "R6B source-led semantic repair; native verification pending"
     },
     {
       "id": "DH.EXP.0308-0309",
@@ -2098,7 +2840,9 @@
       },
       "adapter": "tools",
       "params": {},
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "candidate_template_id": "standing.relaxed_drape.v02",
+      "binding_revision": "R6B source-led semantic repair; native verification pending"
     },
     {
       "id": "DH.EXP.0317-0319",
@@ -2629,11 +3373,13 @@
       "adapter": "finish",
       "params": {
         "root_xy": [
-          55,
-          565
+          56.5,
+          562
         ]
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "candidate_template_id": "standing.single_contact_drape.v02",
+      "binding_revision": "R6B source-led semantic repair; native verification pending"
     },
     {
       "id": "DH.EXP.0335-0335",
@@ -2694,7 +3440,9 @@
       },
       "adapter": "beam",
       "params": {},
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "candidate_template_id": "support.beam_pullup_hold.v02",
+      "binding_revision": "R6B source-led semantic repair; native verification pending"
     },
     {
       "id": "DH.EXP.0336-0337",
@@ -2755,7 +3503,9 @@
       },
       "adapter": "beam",
       "params": {},
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "candidate_template_id": "support.beam_pullup_hold.v02",
+      "binding_revision": "R6B source-led semantic repair; native verification pending"
     },
     {
       "id": "DH.EXP.0338-0338",
@@ -2925,7 +3675,9 @@
       },
       "adapter": "beam",
       "params": {},
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "candidate_template_id": "support.beam_seated_compact.v02",
+      "binding_revision": "R6B source-led semantic repair; native verification pending"
     },
     {
       "id": "DH.EXP.0343-0345",
@@ -2990,7 +3742,9 @@
       },
       "adapter": "beam",
       "params": {},
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "candidate_template_id": "support.one_hand_hang.v02",
+      "binding_revision": "R6B source-led semantic repair; native verification pending"
     },
     {
       "id": "DH.EXP.0346-0348",
@@ -3126,7 +3880,9 @@
           518
         ]
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "candidate_template_id": "work.upright_hand_to_head.v02",
+      "binding_revision": "R6B source-led semantic repair; native verification pending"
     },
     {
       "id": "DH.EXP.0352-0353",
@@ -3270,7 +4026,9 @@
           523
         ]
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "candidate_template_id": "work.upright_wall_and_head.v02",
+      "binding_revision": "R6B source-led semantic repair; native verification pending"
     },
     {
       "id": "DH.EXP.0357-0358",

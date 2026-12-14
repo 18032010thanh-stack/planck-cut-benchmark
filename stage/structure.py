@@ -85,7 +85,7 @@ def nearest(name,pt):
    p=q.matrix_world@co;h.append(((p-pt).length,p,q.name))
  if h:return min(h,key=lambda a:a[0])[1:]
  raise ValueError((name,m.scene.frame_current))
-def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='side',bend=0,mode='grip',support='V2 foundation floor',force=-Z,elbows=None,knees=None,neck=None,free=False,pose_joints=None,hand_modes=None,expression='mad',neck_axis=None,binding=None,contact_hands=(0,1),foot_frames=None,foot_profile='standard'):
+def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='side',bend=0,mode='grip',support='V2 foundation floor',force=-Z,elbows=None,knees=None,neck=None,free=False,pose_joints=None,hand_modes=None,expression='mad',neck_axis=None,binding=None,contact_hands=(0,1),foot_frames=None,foot_profile='standard',arm_order='standard'):
  # In metres. Solve a shoulder girdle in the frontal or turned plane, two-link elbows,
  # an ankle offset from the sole and knees biased to the force direction.
  ax=X if look!='side' else (Y*.94+X*.34).normalized()
@@ -173,6 +173,8 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
   pop()
  for i in (1,0):drawleg(i)
  drawarm(1)
+ if arm_order=='behind_torso':drawarm(0)
+ elif arm_order!='standard':raise ValueError(('unknown arm draw order',arm_order))
  a,b=P(hip),P(chest);theta=atan2(b[0]-a[0],a[1]-b[1]);height=math.dist(a,b)/s
  push(*a,theta,s,s)
  w=79 if look=='side' else 95
@@ -188,4 +190,6 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
  push(*P(facecenter),bend,d*s,s)
  if look=='side':prof(False,0,expression)
  else:ink.face('back' if look=='back' else expression,.04,.28,0,0,0)
- pop();drawarm(0);cel.done()
+ pop()
+ if arm_order=='standard':drawarm(0)
+ cel.done()

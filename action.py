@@ -113,8 +113,16 @@ def rear(f):
         pop()
 def opening(f):
     if f<=11:
-        a=ease((f-9)/3)
-        actor(31,436,.96,f,'back','back',tilt=.048+f*.003,arms=[((-125,266),(-124,408),'hang',0),((109+39*a,281-40*a),(117-53*a,399-283*a),'hang',0)])
+        # The source holds a hanging rear arm on1–9, then folds it behind
+        # the torso on10–11. Its hand never rises toward the head here.
+        # One measured push-in carries the held drawing through the shot.
+        zoom=1+.0047495396857398335*(f-6)
+        fx,fy=271.3495259063556,469.982650814619
+        x=fx+(9-fx)*zoom;y=fy+(437.8087630841291-fy)*zoom;s=.96*zoom
+        elbow,wrist=((109,290),(117,445)) if f<=9 else ((131,285),(135,378))
+        # The tucked-hand view is attached at this wrist and drawn before
+        # the oversized sleeve; the cuff occludes its palm and folded fingers.
+        actor(x,y,s,f,'back','back',tilt=0,arms=[((-125,266),(-124,408),'hang',0),(elbow,wrist,'tucked_rear',0 if f<=9 else -.18)],breath_scale=0,face_profile='rear_opening',hand_scale=1 if f<=9 else .72)
     elif f<=35:close(f)
     elif f<=53:rear(f)
     elif f<=68:

@@ -2,7 +2,7 @@
   "version": "0.2.0-candidate",
   "parent_version": "0.1.0",
   "baseline_preserved": "library.json + solve.py unchanged",
-  "status": "CANDIDATE_ALL_EXPOSURES_MEASURED_NATIVE_QA_PENDING",
+  "status": "CANDIDATE_R6B_SEMANTIC_REPAIR_AWAITING_NATIVE_REVIEW",
   "reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
   "style": "native 2D filled/stroked paths triangulated in Blender; hidden structural joint solver",
   "units": "metres",
@@ -12,7 +12,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "low crouch; floor work; frontal/side",
-      "dream_house_exposures": "F312\u2013314,346\u2013348,352\u2013353; F317\u2013319 superseded by folded rear kneel",
+      "dream_house_exposures": "F312–314,346–348,352–353; F317–319 superseded by folded rear kneel",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -37,7 +37,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "standing hand at forehead; rear view",
-      "dream_house_exposures": "F349\u2013351,357\u2013358",
+      "dream_house_exposures": "F357–358 unchanged;349–351 uses derived upright action",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -62,7 +62,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "raised forearms behind car; rear view",
-      "dream_house_exposures": "F294\u2013295",
+      "dream_house_exposures": "F294–295",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -87,7 +87,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "kneeling support and object-relative handwork",
-      "dream_house_exposures": "F298\u2013299,310\u2013311,320\u2013321,338; F366 superseded by one-knee reaction",
+      "dream_house_exposures": "F298–299,310–311,320–321,338; F366 superseded by one-knee reaction",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -112,7 +112,7 @@
       "version": "0.2.0-candidate",
       "status": "DEPRECATED_REFERENCE_BINDING",
       "description": "horizontal impact hold; face left; preserved only as historical candidate, not current reference binding",
-      "dream_house_exposures": "F363\u2013365",
+      "dream_house_exposures": "F363–365",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -138,7 +138,7 @@
       "version": "0.2.0-candidate",
       "status": "DEPRECATED_REFERENCE_BINDING",
       "description": "held running exposure; no invented smooth gait; preserved only as historical candidate, not current reference binding",
-      "dream_house_exposures": "F359\u2013361",
+      "dream_house_exposures": "F359–361",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -187,9 +187,9 @@
     {
       "id": "broom.floor_sweep.v02",
       "version": "0.2.0-candidate",
-      "status": "CANDIDATE",
+      "status": "SUPERSEDED_REFERENCE_BINDING",
       "description": "Two authored upright/return floor sweep exposures",
-      "dream_house_exposures": "F263\u2013283: 8 bindings across3 depths and front/rear views",
+      "dream_house_exposures": "Historical R3 candidate; F263–283 now bound to broom.floor_sweep_loaded.v02",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -207,14 +207,15 @@
       "sampler": "motion_master.action_templates.sample_action",
       "solver": "motion_master.action_templates.solve_pose",
       "render_evidence": [],
-      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED"
+      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED",
+      "superseded_by": "broom.floor_sweep_loaded.v02"
     },
     {
       "id": "broom.overhead_airborne.v02",
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Split-leg airborne long broom sweep",
-      "dream_house_exposures": "F286\u2013289: two rigid vertical placements",
+      "dream_house_exposures": "F286–289: two rigid vertical placements",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -239,7 +240,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Planted one-arm overhead broom hold",
-      "dream_house_exposures": "F284\u2013285,290\u2013293",
+      "dream_house_exposures": "F284–285; landed290–293 now a distinct derived action",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -262,9 +263,9 @@
     {
       "id": "standing.relaxed.v02",
       "version": "0.2.0-candidate",
-      "status": "CANDIDATE",
+      "status": "SUPERSEDED_REFERENCE_BINDING",
       "description": "Arms-down standing pause",
-      "dream_house_exposures": "F315\u2013316",
+      "dream_house_exposures": "F315–316",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -282,14 +283,15 @@
       "sampler": "motion_master.action_templates.sample_action",
       "solver": "motion_master.action_templates.solve_pose",
       "render_evidence": [],
-      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED"
+      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED",
+      "superseded_by": "standing.relaxed_drape.v02"
     },
     {
       "id": "standing.handwork.v02",
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Standing bilateral handwork with object contacts",
-      "dream_house_exposures": "F296\u2013297,300\u2013302,306\u2013309,322\u2013331",
+      "dream_house_exposures": "F296–297,300–302,308–309,322–331;306–307 uses low-handwork derivative",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -312,9 +314,9 @@
     {
       "id": "standing.single_contact.v02",
       "version": "0.2.0-candidate",
-      "status": "CANDIDATE",
+      "status": "SUPERSEDED_REFERENCE_BINDING",
       "description": "One hand to object, one hand at side",
-      "dream_house_exposures": "F332\u2013334",
+      "dream_house_exposures": "F332–334",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -332,14 +334,15 @@
       "sampler": "motion_master.action_templates.sample_action",
       "solver": "motion_master.action_templates.solve_pose",
       "render_evidence": [],
-      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED"
+      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED",
+      "superseded_by": "standing.single_contact_drape.v02"
     },
     {
       "id": "support.beam_pullup_hold.v02",
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Palms loaded on beam with torso behind beam",
-      "dream_house_exposures": "F335\u2013337",
+      "dream_house_exposures": "F335–337",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -357,14 +360,15 @@
       "sampler": "motion_master.action_templates.sample_action",
       "solver": "motion_master.action_templates.solve_pose",
       "render_evidence": [],
-      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED"
+      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED",
+      "candidate_revision": "R6B sagittal knee poles; source feet/hand supports unchanged; native337 required"
     },
     {
       "id": "work.wall_and_head.v02",
       "version": "0.2.0-candidate",
-      "status": "CANDIDATE",
+      "status": "SUPERSEDED_REFERENCE_BINDING",
       "description": "Wall contact with one palm, opposite palm at head",
-      "dream_house_exposures": "F354\u2013356",
+      "dream_house_exposures": "F354–356",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -382,14 +386,15 @@
       "sampler": "motion_master.action_templates.sample_action",
       "solver": "motion_master.action_templates.solve_pose",
       "render_evidence": [],
-      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED"
+      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED",
+      "superseded_by": "work.upright_wall_and_head.v02"
     },
     {
       "id": "run.lifted_trailing_stride.v02",
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Held forward lunge with lifted vertical trailing shoe",
-      "dream_house_exposures": "F359\u2013361",
+      "dream_house_exposures": "F359–361",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -414,7 +419,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Face-up flat fall hold, arms low and toes up",
-      "dream_house_exposures": "F363\u2013365",
+      "dream_house_exposures": "F363–365",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -464,7 +469,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Folded two-knee rear handwork with separated feet and a vertical near shoe",
-      "dream_house_exposures": "F317\u2013319",
+      "dream_house_exposures": "F317–319",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -483,6 +488,252 @@
       "solver": "motion_master.action_templates.solve_pose",
       "render_evidence": [],
       "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "id": "broom.floor_sweep_loaded.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE_NATIVE_R6B_PENDING",
+      "description": "Reference-led body load, two shaft grips, physical floor/debris soles, observed elbow/knee retarget; static holds",
+      "dream_house_exposures": "F263–283: eight measured held bindings across front, rear and foreground three-quarter views",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "Rigid support/object placement or explicit measured joint/shaft binding; fixed limb lengths; nonzero projection residuals retained",
+        "shaft_length_m": 1.34,
+        "bristle_height_m": 0.28,
+        "measured_binding": "reference_contracts.params.measured_binding",
+        "pelvis_depth_offset_m": [
+          -0.13,
+          0.18
+        ],
+        "chest_depth_offset_m": [
+          -0.04,
+          0.12
+        ]
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "NOT_APPROVED; actual R6B native review required",
+      "derived_from": "broom.floor_sweep.v02",
+      "reuse_evidence_status": "Eight concrete bindings, three view families and three depth bands implemented; native visual/equivalence proof not yet earned"
+    },
+    {
+      "id": "broom.overhead_landed.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE_NATIVE_R6B_PENDING",
+      "description": "Same1.8m overhead shaft; free arm drapes, returning loaded grip/head lower; source floor position preserved",
+      "dream_house_exposures": "F290–293: landed and lower return exposures",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "Rigid support/object placement or explicit measured joint/shaft binding; fixed limb lengths; nonzero projection residuals retained"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "NOT_APPROVED; actual R6B native review required",
+      "derived_from": "broom.overhead_planted.v02"
+    },
+    {
+      "id": "standing.relaxed_drape.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE_NATIVE_R6B_PENDING",
+      "description": "Rear relaxed arms down and separate nearly vertical trouser axes; replaces rejected native akimbo",
+      "dream_house_exposures": "F315–316",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "Rigid support/object placement or explicit measured joint/shaft binding; fixed limb lengths; nonzero projection residuals retained"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "NOT_APPROVED; actual R6B native review required",
+      "derived_from": "standing.relaxed.v02"
+    },
+    {
+      "id": "standing.single_contact_drape.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE_NATIVE_R6B_PENDING",
+      "description": "Side contact on the visible physical pilaster face, free hand down; corrected sole identities",
+      "dream_house_exposures": "F332–334",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "Rigid support/object placement or explicit measured joint/shaft binding; fixed limb lengths; nonzero projection residuals retained"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "NOT_APPROVED; actual R6B native review required",
+      "derived_from": "standing.single_contact.v02"
+    },
+    {
+      "id": "standing.low_handwork.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE_NATIVE_R6B_PENDING",
+      "description": "Torso load forward over two low physical pipe grips",
+      "dream_house_exposures": "F306–307",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "Rigid support/object placement or explicit measured joint/shaft binding; fixed limb lengths; nonzero projection residuals retained"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "NOT_APPROVED; actual R6B native review required",
+      "derived_from": "standing.handwork.v02"
+    },
+    {
+      "id": "support.beam_seated_compact.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE_NATIVE_R6B_PENDING",
+      "description": "Actual seat on rear beam top, compact hands at lap and separated legs below; thighs clear the front edge",
+      "dream_house_exposures": "F341–342",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "Rigid support/object placement or explicit measured joint/shaft binding; fixed limb lengths; nonzero projection residuals retained"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "NOT_APPROVED; actual R6B native review required",
+      "derived_from": null
+    },
+    {
+      "id": "support.one_hand_hang.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE_NATIVE_R6B_PENDING",
+      "description": "One near-extended loaded arm on actual beam face, other arm low and both feet unsupported",
+      "dream_house_exposures": "F343–345",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "Rigid support/object placement or explicit measured joint/shaft binding; fixed limb lengths; nonzero projection residuals retained"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "NOT_APPROVED; actual R6B native review required",
+      "derived_from": null
+    },
+    {
+      "id": "work.upright_hand_to_head.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE_NATIVE_R6B_PENDING",
+      "description": "Rear head touch with opposite arm down and upright projected legs;357–358 base unchanged",
+      "dream_house_exposures": "F349–351",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "Rigid support/object placement or explicit measured joint/shaft binding; fixed limb lengths; nonzero projection residuals retained"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "NOT_APPROVED; actual R6B native review required",
+      "derived_from": "work.hand_to_head.v02"
+    },
+    {
+      "id": "work.upright_wall_and_head.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE_NATIVE_R6B_PENDING",
+      "description": "Separate wall and self/head contacts with upright projected legs",
+      "dream_house_exposures": "F354–356",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "Rigid support/object placement or explicit measured joint/shaft binding; fixed limb lengths; nonzero projection residuals retained"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "NOT_APPROVED; actual R6B native review required",
+      "derived_from": "work.wall_and_head.v02"
     }
   ],
   "shared_sources": [
@@ -506,7 +757,8 @@
     "physical supports are explicit object names, dust/FX rejected",
     "scene/object binding owns root and target transforms",
     "reference measurements are targets, not per-joint competing drivers",
-    "editorial holds preserved; no invented interpolated recovery under white flash"
+    "editorial holds preserved; no invented interpolated recovery under white flash",
+    "R6B measured rear sweeps may draw both real arms before torso; no alpha erasure. Hidden grip depth must remain behind torso after contact-depth offset. Native occlusion required."
   ],
   "limitations": [
     "not a full Character Bible yet",
@@ -527,6 +779,35 @@
       "withdrawn": "prone/face-down",
       "current": "supine/face-up",
       "evidence": "original F363 nose and toes point up after contrast normalization; never substitute enhancement for render evidence"
+    },
+    {
+      "revision": "R6B",
+      "basis": "Actual native R3 comparison and original frames, not geometry approval",
+      "scope": "263–283,290–293,306–307,315–316,332–337,341–345,349–351,354–356",
+      "corrected_inferences": [
+        "Older268/281/273/276 source measurements replaced by fresh originals",
+        "F271 grips are source-occluded: no measured hidden-hand targets",
+        "Nominal floor at273/276 replaced with actual upward debris support",
+        "F332 hidden left-wall contact replaced with first visible pilaster face",
+        "Floor-broom1.34m shaft and0.28m bristles calibrated as one fixed profile; metric scale is inferred"
+      ],
+      "retained_limits": [
+        "Sleeve-centerline estimates carry3–7px uncertainty; residuals retained",
+        "Return brush contact not asserted when lifted/cropped",
+        "No new visual approval or90% claim",
+        "R4S11/R4fall/coreR4pose geometry and S23joint function preserved"
+      ]
+    }
+  ],
+  "release_set": [],
+  "tool_variants": [
+    {
+      "id": "house_sweep_broom.v02",
+      "shaft_length_m": 1.34,
+      "bristle_height_m": 0.28,
+      "head_width_m": 0.4,
+      "style": "dark ash shaft, broad dark bristles and socket; head stays upright independently of shaft angle",
+      "status": "CANDIDATE_NATIVE_PENDING"
     }
   ]
 }

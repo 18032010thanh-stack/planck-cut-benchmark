@@ -1,104 +1,94 @@
 {
-  "id": "dream-house-r6-stable-sequences-production-05",
+  "id": "dream-house-r6-camera-daylight-motion-canary-06b",
   "project": "dream-house",
-  "stage": "production",
+  "stage": "canary",
   "authorized": true,
   "parallel": 20,
-  "canary_evidence": {
-    "reviewed": true,
-    "run_id": 49177844297,
-    "review_file": "production/reviews/P5_STABLE_SEQUENCE_REVIEW.json"
-  },
   "jobs": [
     {
-      "id": "s02-foreground-p5",
-      "scene": "S02",
+      "id": "s10-camera-car-r6b",
+      "scene": "S10",
       "frames": [
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35
-      ],
-      "mode": "foreground",
-      "export_actor_library": true
-    },
-    {
-      "id": "s02-clean-p5",
-      "scene": "S02",
-      "frames": [
-        12,
-        20,
-        35
-      ],
-      "mode": "background"
-    },
-    {
-      "id": "s03-sequence-p5-1",
-      "scene": "S03",
-      "frames": [
-        36,
-        37,
-        38,
-        39,
-        40,
-        42,
-        43,
-        44,
-        45
+        224,
+        236,
+        248
       ],
       "mode": "integrated",
+      "save_scene": true
+    },
+    {
+      "id": "s13-beam-r6b",
+      "scene": "S13",
+      "frames": [
+        337,
+        341,
+        343
+      ],
+      "mode": "integrated",
+      "save_scene": true,
       "export_actor_library": true
     },
     {
-      "id": "s03-sequence-p5-2",
-      "scene": "S03",
+      "id": "s13-work-r6b",
+      "scene": "S13",
       "frames": [
-        46,
-        47,
-        48,
-        49,
-        50,
-        51,
-        52,
-        53
+        349,
+        354
       ],
       "mode": "integrated"
     },
     {
-      "id": "s11-sequence-p5",
-      "scene": "S11",
+      "id": "s13-daylight-r6b",
+      "scene": "S13",
       "frames": [
-        250,
-        252,
-        253,
-        254,
-        256,
-        257,
-        258,
-        259,
-        260,
-        261,
-        262
+        352,
+        357
+      ],
+      "mode": "integrated"
+    },
+    {
+      "id": "s13-fall-r6b",
+      "scene": "S13",
+      "frames": [
+        359,
+        362,
+        363,
+        366
+      ],
+      "mode": "integrated"
+    },
+    {
+      "id": "s08-moving-clean-r6b",
+      "scene": "S08",
+      "frames": [
+        181,
+        182,
+        183,
+        184
+      ],
+      "mode": "background"
+    },
+    {
+      "id": "s09-moving-clean-r6b",
+      "scene": "S09",
+      "frames": [
+        185,
+        186,
+        187,
+        189,
+        190,
+        191,
+        192,
+        193
+      ],
+      "mode": "background"
+    },
+    {
+      "id": "s01-rear-view-r6b",
+      "scene": "S01",
+      "frames": [
+        6,
+        10
       ],
       "mode": "integrated",
       "export_actor_library": true

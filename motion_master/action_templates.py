@@ -4,7 +4,7 @@ These samples describe action/support geometry, not final artwork.  They deliber
 keep discrete editorial exposures separate from smooth continuous action.  The R5
 renderer remains a Blender-native 2D drawing adapter.  No source pixels are used.
 """
-from .solve import add, sub, mul, unit, solve_joint, length
+from .solve import add, sub, mul, unit, solve_joint, length, dot, cross
 
 VERSION = "0.2.0-candidate"
 LENGTHS = {"upper_arm": .333, "forearm": .318, "palm": .061,
@@ -51,6 +51,23 @@ def sample_action(action, phase=0., direction=1):
                 head=(-.025*d,0,1.645),look='front',hand_modes=('grip','grip'),
                 support_points=('sole0','sole1'),observation='Two measured upright/return broom exposures; shaft length fixed; source holds remain holds')
         p['tool']={'top':top,'brush':sub(tip,(0,0,.055)),'shaft_length_m':1.55}
+    elif action == 'broom.floor_sweep_loaded.v02':
+        p=sample_action('broom.floor_sweep.v02',phase,d)
+        p.update(hip=(-.08*d+.11*d*phase,0,.82-.05*phase),
+                 chest=(-.08*d+.13*d*phase,-.06,1.32),
+                 head=(-.04*d+.07*d*phase,-.08,1.58+.03*phase),
+                 head_tilt=.16*(1-phase)+.03*phase,
+                 knee_hints=[(0,1,0),(0,1,0)],
+                 elbow_hints=[(-d,1,-.3),(d,0,-1)],
+                 observation='Loaded floor-work exposure with measured stance and torso lean. Scene retarget binds actual support surfaces, both hands to one fixed shaft and visible limb poles; hidden source landmarks remain inferred')
+        p['derived_from']='broom.floor_sweep.v02'
+        p['tool_profile']={'id':'house_sweep_broom.v02','shaft_length_m':1.34,'bristle_height_m':.28,'head_width_m':.40}
+        brush=p['tool']['brush'];socket=add(brush,(0,0,.28))
+        top=add(socket,mul(unit(sub(p['tool']['top'],socket)),1.34))
+        p['grips']=[add(top,mul(sub(socket,top),u)) for u in (.20-.02*phase,.43)]
+        if d<0:p['grips'].reverse()
+        p['tool']={'top':top,'socket':socket,'brush':brush,'profile':'house_sweep_broom.v02',
+                   'shaft_length_m':1.34,'bristle_height_m':.28,'head_width_m':.40}
     elif action == 'broom.overhead_airborne.v02':
         brush=(1.40*d,-.09,2.94)
         axis=unit(sub(brush,(.04*d,-.09,1.10)))
@@ -74,11 +91,39 @@ def sample_action(action, phase=0., direction=1):
         p['tool']={'top':bottom,'brush':brush,'shaft_length_m':1.80}
         if d<0:
             p['grips'].reverse();p['hand_modes'].reverse();p['contact_hands']=[1]
+    elif action == 'broom.overhead_landed.v02':
+        p=sample_action('broom.overhead_planted.v02',1,d)
+        grip=((- .475-.005*phase)*d,-.08,1.80-.30*phase)
+        brush=((- .66-.05*phase)*d,-.08,2.65-.17*phase)
+        axis=unit(sub(brush,grip));bottom=sub(brush,mul(axis,1.80))
+        p.update(hip=(0,0,.70-.08*phase),chest=(.08*phase*d,0,1.18-.12*phase),
+                 head=((.04+.08*phase)*d,0,1.445-.12*phase),
+                 feet=[(-.15*d,-.06,0),(.17*d,.06,0)],
+                 grips=[grip,(.20*d,.08,.52-.12*phase)],
+                 hand_modes=['grip','loose'],contact_hands=[0],
+                 knee_hints=[(0,-1,0),(0,-1,0)],
+                 elbow_hints=[(-.6*d,-.2,-.5),(0,1,-.2)],
+                 head_tilt=.12+.04*phase,
+                 observation='Two landed overhead exposures: same fixed long shaft, lower return grip and head, naturally hanging free arm; original measured floor placement retained')
+        p['tool']={'top':bottom,'brush':brush,'shaft_length_m':1.80}
+        p['derived_from']='broom.overhead_planted.v02'
+        p['shoulder_axis']=(d,0,0)
     elif action == "standing.relaxed.v02":
         p=_pose((0,0,.88),(0,0,1.36),[(-.14,-.04,0),(.14,.04,0)],
                 [(-.20,-.06,.86),(.20,.06,.86)],head=(0,0,1.625),look='back',
                 hand_modes=('loose','loose'),support_points=('sole0','sole1'),contact_hands=(),
                 expression='neutral',observation='Standing pause; arms hang, no invented manipulation')
+    elif action == 'standing.relaxed_drape.v02':
+        # A+B: keep the standing body and change the arm/leg plane to the
+        # observed rear exposure. Short shoulder-to-hand targets plus lateral
+        # IK poles created the rejected akimbo silhouette in the native R3.
+        p=sample_action('standing.relaxed.v02',phase,d)
+        p.update(feet=[(-.095,-.04,0),(.10,.04,0)],
+                 grips=[(-.105,-.03,.72),(.18,.03,.70)],
+                 elbow_hints=[(0,1,-.1),(0,1,-.1)],
+                 knee_hints=[(0,1,0),(0,1,0)],
+                 observation='Rear relaxed hold: arms fall beside the hoodie; separate trouser axes project almost vertically. Native R3 akimbo/lateral-knee interpretation rejected')
+        p['derived_from']='standing.relaxed.v02'
     elif action in ('standing.handwork.v02','standing.single_contact.v02'):
         one=action=='standing.single_contact.v02'
         p=_pose((0,0,.88),(.06*d,0,1.35),[(-.14*d,-.06,0),(.14*d,.06,0)],
@@ -86,11 +131,63 @@ def sample_action(action, phase=0., direction=1):
                 head=(.025*d,0,1.615),hand_modes=('press','loose') if one else ('grip','grip'),
                 support_points=('sole0','sole1'),contact_hands=(0,) if one else (0,1),
                 observation='Standing handwork; scene binding selects measured physical target and free hand')
+    elif action == 'standing.single_contact_drape.v02':
+        p=sample_action('standing.single_contact.v02',phase,d)
+        # Foot identity follows hip identity; facing left must not swap soles
+        # under a fixed shoulder girdle and produce a crossed-leg silhouette.
+        p.update(feet=[(-.10,-.06,0),(.09,.06,0)],
+                 chest=(.04*d,0,1.28),
+                 grips=[(.42*d,-.11,1.06),(.15,.11,.65)],
+                 head=(.15*d,0,1.555),
+                 elbow_hints=[(-d,1,-1),(0,1,-.1)],
+                 knee_hints=[(.5*d,1,0),(.5*d,1,0)],
+                 observation='Side wall-contact hold with free arm hanging and separated upright trouser axes; scene adapter binds the loaded palm to the visible physical pier')
+        p['derived_from']='standing.single_contact.v02'
+    elif action == 'standing.low_handwork.v02':
+        p=sample_action('standing.handwork.v02',phase,d)
+        p.update(hip=(-.04*d,0,.83),chest=(.11*d,0,1.38),
+                 head=(.11*d,0,1.645),
+                 grips=[(.40*d,-.11,.98),(.41*d,.11,1.0)],
+                 elbow_hints=[(-.3*d,-1,-.7),(-.3*d,1,-.7)],
+                 knee_hints=[(0,1,0),(0,1,0)],
+                 observation='Forward torso load over low hands; both physical grips below the chest. Source low apparatus/pipe operation is not an upright chest-height gesture')
+        p['derived_from']='standing.handwork.v02'
     elif action == 'support.beam_pullup_hold.v02':
         p=_pose((0,0,-.44),(0,0,.05),[(-.12,-.04,-1.26),(.14,.04,-1.26)],
                 [(-.23,-.12,.01),(.23,-.12,.01)],head=(0,0,.315),look='back',
-                hand_modes=('press','press'),support_points=('palm0','palm1'),
+                hand_modes=('press','press'),knee_hints=[(0,1,0),(0,1,0)],
+                support_points=('palm0','palm1'),
                 observation='Body behind beam; head above top, legs below soffit; palms bear weight')
+    elif action == 'support.beam_seated_compact.v02':
+        import math
+        # Seat local origin is an actual point on the beam top near its front
+        # edge. The thighs clear the front edge before dropping below the top;
+        # the shins turn back underneath it. Neither sole is a floor support.
+        hip=(0,0,.06)
+        knee_z=.06-math.sqrt(.451**2-.27**2-.007**2)
+        knees=[(-.10,-.27,knee_z),(.10,-.27,knee_z)]
+        feet=[(-.11,.13,knee_z-math.sqrt(.442**2-.40**2-.01**2)-.077),
+              (.14,.13,knee_z-math.sqrt(.442**2-.40**2-.04**2)-.077)]
+        p=_pose(hip,(0,0,.29),feet,[(-.13,-.12,-.16),(.13,-.12,-.16)],
+                head=(0,0,.47),look='front',expression='neutral',
+                hand_modes=('loose','loose'),contact_hands=(),
+                knee_targets=knees,elbow_hints=[(0,1,-1),(0,1,-1)],
+                support_points=('seat',),
+                observation='Measured seated beam hold: upright compact torso, elbows beside body and hands at lap; two separated hanging legs, no cross-legged pose')
+        p['support_probes']={'seat':('pelvis',(0,.02,-.06))}
+    elif action == 'support.one_hand_hang.v02':
+        # The loaded palm is the support-local origin. Its shoulder-to-palm
+        # span is close to full extension without touching the strict limit.
+        p=_pose((-.11*d,0,-1.14),(.07*d,0,-.70),
+                [(-.43*d,0,-1.77),(-.03*d,0,-1.78)],
+                [(0,0,0),(.43*d,-.05,-1.20)],
+                head=(.24*d,0,-.52),look='side',head_tilt=.35*d,
+                hand_modes=('hook','loose'),contact_hands=(0,),
+                knee_hints=[(0,-1,0),(0,-1,0)],
+                elbow_hints=[(0,1,0),(0,1,-1)],
+                support_points=('palm0',),
+                observation='One loaded overhead arm nearly straight; other hand low beside hip; two unsupported dangling legs. Bent-arm/tucked-knee native R3 interpretation rejected')
+        p['shoulder_axis']=(d,0,0)
     elif action == 'work.wall_and_head.v02':
         p=_pose((0,0,.86),(0,0,1.35),[(-.13,-.06,0),(.16,.06,0)],
                 [(-.64,-.02,1.48),(.155,.065,1.735)],head=(.01,0,1.615),look='back',
@@ -114,6 +211,20 @@ def sample_action(action, phase=0., direction=1):
                   elbow_hints=[(-.70*d, -.12, -.20),(.75*d, .18, .15)],
                   support_points=("sole0", "sole1"), contact_hands=(1,),
                   observation="F357-358 hand at head, standing hold; no broom visible")
+    elif action == 'work.upright_hand_to_head.v02':
+        p=sample_action('work.hand_to_head.v02',phase,d)
+        p.update(grips=[(-.15*d,-.05,.67),(.24*d,.065,1.69)],
+                 knee_hints=[(0,1,0),(0,1,0)],
+                 elbow_hints=[(0,1,-.1),(.8*d,.1,-1)],
+                 observation='Rear standing head-touch hold with the opposite hand hanging low. The two trouser axes stay separate; no akimbo free elbow or invented motion')
+        p['derived_from']='work.hand_to_head.v02'
+        p['shoulder_axis']=(d,0,0)
+    elif action == 'work.upright_wall_and_head.v02':
+        p=sample_action('work.wall_and_head.v02',phase,d)
+        p['grips']=[(-.64,-.02,1.65),(.32,.065,1.70)]
+        p['knee_hints']=[(0,1,0),(0,1,0)]
+        p['observation']='Rear upright two-contact hold: left hand at actual column face, right hand at head; distinct contact roles and separated nearly vertical trouser axes'
+        p['derived_from']='work.wall_and_head.v02'
     elif action == "gesture.raised_bilateral.v02":
         p = _pose((0, 0, .89), (0, 0, 1.38),
                   [(-.16, 0, 0), (.17, .025, 0)],
@@ -269,6 +380,43 @@ def sample_action(action, phase=0., direction=1):
     return p
 
 
+def projected_joint_pole(a,b,u,l,target_xy,project,preferred_hint,angle_limit=1.5707963267948966):
+    """Fit one observed bend on the fixed-bone IK circle, within a bounded arc.
+
+    This is a reference-pose retarget, not an image warp or a limb-length edit.
+    A hidden joint should not be passed as an observation. The residual remains
+    evidence for native review, never a visual approval. The bounded angular
+    default arc retains the preferred bend side when depth is ambiguous. A
+    measured visible joint can select the full circle explicitly; that choice
+    and its residual must remain in the binding evidence for native review.
+    """
+    import math
+    delta=sub(b,a);dist=length(delta)
+    if not abs(u-l)+1.e-8<dist<u+l-1.e-8:raise ValueError(('unreachable reference joint',dist,u,l))
+    axis=unit(delta);k=(u*u-l*l+dist*dist)/(2*dist)
+    center=add(a,mul(axis,k));radius=math.sqrt(u*u-k*k)
+    first=sub(preferred_hint,mul(axis,dot(preferred_hint,axis)))
+    if length(first)<1.e-7:first=cross(axis,(0,0,1) if abs(axis[2])<.9 else (0,1,0))
+    first=unit(first);second=unit(cross(axis,first))
+    def evaluate(theta):
+        pole=add(mul(first,math.cos(theta)),mul(second,math.sin(theta)))
+        point=add(center,mul(pole,radius));px=project(point)
+        error=sum((x-y)**2 for x,y in zip(px,target_xy))
+        return error,pole,point
+    steps=32
+    grid=[-angle_limit+2*angle_limit*i/steps for i in range(steps+1)]
+    index=min(range(len(grid)),key=lambda i:(evaluate(grid[i])[0],abs(grid[i])))
+    low=grid[max(0,index-1)];high=grid[min(steps,index+1)]
+    ratio=(math.sqrt(5)-1)/2
+    for _ in range(26):
+        left=high-ratio*(high-low);right=low+ratio*(high-low)
+        if evaluate(left)[0]<=evaluate(right)[0]:high=right
+        else:low=left
+    theta=(low+high)/2;error,pole,point=evaluate(theta)
+    return {'pole':pole,'joint':point,'residual_px':math.sqrt(error),'angle_rad':theta,
+            'status':'FIXED_BONE_REFERENCE_FIT_NATIVE_ART_PENDING'}
+
+
 def solve_pose(p):
     """Strict geometry solver shared by diagnostics and the drawing adapter.
 
@@ -311,7 +459,8 @@ def placed(p, origin):
         result["knee_targets"] = [add(v, origin) for v in p["knee_targets"]]
     if p.get('tool'):
         result['tool']=dict(p['tool'])
-        for k in ('top','brush'):result['tool'][k]=add(p['tool'][k],origin)
+        for k in ('top','brush','socket'):
+            if k in p['tool']:result['tool'][k]=add(p['tool'][k],origin)
     result["origin"] = tuple(origin)
     return result
 
@@ -335,6 +484,7 @@ def rotated(p, yaw, look=None):
         result['support_probes']={role:(joint,turn(offset)) for role,(joint,offset) in p['support_probes'].items()}
     if p.get('tool'):
         result['tool']=dict(p['tool'])
-        for k in ('top','brush'):result['tool'][k]=turn(p['tool'][k])
+        for k in ('top','brush','socket'):
+            if k in p['tool']:result['tool'][k]=turn(p['tool'][k])
     if look is not None:result["look"] = look
     return result
