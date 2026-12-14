@@ -1,0 +1,50 @@
+{
+  "request_id": "v01_s24_fixed_actor_depth_matched_ray_probe_r12",
+  "stage": "env_canary",
+  "qa_only_mode": "V01_REACTION_HAZE_MATCHED_RAY_DEPTH_PROBE_01",
+  "frames": [
+    534,
+    546,
+    558
+  ],
+  "frame_count": 623,
+  "width": 360,
+  "height": 640,
+  "samples": 64,
+  "max_parallel": 3,
+  "threads": 4,
+  "chunk_size": 1,
+  "save_blend": false,
+  "render_timeout_minutes": 30,
+  "chunks": [
+    {
+      "frames": [
+        534
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        546
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        558
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        900
+      ]
+    }
+  ],
+  "asset_manifest": "car_references/assets/manifest.json",
+  "measurement_scope": "Four paired smoke on/off, swapped-emission chart captures per explicit frame; full-frame low-resolution diagnostic; never production frames or characters."
+}

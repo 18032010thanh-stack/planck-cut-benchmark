@@ -6,6 +6,8 @@
   "frames_reviewed": [
     253,
     258,
+    534,
+    558,
     609
   ],
   "review_method": "Root visually inspected same-frame original and downloaded native PNG pairs at540x960 in comparison board; technical source/plan/PNG hashes verified separately.",
@@ -27,6 +29,14 @@
         ],
         "observation": "Revised street context gives a plausible sidewalk and lights/palms but native distant buildings, paving and general illumination remain lighter/cleaner than the warm dusty source. Door/wheel silhouettes and settling/contact require full motion review; reference actor intentionally absent.",
         "causes_and_limits": "Environment-only staging; no actor-quality penalty. Do not accept scene from this single still. I534/558 remains pending at this review."
+      },
+      {
+        "scope": [
+          534,
+          558
+        ],
+        "observation": "Root actual full-pixel comparison of I534/I558 confirms fixed camera/context and a soft rising veil. More native right-side palm/mast/building depth is present, but sky/paving/buildings are lighter and cleaner than the source, and the broad native road/sidewalk/hedge layout still differs. Foreground eye-height attenuation is not measurable without a native actor-depth witness.",
+        "next_step": "Matched-ray radiometric depth charts at534/546/558 isolate attenuation before any density/color revision. No final actors added."
       }
     ]
   },
@@ -69,5 +79,63 @@
     }
   ],
   "comparison_file_private": "evidence/r12i/preview/R12I_SCOPED_NATIVE_COMPARE.jpg",
-  "public_source_pixels_included": false
+  "public_source_pixels_included": false,
+  "complete_received_run_frames": true,
+  "all_native_files": [
+    {
+      "frame_zero_based": 253,
+      "file": "frame_000253.png",
+      "sha256": "d787b96951aace284e586963f7aae93f3665f44a5f58da878a6624178cf7fd73",
+      "bytes": 670570,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 34.825
+    },
+    {
+      "frame_zero_based": 258,
+      "file": "frame_000258.png",
+      "sha256": "e78c4544d29afce0882ee1edbcd176529268bb3506e7b1d63a76628f4c7b4e3a",
+      "bytes": 726020,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 84.011
+    },
+    {
+      "frame_zero_based": 534,
+      "file": "frame_000534.png",
+      "sha256": "c33f81120e713cd66b99029e9452d2c411338ca77a9d20ab65d5e989d2865854",
+      "bytes": 1330926,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 219.514
+    },
+    {
+      "frame_zero_based": 558,
+      "file": "frame_000558.png",
+      "sha256": "50446f1d6ac3eef35305faf9b0141a5ebfb8d876c675ca4cbdf10d627588951e",
+      "bytes": 1216222,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 232.024
+    },
+    {
+      "frame_zero_based": 609,
+      "file": "frame_000609.png",
+      "sha256": "9b6e4b8512c40beb850cf0d5ed09501e615550d9793bba6caf648a0fd883e8e7",
+      "bytes": 1406067,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 127.33
+    }
+  ]
 }

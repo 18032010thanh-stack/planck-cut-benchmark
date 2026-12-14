@@ -1,0 +1,146 @@
+name: Car reaction haze depth diagnostics
+
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/qa/reaction_depth_request.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: car-reaction-depth-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  # One runner validates the request and warms/checks selected assets.
+  # Removes a separate hosted-runner queue without weakening asset verification.
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      parallel: ${{ steps.plan.outputs.parallel }}
+      timeout: ${{ steps.plan.outputs.timeout }}
+      asset_cache_key: ${{ steps.plan.outputs.asset_cache_key }}
+      has_assets: ${{ steps.plan.outputs.has_assets }}
+      plan_artifact_name: ${{ steps.plan.outputs.plan_artifact_name }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: plan
+        run: python car_references/infra/plan.py --request car_references/qa/reaction_depth_request.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.plan.outputs.plan_artifact_name }}
+          path: car_render_plan.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: steps.plan.outputs.has_assets == 'true'
+        with:
+          key: ${{ steps.plan.outputs.asset_cache_key }}
+          # Seed a changed manifest from the last prepared asset set. The
+          # preparation step rechecks every locked hash and fetches only
+          # missing/changed bytes; cached files are never accepted on name.
+          restore-keys: car-refs-assets-v1-
+          path: |
+            car_references/assets/**/*.glb
+            car_references/assets/**/*.gltf
+            car_references/assets/**/*.bin
+            car_references/assets/**/*.obj
+            car_references/assets/**/*.mtl
+            car_references/assets/**/*.blend
+            car_references/assets/**/*.jpg
+            car_references/assets/**/*.jpeg
+            car_references/assets/**/*.png
+            car_references/assets/**/*.hdr
+            car_references/assets/**/*.exr
+            car_references/assets/**/*.npz
+            car_references/assets/**/*.zip
+            car_references/assets/**/*.gz
+            car_references/assets/**/*.conversion.json
+      - name: Install only required asset codecs
+        run: python car_references/infra/setup_dependencies.py --asset-preparation
+      - name: Prepare only the selected locked assets
+        run: python car_references/infra/prepare_assets.py --plan car_render_plan.json --workers 4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-assets-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: car_output/receipts
+          if-no-files-found: warn
+          retention-days: 90
+
+  render:
+    needs: [plan]
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.timeout_minutes }}
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Start the render job deadline clock
+        run: echo "CAR_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.plan.outputs.plan_artifact_name }}
+          path: .
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/dreamhouse/blender-4.3.2-linux-x64
+          key: dreamhouse-blender-4.3.2-4da1c956-linux-x64
+      - name: Install CPU rendering libraries
+        env:
+          CAR_JOB_ID: ${{ matrix.id }}
+        run: python car_references/infra/setup_dependencies.py
+      - run: bash car_references/infra/setup_blender.sh
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: needs.plan.outputs.has_assets == 'true'
+        with:
+          key: ${{ needs.plan.outputs.asset_cache_key }}
+          path: |
+            car_references/assets/**/*.glb
+            car_references/assets/**/*.gltf
+            car_references/assets/**/*.bin
+            car_references/assets/**/*.obj
+            car_references/assets/**/*.mtl
+            car_references/assets/**/*.blend
+            car_references/assets/**/*.jpg
+            car_references/assets/**/*.jpeg
+            car_references/assets/**/*.png
+            car_references/assets/**/*.hdr
+            car_references/assets/**/*.exr
+            car_references/assets/**/*.npz
+            car_references/assets/**/*.zip
+            car_references/assets/**/*.gz
+            car_references/assets/**/*.conversion.json
+      - name: Verify asset cache or recover selected missing inputs
+        run: python car_references/infra/prepare_assets.py --plan car_render_plan.json --workers 4
+      - name: Render matched radiometric charts only; restore original scene
+        env:
+          CAR_JOB_ID: ${{ matrix.id }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          MESA_GL_VERSION_OVERRIDE: '4.5'
+        run: blender --background --disable-autoexec --threads 4 --python-exit-code 1 --python car_references/qa/reaction_depth_probe.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-reaction-depth-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.id }}
+          path: |
+            car_reaction_depth
+            car_render_plan.json
+            car_output/receipts
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0

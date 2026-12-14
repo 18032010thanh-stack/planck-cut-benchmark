@@ -1,0 +1,16 @@
+{
+  "schema": "S24_DEPTH_CHART_STATIC_REVIEW_01",
+  "reviewer": "independent audit_handoff agent",
+  "original_reviewed_sha256": "f22ad7efcf5639a42727859b668d11e518dd261aa6499dbb5f5d9d44dd031523",
+  "review_result": "NO_BLOCKING_P0_P1_IN_API_OR_MEASUREMENT",
+  "limitations": [
+    "Matching seed does not make smoke-on/off sampling identical; estimate interior denominator/MonteCarlo residual before interpreting64samples",
+    "Offset is camera-path addition, not isolatedworldinscattering",
+    "Native rayvisibility/geometry/resources/EXR/restoration stillmustexecute"
+  ],
+  "recommended_readback": "Compare all saved render/cycles/image settings after restoration",
+  "root_followup": "Implemented exact saved-dictionary and explicit linearcolor/use_nodes/layerdenoise readback; production_restored also requires that equality.",
+  "current_probe_sha256": "4d1989a92c4bd71f59713a4eed97460c3401f566f6d4dcfa74e68543d28e4305",
+  "local_Blender_executed": false,
+  "native_pass": false
+}
