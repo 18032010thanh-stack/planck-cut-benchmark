@@ -1,0 +1,59 @@
+{
+  "schema": "S08_WARM_ROAD_BOUNDED_MATERIAL_PREFLIGHT_R14",
+  "frame": 181,
+  "native_commit": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+  "roi720": [
+    200,
+    1000,
+    420,
+    1180
+  ],
+  "native_capture_analysis_sha256": "953276b1b8ece35ced6e7b9bc0d7d086ab71cda77003f4d19e36a00c5918e526",
+  "source_frame_sha256": "3c04592ba1ffc2d153fff842613a5148049a51c0b7e6b2d6335558de9ef1bd22",
+  "source_mean_display_RGB255": [
+    139.1529797979798,
+    84.079898989899,
+    52.61510101010101
+  ],
+  "native_T_forward_mean_RGB255": [
+    61.344364166259766,
+    65.33116149902344,
+    55.93017578125
+  ],
+  "candidate_mean_display_RGB255_frozen_transport": [
+    139.1529998779297,
+    84.07989501953125,
+    52.61510467529297
+  ],
+  "candidate_linear_RGB_low": [
+    0.5852793523068796,
+    0.17400932840188965,
+    0.07403862980751427
+  ],
+  "candidate_linear_RGB_high": [
+    0.8779190284603193,
+    0.2610139926028345,
+    0.1110579447112714
+  ],
+  "ramp_positions": [
+    0.02,
+    0.4
+  ],
+  "candidate_parameter": [
+    0.7315991903835994,
+    0.21751166050236206,
+    0.09254828725939283
+  ],
+  "nfev": 12,
+  "success": true,
+  "bounded_reflectance_max": 0.8779190284603193,
+  "production_source_raster_or_image": false,
+  "native_Blender_render": false,
+  "visual_pass": false,
+  "limits": [
+    "Frozen T diffuse transport and other radiance only estimate the candidate; native indirect bounce and the later X camera/field will differ.",
+    "A three-channel warm weathered concrete material is inferred, not a measured source albedo.",
+    "Both ramp endpoint colours remain within0..1; roughness, bump, mapping, lights and display transform stay unchanged.",
+    "The narrowed ramp contrast is an explicit material inference to reduce the excessive source-texture streaks; actual motion must confirm appearance."
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "schema": "ACTUAL_T_F343_F356_FIXED_RETURN_CONTEXT_REVIEW_R13",
+  "run_id": 49263518484,
+  "source_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+  "run_attempt": 1,
+  "actual_jobs": {
+    "343": {
+      "id": 151563248826,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "356": {
+      "id": 151563248605,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 16745102157,
+      "name": "car-frames-49263518484-1-v01-002-000343-000343",
+      "size": 1208473,
+      "sha": "88d2bc959b9969100531dcfe24279cd4b5d50649d41887ec03d9b6dd099e6a69",
+      "source_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+      "run_id": 49263518484,
+      "size_sha256_crc_verified": true
+    },
+    {
+      "id": 16745111177,
+      "name": "car-receipts-49263518484-1-v01-002-000343-000343",
+      "size": 1830224,
+      "sha": "32ef3c40ae7a56277270c63521c83f8fcf88aba006b007af2e940b691584c4d7",
+      "source_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+      "run_id": 49263518484,
+      "size_sha256_crc_verified": true
+    },
+    {
+      "id": 16744962119,
+      "name": "car-frames-49263518484-1-v01-003-000356-000356",
+      "size": 1259571,
+      "sha": "87e4865c674a4862bee4d96e3b67eaab2e2502d72dca30199e7b9487f2511941",
+      "source_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+      "run_id": 49263518484,
+      "size_sha256_crc_verified": true
+    },
+    {
+      "id": 16745590195,
+      "name": "car-receipts-49263518484-1-v01-003-000356-000356",
+      "size": 4891619,
+      "sha": "801e0ef5752807f2e276e51354ea6e3cee10d69bb9a59a94f18f0cb801935506",
+      "source_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+      "run_id": 49263518484,
+      "size_sha256_crc_verified": true
+    }
+  ],
+  "frames": [
+    {
+      "frame_zero_based": 343,
+      "timestamp_seconds": 14.291666666666666,
+      "source": {
+        "plan_id": "6190fcbcd81b1a1f472e71e20f0e5a02f570d17709890bd32144bbb33192188c",
+        "git_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49263518484",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "native_png": {
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "bytes": 1208327,
+        "sha256": "c72094a1ecb3c0fb63fa3d39e0500dc7ccf08fdac409793435bc9870213e7966"
+      },
+      "reference_png_sha256": "44d6af5bcbdcd98677f619ceac87ab79e7a82c348b0ceba57576f699c404c2d3",
+      "native_camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9383049,
+          -0.0365683,
+          0.3438701,
+          3.0196216,
+          0.3458031,
+          0.0933639,
+          -0.9336506,
+          -8.7960777,
+          0.002037,
+          0.9949602,
+          0.1002493,
+          1.3498045,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 41.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "reopen": {
+        "status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+        "images_verified": 29,
+        "unpacked_external_resources": []
+      },
+      "auxiliary": null,
+      "context_guard": {
+        "module_sha256": "beb70c456ef3e26dc433fc36e2341ca9e5a0f7a20fb54b0f65a26ff948b390ca",
+        "data_sha256": "aaa8c5dac81fa7594f9c527b43677c84848c28c242e8a69daa44c6d474213b15",
+        "source_blocks_reused": 10,
+        "source_wall_faces": 50,
+        "new_wall_faces": 50,
+        "window_cells_per_building": [
+          380,
+          460,
+          418,
+          608,
+          544,
+          480,
+          352,
+          360,
+          462,
+          266
+        ],
+        "floor_pitch_m": 3.5,
+        "hero_tower_object_count_preserved": 165,
+        "camera_lighting_materials_preserved": true,
+        "reference_pixels_used": false
+      },
+      "foliage": [
+        {
+          "object": "S17 return observed foliage",
+          "root_world": [
+            -4.519899845123291,
+            6.756567478179932,
+            0.0
+          ],
+          "old_scale": [
+            0.10683384537696838,
+            0.10683384537696838,
+            0.10683384537696838
+          ],
+          "new_scale": [
+            0.10683384537696838,
+            0.10683384537696838,
+            0.05555360019207001
+          ],
+          "vertical_factor": 0.52,
+          "source_meshes_uv_materials_preserved": true
+        },
+        {
+          "object": "S17 return observed foliage.001",
+          "root_world": [
+            -0.43676185607910156,
+            20.835308074951172,
+            -0.3504807651042938
+          ],
+          "old_scale": [
+            0.28934165835380554,
+            0.28934165835380554,
+            0.28934165835380554
+          ],
+          "new_scale": [
+            0.28934165835380554,
+            0.28934165835380554,
+            0.34720999002456665
+          ],
+          "vertical_factor": 1.2,
+          "source_meshes_uv_materials_preserved": true
+        }
+      ]
+    },
+    {
+      "frame_zero_based": 356,
+      "timestamp_seconds": 14.833333333333334,
+      "source": {
+        "plan_id": "6190fcbcd81b1a1f472e71e20f0e5a02f570d17709890bd32144bbb33192188c",
+        "git_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49263518484",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "native_png": {
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "bytes": 1259425,
+        "sha256": "5cdff1af35b0dca503518fc04e9f216f2753e93992e9c36334dfb5a99f77b875"
+      },
+      "reference_png_sha256": "7d022f7680b2356ea10bc5cd973196f6b0c5cac06e7ae87dd3a77b55708fd129",
+      "native_camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9383049,
+          -0.0365683,
+          0.3438701,
+          3.0196216,
+          0.3458031,
+          0.0933639,
+          -0.9336506,
+          -8.7960777,
+          0.002037,
+          0.9949602,
+          0.1002493,
+          1.3498045,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 36.8402405,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "reopen": {
+        "status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+        "images_verified": 32,
+        "unpacked_external_resources": []
+      },
+      "auxiliary": {
+        "width": 360,
+        "height": 640,
+        "channels": {
+          "B": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          },
+          "G": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          },
+          "R": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          }
+        },
+        "data_window": [
+          0,
+          0,
+          359,
+          639
+        ],
+        "compression": "ZIP",
+        "scanline_blocks": 40,
+        "chromaticities": null,
+        "bytes": 2673784,
+        "sha256": "ca6f15c34e841dead76b57f63b6cdea3e46e9ba78a582248f5917fb6209deb7d",
+        "decoded_all_RGB_float32_finite": true,
+        "decoded_RGB_range": [
+          2.5455003651586594e-06,
+          146.31414794921875
+        ],
+        "decoded_gbrpf32le_sha256": "e57da0ecfcffea236ffba1c34f297d1af3e580bb92441a6315289016d47cf618",
+        "packed_EXR_before_after_exact": true,
+        "preview_png": {
+          "width": 360,
+          "height": 640,
+          "channels": 3,
+          "bytes": 253701,
+          "sha256": "ce06d13c8c814e5e83b7cfd71e5767f24811943ad14d3e40bc9f03717e388a48"
+        },
+        "capture_camera": {
+          "name": "V01 RETAINED LISTING PHOTOGRAPH CAMERA",
+          "matrix_world": [
+            0.9395635,
+            -0.0309113,
+            0.3409766,
+            3.2954562,
+            0.3423548,
+            0.0740415,
+            -0.9366488,
+            -9.628293,
+            0.0037066,
+            0.996776,
+            0.0801493,
+            1.272236,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 61.5,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        }
+      },
+      "context_guard": {
+        "module_sha256": "beb70c456ef3e26dc433fc36e2341ca9e5a0f7a20fb54b0f65a26ff948b390ca",
+        "data_sha256": "aaa8c5dac81fa7594f9c527b43677c84848c28c242e8a69daa44c6d474213b15",
+        "source_blocks_reused": 10,
+        "source_wall_faces": 50,
+        "new_wall_faces": 50,
+        "window_cells_per_building": [
+          380,
+          460,
+          418,
+          608,
+          544,
+          480,
+          352,
+          360,
+          462,
+          266
+        ],
+        "floor_pitch_m": 3.5,
+        "hero_tower_object_count_preserved": 165,
+        "camera_lighting_materials_preserved": true,
+        "reference_pixels_used": false
+      },
+      "foliage": [
+        {
+          "object": "S17 return observed foliage",
+          "root_world": [
+            -4.519899845123291,
+            6.756567478179932,
+            0.0
+          ],
+          "old_scale": [
+            0.10683384537696838,
+            0.10683384537696838,
+            0.10683384537696838
+          ],
+          "new_scale": [
+            0.10683384537696838,
+            0.10683384537696838,
+            0.05555360019207001
+          ],
+          "vertical_factor": 0.52,
+          "source_meshes_uv_materials_preserved": true
+        },
+        {
+          "object": "S17 return observed foliage.001",
+          "root_world": [
+            -0.43676185607910156,
+            20.835308074951172,
+            -0.3504807651042938
+          ],
+          "old_scale": [
+            0.28934165835380554,
+            0.28934165835380554,
+            0.28934165835380554
+          ],
+          "new_scale": [
+            0.28934165835380554,
+            0.28934165835380554,
+            0.34720999002456665
+          ],
+          "vertical_factor": 1.2,
+          "source_meshes_uv_materials_preserved": true
+        }
+      ]
+    }
+  ],
+  "private_full_verification_sha256": "251d8e66f290293428f9dd65a6b1d4ffab93cb784fae5889537040e54530d0da",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "baseline": {
+    "frame356": {
+      "source": {
+        "plan_id": "bf696eed814eabd578239a0ca956e14b7182a0b847684965028c35576a2abf0b",
+        "git_sha": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49232095757",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "png_sha256": "52f21e3fbac0a52dd97619cb4a3e8be214c64d8ffa8010420b0f9f27f8ab2ecf",
+      "same_frame_actual_not_reconstructed": true
+    },
+    "frame343": "Exact original vs T only; no prior native343 image was downloaded or claimed"
+  },
+  "technical_status": "PASS_EXACT_SOURCE_NATIVE_PNG_REOPEN_AUXILIARY_HASH_AND_FINITE_DECODE",
+  "same_fixed_context_exact_between343356": true,
+  "scope_isolation": {
+    "context_changes": "Ten existing low-city shells and repeated original window cells; two existing foliage Z scales0.52 and1.20; fixed world across335..392",
+    "preserved_by_native_guard": "165 hero-tower object transforms, main camera, original material references and lighting",
+    "T_vs_I_other_changes": "T also carries other vehicle/front/lamp changes. Whole-image T-I difference is not attributed only to the context module.",
+    "retained_phone_photo": "At356 its scene-linear EXR comes from the same fixed revised world and fixed retained-photo camera. This is a retained listing photograph, not the moving handset optical axis."
+  },
+  "actual_visual_findings": [
+    {
+      "status": "IMPROVED_LOCAL_DENSITY",
+      "finding": "At356 the candidate fills prior empty sky/ground gaps under the hero towers with a continuous lower city layer. Source has a dense lower skyline there; retaining this added coverage is justified."
+    },
+    {
+      "status": "IMPROVED_HEIGHT_BUT_NOT_SHAPE",
+      "finding": "The left native tree crown no longer rises high in front of the yellow construction tower. Its lower placement is closer to the source shrub zone, but the candidate looks like a flattened broad branching tree rather than the source upright fine shrub. Plant shape remains open."
+    },
+    {
+      "status": "OPEN_LOW_CITY_REPRESENTATION",
+      "finding": "The repeated native facades form dark, regular rectangular blocks with uniform window grids. The source contains varied warmer lower facades, broken rooflines, roads/railings and irregular density. More building coverage is not an appearance pass."
+    },
+    {
+      "status": "HOLDOUT_OBSERVED_NOT_ACCEPTED",
+      "finding": "At343 the same fixed layout remains visible under the retained towers without an obvious floating foundation or per-shot switch. It still has the same regular dark-block appearance and simplified lower environment relative to source."
+    },
+    {
+      "status": "OPEN_RIGHT_FOLIAGE",
+      "finding": "The taller right foliage extends upward, but its broad dark branching silhouette does not match the finer source leaves alongside the palm. The palm itself remains wider/different and was outside this context edit."
+    },
+    {
+      "status": "SAME_WORLD_CAPTURE_VERIFIED",
+      "finding": "The actual356 retained-photo preview shows the lowered left foliage and added low buildings too. No independent phone-background replacement was used."
+    },
+    {
+      "status": "OUTSIDE_THIS_EDIT_OPEN",
+      "finding": "Car front/body proportions and reflectance, skyline hero detail, cloud structure, palm geometry, ground texture/color and title/UI differ visibly. These are not repaired by the lower-context change and are not declared passed."
+    }
+  ],
+  "private_boards_actually_viewed": [
+    "evidence/r13t/PRIVATE_SOURCE_I_T_CONTEXT_F343.jpg",
+    "evidence/r13t/PRIVATE_SOURCE_I_T_CONTEXT_F356.jpg",
+    "evidence/r13t/PRIVATE_RETURN_CITY_SHRUB_SOURCE_I_T_F356.jpg",
+    "evidence/r13t/PRIVATE_RETURN_CAPTURE_I_T_F356.jpg"
+  ],
+  "public_scope": "Textual observations, native metadata and hashes only; reference-containing images remain private.",
+  "local_Blender_used": false,
+  "production_changed_during_review": false,
+  "saved_scene_archive_downloaded": false,
+  "decision": "PRESERVE_FIXED_LOWER_CITY_COVERAGE_AND_LOWER_SHRUB_HEIGHT_PROGRESS_FACADE_PLANT_APPEARANCE_REJECTED",
+  "visual_pass": false,
+  "motion_pass": false,
+  "final_video_pass": false,
+  "limits": [
+    "Two exact stills do not validate the complete335..392 camera/phone motion.",
+    "Source frame count n/24 is exact; no perceptual similarity percentage is inferred.",
+    "No extra native run or new context candidate was created during review."
+  ]
+}

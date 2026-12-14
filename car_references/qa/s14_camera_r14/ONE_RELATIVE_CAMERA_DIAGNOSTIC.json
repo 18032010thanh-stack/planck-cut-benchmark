@@ -1,0 +1,605 @@
+{
+  "schema": "V01_R14_S14_ONE_READONLY_METRIC_CAMERA_DIAGNOSTIC",
+  "status": "INACTIVE_DIAGNOSTIC_REQUIRES_NATIVE_AND_WORLD_REVIEW",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_frame": 273,
+  "native_source": {
+    "plan_id": "345d8053f3c4683186b0e8cab8f7dd2a63b179040a5b3827fe0ae070433ca29d",
+    "git_sha": "93a4b46468901eb02efbdb79498ad7e7a9a92ae0",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49261551868",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "actual_native_PNG_sha256": "dababc3caa62ef0fc4a283468354b455b55f25e99485d4b5137a60b437378dcd",
+  "actual_native_receipt_sha256": "78f85f989ba8c552c1213dcfd4428de9f2f73fa88b11317d4e4b798c8054766d",
+  "reference_frame_sha256": "7217c4d1df9f1985c1d6a76b27eecd658efdd64d565104aa21f5274d39f24f29",
+  "central_native_projection_parity_max_px": 4.726643362573668e-05,
+  "source_landmarks": [
+    {
+      "id": "halo_outer_driver",
+      "pixel1080": [
+        859.0,
+        1194.0
+      ],
+      "uncertainty_px_per_coordinate": 3.0,
+      "exact_native_car_point_m": [
+        0.58721330506523,
+        -1.9081295533106102,
+        0.63213378013224
+      ]
+    },
+    {
+      "id": "halo_outer_passenger",
+      "pixel1080": [
+        297.0,
+        1196.0
+      ],
+      "uncertainty_px_per_coordinate": 3.0,
+      "exact_native_car_point_m": [
+        -0.58750172234851,
+        -1.90762656737151,
+        0.63223674069487
+      ]
+    },
+    {
+      "id": "fog_diffuser_driver",
+      "pixel1080": [
+        888.0,
+        1345.0
+      ],
+      "uncertainty_px_per_coordinate": 4.0,
+      "exact_native_car_point_m": [
+        0.631792718212313,
+        -2.057873147716437,
+        0.34088846323507754
+      ]
+    },
+    {
+      "id": "fog_diffuser_passenger",
+      "pixel1080": [
+        270.0,
+        1346.0
+      ],
+      "uncertainty_px_per_coordinate": 4.0,
+      "exact_native_car_point_m": [
+        -0.6311888202900716,
+        -2.0580645553307977,
+        0.3403623323347342
+      ]
+    },
+    {
+      "id": "windscreen_upper_driver",
+      "pixel1080": [
+        763.0,
+        891.0
+      ],
+      "uncertainty_px_per_coordinate": 10.0,
+      "exact_native_car_point_m": [
+        0.5134908556938171,
+        -0.2289530336856842,
+        1.2755894660949707
+      ]
+    },
+    {
+      "id": "windscreen_upper_passenger",
+      "pixel1080": [
+        352.0,
+        889.0
+      ],
+      "uncertainty_px_per_coordinate": 10.0,
+      "exact_native_car_point_m": [
+        -0.5134907364845276,
+        -0.2289530336856842,
+        1.2755894660949707
+      ]
+    }
+  ],
+  "source_inner_halo_holdout_px": [
+    [
+      790.0,
+      1195.0
+    ],
+    [
+      365.0,
+      1198.0
+    ]
+  ],
+  "inner_halo_uncertainty_px": 5.0,
+  "source_glass_corner_identity_uncertainty": "Approximate red/black upper-glass boundary correspondence, blur/trim sigma10px; no actor pixels fit",
+  "source_adjacent_holdouts": [
+    {
+      "frame_zero_based": 270,
+      "source_png_sha256": "f1162d98a0b29c502ca95e7553d25f9b84918ef35c6590335fa166df5ec2bc53",
+      "method": "Independent bounded source-to-source zero-mean normalized patch translation; no pose refit",
+      "pixel_uncertainty_extra": 1.5,
+      "optical_points": [
+        [
+          857.0,
+          1192.0
+        ],
+        [
+          299.0,
+          1194.0
+        ],
+        [
+          885.0,
+          1342.0
+        ],
+        [
+          272.0,
+          1343.0
+        ]
+      ],
+      "normalized_correlations": [
+        0.9719306031848576,
+        0.9713540467457922,
+        0.9958909512444534,
+        0.9977200054061136
+      ]
+    },
+    {
+      "frame_zero_based": 276,
+      "source_png_sha256": "e96fe4e35df18eca838d95c833da2fa69fec33b24f55322f046756f6399d9671",
+      "method": "Independent bounded source-to-source zero-mean normalized patch translation; no pose refit",
+      "pixel_uncertainty_extra": 1.5,
+      "optical_points": [
+        [
+          861.0,
+          1196.0
+        ],
+        [
+          295.0,
+          1198.0
+        ],
+        [
+          890.0,
+          1348.0
+        ],
+        [
+          268.0,
+          1349.0
+        ]
+      ],
+      "normalized_correlations": [
+        0.9607473826501296,
+        0.9504169734380813,
+        0.9916920543952616,
+        0.9937085730924478
+      ]
+    }
+  ],
+  "states": {
+    "actual_S273": {
+      "parameters_x_distance_height_heading_pitch_roll_lens": [
+        0.0,
+        6.2999999,
+        1.3,
+        -0.012697724507770014,
+        -0.03965849312009464,
+        0.0,
+        43.0
+      ],
+      "camera_origin_car_m": [
+        0.0,
+        -6.2999999,
+        1.3
+      ],
+      "camera_forward": [
+        -0.012687399408167021,
+        0.9991331533931321,
+        -0.03964809815052311
+      ],
+      "points_pixels": [
+        [
+          874.5642403857116,
+          1216.8153717441314
+        ],
+        [
+          264.2901065967152,
+          1215.5505839224993
+        ],
+        [
+          908.3581822308702,
+          1384.7134315042863
+        ],
+        [
+          230.99200366556488,
+          1383.0869584030875
+        ],
+        [
+          763.4723752618804,
+          878.2469211654595
+        ],
+        [
+          375.2244886047891,
+          878.2270872086332
+        ]
+      ],
+      "residual_pixels": [
+        [
+          15.564240385711628,
+          22.815371744131426
+        ],
+        [
+          -32.70989340328481,
+          19.5505839224993
+        ],
+        [
+          20.35818223087017,
+          39.71343150428629
+        ],
+        [
+          -39.00799633443512,
+          37.086958403087465
+        ],
+        [
+          0.47237526188041556,
+          -12.753078834540474
+        ],
+        [
+          23.224488604789087,
+          -10.77291279136682
+        ]
+      ],
+      "optical_coordinate_RMS_px": 29.798548018281593,
+      "glass_coordinate_RMS_px": 14.302942696455979,
+      "all_coordinate_RMS_px": 25.693586085336364,
+      "source_uncertainty_normalized_RMS": 6.830268672490768,
+      "holdout_inner_halo_pixels": [
+        [
+          799.6512146010548,
+          1220.6161457254775
+        ],
+        [
+          339.0338733653488,
+          1219.5348454386321
+        ]
+      ],
+      "holdout_inner_halo_residual_px": [
+        [
+          9.65121460105479,
+          25.61614572547751
+        ],
+        [
+          -25.966126634651175,
+          21.534845438632146
+        ]
+      ],
+      "holdout_roof_y_min": 845.712227494592,
+      "holdout_roof_y_source": 869.0,
+      "holdout_roof_uncertainty_px": 7.0,
+      "holdout_roof_y_error": -23.287772505408043,
+      "holdout_splitter_low_near_center": 1538.0814829949795,
+      "holdout_splitter_low_source": 1454.0,
+      "holdout_splitter_uncertainty_px": 7.0,
+      "holdout_splitter_y_error": 84.08148299497952,
+      "holdout_front_band_x_extrema": [
+        100.54810653886221,
+        1037.1149970904132
+      ],
+      "holdout_front_source_x_extrema": [
+        122.0,
+        1025.0
+      ],
+      "holdout_front_x_error": [
+        -21.451893461137786,
+        12.114997090413226
+      ],
+      "holdout_front_x_uncertainty_px": 8.0,
+      "holdout_front_y_band": [
+        1170,
+        1210
+      ],
+      "holdout_front_projection_is_not_a_full_visibility_render": true,
+      "adjacent_frame_optic_RMS_px": {
+        "270": 32.11730742133512,
+        "276": 27.578978181884064
+      }
+    },
+    "one_bounded_metric_camera_diagnostic": {
+      "parameters_x_distance_height_heading_pitch_roll_lens": [
+        -0.23309865839382712,
+        9.722290460322043,
+        1.2508004812244693,
+        0.01971174396392463,
+        -0.016238385183017127,
+        -0.00023333840609030934,
+        70.41567837275575
+      ],
+      "camera_origin_car_m": [
+        -0.23309865839382712,
+        -9.722290460322043,
+        1.2508004812244693
+      ],
+      "camera_forward": [
+        0.019707868857956605,
+        0.9996739157983121,
+        -0.016237671555577978
+      ],
+      "points_pixels": [
+        [
+          859.2327677438169,
+          1195.4107964647906
+        ],
+        [
+          295.76557058311596,
+          1196.3520341096184
+        ],
+        [
+          888.441537449318,
+          1343.1390498425444
+        ],
+        [
+          271.1948850736574,
+          1344.9931547359283
+        ],
+        [
+          760.9882657412422,
+          889.1636887374585
+        ],
+        [
+          354.88507506711113,
+          889.2375432743183
+        ]
+      ],
+      "residual_pixels": [
+        [
+          0.23276774381690757,
+          1.4107964647905646
+        ],
+        [
+          -1.2344294168840406,
+          0.35203410961844384
+        ],
+        [
+          0.44153744931804795,
+          -1.8609501574555907
+        ],
+        [
+          1.1948850736574173,
+          -1.0068452640716714
+        ],
+        [
+          -2.0117342587577696,
+          -1.8363112625414715
+        ],
+        [
+          2.8850750671111314,
+          0.237543274318341
+        ]
+      ],
+      "optical_coordinate_RMS_px": 1.1063368621235923,
+      "glass_coordinate_RMS_px": 1.9874102955125108,
+      "all_coordinate_RMS_px": 1.4603381101302166,
+      "source_uncertainty_normalized_RMS": 0.28128692840130076,
+      "holdout_inner_halo_pixels": [
+        [
+          789.9208195442045,
+          1196.388989392907
+        ],
+        [
+          367.9785774409747,
+          1196.9860237316675
+        ]
+      ],
+      "holdout_inner_halo_residual_px": [
+        [
+          -0.07918045579549471,
+          1.3889893929069785
+        ],
+        [
+          2.978577440974675,
+          -1.0139762683324989
+        ]
+      ],
+      "holdout_roof_y_min": 855.4223246790654,
+      "holdout_roof_y_source": 869.0,
+      "holdout_roof_uncertainty_px": 7.0,
+      "holdout_roof_y_error": -13.577675320934645,
+      "holdout_splitter_low_near_center": 1466.632067067337,
+      "holdout_splitter_low_source": 1454.0,
+      "holdout_splitter_uncertainty_px": 7.0,
+      "holdout_splitter_y_error": 12.632067067336948,
+      "holdout_front_band_x_extrema": [
+        129.30676706092294,
+        1017.3664870221137
+      ],
+      "holdout_front_source_x_extrema": [
+        122.0,
+        1025.0
+      ],
+      "holdout_front_x_error": [
+        7.306767060922937,
+        -7.633512977886312
+      ],
+      "holdout_front_x_uncertainty_px": 8.0,
+      "holdout_front_y_band": [
+        1170,
+        1210
+      ],
+      "holdout_front_projection_is_not_a_full_visibility_render": true,
+      "adjacent_frame_optic_RMS_px": {
+        "270": 2.509354320151468,
+        "276": 2.717809368453503
+      }
+    }
+  },
+  "solver": {
+    "calls": 1,
+    "success": true,
+    "nfev": 19,
+    "message": "`ftol` termination condition is satisfied.",
+    "lower_bounds": [
+      -1.5,
+      4.0,
+      0.7,
+      -0.2,
+      -0.15,
+      -0.04,
+      25.0
+    ],
+    "upper_bounds": [
+      1.5,
+      14.0,
+      1.8,
+      0.2,
+      0.05,
+      0.04,
+      100.0
+    ],
+    "active_mask": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "Jacobian_singular_values": [
+      2310.8927626298846,
+      2307.5412589913994,
+      186.58495643574776,
+      23.938703884891382,
+      11.640329743501846,
+      10.938015382894795,
+      0.08128365797046391
+    ]
+  },
+  "fixed_world_direction_projection_example": {
+    "world_points_m": [
+      [
+        0.0,
+        24.865,
+        0.0
+      ],
+      [
+        0.0,
+        24.865,
+        15.0
+      ],
+      [
+        0.0,
+        24.865,
+        30.0
+      ],
+      [
+        0.0,
+        79.865,
+        0.0
+      ],
+      [
+        0.0,
+        79.865,
+        15.0
+      ],
+      [
+        0.0,
+        79.865,
+        30.0
+      ],
+      [
+        0.0,
+        179.865,
+        0.0
+      ],
+      [
+        0.0,
+        179.865,
+        15.0
+      ],
+      [
+        0.0,
+        179.865,
+        30.0
+      ]
+    ],
+    "baseline": [
+      [
+        569.0966404867196,
+        964.2530797834798
+      ],
+      [
+        569.6597570565416,
+        -154.22301150066164
+      ],
+      [
+        570.2451001324293,
+        -1316.845940153099
+      ],
+      [
+        569.1271850007004,
+        903.5848088815255
+      ],
+      [
+        569.3293576845945,
+        502.0244120389589
+      ],
+      [
+        569.5343565587536,
+        94.85056602748136
+      ],
+      [
+        569.1365282290917,
+        885.0270570211746
+      ],
+      [
+        569.2298932895412,
+        699.5830593297491
+      ],
+      [
+        569.3238586313349,
+        512.9467679508953
+      ]
+    ],
+    "candidate": [
+      [
+        491.22034898777736,
+        1034.2720727682984
+      ],
+      [
+        490.4948587520578,
+        -598.17960058471
+      ],
+      [
+        489.75904965072607,
+        -2253.8501245938173
+      ],
+      [
+        475.7270614875948,
+        951.3904915375574
+      ],
+      [
+        475.40521004718505,
+        321.85591299003715
+      ],
+      [
+        475.0816015506174,
+        -311.1154300674741
+      ],
+      [
+        470.56853868667315,
+        923.794893989253
+      ],
+      [
+        470.40989419889866,
+        626.4268193002829
+      ],
+      [
+        470.2508412478667,
+        328.29310860247267
+      ]
+    ],
+    "interpretation": "Illustrative fixed world points, not identified source architectural landmarks; lens/pose changes affect the environment too"
+  },
+  "front_widebody_module_sha256": "5d4822a32d9a349cce45396f50cddb7eaac13d2746d50aed8573d27c5e48314e",
+  "front_widebody_data_sha256": "ea2ce7a48516c4f85e368cc8d2386d7f0c129bf3d589d90f2920b8b645ff0ca8",
+  "car_scale_shape_track_wheelbase_contact_and_materials_changed": false,
+  "production_source_changed": false,
+  "local_Blender_or_render_used": false,
+  "source_pixels_as_production_asset": false,
+  "visual_pass": false,
+  "motion_pass": false
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "ACTUAL_T_CURRENCY_FOUR_FRAME_REVIEW_R14",
+  "run_id": 49263518484,
+  "source_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+  "run_attempt": 1,
+  "actual_owned_jobs": {
+    "387": {
+      "job_id": 151563248149,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "393": {
+      "job_id": 151563248595,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "395": {
+      "job_id": 151563248633,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "398": {
+      "job_id": 151563248819,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "frames": [
+    {
+      "frame_zero_based": 387,
+      "timestamp_seconds": 16.125,
+      "report": "car_references/qa/r13_recovery/ACTUAL_T_CURRENCY_F387_REVIEW.json",
+      "report_sha256": "871f3d8a921ce686b8a9e825420a3bcc63a7baab88fa58a5d7e8ee363dba822a",
+      "native_png_sha256": "8b5128e945e21d92e07544f0ecb18a56ace8001958eecd0f9b142c404bbf76b1",
+      "native_capture_note_mask_object_count": 37,
+      "technical_status": "PASS_NATIVE_FX_PACKED_BINDING_AND_WHITE_EQUATION",
+      "white_alpha": 0.49456521470344994,
+      "decision": "PRESERVE_NATIVE_WHITE_RECOVERY_RIGID_CANDIDATE_TECHNICALLY_VALID_F387_LAYOUT_NOT_ACCEPTED",
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    {
+      "frame_zero_based": 393,
+      "timestamp_seconds": 16.375,
+      "report": "car_references/qa/r13_recovery/ACTUAL_T_CURRENCY_F393_REVIEW.json",
+      "report_sha256": "1981540c14ebb7c9e8413e8dee898448882a5772108a48278fdb26a8dfc9cf4a",
+      "native_png_sha256": "5bc38631fd4b0ba9c79a4178324aa19542d93e58457cdee3089e48661ac4269c",
+      "native_capture_note_mask_object_count": 31,
+      "technical_status": "PASS_NATIVE_FX_PACKED_BINDING_AND_WHITE_EQUATION",
+      "white_alpha": 0.6602170248140942,
+      "decision": "PRESERVE_LOCAL_B_G_PLACEMENT_PROGRESS_WHOLE_CURRENCY_LAYOUT_STILL_REJECTED_PENDING395398_AND_MOTION",
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    {
+      "frame_zero_based": 395,
+      "timestamp_seconds": 16.458333333333332,
+      "report": "car_references/qa/r13_recovery/ACTUAL_T_CURRENCY_F395_REVIEW.json",
+      "report_sha256": "ff16dbe324431f7644bd1b9f017b6956a35cf769f8f3051771738f7aff231757",
+      "native_png_sha256": "fa70c60295f2fc1c63162e587593cd8ee88996b62f94cb4ab86e2af32a8ad05d",
+      "native_capture_note_mask_object_count": 27,
+      "technical_status": "PASS_NATIVE_FX_PACKED_BINDING_WHITE_DISABLED_AS_DECLARED",
+      "white_alpha": 0.0,
+      "decision": "PRESERVE_B_G_PLACEMENT_PROGRESS_AT393395_FULL_LAYOUT_AND_MOTION_NOT_ACCEPTED",
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    {
+      "frame_zero_based": 398,
+      "timestamp_seconds": 16.583333333333332,
+      "report": "car_references/qa/r13_recovery/ACTUAL_T_CURRENCY_F398_REVIEW.json",
+      "report_sha256": "6e695063e56998ccca86902495703d0280c3e4b71c9e4419e0391b3411ba47d2",
+      "native_png_sha256": "c7c445c3c911518c6fbf5abd851eb212b19d8b91999d7ee95b7fb5c20809b870",
+      "native_capture_note_mask_object_count": 22,
+      "technical_status": "PASS_NATIVE_FX_PACKED_BINDING_WHITE_NOT_APPLICABLE_AT398",
+      "white_alpha": null,
+      "decision": "PRESERVE_LOCAL_B_PLACEMENT_IMPROVEMENT_FULL_LAYOUT_AND_G_EXIT_TIMING_NOT_ACCEPTED",
+      "visual_pass": false,
+      "motion_pass": false
+    }
+  ],
+  "scope": {
+    "configured_note_identities": 38,
+    "changed_ids": [
+      4,
+      11
+    ],
+    "protected_other_pose_count": 36,
+    "fixed_intrinsic_long_arc_m": 0.155956,
+    "source_particle_identity_and_visible_count": "UNKNOWN",
+    "all_four_native_source_bindings_verified": true,
+    "all_four_archives_size_SHA256_CRC_verified": true,
+    "actual_generated_image_save_reopen_verified": true,
+    "saved_scene_archive_downloaded": false,
+    "local_blender_used": false,
+    "production_changed_during_review": false
+  },
+  "conclusions": [
+    "The two selected source-semantic notes improve local left-side placement at393 and395. B also has a closer cropped horizontal footprint at398. Preserve this geometry progress.",
+    "387 preserves the prior display-white recovery but the early pair/cluster and other notes still differ materially; selected early identity remains inferred.",
+    "The missing folded foreground occluder over G at393/395 and remaining central/lower paper gaps are geometry/trajectory/occlusion problems, not loss of FX binding or display-white suppression.",
+    "Readable native scans retain different apparent pyramid/seal ordering from source. No source raster or per-frame texture replacement was introduced.",
+    "G authored exit by398 is technically confirmed but source identity is not sufficiently resolved to accept exact exit timing.",
+    "Other36 producer poses are strictly protected. Their projected overlaps may change with the moved two notes; protection is not a claim that all final pixels remain unchanged.",
+    "The scene contains no actors during this environment stage. Empty actor space alone is not counted as a paper-layout defect.",
+    "Four separated stills do not prove frame-to-frame motion, pose-hold cadence, the392/393 camera cut, or tail clearance. Whole currency layout and final video remain rejected."
+  ],
+  "white_contract": {
+    "387": "Active alpha0.49456521470344994, retained-file equation verified",
+    "393": "Active alpha0.6602170248140942, retained-file equation verified",
+    "395": "Explicitly disabled, alpha0",
+    "398": "Not applicable, null operator"
+  },
+  "next_validation": "Preserve accepted local B/G placement; resolve next measured foreground-paper geometry/order before another candidate. When the next layout is ready, verify source-fps383..402 as a contiguous20-frame native clip with same-frame source comparison; no random note count target.",
+  "technical_pass": true,
+  "whole_layout_visual_pass": false,
+  "motion_pass": false,
+  "complete_video_pass": false,
+  "public_artifact_scope": "Textual findings, native hashes and sparse authored metadata only. Reference-derived comparison boards remain private."
+}

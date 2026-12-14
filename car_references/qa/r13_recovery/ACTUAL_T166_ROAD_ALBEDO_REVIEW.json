@@ -1,0 +1,31 @@
+{
+  "schema": "ACTUAL_T_ROAD_ALBEDO_REVIEW_R14",
+  "run_id": 49263518484,
+  "source_commit": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+  "plan_id": "6190fcbcd81b1a1f472e71e20f0e5a02f570d17709890bd32144bbb33192188c",
+  "frame_zero_based": 166,
+  "timestamp_seconds": 6.916666666666667,
+  "PNG_sha256": "e40324855fbd4daf08d67f0dda39b7da6085335f368715a3af6a34b41b728474",
+  "reference_frame_sha256": "e4f1f163b33e7f3deba8635761ef2e2da6c8fe912568939f2352d43a18efbc8e",
+  "technical_runtime_plan_png_verified": true,
+  "saved_reopened_generated_images_exact": true,
+  "unpacked_external_resources": 0,
+  "auxiliary_capture": null,
+  "scene_receipt_sha256": "494ac3e36076614eb1e972dc5fc9438669815b02449d0a8f510c986984de111f",
+  "scene_ZIP_not_downloaded": true,
+  "private_board": "/workspace/scratch/402d7626200e/evidence/r13t/PRIVATE_SOURCE_NATIVE_F000166.jpg",
+  "visual_review": "PENDING_ROOT_VIEW",
+  "visual_pass": false,
+  "motion_pass": false,
+  "actual_visual_review": {
+    "root_viewed_source_S_T": true,
+    "status": "BRIGHTNESS_PARTIAL_GAIN_HUE_AND_DETAIL_STILL_WRONG",
+    "findings": [
+      "The original licensed diffuse map brightens the previously dark road, but makes its visible hue gray-green; the source road remains warm reddish-brown.",
+      "T does not meet the road appearance target. Retain the one-factor diagnosis, not an appearance acceptance.",
+      "Fine streaked concrete detail remains stronger than the source road. Markings, banking geometry and skyline also differ.",
+      "Car paint remains golden and dark relative to the source red-white bonnet highlight. The X coupled camera/field evidence is still pending; no paint correction is inferred solely from road brightness.",
+      "No motion or complete-video acceptance follows from these two stills."
+    ]
+  }
+}

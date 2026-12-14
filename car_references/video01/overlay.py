@@ -12,6 +12,7 @@ from pathlib import Path
 import time
 
 import bpy
+from . import title_letterforms_r14 as letterforms
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 FONT_PATH = REPOSITORY / "shared/fonts/LuckiestGuy-Regular.ttf"
@@ -32,6 +33,8 @@ def producer_identity() -> dict:
         raise FileNotFoundError(FONT_PATH)
     return {"module": "car_references/video01/overlay.py", "module_sha256": _sha(Path(__file__)),
             "font": "shared/fonts/LuckiestGuy-Regular.ttf", "font_sha256": _sha(FONT_PATH),
+            "font_role": "Fallback for other titles; V01 literal uses authored semantic vector glyphs",
+            "authored_letterforms": letterforms.identity(),
             "title_bounds_uv": list(TITLE_BOUNDS), "radius_pixels_at_1080": 14,
             "title_samples": TITLE_SAMPLES, "color_transform": "Standard", "display_device": "sRGB"}
 
@@ -122,42 +125,50 @@ def render_title_overlay(text: str, width: int, height: int, destination: Path, 
         overlay.collection.objects.link(rectangle)
         owned_objects.append(rectangle)
 
-        font = bpy.data.fonts.load(str(FONT_PATH), check_existing=True)
-        curve = bpy.data.curves.new("V01 native title lettering", "FONT")
-        owned_curves.append(curve)
-        curve.body = text
-        curve.font = font
-        curve.size = 1
-        curve.align_x = "CENTER"
-        curve.align_y = "CENTER"
-        curve.extrude = 0
-        curve.bevel_depth = 0
-        curve.resolution_u = 12
-        curve.materials.append(black)
-        letters = bpy.data.objects.new(curve.name, curve)
-        overlay.collection.objects.link(letters)
-        owned_objects.append(letters)
-        overlay.view_layers[0].update()
-        minimum_x = min(p[0] for p in letters.bound_box)
-        maximum_x = max(p[0] for p in letters.bound_box)
-        minimum_y = min(p[1] for p in letters.bound_box)
-        maximum_y = max(p[1] for p in letters.bound_box)
-        if maximum_x <= minimum_x or maximum_y <= minimum_y:
-            raise RuntimeError("Native font produced no measurable title geometry")
         pixel_scale = width/1080
-        # F131 black lettering bbox is 157..922 by292..359 at1080x1920.
-        # R03 had the correct width but only48px ink height. The source uses
-        # taller lettering; fit both measured axes rather than undersizing Y
-        # to the unmodified font's advance width.
-        # C82/114/438/483 native ink bbox159..920,291..361 versus
-        # reference157..922,292..359: widen4px, shorten3px and center.5px up.
-        # This adjusts native font geometry; no source raster enters render.
-        scale_x=(x1-x0-32*pixel_scale)/(maximum_x-minimum_x)
-        scale_y=69*pixel_scale/(maximum_y-minimum_y)
-        letters.scale=(scale_x,scale_y,1)
-        letters.location=((x0+x1)/2-scale_x*(minimum_x+maximum_x)/2,
-                          height*.5-325.5*height/1920-scale_y*(minimum_y+maximum_y)/2,.02)
-        overlay.view_layers[0].update()
+        if text == letterforms.TEXT:
+            glyph_objects, glyph_curves, lettering_proof = letterforms.build_letterforms(
+                overlay, black, width, height)
+            owned_objects.extend(glyph_objects)
+            owned_curves.extend(glyph_curves)
+        else:
+            font = bpy.data.fonts.load(str(FONT_PATH), check_existing=True)
+            curve = bpy.data.curves.new("V01 native title lettering", "FONT")
+            owned_curves.append(curve)
+            curve.body = text
+            curve.font = font
+            curve.size = 1
+            curve.align_x = "CENTER"
+            curve.align_y = "CENTER"
+            curve.extrude = 0
+            curve.bevel_depth = 0
+            curve.resolution_u = 12
+            curve.materials.append(black)
+            letters = bpy.data.objects.new(curve.name, curve)
+            overlay.collection.objects.link(letters)
+            owned_objects.append(letters)
+            overlay.view_layers[0].update()
+            minimum_x = min(p[0] for p in letters.bound_box)
+            maximum_x = max(p[0] for p in letters.bound_box)
+            minimum_y = min(p[1] for p in letters.bound_box)
+            maximum_y = max(p[1] for p in letters.bound_box)
+            if maximum_x <= minimum_x or maximum_y <= minimum_y:
+                raise RuntimeError("Native font produced no measurable title geometry")
+            pixel_scale = width/1080
+            # F131 black lettering bbox is 157..922 by292..359 at1080x1920.
+            # R03 had the correct width but only48px ink height. The source uses
+            # taller lettering; fit both measured axes rather than undersizing Y
+            # to the unmodified font's advance width.
+            # C82/114/438/483 native ink bbox159..920,291..361 versus
+            # reference157..922,292..359: widen4px, shorten3px and center.5px up.
+            # This adjusts native font geometry; no source raster enters render.
+            scale_x=(x1-x0-32*pixel_scale)/(maximum_x-minimum_x)
+            scale_y=69*pixel_scale/(maximum_y-minimum_y)
+            letters.scale=(scale_x,scale_y,1)
+            letters.location=((x0+x1)/2-scale_x*(minimum_x+maximum_x)/2,
+                              height*.5-325.5*height/1920-scale_y*(minimum_y+maximum_y)/2,.02)
+            overlay.view_layers[0].update()
+            lettering_proof = {'method': 'LICENSED_NATIVE_FONT_FALLBACK', 'font_sha256': identity['font_sha256']}
         render_start = time.monotonic()
         bpy.ops.render.render(write_still=True, scene=overlay.name)
         render_seconds = time.monotonic()-render_start
@@ -178,11 +189,12 @@ def render_title_overlay(text: str, width: int, height: int, destination: Path, 
                                       and yellow_sample[2] < .03 and yellow_sample[3] > .97):
             raise RuntimeError("Title transparency or Standard yellow sample failed native render verification")
         return {**identity, "text": text, "width": width, "height": height,
+                "lettering": lettering_proof,
                 "sha256": _sha(destination), "bytes": destination.stat().st_size,
                 "engine": "CYCLES", "device": "CPU", "blender_version": bpy.app.version_string,
                 "render_seconds": round(render_seconds, 3), "total_seconds": round(time.monotonic()-start, 3),
                 "corner_alpha": corner_alpha, "yellow_sample_linear_rgba": yellow_sample,
-                "provenance": "NATIVE_BLENDER_FONT_AND_MESH_RENDER_NO_REFERENCE_PIXELS"}
+                "provenance": "NATIVE_BLENDER_SEMANTIC_CURVES_OR_LICENSED_FONT_AND_MESH_NO_REFERENCE_PIXELS"}
     finally:
         if bpy.context.window and bpy.context.window.scene == overlay:
             bpy.context.window.scene = main_scene

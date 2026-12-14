@@ -679,6 +679,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         from . import sunset_camera_r13
         location_data=build_sunset_context(calibration=sunset_camera_r13)
         receipt['sunset_world_context']=location_data['s08_context_diagnostics']
+    elif shot==14:
+        from .neon_registered_context_r14 import build_registered_context
+        location_data=build_registered_context(common)
     else:
         location_data=common.build_location(environment) or {}
     if environment=='garage':
@@ -809,8 +812,12 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['bridge_motion_fit']=motion_receipt(frame)
     elif shot==14:
         position=(0,-.18*u,0);spin=.18*u/.3208
-        camera_location=(0,-6.30-.18*u,1.30);target=(-.08,-.18*u,1.05);lens=43
-        focus=5.4
+        from .neon_registered_context_r14 import camera_pose as neon_camera_pose
+        neon_camera=neon_camera_pose(frame)
+        camera_location=neon_camera['location'];target=neon_camera['target']
+        lens=neon_camera['lens'];roll=neon_camera['roll']
+        focus=neon_camera['focus'];shift_y=neon_camera['shift_y']
+        receipt['neon_registered_camera_r14']=neon_camera['diagnostics']
     elif shot==15:
         from .campus_relative_motion import camera_pose as campus_camera_pose
         campus_camera=campus_camera_pose(frame)
@@ -1021,6 +1028,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['sunset_joint_field_r14']=refine_sunset_joint_field(frame)
         from .sunset_road_albedo_r13 import refine_sunset_road_albedo
         receipt['sunset_road_albedo_r13']=refine_sunset_road_albedo(frame)
+        from .sunset_road_warm_material_r14 import apply_warm_road_material
+        receipt['sunset_road_warm_material_r14']=apply_warm_road_material(frame)
         from .sunset_left_bank_r13 import refine_sunset_left_bank
         receipt['sunset_left_bank_r13']=refine_sunset_left_bank(location_data,frame)
     if shot==15:
@@ -1039,13 +1048,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
                                       role=guide['role'])
             extras[name]['contact_inference']='Joint20cm phone/camera structural candidate; final anatomy and contact unapproved'
     if shot==14:
-        cam.data.dof.focus_distance=5.0
-        cam.data.dof.aperture_fstop=2.0
-        cam.data.dof.aperture_blades=7
-        receipt['neon_native_depth_of_field']={
-            'focus_distance_m':5.0,'aperture_fstop':2.0,'blades':7,
-            'basis':'Balance measured4.16m hood and6.284m seated eye depth; smaller actual tower light patches, then background DOF',
-            'status':'CANDIDATE_PENDING_GITHUB_IMAGE_QA'}
+        from .neon_registered_context_r14 import configure_depth_of_field
+        receipt['neon_native_depth_of_field']=configure_depth_of_field(cam)
     if shot in {1,2,3,4,6}:
         if shot in {4,6}:
             from .lookout_phone_bundle import build_shared_context

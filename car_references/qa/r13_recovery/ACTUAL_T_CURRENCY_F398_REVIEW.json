@@ -1,0 +1,206 @@
+{
+  "schema": "ACTUAL_T_CURRENCY_F398_REVIEW_R14",
+  "frame_zero_based": 398,
+  "timestamp_seconds": 16.583333333333332,
+  "source": {
+    "plan_id": "6190fcbcd81b1a1f472e71e20f0e5a02f570d17709890bd32144bbb33192188c",
+    "git_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49263518484",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "technical_status": "PASS_NATIVE_FX_PACKED_BINDING_WHITE_NOT_APPLICABLE_AT398",
+  "native_PNG": {
+    "width": 720,
+    "height": 1280,
+    "channels": 3,
+    "bytes": 976590,
+    "sha256": "c7c445c3c911518c6fbf5abd851eb212b19d8b91999d7ee95b7fb5c20809b870"
+  },
+  "artifacts": [
+    {
+      "id": 16745810158,
+      "name": "car-frames-49263518484-1-v01-007-000398-000398",
+      "size": 976736,
+      "sha": "ff5c5be7f57ae428afd46399468835df88f34c1a82628ee981c155cc61b0eca6",
+      "source_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+      "run_id": 49263518484,
+      "size_sha256_crc_verified": true
+    },
+    {
+      "id": 16745126426,
+      "name": "car-receipts-49263518484-1-v01-007-000398-000398",
+      "size": 3876045,
+      "sha": "08660e4ddeab259d5ba896d6eabc87bd774841dcb38ac6e2f60fad33eff7edec",
+      "source_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+      "run_id": 49263518484,
+      "size_sha256_crc_verified": true
+    }
+  ],
+  "full_private_technical_verification_sha256": "a7ba68ca980ffa0f2180f526e86c2872e12146cfa68b99178244cc888a320e43",
+  "source_reference": {
+    "video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "exact_png_sha256": "11e5d93ad46a638ee87773b80c966ebdbf3cdc070a47e450dcc2319ed033920d",
+    "method": "Original zero-based source frame398 at n/24; 1080x1920 source resized only for private display"
+  },
+  "native_FX": {
+    "enabled": true,
+    "files": [
+      {
+        "role": "RGBA",
+        "file": "receipts/currency_fx/frame_000398_V01_S19_linear.exr",
+        "width": 720,
+        "height": 1280,
+        "channels": {
+          "A": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          },
+          "B": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          },
+          "G": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          },
+          "R": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          }
+        },
+        "data_window": [
+          0,
+          0,
+          719,
+          1279
+        ],
+        "compression": "ZIP",
+        "scanline_blocks": 80,
+        "chromaticities": null,
+        "bytes": 1570696,
+        "sha256": "b03eedd1be8c146f3ced4daf3ef33fe17b6a60e1c5568431cdf9c6874b70c785",
+        "decoded_float32_sha256": "5776374575b5f17416cc020501befb7568b87f5bf3cfe5e01b2105d992c92951"
+      },
+      {
+        "role": "note_mask",
+        "file": "receipts/title_occlusion/frame_000398_FX_V01_S19_0398.png",
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "bytes": 46703,
+        "sha256": "b687b785076468c5c03473ff61b1c6a5604bb08d4a685ae34ee1706ac080a0fd",
+        "decoded_float32_sha256": "5fc7cc695a30c5c3f149881f030dbad26a49ebf0564b97c17ac5e73c294eba95"
+      }
+    ],
+    "additional_scene_renders": 1,
+    "render_seconds": 13.027,
+    "main_composite_sha256": "e288e9fd37939a22dfef180899709e9d0c742fe60fe9ad7f75e8239e0c387af7"
+  },
+  "white_display": null,
+  "white_alpha": null,
+  "capture_state_restored_exact": true,
+  "generated_reopen": {
+    "status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+    "producer_sha256": "c4b7af582975549d4d1d5c6a19d818ff02b443533ddef746638338c93891bdd8",
+    "image_count": 33,
+    "visual_quality_proven": false
+  },
+  "rigid_candidate_binding": {
+    "SOLD_camera_white_studio_scans_unchanged": true,
+    "constant_evaluated_long_arc_m": 0.15595599999999998,
+    "data_sha256": "69cb76a763775a309a251f8293a8d4cdea8f452866ede2eee77ab1cfda678d20",
+    "depth_inferred_from_native_gate_and_projected_width": true,
+    "intrinsic_unit_anchor_frame": 393,
+    "limits": [
+      "Existing slot IDs4/11 are assigned to source B/G semantics; source particle IDs/count are unknown.",
+      "Complete current source-native flat units at393 are frozen; no arbitrary per-vertex or UV edit. Twist/curl/aspect stay the same.",
+      "The pre-similarity size/depth compensate inherited factor0.5 through387,1 from388, preserving evaluated rigid size through the held pose.",
+      "The inherited FX camera changes41mm/basis to24mm/basis at393; projected continuity is reviewed, one continuous world path across that cut is not claimed.",
+      "Manual borders and source-to-source graphic correspondences inform poses; no reference raster is packaged or used by the renderer.",
+      "Early burst and late B exit remain inferred. No source visible-count target is imposed.",
+      "Apparently mirrored source engraving remains unresolved; readable original scans/face assignment are preserved."
+    ],
+    "module_sha256": "f83e00620aeab9d48e0d9628b6ed7d14fb7b545469e4c3b0e77ef9b76b4f9bda",
+    "motion_pass": false,
+    "native_RNA_float32_location_rounding_before_strict_guard": true,
+    "phase_locked_to_source_native_anchor": true,
+    "pre_capture_similarity_compensation": 1.0,
+    "prior_isolation_receipts_scope": "Each earlier producer stage only",
+    "protected_other36_exact": true,
+    "protected_other36_pose_sha256": "7df9c49dd31237af20aa52403af25de6c43cba1dd5b0fed149848b760e45489c",
+    "protected_other_count": 36,
+    "retained_pair2_16_and_semantic9_10_exact": true,
+    "schema": "V01_R14_TWO_RIGID_LEFT_CURRENCY_TRAJECTORIES_01",
+    "selected_ids": [
+      4,
+      11
+    ],
+    "source_particle_identity_and_visible_count_recovered": false,
+    "source_raster_in_production": false,
+    "status": "CANDIDATE_PENDING_NATIVE_387_393_395_398_AND_SOURCE_FPS_383_402",
+    "visual_pass": false
+  },
+  "configured_note_identity_count": 38,
+  "native_capture_note_mask_object_count": 22,
+  "native_selected_note_bounds": [
+    {
+      "bounds_uv": [
+        -0.56267,
+        0.5207,
+        0.25093,
+        0.60656
+      ],
+      "center_uv": [
+        -0.09386,
+        0.5596
+      ],
+      "id": 4,
+      "nearest_camera_distance_m": 0.229651,
+      "nominal_width_uv": 0.65,
+      "object": "Money burst bill 04 left_diagonal_tail",
+      "paper_profile": "flat",
+      "parent_track": "left_diagonal_tail",
+      "bounds_note": "Native full paper projection, not the occluded visible footprint"
+    }
+  ],
+  "actual_visual_observations": [
+    {
+      "status": "IMPROVED_LOCAL_FOOTPRINT",
+      "finding": "B/ID4 is now a dark, nearly horizontal note entering from the left near source vertical position and cropped right-edge footprint. J lacks that horizontal footprint. At398 its projected right edge and broad position are closer than J."
+    },
+    {
+      "status": "OPEN",
+      "finding": "B engraving still has the pyramid/seal ordering opposite to the apparent source. The source note is partly occluded by a diagonal foreground paper; native surrounding overlaps and folds remain different."
+    },
+    {
+      "status": "UNRESOLVED_TAIL_IDENTITY",
+      "finding": "G/ID11 has exited the native visible-note list at398. The late source identity is ambiguous among occluded dark papers, so this is a guard-confirmed authored exit, not a demonstrated source match."
+    },
+    {
+      "status": "REJECT_WHOLE_LAYOUT",
+      "finding": "Several remaining native notes cluster in the left-middle field with forms and overlaps unlike the source. The source has broad diagonal folded papers crossing the lower field that the native layout does not reproduce. Actor-free cabin space alone is not treated as a currency mismatch."
+    },
+    {
+      "status": "PRESERVED",
+      "finding": "The display-white operator is not applicable at398. Its absence is confirmed by receipts; missing overlaps cannot be attributed to the white wipe."
+    }
+  ],
+  "scope_notes": [
+    "38 configured identities are not a measured source visible count.",
+    "The two notes retain fixed intrinsic metric geometry; their image size comes from depth and rotation.",
+    "These are separated exact stills, not proof of smooth continuous motion at24fps.",
+    "Actors are absent in this environment stage. No shader/opacity/source edit was made after viewing these frames."
+  ],
+  "private_boards": [
+    "evidence/r13t/PRIVATE_SOURCE_J_T_TRIPLE_F000398.jpg",
+    "evidence/r13t/PRIVATE_SELECTED_NOTE_B_SOURCE_J_T_F398.jpg"
+  ],
+  "comparisons_actually_viewed": true,
+  "visual_pass": false,
+  "motion_pass": false,
+  "complete_video_pass": false,
+  "decision": "PRESERVE_LOCAL_B_PLACEMENT_IMPROVEMENT_FULL_LAYOUT_AND_G_EXIT_TIMING_NOT_ACCEPTED",
+  "selected_G_state": "ID11 is not in this frame native visible-note list or note-mask object IDs. Its late exit was inferred; source identity after partial overlaps is insufficient to certify exact exit timing."
+}

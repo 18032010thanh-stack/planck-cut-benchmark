@@ -1,0 +1,125 @@
+{
+  "single_start": true,
+  "no_optimizer_multistart": true,
+  "fixed_axis": [
+    -0.04056328691445787,
+    0.9988768425308784,
+    -0.024488225951216327
+  ],
+  "parameters": "u572,v572,depth572,anchor_delta_rotvec_xyz,velocity_world_xyz,omega_body_axis",
+  "initial": [
+    915.0,
+    170.0,
+    2.8,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    4.7,
+    75.39822368615503
+  ],
+  "lower": [
+    850.0,
+    100.0,
+    2.1,
+    -1.6,
+    -1.6,
+    -1.6,
+    -4.0,
+    0.0,
+    -6.0,
+    32.0
+  ],
+  "upper": [
+    980.0,
+    240.0,
+    5.2,
+    1.6,
+    1.6,
+    1.6,
+    8.0,
+    22.0,
+    8.0,
+    96.0
+  ],
+  "maximum_nfev": 160,
+  "method": "Constant quaternion exponential about one inferred principal axis plus ballistic COM",
+  "explicit_branch_scope": "COM X velocity -4..8 and Y0..22m/s tests a bounded alternative to old -20m/s leftward drift; not a universal impossibility search",
+  "pale_boundary_uncertainty": {
+    "571": {
+      "points": [
+        [
+          906,
+          110
+        ],
+        [
+          911,
+          143
+        ],
+        [
+          928,
+          178
+        ],
+        [
+          946,
+          218
+        ],
+        [
+          970,
+          264
+        ],
+        [
+          995,
+          311
+        ],
+        [
+          1022,
+          358
+        ],
+        [
+          1048,
+          398
+        ]
+      ],
+      "sigma": 15.0,
+      "identity": "Conditional continuation into572; exterior left/bottom pale edge, not red/beige seam"
+    },
+    "573": {
+      "points": [
+        [
+          290,
+          132
+        ],
+        [
+          323,
+          159
+        ],
+        [
+          366,
+          188
+        ],
+        [
+          408,
+          212
+        ],
+        [
+          449,
+          230
+        ],
+        [
+          486,
+          245
+        ],
+        [
+          520,
+          255
+        ]
+      ],
+      "sigma": 18.0,
+      "identity": "Pale lower outline under housing; haze/black lower strip make exact boundary uncertain"
+    }
+  },
+  "late584plus_fitted": false,
+  "visibility575579_fitted": false
+}

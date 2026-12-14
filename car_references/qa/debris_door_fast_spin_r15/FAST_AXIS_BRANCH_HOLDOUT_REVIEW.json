@@ -1,0 +1,306 @@
+{
+  "schema": "S24_ONE_FAST_AXIS_BRANCH_HOLDOUT_REVIEW_R15",
+  "decision": "REJECT_INACTIVE_NO_NATIVE_RENDER_OR_PRODUCTION_HOOK",
+  "one_changed_method_solve": true,
+  "further_optimizer_runs": 0,
+  "fit_result_sha256": "c5739fb51bfea44c6998c2f894253b1e76c4614d6457e956d80ce147d5f4186c",
+  "prior_fit_scope_correction": "Old delta rotvec was bounded to\u00b10.35rad per axis per frame (\u00b18.4rad/s per axis); fitted norm5.1059rad/s. This excluded large angular branches. Old same-frame573 cone proof only excludes associating the lower-right red fragment with the upper housing at that same frame; it does not exclude a later association.",
+  "analytic_axis": {
+    "fixed_body_axis": [
+      -0.04056328691445787,
+      0.9988768425308784,
+      -0.024488225951216327
+    ],
+    "centroid_body": [
+      0.7484738174910555,
+      -0.14923402450157047,
+      0.614804477899073
+    ],
+    "mirror_axis_radius_m": 0.3487651994531753,
+    "maximum_mirror_sweep_m": 0.6975303989063506,
+    "specific_axis_moment_m2": 0.046578032220015275,
+    "distribution": "Uniform thin triangle area is an inference, not a measured door inertia"
+  },
+  "source_observations": {
+    "571": {
+      "zero_based_frame": 571,
+      "seconds": 23.791666666666668,
+      "sha256": "84d8d5e4bffbdfe7124f894a6cbd7e160bc263593adca22e596ef7576b057dab"
+    },
+    "572": {
+      "zero_based_frame": 572,
+      "seconds": 23.833333333333332,
+      "sha256": "7771d4802616aa4460582af6ad0a1480df5c3b6a6c74978f224f389160d6509f"
+    },
+    "573": {
+      "zero_based_frame": 573,
+      "seconds": 23.875,
+      "sha256": "e2cec75d11c2181858d31299259cd6295d1256fb7e44daea16fcd934bff7ff65"
+    },
+    "574": {
+      "zero_based_frame": 574,
+      "seconds": 23.916666666666668,
+      "sha256": "58143d8e0f1cf44b282f3413300d64c534938de1a108f1491b553c0d02a2926f"
+    },
+    "576": {
+      "zero_based_frame": 576,
+      "seconds": 24.0,
+      "sha256": "fdd8fba47df7947a34861e0323c7af3bee1a8e6535385983cef13e24592ff553"
+    },
+    "578": {
+      "zero_based_frame": 578,
+      "seconds": 24.083333333333332,
+      "sha256": "426e9ee567333eaaa9e78d1c98775404ef740f53ca4bae4424eccf5942df9105"
+    }
+  },
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "semantic_correction": {
+    "old573_samples": {
+      "307_91": "red/beige seam, not proven exterior outline",
+      "484_225": "near housing neck/pale region, not proven same boundary",
+      "646_274": "red tip near title, not proven beige contour"
+    },
+    "new_sparse_pale_observations": {
+      "571": {
+        "points": [
+          [
+            906,
+            110
+          ],
+          [
+            911,
+            143
+          ],
+          [
+            928,
+            178
+          ],
+          [
+            946,
+            218
+          ],
+          [
+            970,
+            264
+          ],
+          [
+            995,
+            311
+          ],
+          [
+            1022,
+            358
+          ],
+          [
+            1048,
+            398
+          ]
+        ],
+        "sigma": 15.0,
+        "identity": "Conditional continuation into572; exterior left/bottom pale edge, not red/beige seam"
+      },
+      "573": {
+        "points": [
+          [
+            290,
+            132
+          ],
+          [
+            323,
+            159
+          ],
+          [
+            366,
+            188
+          ],
+          [
+            408,
+            212
+          ],
+          [
+            449,
+            230
+          ],
+          [
+            486,
+            245
+          ],
+          [
+            520,
+            255
+          ]
+        ],
+        "sigma": 18.0,
+        "identity": "Pale lower outline under housing; haze/black lower strip make exact boundary uncertain"
+      }
+    },
+    "new_curve_status": "Conservative observed pale lower/left contour with15/18px uncertainty. Closest source-owned inner-trim boundary, not assigned native vertices. Haze and material seam identity remain limitations."
+  },
+  "single_solve": {
+    "nfev": 160,
+    "max_nfev": 160,
+    "success": false,
+    "message": "The maximum number of function evaluations is exceeded.",
+    "cost": 18.766759436057253,
+    "elapsed_seconds": 4.561553080002341,
+    "solution": [
+      904.7900189709094,
+      162.64187358383094,
+      3.2360707670822833,
+      0.2087434643131988,
+      -0.06964577857588375,
+      0.21641327209231576,
+      -1.9311434975260673,
+      3.3740884250990306,
+      0.8462991672000595,
+      95.99999999703888
+    ],
+    "initial_RMS": 3.7636328532638808,
+    "solution_RMS": 1.1241953312415114,
+    "active_bounds": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "trajectory": {
+    "anchor_frame": 572,
+    "fps": 24,
+    "centroid_world_anchor_m": [
+      2.4519748468170675,
+      0.22512722656652828,
+      2.4455507534519754
+    ],
+    "orientation_xyzw_anchor": [
+      0.08340884159033635,
+      0.5240261237541257,
+      -0.23911470694158404,
+      0.8131812489796014
+    ],
+    "velocity_world_anchor_m_s": [
+      -1.9311434975260673,
+      3.3740884250990306,
+      0.8462991672000595
+    ],
+    "angular_speed_rad_s": 95.99999999703888,
+    "angular_increment_rad_per_frame": 3.99999999987662,
+    "fixed_body_principal_axis": [
+      -0.04056328691445787,
+      0.9988768425308784,
+      -0.024488225951216327
+    ],
+    "gravity_world_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ]
+  },
+  "specific_rotational_energy_J_kg": 214.6315724565898,
+  "findings": [
+    {
+      "status": "FAIL_FIT_BUDGET",
+      "finding": "The only solve exhausted160 evaluations, with omega at96rad/s upper bound (4rad/frame). No successful convergence or globally best feasible solution is claimed."
+    },
+    {
+      "status": "LOCAL_MIRROR_FIT_ONLY",
+      "finding": "The572 and573 clear housing residual RMS are9.44px and4.94px. This branch reduces COM leftward speed to1.93m/s, but does not preserve the complete observed panel."
+    },
+    {
+      "status": "FAIL_571_HOLDOUT",
+      "finding": "At571 the candidate predicts the distinctive housing at x546..667,y433..530, while the observed early fragment is at the far upper-right with no housing in that predicted area. Its whole painted panel spans x568..941,y-100..618. Matching some pale points does not validate this configuration."
+    },
+    {
+      "status": "FAIL_573_FULL_TRIM",
+      "finding": "The source pale-boundary residual is45.93px RMS and102.06px maximum. Housing-only agreement cannot validate the full door; no semantic point was silently reidentified to improve this number."
+    },
+    {
+      "status": "FAIL_574_CONDITIONAL_ASSOCIATION",
+      "finding": "The predicted painted skin remains x387..808,y6..606, and housing x493..606,y447..545. The source hazy panel is approximately x150..455,y380..520 without a resolved housing; the broad candidate remains misplaced."
+    },
+    {
+      "status": "FAIL_575_579_VISIBILITY",
+      "finding": "The candidate repeatedly projects a broad panel in the upper field. At576 its painted skin is x246..805,y199..499, above the source actor head. It cannot be explained by that actor occluding the door. No opacity, title mask or hide_render workaround was introduced."
+    },
+    {
+      "status": "FAIL_CONDITIONAL_LATE_ASSOCIATION",
+      "finding": "By586 the candidate occupies x-26..430,y874..1147, rather than the later actor-right panel. That association remains conditional, so this does not prove the two groups are different objects."
+    }
+  ],
+  "projected_skin_area_QA": {
+    "571": {
+      "projected_painted_skin_pixels": 141284,
+      "projected_painted_skin_pixels_above_y640_outside_broad_title_box": 107084,
+      "scope": "Pure triangle projection union for QA, not renderer visibility or a production mask. Conservative title box130..950,275..380 is excluded only from this area statistic."
+    },
+    "572": {
+      "projected_painted_skin_pixels": 168582,
+      "projected_painted_skin_pixels_above_y640_outside_broad_title_box": 114766,
+      "scope": "Pure triangle projection union for QA, not renderer visibility or a production mask. Conservative title box130..950,275..380 is excluded only from this area statistic."
+    },
+    "573": {
+      "projected_painted_skin_pixels": 54262,
+      "projected_painted_skin_pixels_above_y640_outside_broad_title_box": 38006,
+      "scope": "Pure triangle projection union for QA, not renderer visibility or a production mask. Conservative title box130..950,275..380 is excluded only from this area statistic."
+    },
+    "574": {
+      "projected_painted_skin_pixels": 80434,
+      "projected_painted_skin_pixels_above_y640_outside_broad_title_box": 56028,
+      "scope": "Pure triangle projection union for QA, not renderer visibility or a production mask. Conservative title box130..950,275..380 is excluded only from this area statistic."
+    },
+    "576": {
+      "projected_painted_skin_pixels": 96765,
+      "projected_painted_skin_pixels_above_y640_outside_broad_title_box": 47809,
+      "scope": "Pure triangle projection union for QA, not renderer visibility or a production mask. Conservative title box130..950,275..380 is excluded only from this area statistic."
+    },
+    "578": {
+      "projected_painted_skin_pixels": 108444,
+      "projected_painted_skin_pixels_above_y640_outside_broad_title_box": 87866,
+      "scope": "Pure triangle projection union for QA, not renderer visibility or a production mask. Conservative title box130..950,275..380 is excluded only from this area statistic."
+    }
+  },
+  "private_boards": [
+    "research/s24_door_fast_spin_r15/PRIVATE_FAST_BRANCH_WIREFRAME_F571.jpg",
+    "research/s24_door_fast_spin_r15/PRIVATE_FAST_BRANCH_WIREFRAME_F572.jpg",
+    "research/s24_door_fast_spin_r15/PRIVATE_FAST_BRANCH_WIREFRAME_F573.jpg",
+    "research/s24_door_fast_spin_r15/PRIVATE_FAST_BRANCH_WIREFRAME_F574.jpg",
+    "research/s24_door_fast_spin_r15/PRIVATE_FAST_BRANCH_WIREFRAME_F576.jpg",
+    "research/s24_door_fast_spin_r15/PRIVATE_FAST_BRANCH_WIREFRAME_F578.jpg"
+  ],
+  "comparisons_actually_viewed": true,
+  "production_mutation": false,
+  "native_canary_requested": false,
+  "camera_mesh_scale_UV_materials_unchanged": true,
+  "local_Blender_used": false,
+  "source_pixels_used_in_production": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "limits": [
+    "This rejects one fixed-principal-axis ballistic branch only. It is not proof that every multi-axis C1/torque-driven path is impossible.",
+    "Late identity is not treated as a hard correspondence.",
+    "Inferred hidden motion must still satisfy visible full geometry; high angular speed alone does not fix the source silhouette.",
+    "The next method should resolve representation/semantic geometry, not repeat this optimizer with looser thresholds."
+  ],
+  "attribution": {
+    "asset": "road-bmw-m3-e46.glb",
+    "creator": "Marcio",
+    "license": "CC BY; original repository attribution/asset lock applies",
+    "sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e"
+  },
+  "actually_viewed_wireframe_frames": [
+    571,
+    573,
+    576
+  ],
+  "other_boards_generated_only": [
+    572,
+    574,
+    578
+  ]
+}

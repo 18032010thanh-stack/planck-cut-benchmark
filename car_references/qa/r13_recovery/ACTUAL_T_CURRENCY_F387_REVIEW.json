@@ -1,0 +1,228 @@
+{
+  "schema": "ACTUAL_T_CURRENCY_F387_REVIEW_R14",
+  "frame_zero_based": 387,
+  "timestamp_seconds": 16.125,
+  "source": {
+    "plan_id": "6190fcbcd81b1a1f472e71e20f0e5a02f570d17709890bd32144bbb33192188c",
+    "git_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49263518484",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "technical_status": "PASS_NATIVE_FX_PACKED_BINDING_AND_WHITE_EQUATION",
+  "native_PNG": {
+    "width": 720,
+    "height": 1280,
+    "channels": 3,
+    "bytes": 1570687,
+    "sha256": "8b5128e945e21d92e07544f0ecb18a56ace8001958eecd0f9b142c404bbf76b1"
+  },
+  "artifacts": [
+    {
+      "id": 16743389965,
+      "name": "car-frames-49263518484-1-v01-004-000387-000387",
+      "size": 1570833,
+      "sha": "af0789eeb7c607355b342c8ee5730c01f1a01455770879f245d6efb15846b2a4",
+      "source_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+      "run_id": 49263518484,
+      "size_sha256_crc_verified": true
+    },
+    {
+      "id": 16743424915,
+      "name": "car-receipts-49263518484-1-v01-004-000387-000387",
+      "size": 17651243,
+      "sha": "65c4b89ca33b4b46fc424179fdf980b7da5ba934acdf202411df5e08a2b966ef",
+      "source_sha": "8f62ecd9f85041c6dc41251f02ee048214a050f5",
+      "run_id": 49263518484,
+      "size_sha256_crc_verified": true
+    }
+  ],
+  "full_private_technical_verification_sha256": "6162dd25f09065049e323012fce13e77467667ef3ab8dafee7fd8af8abd3e461",
+  "source_reference": {
+    "video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "exact_png_sha256": "c38093fe10f95c86b08059eadfa80644787404ba1d028b13ec22e5f59be63ff5",
+    "method": "Original zero-based source frame387 at n/24; 1080x1920 source resized only in private display board"
+  },
+  "native_FX": {
+    "enabled": true,
+    "files": [
+      {
+        "role": "RGBA",
+        "file": "receipts/currency_fx/frame_000387_V01_S18_linear.exr",
+        "width": 720,
+        "height": 1280,
+        "channels": {
+          "A": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          },
+          "B": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          },
+          "G": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          },
+          "R": {
+            "pixel_type": "FLOAT32",
+            "p_linear": 0
+          }
+        },
+        "data_window": [
+          0,
+          0,
+          719,
+          1279
+        ],
+        "compression": "ZIP",
+        "scanline_blocks": 80,
+        "chromaticities": null,
+        "bytes": 6948028,
+        "sha256": "ea021d0eaf0b54f3cdf696008c76a86aca0f7b63cbde55d520664d2f64569da2",
+        "decoded_float32_sha256": "3a47c43fbee7bc72db0d58428a8870099dd6a7c67ed8d22e133b2f91190cf047"
+      },
+      {
+        "role": "note_mask",
+        "file": "receipts/title_occlusion/frame_000387_FX_V01_S18_0387.png",
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "bytes": 54090,
+        "sha256": "85c543d85c6cf8a6ff5f81af03cd490cde9e35fdc06be74a82e422d434934827",
+        "decoded_float32_sha256": "2c8d9c4fedbacac0c341817e3d5158a7548459e1c913442cb5fc4c3a50e138ed"
+      }
+    ],
+    "additional_scene_renders": 1,
+    "render_seconds": 13.9975,
+    "main_composite_sha256": "a613e2bc51fbc7eb01eb27364e66aac9c989db70d4ed61007160ecda63d24565"
+  },
+  "white_display": {
+    "frame_zero_based": 387,
+    "enabled": true,
+    "additional_scene_renders": 0,
+    "files": [
+      {
+        "role": "base_png",
+        "file": "receipts/currency_display_wipe/base_F000387_V01_S18_0387.png",
+        "sha256": "fae3d9eb81e521a8d06756d4cabf4e50bb75b7a91cfe2d95b9c8ecc09dcbecf3",
+        "bytes": 1026564,
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "pixels_sha256": "81581196c68d56f350ecaa2249d93dd3a8e2dbca8f8928d61a4a3970ace67345",
+        "alpha_sha256": null
+      },
+      {
+        "role": "native_main_png",
+        "file": "receipts/currency_display_wipe/native_main_F000387.png",
+        "sha256": "674c8ada4bba171bba4f7def4a66a81ce18aea5d4ca394c9cc03181f453ef5ee",
+        "bytes": 1451181,
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "pixels_sha256": "fa5ff3b89ec4f7f0f4e1087d6aa9773354ffdf9d0a7e86c84a8fab02ac50cb85",
+        "alpha_sha256": null
+      },
+      {
+        "role": "display_fx_png",
+        "file": "receipts/currency_display_wipe/display_fx_F000387.png",
+        "sha256": "82c6e86f24a23878d22906ccc834a144648e596be415670c1ad50dd91ceb76ec",
+        "bytes": 1189912,
+        "width": 720,
+        "height": 1280,
+        "channels": 4,
+        "pixels_sha256": "fdcfe3d3e13f3d1e30919b75a81cf774b1e10dc4ef39f1e338b41e4ab0e26312",
+        "alpha_sha256": "25ad647fc769862232ffbe91338b35ebaf3bb7ba0bb5358db2ea8f2990db89f1"
+      },
+      {
+        "role": "finished_png",
+        "file": "receipts/currency_display_wipe/finished_before_title_F000387.png",
+        "sha256": "a75cd13a0a8a88674b290fb3232e339f1ddd4947f1df9e6ff3bc3b17ac705c7a",
+        "bytes": 1565894,
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "pixels_sha256": "108f373bf9c3cadb0ce4f04086663fa59173ac75b14cfc6e4b9e09517ac35679",
+        "alpha_sha256": null
+      },
+      {
+        "role": "display_white_title",
+        "file": "receipts/currency_display_wipe/white_title_F000387.png",
+        "sha256": "ddc4a5c9f0c3698d1053f3eec207719b45b166e111c36e40d5e4b558ad5d0914",
+        "bytes": 221488,
+        "width": 720,
+        "height": 1280,
+        "channels": 4,
+        "pixels_sha256": "96ecdac5316e907f1e7138a7e02b6e1391e3286e7de488af8a9a48d8a5dde96c",
+        "alpha_sha256": "89aab3c68f5aeeca854270ec560f15449afc9b049fb71fd68f4c7ef46af14002"
+      }
+    ],
+    "native_main_sha256": "674c8ada4bba171bba4f7def4a66a81ce18aea5d4ca394c9cc03181f453ef5ee",
+    "finished_before_title_sha256": "a75cd13a0a8a88674b290fb3232e339f1ddd4947f1df9e6ff3bc3b17ac705c7a",
+    "exact_display_pixel_equation_verified": true,
+    "native_FX_and_note_mask_records_unchanged": true,
+    "quality_pass": false,
+    "motion_pass": false
+  },
+  "white_alpha": 0.49456521470344994,
+  "capture_state_restored_exact": true,
+  "generated_reopen": {
+    "status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+    "image_count": 34
+  },
+  "rigid_candidate_binding": {
+    "SOLD_camera_white_studio_scans_unchanged": true,
+    "constant_evaluated_long_arc_m": 0.15595599999999998,
+    "data_sha256": "69cb76a763775a309a251f8293a8d4cdea8f452866ede2eee77ab1cfda678d20",
+    "depth_inferred_from_native_gate_and_projected_width": true,
+    "intrinsic_unit_anchor_frame": 393,
+    "limits": [
+      "Existing slot IDs4/11 are assigned to source B/G semantics; source particle IDs/count are unknown.",
+      "Complete current source-native flat units at393 are frozen; no arbitrary per-vertex or UV edit. Twist/curl/aspect stay the same.",
+      "The pre-similarity size/depth compensate inherited factor0.5 through387,1 from388, preserving evaluated rigid size through the held pose.",
+      "The inherited FX camera changes41mm/basis to24mm/basis at393; projected continuity is reviewed, one continuous world path across that cut is not claimed.",
+      "Manual borders and source-to-source graphic correspondences inform poses; no reference raster is packaged or used by the renderer.",
+      "Early burst and late B exit remain inferred. No source visible-count target is imposed.",
+      "Apparently mirrored source engraving remains unresolved; readable original scans/face assignment are preserved."
+    ],
+    "module_sha256": "f83e00620aeab9d48e0d9628b6ed7d14fb7b545469e4c3b0e77ef9b76b4f9bda",
+    "motion_pass": false,
+    "native_RNA_float32_location_rounding_before_strict_guard": true,
+    "phase_locked_to_source_native_anchor": true,
+    "pre_capture_similarity_compensation": 0.5,
+    "prior_isolation_receipts_scope": "Each earlier producer stage only",
+    "protected_other36_exact": true,
+    "protected_other36_pose_sha256": "50008a620ba0f44eff478a28fa3215cf9f7681e53062f374eda3e354edd2b6f6",
+    "protected_other_count": 36,
+    "retained_pair2_16_and_semantic9_10_exact": true,
+    "schema": "V01_R14_TWO_RIGID_LEFT_CURRENCY_TRAJECTORIES_01",
+    "selected_ids": [
+      4,
+      11
+    ],
+    "source_particle_identity_and_visible_count_recovered": false,
+    "source_raster_in_production": false,
+    "status": "CANDIDATE_PENDING_NATIVE_387_393_395_398_AND_SOURCE_FPS_383_402",
+    "visual_pass": false
+  },
+  "configured_note_identity_count": 38,
+  "native_capture_note_mask_object_count": 37,
+  "scope_notes": [
+    "Only IDs4/11 are refitted. The receipt protects poses of36 other identities; this is not a claim that all output pixels or inter-note lighting are unchanged.",
+    "T also integrates low-city return context and front-vehicle helpers. Its phone/city base is not an isolated currency-only change from J.",
+    "F387 precedes the clearly measured393 lower-left target. Early pose of the selected identities is an inference; motion has not yet been reviewed."
+  ],
+  "actual_visual_observations": [
+    "The display-space white edit still preserves the warm/red phone-car base instead of the old uniformly gray base. The exact compositing equation passes; the source UI/base geometry remains visibly different.",
+    "The dominant large-note cluster still differs substantially from the reference in folds, orientation, visible paper fields and coverage. Those other note trajectories were preserved; rendering the two selected identities does not resolve the whole composition.",
+    "The new selected-note projections affect the upper/left cluster at387. The dense overlap does not establish source identity or a whole-layout pass;393 and later holdouts remain necessary."
+  ],
+  "private_board": "evidence/r13t/PRIVATE_SOURCE_J_T_TRIPLE_F000387.jpg",
+  "comparison_actually_viewed": true,
+  "visual_pass": false,
+  "motion_pass": false,
+  "complete_video_pass": false,
+  "decision": "PRESERVE_NATIVE_WHITE_RECOVERY_RIGID_CANDIDATE_TECHNICALLY_VALID_F387_LAYOUT_NOT_ACCEPTED"
+}

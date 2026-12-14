@@ -1,4 +1,4 @@
-# CAR REFERENCES — R14Z current production checkpoint
+# CAR REFERENCES — R14AA current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -8,7 +8,21 @@ The user confirmed Stage 2 on 14 December 2026 (Asia/Bangkok). Continue autonomo
 
 Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-v1v2-20261213`. Recovered inputs, 37 locked assets, latest source and actual evidence are accessible. Do not redownload all history. Original V01 SHA256 is `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`; V02 SHA256 is `e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6`.
 
-## Z current native request
+## AA current native request
+
+Parent Z is `0105e3ddc60e683c487682e48a83181527732261`, tree `65a4ef2b0ec4c225bdfaab10ea970ff901d71626`, run `49275508851`. AA requests **166,181,270,273,276**, five independent GitHub jobs at720×1280/32samples with saved scenes.
+
+S14 now integrates the one coupled metric camera/static world registration in `qa/s14_camera_r14/REGISTERED_CONTEXT_HANDOFF.md`. The original car geometry, motion, contact and materials remain; the actual subject DOF replaces the stale5m focus. Source roof/splitter and curb-edge residuals remain open. These are canaries, not accepted frames.
+
+S08 uses one bounded warm weathered-concrete reflectance based on actual T181 radiance components. T's licensed-map change brightened the road but left a gray-green hue; the new three-channel material has passive0..1 endpoints and lower contrast. The frozen-transport estimate is not native evidence. X camera/field and U bank changes remain, so compare AA with actual X as it arrives.
+
+All five frames exercise a new authored semantic title artwork made of21 native curve objects/five counters. This targets the actual rounded/slanted LuckiestGuy mismatch. It uses no source raster or source-font binary; existing banner, native rendering and sharp overlay logic remain. Compound fill, appearance and motion still require native review.
+
+Actual T166/T181, U125/U141, T343/T356, U156/U166/U181 and all four T currency canaries were verified and visually inspected. UI false glyph holes are fixed; placed bank trees and low-city fill give local gains. Road hue, foliage density, facade detail, phone small-label weight, money front-layer spacing/orientation and overall car paint/proportions remain open. See the current `qa/r13_recovery/` and bank reports. The fast rigid-door branch failed whole-panel visibility even at high spin and remains inactive; a structured deformable replacement is being prepared. One finite mountable-curb profile/C2 wheel envelope is frozen for a body/suspension adapter, still inactive in AA.
+
+M188–246 actual continuous motion chunks are returning and being checked. V cloud/dust, W front-shell, X camera/sky, Y transition/rear chamber and Z ground canaries remain independently pending or in progress. Complete current-video QA rounds remain0. V02 and actors have not started.
+
+## Z preceding native request
 
 Parent Y is `6193b254535c23c7bdafb1f11f0ac7158de9d159`, tree `1a425e971a8cc0d76b0919e516e4384874926241`, run `49274000400`. Y five canaries remain pending. Z requests **one saved static joint515** to inspect a fixed ground/curb/walk/palm/mast correction,720×1280/32samples. It remains `pose_diagnostic_only`, rejected by both production assemblers; no physical history or ordinary motion is activated. Other existing batches continue independently.
 

@@ -1,20 +1,18 @@
 {
-  "request_id": "v01_r14z_fixed_ground_static_joint_515",
+  "request_id": "v01_r14aa_neon_registration_warm_road_authored_title",
   "stage": "env_canary",
   "frames": [
-    515
-  ],
-  "s23_joint_diagnostic_frames": [
-    515
-  ],
-  "s23_ground_diagnostic_frames": [
-    515
+    166,
+    181,
+    270,
+    273,
+    276
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 1,
+  "max_parallel": 5,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -22,7 +20,43 @@
   "chunks": [
     {
       "frames": [
-        515
+        166
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        181
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        270
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        273
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        276
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -36,11 +70,9 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "fixed_ground": "One closed world road/curb/walk recipe, observed palm roots and supported mast; exact R15 static camera/traffic/hero retained.",
-    "native_scope": "Static515 only with actual highest-surface tire checks before save and after reopen; both assemblers reject pose diagnostics.",
-    "other_change_since_S515": "Y passive lower-red chamber material remains active. Do not attribute lamp differences to ground.",
-    "physical_history_enabled": false,
-    "early503_508_curb_conflict_open": true,
+    "S14": "One coupled metric camera and fixed-world registration, exact licensed car retained, physical DOF updated.",
+    "S08": "One inferred bounded warm road reflectance; X camera/field and U bank retained.",
+    "title": "Structured native authored glyphs, no source raster/font binary.",
     "visual_pass": false,
     "motion_pass": false,
     "complete_current_video_QA_rounds": 0
