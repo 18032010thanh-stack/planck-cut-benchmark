@@ -1,0 +1,21 @@
+{
+  "status": "SCOPED_NATIVE_RIGID_VIEW_PASS_FULL_SEQUENCE_OPEN",
+  "run_id": 49191761461,
+  "artifact_id": 16708954328,
+  "frames": [
+    476,
+    489,
+    505
+  ],
+  "reviewed": true,
+  "findings": [
+    "Root inspected source/new actual frames476489505 and source/retained/new board476505. New rigid car pose improves rear-wheel/body screen alignment and keeps original wheel contact; no visible new silhouette tear, floating tire, or car overlap.",
+    "Measured15landmarkRMS42.6756to21.0566pixels at540wide is supporting geometry evidence, not a similarity percentage.",
+    "Only existing GTR whole-root transform changed; same395mesh model and same environment/camera/lighting."
+  ],
+  "limitations": [
+    "Car asset details/material sheen, camera height/perspective, workshop lighting, furniture positions and ceiling layout remain different; no90percent orfinalclaim.",
+    "Front-wheel vertical residual39\u201342px remains. Full30frame motion and cut continuity require final review."
+  ],
+  "decision": "Select new actual3 and render only remaining27; retain legacy rawarchive for recovery."
+}
