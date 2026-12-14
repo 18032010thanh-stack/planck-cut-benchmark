@@ -1,0 +1,101 @@
+{
+  "schema": "V01_R14_S15_OUTWARD_APRON_FIXED_PROFILE_R01",
+  "base_observed_module_sha256": "2e0bd0a089429706c47f2bd8eb6710b7c1de267c47a9482332bf191cd4eb2cdd",
+  "base_observed_data_sha256": "bda5aa35328babef0165bcf6b60a25e827107eadafc6cfc9c790ddb051f8b5b6",
+  "camera_helper_sha256": "60edda1f23835c868e75aeb29d2f0d2606b3a92d389a37730e7986c1b4d5b0eb",
+  "support_key_frames": [
+    279,
+    282,
+    285,
+    288,
+    290
+  ],
+  "frame_range": [
+    279,
+    290
+  ],
+  "camera_lens_mm": 18.0,
+  "camera_shift_y": -0.1909,
+  "camera_sensor_height_mm": 36.0,
+  "plateau_padding_degrees": 0.44,
+  "outward_apron_degrees": 3.0,
+  "far_prior_signed_margin_degrees": -3.44,
+  "angular_bound_rad": 0.007489945436687034,
+  "analytic_and_float32_allowance_rad": 2e-05,
+  "camera_motion_blur_enabled": false,
+  "effective_shutter_offset_frames": [
+    0.0,
+    0.0
+  ],
+  "nominal_inactive_native_shutter_frames": 0.5,
+  "camera_frame_range_with_effective_shutter": [
+    279.0,
+    290.0
+  ],
+  "continuous_camera_cover_proof": {
+    "method": "Pinned campus camera has linear azimuth, pitch and optical roll. The sum of absolute angular derivatives bounds the rotation speed for every image direction. The nearest one of five support frames is at most1.5frames away, so signed plane margin is no smaller than minus0.4291422623degrees before numeric allowance. Lens, shifted gate and sensor remain fixed.",
+    "angular_velocity_parameters_rad_per_frame": [
+      -0.003289678385403027,
+      0.0015197021695604557,
+      0.00018391640282787314
+    ],
+    "L1_angular_speed_upper_rad_per_frame": 0.004993296957791356,
+    "interval_bounds": [
+      {
+        "frames": [
+          279,
+          282
+        ],
+        "maximum_time_to_nearest_support_frame": 1.5,
+        "angular_bound_rad": 0.007489945436687034
+      },
+      {
+        "frames": [
+          282,
+          285
+        ],
+        "maximum_time_to_nearest_support_frame": 1.5,
+        "angular_bound_rad": 0.007489945436687034
+      },
+      {
+        "frames": [
+          285,
+          288
+        ],
+        "maximum_time_to_nearest_support_frame": 1.5,
+        "angular_bound_rad": 0.007489945436687034
+      },
+      {
+        "frames": [
+          288,
+          290
+        ],
+        "maximum_time_to_nearest_support_frame": 1.0,
+        "angular_bound_rad": 0.004993296957791356
+      }
+    ],
+    "actual_L290_render_use_motion_blur": false,
+    "actual_L290_receipt_run_id": 49240592650,
+    "shutter_not_copied_from_S08": true,
+    "future_motion_blur_requires_reaudit": true
+  },
+  "method_precedent": {
+    "helper": "sunset_outward_field_r13.py",
+    "sha256": "b173acdeb68301f6bd2321bd5a0d2f3157eb0eaa0cafef3f897150bda189f561",
+    "same_structure": "One angular plateau plus outward3degree smoothstep, same lower horizon and physical prior, two native support nodes only; S15 padding independently bounded."
+  },
+  "inference": "The .44degree plateau conservatively covers all current continuous S15 camera views. Extra plateau and following3degree apron directions are inferred radiance, not measured source HDR. Physical prior is exact only beyond the apron.",
+  "preserved": [
+    "current approximate scene-linear palette",
+    "licensed cloud RGB/coverage and angular detail",
+    "same-SUN halo/core",
+    "explicit SUN",
+    "camera and effective shutter",
+    "paint/coat/IOR",
+    "road materials",
+    "world lower horizon",
+    "compositor/exposure",
+    "one field for all rays"
+  ],
+  "native_quality_pass": false
+}

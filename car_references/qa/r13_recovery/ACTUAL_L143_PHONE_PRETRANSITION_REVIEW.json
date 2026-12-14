@@ -1,0 +1,62 @@
+{
+  "schema": "ACTUAL_L143_PHONE_PRETRANSITION_REVIEW_R01",
+  "run_id": 49240592650,
+  "source_commit": "09eb41dea3cf7898c94769bb95dac40ebeed34a1",
+  "plan_id": "b3fba6780f233d87996d274505740d6e9300526e4b490bb736deefd0a5b8917b",
+  "frame_zero_based": 143,
+  "timestamp_seconds": 5.958333333333333,
+  "PNG_sha256": "d2144b3e76ac9dc29925ceeb5db1410c49d6c1815dfe0b028b405b9b0bb84a21",
+  "reference_frame_sha256": "b854a76e7f5842449befbb1ce174039c43f9d63632e2c60677d0aad1212f2940",
+  "technical_runtime_plan_png_verified": true,
+  "saved_reopened_generated_images_exact": true,
+  "unpacked_external_resources": 0,
+  "auxiliary_capture": {
+    "sha256": "31c0d2509d9c08e92c9e7d65c10debc5fe48490e3b4ff793638a47fa2b7bd6ed",
+    "file": "/workspace/scratch/402d7626200e/evidence/r13l/car-receipts-49240592650-1-v01-002-000143-000143/car-receipts-49240592650-1-v01-002-000143-000143/auxiliary/phone_capture_000143_linear.exr",
+    "source_commit": "09eb41dea3cf7898c94769bb95dac40ebeed34a1",
+    "camera": {
+      "name": "V01 S07 SAME FRAME LISTING CAMERA",
+      "matrix_world": [
+        0.9172366,
+        0.0020879,
+        0.3983373,
+        3.25,
+        0.3983428,
+        -0.0048076,
+        -0.917224,
+        -8.75,
+        0.0,
+        0.9999863,
+        -0.0052414,
+        0.72,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lens": 52.0,
+      "type": "PERSP",
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "ortho_scale": 6.0,
+      "clip_start": 0.025,
+      "clip_end": 2500.0
+    }
+  },
+  "scene_receipt_sha256": "846adcb2b9097106e5b500369265b5eacd7b2da0ea0115ba608b608e4f1baaa1",
+  "scene_ZIP_not_downloaded": true,
+  "private_board": "/workspace/scratch/402d7626200e/evidence/r13l/PRIVATE_SOURCE_NATIVE_F000143.jpg",
+  "visual_review": {
+    "status": "ENVIRONMENT_OPEN",
+    "root_viewed_exact_source_native_board": true,
+    "findings": [
+      "Source/plan/runtime/main PNG/native capture EXR and packed save/reopen verified.",
+      "This immutable L frame predates R capture-optics and S front geometry. Its smaller captured car is not evidence that the later R/S fixed crop regressed.",
+      "Source already shows an optical veil and local phone-edge deformation; L rigid case/UI stays uniform. The outgoing source image fades spatially into the next scene rather than one global-opacity overlay.",
+      "World/paint/UI glyph and boldness differences remain. This endpoint motivates a geometry-correspondence spatial edit operator after failed uniform blend and DIS correspondence.",
+      "One still proves neither transition direction nor continuous motion; use same-frame native components across144\u2013151."
+    ]
+  },
+  "visual_pass": false,
+  "motion_pass": false
+}

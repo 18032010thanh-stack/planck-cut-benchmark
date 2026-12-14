@@ -1,0 +1,63 @@
+{
+  "schema": "ACTUAL_S141_PHONE_FRONT_REVIEW_R01",
+  "run_id": 49261551868,
+  "source_commit": "93a4b46468901eb02efbdb79498ad7e7a9a92ae0",
+  "plan_id": "345d8053f3c4683186b0e8cab8f7dd2a63b179040a5b3827fe0ae070433ca29d",
+  "frame_zero_based": 141,
+  "timestamp_seconds": 5.875,
+  "PNG_sha256": "d756e2ade249fb9cc473b4270d3d9378ad95723d5a6aea4914df35b51d099b29",
+  "reference_frame_sha256": "63af2a8385e673b9ca0e3251e076490700703c0881d78804a5b64a497c3eed1b",
+  "technical_runtime_plan_png_verified": true,
+  "saved_reopened_generated_images_exact": true,
+  "unpacked_external_resources": 0,
+  "auxiliary_capture": {
+    "sha256": "d75125114b40715a7a13c6494153185829a9b14cb6c450725f876a83c1de5955",
+    "file": "/workspace/scratch/402d7626200e/evidence/r13s/car-receipts-49261551868-1-v01-001-000141-000141/car-receipts-49261551868-1-v01-001-000141-000141/auxiliary/phone_capture_000141_linear.exr",
+    "source_commit": "93a4b46468901eb02efbdb79498ad7e7a9a92ae0",
+    "camera": {
+      "name": "V01 S07 SAME FRAME LISTING CAMERA",
+      "matrix_world": [
+        0.9178373,
+        0.0054081,
+        0.3969198,
+        3.2339303,
+        0.396938,
+        -0.0027894,
+        -0.9178411,
+        -8.75,
+        -0.0038566,
+        0.9999814,
+        -0.0047069,
+        0.7251303,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lens": 55.7360115,
+      "type": "PERSP",
+      "shift_x": 0.0379173,
+      "shift_y": -0.0579188,
+      "ortho_scale": 6.0,
+      "clip_start": 0.025,
+      "clip_end": 2500.0
+    }
+  },
+  "scene_receipt_sha256": "7a8d0ecfcc7e8438c2d8ae8b7b46db4d972a432c86d93dd499a6e631c1df0ac3",
+  "scene_ZIP_not_downloaded": true,
+  "private_board": "/workspace/scratch/402d7626200e/evidence/r13s/PRIVATE_SOURCE_NATIVE_F000141.jpg",
+  "visual_review": {
+    "status": "ENVIRONMENT_OPEN",
+    "root_viewed_exact_source_native_board": true,
+    "findings": [
+      "Source/plan/runtime/main PNG/native capture EXR and packed save/reopen verified.",
+      "The front flare is wider than R141 and its visible fog aperture remains filled. Captured car placement retains the improved R fixed optics.",
+      "Native car bonnet and side still carry broad pale reflections; grille/aperture and fender silhouettes differ from source.",
+      "Listing world is still sparse with incorrect foreground ground colour and city shapes. Return-context T is scoped to S17/S18 and does not fix this S07 background.",
+      "Broken UI glyph fill persists here because S predates U outline union. Relative title/font style and phone UI weights/sizes require final comparison.",
+      "Phone case placement broadly follows source but slight optical distortion/source waving and transition remain unresolved. Final hands are deliberately absent."
+    ]
+  },
+  "visual_pass": false,
+  "motion_pass": false
+}

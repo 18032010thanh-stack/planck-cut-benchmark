@@ -1,0 +1,251 @@
+{
+  "schema": "S24_EARLY_DOOR_SINGLE_FIT_HOLDOUT_REVIEW_R14",
+  "status": "INACTIVE_EARLY_IDENTITY_CANDIDATE_NOT_READY_FOR_FULL_SHOT",
+  "single_bounded_fit_only": true,
+  "production_mutation": false,
+  "helper_activated": false,
+  "runtime_hook_written": false,
+  "native_canary_requested": false,
+  "no_local_Blender": true,
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_images": {
+    "571": {
+      "zero_based_frame": 571,
+      "seconds": 23.791666666666668,
+      "sha256": "84d8d5e4bffbdfe7124f894a6cbd7e160bc263593adca22e596ef7576b057dab",
+      "private_path": "/workspace/scratch/402d7626200e/research/s24_early_r13/source/source_000571.png",
+      "dimensions": [
+        1080,
+        1920
+      ]
+    },
+    "572": {
+      "zero_based_frame": 572,
+      "seconds": 23.833333333333332,
+      "sha256": "7771d4802616aa4460582af6ad0a1480df5c3b6a6c74978f224f389160d6509f",
+      "private_path": "/workspace/scratch/402d7626200e/research/s24_early_r13/source/source_000572.png",
+      "dimensions": [
+        1080,
+        1920
+      ]
+    },
+    "573": {
+      "zero_based_frame": 573,
+      "seconds": 23.875,
+      "sha256": "e2cec75d11c2181858d31299259cd6295d1256fb7e44daea16fcd934bff7ff65",
+      "private_path": "/workspace/scratch/402d7626200e/research/s24_plate_r13/source_F000573.png",
+      "dimensions": [
+        1080,
+        1920
+      ]
+    },
+    "574": {
+      "zero_based_frame": 574,
+      "seconds": 23.916666666666668,
+      "sha256": "58143d8e0f1cf44b282f3413300d64c534938de1a108f1491b553c0d02a2926f",
+      "private_path": "/workspace/scratch/402d7626200e/research/s24_early_r13/source/source_000574.png",
+      "dimensions": [
+        1080,
+        1920
+      ]
+    },
+    "576": {
+      "zero_based_frame": 576,
+      "seconds": 24.0,
+      "sha256": "fdd8fba47df7947a34861e0323c7af3bee1a8e6535385983cef13e24592ff553",
+      "private_path": "/workspace/scratch/402d7626200e/research/s24_early_r13/source/source_000576.png",
+      "dimensions": [
+        1080,
+        1920
+      ]
+    },
+    "578": {
+      "zero_based_frame": 578,
+      "seconds": 24.083333333333332,
+      "sha256": "426e9ee567333eaaa9e78d1c98775404ef740f53ca4bae4424eccf5942df9105",
+      "private_path": "/workspace/scratch/402d7626200e/research/s24_early_r13/source/source_000578.png",
+      "dimensions": [
+        1080,
+        1920
+      ]
+    }
+  },
+  "fit_summary": {
+    "nfev": 32,
+    "all_parameter_bounds_retained": true,
+    "camera_mesh_scale_unchanged": true,
+    "centroid_speed_m_s": 20.104704256813935,
+    "constant_authored_angular_speed_rad_s": 5.105869220030364,
+    "COM_distribution_inferred": true,
+    "rotation_not_full_rigid_body_simulation": true,
+    "housing_observations": {
+      "572": {
+        "clear_housing_RMS_px": 2.6420865912651057,
+        "clear_housing_max_px": 4.409874343822135,
+        "hazy_housing_RMS_px": 4.32165791304081,
+        "mirror_bbox_source_px": [
+          863.1030114015417,
+          104.10590907532901,
+          963.4221224772689,
+          237.87334372046735
+        ]
+      },
+      "573": {
+        "clear_housing_RMS_px": 2.980854134869799,
+        "clear_housing_max_px": 5.59507202556371,
+        "hazy_housing_RMS_px": 4.960458299369287,
+        "mirror_bbox_source_px": [
+          400.8890712218836,
+          61.81795546259718,
+          498.2636301871578,
+          196.01480746075015
+        ]
+      }
+    }
+  },
+  "source_identity_review": {
+    "572_573": "Distinctive housing and locally attached neck are visible in both source frames. Housing silhouette is the only fitted evidence; neck is a visual identity witness, not a falsely pinned native vertex.",
+    "571": "Only pale panel edge, adjacent dark stripe and red body are visible at upper-right; housing/neck is outside the frame. Temporal continuation into572 is plausible but no distinctive housing/neck is co-visible to prove identity. Pale point(911,75) is therefore a conditional holdout, not an unconditional same-object pin.",
+    "574": "Hazy foreshortened red/beige panel around150..455,380..520 is visible, but no uniquely identifiable mirror housing or neck is resolved. It may continue the early panel, but identity remains unproven.",
+    "575_579": "The small low-left sheet lacks a unique housing feature; it is not used to force the early trajectory.",
+    "584_plus": "Existing late red strip pose is preserved in production; its identity with the572/573 assembly remains unresolved."
+  },
+  "holdouts": {
+    "571": {
+      "conditional_same_panel_status": "FAIL",
+      "source_pale_edge_px": [
+        911,
+        75
+      ],
+      "source_tolerance_px": 15,
+      "candidate_whole_minX_px": 1064.8293015216923,
+      "minimum_horizontal_gap_px": 153.8293015216923,
+      "direct_same_housing_identity": false
+    },
+    "573_upper_pale_trim": {
+      "source_samples_px": [
+        [
+          307,
+          91
+        ],
+        [
+          484,
+          225
+        ],
+        [
+          646,
+          274
+        ]
+      ],
+      "status": "NOT_FITTED_NO_FALSE_VERTEX_CORRESPONDENCE",
+      "limit": "No unique native boundary curve was proven for the hazy pale/red seam; housing-only residual does not validate full door pose."
+    },
+    "574": {
+      "conditional_same_panel_status": "FAIL",
+      "source_hazy_panel_approx_box_px": [
+        150,
+        380,
+        455,
+        520
+      ],
+      "candidate_skin_box_px": [
+        -406.45881545745533,
+        -178.58568411276792,
+        254.72445863337583,
+        337.68892119304746
+      ],
+      "vertical_bbox_separation_px": 42.31107880695254,
+      "direct_same_housing_identity": false
+    },
+    "575_578": {
+      "status": "NO_BROAD_PANEL_IN_FOV_BY_PHYSICAL_PROJECTION",
+      "method": "Every selected native vertex has source-projected X<0; positive depth, immutable scale and mesh; no hide_render, opacity or actor masks used",
+      "frames": {
+        "575": {
+          "max_projected_x_px": -191.9695273041317,
+          "minimum_depth_m": 3.5496728513454845
+        },
+        "576": {
+          "max_projected_x_px": -653.415279859686,
+          "minimum_depth_m": 3.5207814854929333
+        },
+        "577": {
+          "max_projected_x_px": -1119.4579310918916,
+          "minimum_depth_m": 3.480073603918792
+        },
+        "578": {
+          "max_projected_x_px": -1594.9746371178644,
+          "minimum_depth_m": 3.440605721280689
+        }
+      },
+      "visual_identity_pass": false
+    },
+    "old_boundary_discontinuity_if_naively_hooked": {
+      "571": {
+        "old_candidate_centroid_world_m": [
+          3.352449217048611,
+          0.36285950284386914,
+          2.586981818983598
+        ],
+        "new_centroid_world_m": [
+          3.6238335225222995,
+          0.8291270709212128,
+          2.735784729159876
+        ],
+        "translation_discontinuity_m": 0.5596402347715236,
+        "rotation_discontinuity_degrees": 8.159953928814456
+      },
+      "578": {
+        "old_candidate_centroid_world_m": [
+          1.9662801858037575,
+          4.390749049978673,
+          2.0126387858356365
+        ],
+        "new_centroid_world_m": [
+          -2.202682041862362,
+          0.6761497372180956,
+          3.080629776800118
+        ],
+        "translation_discontinuity_m": 5.684988906484295,
+        "rotation_discontinuity_degrees": 154.12565875488303
+      },
+      "584": {
+        "old_candidate_centroid_world_m": [
+          2.9237445283257535,
+          4.662451955239672,
+          0.9597946090157659
+        ],
+        "new_centroid_world_m": [
+          -7.1968382399063575,
+          0.5450263083297093,
+          2.71199249620604
+        ],
+        "translation_discontinuity_m": 11.065694147334035,
+        "rotation_discontinuity_degrees": 179.84320351934753
+      }
+    }
+  },
+  "decision": [
+    "Freeze the single solution as inactive numeric evidence. Do not hook a571..578 override into the old path: its boundaries are discontinuous and late identity is unresolved.",
+    "Do not create an invisible turnaround, extra door, opacity fade or actor mask to join the late panel.",
+    "No additional optimizer or native render requested for this presently incomplete trajectory. Root may later reassess object identity/whole-door correspondence as a changed method."
+  ],
+  "attribution": {
+    "asset": "road-bmw-m3-e46.glb",
+    "creator": "Marcio",
+    "license": "CC BY; original repository attribution and asset lock apply",
+    "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "geometry_changed": false,
+    "source_pixels_in_public_report": false
+  },
+  "private_boards": [
+    "/workspace/scratch/402d7626200e/research/s24_door_fit_r14/PRIVATE_SINGLE_FIT_WIREFRAME_F571.png",
+    "/workspace/scratch/402d7626200e/research/s24_door_fit_r14/PRIVATE_SINGLE_FIT_WIREFRAME_F572.png",
+    "/workspace/scratch/402d7626200e/research/s24_door_fit_r14/PRIVATE_SINGLE_FIT_WIREFRAME_F573.png",
+    "/workspace/scratch/402d7626200e/research/s24_door_fit_r14/PRIVATE_SINGLE_FIT_WIREFRAME_F574.png",
+    "/workspace/scratch/402d7626200e/research/s24_door_fit_r14/PRIVATE_SINGLE_FIT_WIREFRAME_F576.png",
+    "/workspace/scratch/402d7626200e/research/s24_door_fit_r14/PRIVATE_SINGLE_FIT_WIREFRAME_F578.png"
+  ],
+  "visual_pass": false,
+  "motion_pass": false
+}

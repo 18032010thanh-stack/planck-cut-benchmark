@@ -1,0 +1,265 @@
+{
+  "schema": "CAR_V01_ACTUAL_S329_REAR_CHAMBER_REVIEW_R14",
+  "frame_zero_based": 329,
+  "timestamp_seconds": 13.708333333333334,
+  "native_source": {
+    "plan_id": "345d8053f3c4683186b0e8cab8f7dd2a63b179040a5b3827fe0ae070433ca29d",
+    "git_sha": "93a4b46468901eb02efbdb79498ad7e7a9a92ae0",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49261551868",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "native_frame": {
+    "sha256": "f958b760a25a23b7aae7034b4558b3f752e5a03233c3865c33501e2fdec3ada5",
+    "bytes": 812219,
+    "dimensions": [
+      720,
+      1280
+    ]
+  },
+  "reference": {
+    "video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "exact_frame_sha256": "54fa79d48d475553541d293b90aa51a0208fbf75ff0fbaa5eccc0046f64a9835",
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "extraction": "Original source zero-based n=329, timestamp n/24; private QA only"
+  },
+  "baseline_Q": {
+    "source": {
+      "plan_id": "62520fabb948e6b30ef1318a464a123d7805d565763fdeb3b23c539a369224b4",
+      "git_sha": "6cba64626b5c70ddf5d436c60f854aea0b23bf20",
+      "builder_module": "car_references.video01.environment",
+      "run_id": "49252512247",
+      "run_attempt": "1",
+      "shot_override": null
+    },
+    "png_sha256": "20e86fba20d526661d5d065a519e585d3f879bfcc7d0b24a5925a69b29986aed"
+  },
+  "artifacts": [
+    {
+      "id": 16742800437,
+      "name": "car-frames-49261551868-1-v01-006-000329-000329",
+      "size": 812365,
+      "sha": "050b9bb6139b005fe98db350333dcd6d4abf1659496c6fde4e3c2125ae0d5ac9",
+      "source_sha": "93a4b46468901eb02efbdb79498ad7e7a9a92ae0",
+      "run_id": 49261551868,
+      "size_sha256_crc_verified": true
+    },
+    {
+      "id": 16741028931,
+      "name": "car-receipts-49261551868-1-v01-006-000329-000329",
+      "size": 1741637,
+      "sha": "f30f1cda26b831ff8401b003a60346a4a7237e3ffd3b49a944168c7640320dff",
+      "source_sha": "93a4b46468901eb02efbdb79498ad7e7a9a92ae0",
+      "run_id": 49261551868,
+      "size_sha256_crc_verified": true
+    }
+  ],
+  "technical": {
+    "PNG_bytes_sha_dimensions_source_frame_binding": "PASS",
+    "archive_size_sha256_full_ZIP_CRC_safe_paths": "PASS",
+    "saved_scene_downloaded": false,
+    "scene_snapshot_status": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF",
+    "generated_image_count": 11,
+    "generated_decoded_pixels_and_packed_payloads_before_after_exact": true,
+    "native_reopen_report_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+    "local_blender_used": false,
+    "helper_module_hash_matches_reviewed_local_source": true
+  },
+  "protected_Q_S_metadata_equal": {
+    "vehicle_transform": true,
+    "beach_camera_refinement": false,
+    "rear_glass_tint_r13": true,
+    "coastal_finishing": true,
+    "beach_contact_refinement": false,
+    "palm_geometry": true,
+    "clean_coat_refinement": false,
+    "camera": true
+  },
+  "candidate": {
+    "schema": "V01_R13_REAR_PASSIVE_CHAMBER_DIFFUSERS_01",
+    "status": "CANDIDATE_PENDING_ACTUAL_NATIVE_REAR_VIEWS",
+    "module_sha256": "9e389a94d4cb3af7c417ee4f77bf81b99959ca7ee85a9f3ae5c60f4879de402c",
+    "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "source_license": "CC-BY-4.0",
+    "inset_m_inferred": 0.0012,
+    "inner_white_bottom_m_inferred": 0.772,
+    "outer_red_top_m_inferred": 0.816,
+    "derived_triangles": {
+      "outer_clear": 263,
+      "inner_white_extension": 79,
+      "red_lower": 168
+    },
+    "vertices": 1438,
+    "triangles": 510,
+    "inner_cover_faces_with_bicolour_transmission": 191,
+    "original_cover_geometry_uv_normals_unchanged": true,
+    "body_housings_wheels_front_lamps_cameras_world_unchanged": true,
+    "new_emission_or_light": false,
+    "reference_pixels_used": false,
+    "construction_materials_and_ribbing_inferred": true,
+    "visual_pass": false,
+    "motion_pass": false
+  },
+  "semantic_patch_witnesses": {
+    "coordinates_in_720x1280_display_raster": true,
+    "reference_resize": "LANCZOS only for private display measurement; no alignment/warp or production use",
+    "limitation": "Interior semantic patches corroborate appearance, not paired world radiometry or a whole-lamp error score. Source geometry/projection differ.",
+    "patches": {
+      "outer_upper": {
+        "native": [
+          458,
+          633,
+          491,
+          647
+        ],
+        "source": [
+          453,
+          644,
+          485,
+          654
+        ],
+        "Q_mean_display_RGB8": [
+          21.471861471861473,
+          18.93073593073593,
+          26.274891774891774
+        ],
+        "S_mean_display_RGB8": [
+          56.72727272727273,
+          68.53896103896103,
+          88.45454545454545
+        ],
+        "reference_mean_display_RGB8": [
+          44.528125,
+          43.165625,
+          50.315625
+        ]
+      },
+      "inner_upper": {
+        "native": [
+          545,
+          665,
+          577,
+          678
+        ],
+        "source": [
+          546,
+          674,
+          575,
+          685
+        ],
+        "Q_mean_display_RGB8": [
+          21.98798076923077,
+          17.771634615384617,
+          24.408653846153847
+        ],
+        "S_mean_display_RGB8": [
+          56.15144230769231,
+          67.61298076923077,
+          87.46634615384616
+        ],
+        "reference_mean_display_RGB8": [
+          52.87147335423197,
+          48.10971786833856,
+          58.373040752351095
+        ]
+      },
+      "outer_lower": {
+        "native": [
+          449,
+          673,
+          490,
+          700
+        ],
+        "source": [
+          449,
+          684,
+          490,
+          712
+        ],
+        "Q_mean_display_RGB8": [
+          19.124661246612465,
+          5.89159891598916,
+          9.980126467931346
+        ],
+        "S_mean_display_RGB8": [
+          11.383920505871725,
+          7.2411924119241196,
+          11.788617886178862
+        ],
+        "reference_mean_display_RGB8": [
+          51.01742160278746,
+          11.109756097560975,
+          17.57752613240418
+        ]
+      },
+      "inner_lower": {
+        "native": [
+          556,
+          693,
+          583,
+          709
+        ],
+        "source": [
+          553,
+          701,
+          580,
+          714
+        ],
+        "Q_mean_display_RGB8": [
+          17.59259259259259,
+          5.493055555555555,
+          9.284722222222221
+        ],
+        "S_mean_display_RGB8": [
+          11.090277777777779,
+          6.886574074074074,
+          11.26388888888889
+        ],
+        "reference_mean_display_RGB8": [
+          51.971509971509974,
+          16.77777777777778,
+          26.96011396011396
+        ]
+      }
+    }
+  },
+  "actual_visual_findings": [
+    {
+      "status": "IMPROVED",
+      "finding": "The native outer and trunk-side upper chambers now read as continuous pale bands. The discrete upper circle grid and tiny isolated trunk white slot of Q are no longer the dominant visible pattern."
+    },
+    {
+      "status": "OPEN",
+      "finding": "The lower native chambers are near black with a faint purple cast, while source lower chambers remain visibly burgundy/red. Relative to Q the native red-region signal has fallen; passing the construction guard is not an appearance pass."
+    },
+    {
+      "status": "OPEN",
+      "finding": "The new upper bands look flat blue-gray with little visible horizontal ribbing; source bands have gray translucent horizontal structure. White band silhouette organization improved, but material/optical appearance is not accepted."
+    },
+    {
+      "status": "PRESERVED_NOT_ACCEPTED",
+      "finding": "Rear privacy-glass metadata, camera and vehicle transform are identical Q/S. Source rear-window interior silhouette and rear body/bumper/wheel-arch shape still differ; this chamber helper does not resolve those."
+    },
+    {
+      "status": "OPEN_OTHER_SCOPE",
+      "finding": "High cirrus still forms many thin regular native streaks instead of the broad irregular source structures. Native ground is much darker, and camera/sky/actor context remains outside rear-optics acceptance."
+    }
+  ],
+  "scope_notes": [
+    "S includes other helpers, so Q-to-S is not claimed to be a single-file isolated render. Protected metadata equality is listed explicitly.",
+    "The reference frame includes the 2D actor; production environment deliberately omits it at this stage.",
+    "No scene ZIP or source reference pixels are included in this public report. Private full/crop boards were viewed."
+  ],
+  "private_board_paths": [
+    "evidence/r13s/PRIVATE_SOURCE_Q_S_TRIPLE_F000329.jpg",
+    "evidence/r13s/PRIVATE_REAR_CHAMBER_SOURCE_Q_S_F000329.jpg"
+  ],
+  "verdict": "IMPROVED_UPPER_BAND_GEOMETRY_LOWER_RED_AND_SURFACE_APPEARANCE_REJECTED",
+  "visual_pass": false,
+  "motion_pass": false,
+  "complete_video_pass": false
+}

@@ -283,7 +283,7 @@ def _bridge_rear_tire_emitters(progress):
 
 def _sunset_road_state(frame):
     """S08 continuous native trajectory, including crossfade overrides."""
-    from .sunset_camera_r13 import sunset_road_state
+    from .sunset_joint_camera_r14 import sunset_road_state
     return sunset_road_state(frame,camera_drift=True)
 
 
@@ -776,7 +776,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['photo_return_camera']=photo_return_camera
     elif shot==8:
         position,yaw,spin,steer,camera_location,target,roll=_sunset_road_state(frame)
-        from .sunset_camera_r13 import LENS_MM,calibration_receipt
+        from .sunset_joint_camera_r14 import LENS_MM,calibration_receipt
         lens=LENS_MM
         receipt['sunset_camera_candidate']=calibration_receipt()
     elif shot==9:
@@ -1014,15 +1014,15 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         from .clean_reflection_environment_refinement import refine_clean_reflection_environment
         receipt['clean_reflection_environment']=refine_clean_reflection_environment(frame)
     if shot==8:
-        from .sunset_outward_field_r13 import refine_sunset_outward_field
-        receipt['sunset_outward_field_r13']=refine_sunset_outward_field(frame)
+        from .sunset_joint_field_r14 import refine_sunset_joint_field
+        receipt['sunset_joint_field_r14']=refine_sunset_joint_field(frame)
         from .sunset_road_albedo_r13 import refine_sunset_road_albedo
         receipt['sunset_road_albedo_r13']=refine_sunset_road_albedo(frame)
         from .sunset_left_bank_r13 import refine_sunset_left_bank
         receipt['sunset_left_bank_r13']=refine_sunset_left_bank(location_data,frame)
     if shot==15:
-        from .campus_observed_field_r13 import refine_campus_observed_field
-        receipt['campus_observed_field_r13']=refine_campus_observed_field(frame)
+        from .campus_outward_field_r14 import refine_campus_outward_field
+        receipt['campus_outward_field_r14']=refine_campus_outward_field(frame)
     if shot in {4,6}:
         from .lookout_phone_bundle import actor_guides
         if shot==6:

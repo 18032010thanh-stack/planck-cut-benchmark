@@ -1,4 +1,4 @@
-# CAR REFERENCES — R13W current production checkpoint
+# CAR REFERENCES — R14X current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -7,6 +7,18 @@ The user confirmed Stage 2 on 14 December 2026 (Asia/Bangkok). Continue autonomo
 **Current gate: V01_ENV_OPEN. Complete current-video QA rounds: 0. No 90 percent similarity, complete visual/motion or final acceptance.** V01 contains 623 frames (0–622); V02 contains 1086 (0–1085); both are 24 fps, final target 1080×1920. Preserve successful ranges and rerender only affected scopes. Source video/audio and source-containing comparisons remain private; public files contain code, licensed derivatives and numeric research. Preserve original AAC packets/tails. Audio listening has not been claimed.
 
 Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-v1v2-20261213`. Recovered inputs, 37 locked assets, latest source and actual evidence are accessible. Do not redownload all history. Original V01 SHA256 is `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`; V02 SHA256 is `e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6`.
+
+## X current native request
+
+Parent W is `b89aa71f892bdf8a8ae6ff9f0d7c0c1258244a65`, run `49269783330`. X requests six ordinary environment canaries **156, 166, 176, 181, 279, 290**, 720×1280, 32 samples, four threads. No S23/S24 pose diagnostic or S07 semantic edit is requested. Existing U font/bank, T road/context/notes, V cloud/impact and S vehicle changes remain active in their own ranges.
+
+- **S08 joint camera/car path:** one bounded12-evaluation solve, source camera controls152/156/160/166/171/176/181, one integrated rear-axle path, fixed166 world/camera/root/wheel-spin anchor. Thirty-five static features and five intermediate times are independent holdouts. Source optical-centre and static-parallax errors improve; late body proportions and small intermediate timing discrepancies remain open. Keep original world authoring and the U bank fixed. See `qa/joint_s08_r14/JOINT_TRAJECTORY_HANDOFF.md` and frozen manifest.
+- **S08 dependent sky:** update the fixed world frustum union for that new camera, retaining palette, solar direction, licensed clouds, horizon and the same1.20° plateau/3° outward apron. It is one field for all rays. Actual hood/road radiance may change; numerical world integrals are not predicted pixel brightness. Native evidence is required.
+- **S15 campus sky:** actual L290 improves broad hood colour but has rectangular pale camera-edge bands. Keep the useful common-field radiance and change only its support to a0.44° plateau plus3° outward apron, based on that shot's own0.429142° camera cover. Actual S15 motion blur remains disabled. No SUN, coat, palette, cloud mask, road or camera change. See `qa/campus_outward_r14/HANDOFF.md`.
+
+S156/S166/S181 actuals now verify source/runtime/PNG/reopening and show improved flares/fog apertures plus reduced old white borders; road, hood, cloud distribution and context remain open. S181 component archive is downloaded but its full26EXR analysis is not yet complete. S329 rear chambers now form two continuous pale bands, but the lower red region is too dark and rib detail remains weak. S141, L143 and true last frame I622 also have actual reviews. The immutable I run is complete. These results are preserved under `qa/r13_recovery/` with private comparison-board paths, not original footage in this public repo.
+
+S07 uniform fade and DIS failed. A separate geometry-correspondence spatial edit is being implemented with native car landmarks and the real phone UV plane; it is **not part of X**, and no visual/motion pass follows from its pure mathematical checks. The failed bounded early-door fit is frozen inactive in `qa/debris_door_r14/`; no hidden panel, forced identity, or discontinuous hook is active.
 
 ## W diagnostic scope
 
@@ -37,12 +49,12 @@ Exact source-containing boards remain private and reproducible from the original
 | V /49267566633 | 300,309,316,560,562,576,598 | Changed cloud representation and upper impact field |
 | U /49265670289 | 125,141,156,166,181,360 | Overlap-free native UI outline font; fixed left bank |
 | T /49263518484 | 166,181,343,356,387,393,395,398 | Licensed road albedo, fixed return city, two rigid note paths |
-| S /49261551868 | 32,141,156,166,181,273,329,515 | Front flare, passive rear lamps, outward sky, damper diagnostic515 |
+| S /49261551868 | 32,273,515 still pending;141,156,166,181,329 returned | Front flare, passive rear lamps, outward sky, damper diagnostic515 |
 | R /49257306004 | Remaining273; other returned frames reviewed | Immutable earlier candidate, not S static515 |
 | M /49241113801 | 188–246,59 frames in17 chunks | Dirty/repair sequence; retain existing request |
 | L /49240592650 | Rear glass, campus sky, early plate | L143/L290 returned; L329 rendering at latest inspection |
 | N /49243557072 | 401,410,422 cabin frames | Gear surface; old515 whitelist failure is superseded, do not retry |
-| I /49232095757 | Remaining622 | Earlier late-impact endpoint; other actuals reviewed |
+| I /49232095757 | All16 frames complete; latest622 reviewed | Earlier environment candidate; no visual/motion acceptance |
 
 Job/step APIs and artifact existence are authoritative; a queued run object does not establish a global outage. Some jobs are completing while others wait. Do not rerun immutable failed jobs unchanged.
 

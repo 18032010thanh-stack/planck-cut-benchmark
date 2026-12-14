@@ -1,0 +1,336 @@
+{
+  "schema": "V01_S08_R14_JOINT_FIELD_NUMERIC_PREFLIGHT",
+  "status": "CONTRACT_PASS_PENDING_NATIVE_EDGE_HOOD_ROAD_AND_MOTION",
+  "camera_module_sha256": "937913732ee4d736807bfd03552541adfb182690d615b2511c6ef9344595f227",
+  "camera_profile_sha256": "2c4177880cc5a2b861909b758c5c3ea7ec9de954c3d39d1aab26f1c8eae9a94b",
+  "field_module_sha256": "02ee668c0394f347a8bcea1f7bd0deae511ac30f3a76f559c1152c74824b9807",
+  "field_profile_sha256": "4edbf2b2fff14f5eb003eb7143e26d99a93a0668d84e0ef233f199f15785161c",
+  "full_image_border": {
+    "native_gate": [
+      720,
+      1280
+    ],
+    "frames_checked": 342,
+    "step_frames": 0.125,
+    "scope_with_shutter": [
+      143.825,
+      185.175
+    ],
+    "direction_checks": 1370736,
+    "float64_float32_nonplateau_border_counts": [
+      0,
+      0
+    ],
+    "float64_float32_min_angular_weight": [
+      1.0,
+      1.0
+    ],
+    "minimum_signed_margin_degrees": -0.041533345518121316,
+    "total_weight_float64_float32_max_difference": 2.1932245264366657e-07,
+    "continuous_cover_bound_degrees": 0.9517452005609377,
+    "continuous_basis": "All monotone Hermite camera intervals are represented in the support. Half of each Euler-channel total variation bounds distance to one endpoint; edge shutter intervals use their full variation.",
+    "lower_world_horizon_is_separate": true
+  },
+  "all_ten_anchors_weights_float64_float32": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "RGB_F166_palette_cloud_horizon_prior_SUN_parameters_unchanged": true,
+  "scalar_shader_formula_max_error": 0.0,
+  "upper_grid_far_prior_direction_count": 32545,
+  "prior_exact_outside_apron": true,
+  "historical_K181_ideal_hood_directions": {
+    "count": 5436,
+    "S_full_weight_count": 3953,
+    "joint_field_full_weight_count": 4083,
+    "max_weight_delta_on_same_world_directions": 0.9041409151287654,
+    "provenance": {
+      "run_id": 49236129621,
+      "frame": 181,
+      "source_commit": "947b0721642c9a1c419a65a53c230f2a27ae153a",
+      "native_producer_sha256": "3e2c51c8762f9e9fca93014fe8280516f360f8ede025dfd8dfb97f4d4f4902f9",
+      "analysis_sha256": "0d9a2436394c5270c02c421a612c5884460b0ead65241775ff175169813046bd",
+      "physics_sha256": "35bd0ebd1d636cbf73e2af6749eef200f4ea20e3841f19ba7101023e8f078613",
+      "hood_geometry_sha256": "9d9bc594857323b98674be7e88f7fcc007fc1d6fd7ebe65509eedcef385b302f",
+      "decoded_hashes_verified": {
+        "position_xyz": "e1250fa09fb997637159c25996cc0ca08956e2911c0dce47be63cc1b76da550d",
+        "normal_xyz": "b24bf1a7b7f416909a2cb12cc550fcb0b63a4eacd6d6cc4a845a18a9937b61fe",
+        "paint_coverage": "f95db31359ffcf2598e52370d45805ecad52c4213c8bcec0b797412e468fa984",
+        "combined_pre_compositor": "44555150c6d1b570eb9f1dc7acde4f7e8dc0a9c93eb4afdbd053b0a322ceef23"
+      },
+      "membership": {
+        "method": "finite actual Position pass in original native hood triangle interiors",
+        "central_native_triangle_count": 693,
+        "surface_distance_tolerance_m": 0.005,
+        "barycentric_edge_tolerance": 1e-05,
+        "car_bounds_m": [
+          [
+            -0.742325484752655,
+            -2.1670167446136475,
+            0.5229085087776184
+          ],
+          [
+            0.742274284362793,
+            -0.8651852607727051,
+            0.9465367794036865
+          ]
+        ],
+        "native_bounds_candidates": 25458,
+        "hood_core_pixels": 5436,
+        "position_candidates_rejected_as_off_surface_or_outside_triangles": 20022,
+        "matched_plane_distance_m": {
+          "count": 5436,
+          "finite": 5436,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "min": 1.0716953210671495e-06,
+          "max": 0.0049983471736561045,
+          "mean": 0.002518911223582417,
+          "sum": 13.692801411394019,
+          "negative_count": 0,
+          "above_one_count": 0,
+          "quantiles_p01_p05_p50_p95_p99": [
+            7.082272193587563e-05,
+            0.00028914715159211377,
+            0.002506043567903883,
+            0.004754546332171774,
+            0.004943511769341477
+          ]
+        },
+        "position_mask_is_central_time_and_can_reject_motion_blurred_pixels": true
+      },
+      "limits": "Actual native first-sample Position and sample-averaged Normal. Ideal reflected directions are diagnostic; they do not predict rough BRDF transport or final beauty."
+    },
+    "limit": "These are the same historical K rays, not a current-camera visibility mask or a prediction of new beauty."
+  },
+  "upper_unoccluded_irradiance": [
+    {
+      "grid": [
+        48,
+        192
+      ],
+      "irradiance": {
+        "S_outward": {
+          "up": {
+            "RGB": [
+              1.300552563472192,
+              1.6051221236219466,
+              1.6709874182716338
+            ],
+            "Y": 1.5451261094078161
+          },
+          "front": {
+            "RGB": [
+              0.8915003032209238,
+              1.0725599803165617,
+              0.9624779826335231
+            ],
+            "Y": 1.0261187727333136
+          },
+          "rear": {
+            "RGB": [
+              1.910992327023183,
+              1.4633194030976333,
+              0.7344584690333639
+            ],
+            "Y": 1.5058709072847647
+          },
+          "driver_side": {
+            "RGB": [
+              0.8701193890720593,
+              1.0203519975227364,
+              0.8997103044199262
+            ],
+            "Y": 0.9797022147240995
+          },
+          "passenger_side": {
+            "RGB": [
+              1.334196001447158,
+              1.2750257640815865,
+              0.9653638816535776
+            ],
+            "Y": 1.2652477686342047
+          }
+        },
+        "joint_support": {
+          "up": {
+            "RGB": [
+              1.2934067186728002,
+              1.595820270395491,
+              1.6605394224841599
+            ],
+            "Y": 1.5361998720800487
+          },
+          "front": {
+            "RGB": [
+              0.8915003032209238,
+              1.0725599803165617,
+              0.9624779826335231
+            ],
+            "Y": 1.0261187727333136
+          },
+          "rear": {
+            "RGB": [
+              1.901102480751607,
+              1.452609533268904,
+              0.7252526626521222
+            ],
+            "Y": 1.495443967845195
+          },
+          "driver_side": {
+            "RGB": [
+              0.8691868663922551,
+              1.0197250670554545,
+              0.8998015901955525
+            ],
+            "Y": 0.9790621705651733
+          },
+          "passenger_side": {
+            "RGB": [
+              1.3317454361026613,
+              1.2715414446318054,
+              0.9611176433604621
+            ],
+            "Y": 1.2619282147667181
+          }
+        }
+      },
+      "Y_fraction_change_vs_S": {
+        "up": -0.005777028343135315,
+        "front": 0.0,
+        "rear": -0.00692419209981987,
+        "driver_side": -0.0006533047994654595,
+        "passenger_side": -0.002623639377028919
+      },
+      "far_prior_RGB_delta_max": 0.0
+    },
+    {
+      "grid": [
+        96,
+        384
+      ],
+      "irradiance": {
+        "S_outward": {
+          "up": {
+            "RGB": [
+              1.296402321645787,
+              1.6007851509674416,
+              1.6662282913806925
+            ],
+            "Y": 1.5407983561914944
+          },
+          "front": {
+            "RGB": [
+              0.8910073581310735,
+              1.0721394714796846,
+              0.9623317329781779
+            ],
+            "Y": 1.025702665461961
+          },
+          "rear": {
+            "RGB": [
+              1.9022503592833855,
+              1.4594970917033592,
+              0.7338156809573197
+            ],
+            "Y": 1.5012322385350085
+          },
+          "driver_side": {
+            "RGB": [
+              0.8708277393843222,
+              1.0213237140351912,
+              0.9001934637789613
+            ],
+            "Y": 0.9805826657559167
+          },
+          "passenger_side": {
+            "RGB": [
+              1.3298890301480601,
+              1.2719088398609473,
+              0.9635711269718567
+            ],
+            "Y": 1.2619734454453952
+          }
+        },
+        "joint_support": {
+          "up": {
+            "RGB": [
+              1.289257831662206,
+              1.5914252387427807,
+              1.6556680006103037
+            ],
+            "Y": 1.5318227754042855
+          },
+          "front": {
+            "RGB": [
+              0.8910073581310735,
+              1.0721394714796846,
+              0.9623317329781779
+            ],
+            "Y": 1.025702665461961
+          },
+          "rear": {
+            "RGB": [
+              1.8927048537215359,
+              1.4489430162237575,
+              0.7244350404968343
+            ],
+            "Y": 1.4909773070283014
+          },
+          "driver_side": {
+            "RGB": [
+              0.8699908607694854,
+              1.0207579245278169,
+              0.9002729545802509
+            ],
+            "Y": 0.9800058319425814
+          },
+          "passenger_side": {
+            "RGB": [
+              1.3273891406309453,
+              1.26834232109756,
+              0.9592221296629604
+            ],
+            "Y": 1.2585771971087796
+          }
+        }
+      },
+      "Y_fraction_change_vs_S": {
+        "up": -0.005825279311301057,
+        "front": 0.0,
+        "rear": -0.006831009382475384,
+        "driver_side": -0.0005882561802075248,
+        "passenger_side": -0.002691220127391092
+      },
+      "far_prior_RGB_delta_max": 0.0
+    }
+  ],
+  "irradiance_limits": "Common world field units and fixed receiver normals. Does not predict occluded scene radiance, BRDF response, exposure, or pixel similarity.",
+  "world_fixed_and_same_for_every_ray_family": true,
+  "native_execution": false,
+  "native_visual_pass": false,
+  "motion_pass": false
+}

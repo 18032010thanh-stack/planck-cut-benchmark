@@ -1,17 +1,19 @@
 {
-  "request_id": "v01_r13w_front_shell_r04_native_geometry_diagnostic",
+  "request_id": "v01_r14x_joint_road_camera_and_campus_outward_sky",
   "stage": "env_canary",
   "frames": [
-    592,
-    593,
-    596,
-    606
+    156,
+    166,
+    176,
+    181,
+    279,
+    290
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 4,
+  "max_parallel": 6,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -19,7 +21,7 @@
   "chunks": [
     {
       "frames": [
-        592
+        156
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -28,7 +30,7 @@
     },
     {
       "frames": [
-        593
+        166
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -37,7 +39,7 @@
     },
     {
       "frames": [
-        596
+        176
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -46,7 +48,25 @@
     },
     {
       "frames": [
-        606
+        181
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        279
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        290
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -60,23 +80,20 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "S24_front_shell_diagnostic": [
-      592,
-      593,
-      596,
-      606
+    "S08_joint_camera": [
+      156,
+      166,
+      176,
+      181
     ],
-    "method": "Existing rigid licensed fragment with corrected semantic pose and actual sidewalk contact after599. Known physical force failure retained; ordinary/motion/final assemblers reject these frames.",
-    "S23_physical_clock_bridge": "Integrated behind explicit F515-only request gate, not requested in W. Await actual S515 rear-damper result.",
-    "actual_I594": "Source/runtime/PNG/reopen verified; semantic orientation, plate/door/wheel and atmosphere differences remain.",
+    "S15_outward_support": [
+      279,
+      290
+    ],
+    "method": "One continuous joint car/camera path and fixed-world sky support matching that path; campus reuses outward support with its own camera bound.",
+    "S07_semantic_edit": "Unpublished implementation work; not activated in X.",
     "visual_pass": false,
     "motion_pass": false,
     "complete_current_video_QA_rounds": 0
-  },
-  "s24_front_shell_diagnostic_frames": [
-    592,
-    593,
-    596,
-    606
-  ]
+  }
 }

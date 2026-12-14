@@ -1,0 +1,13 @@
+--- a/car_references/video01/environment.py
++++ b/car_references/video01/environment.py
+@@ -1021,8 +1021,8 @@
+         from .sunset_left_bank_r13 import refine_sunset_left_bank
+         receipt['sunset_left_bank_r13']=refine_sunset_left_bank(location_data,frame)
+     if shot==15:
+-        from .campus_observed_field_r13 import refine_campus_observed_field
+-        receipt['campus_observed_field_r13']=refine_campus_observed_field(frame)
++        from .campus_outward_field_r14 import refine_campus_outward_field
++        receipt['campus_outward_field_r14']=refine_campus_outward_field(frame)
+     if shot in {4,6}:
+         from .lookout_phone_bundle import actor_guides
+         if shot==6:
