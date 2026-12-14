@@ -20,14 +20,13 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - id: m02-core
-          - id: m02-hands
-          - id: m02-close
-          - id: m02-girl
-          - id: m02-queue
-          - id: m02-impact
+          - id: m03-core
+          - id: m03-close
+          - id: m03-hands
+          - id: m03-girl
+          - id: m03-queue
     env:
-      UPHILL_ACTOR_REQUEST_SHA256: "f24f4ee13e59037032c2bd2fb2f9274d5b719510e9bb6a5d2431b8efbdf92fd6"
+      UPHILL_ACTOR_REQUEST_SHA256: "6b7ad34596c92470cf78b8474c8991dfafc8169292a4131d74c2a552da23b32d"
       ACTOR_JOB_ID: ${{ matrix.id }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

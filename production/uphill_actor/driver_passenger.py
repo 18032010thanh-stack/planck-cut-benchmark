@@ -90,6 +90,18 @@ def _head_body(H,p,state,view='front',name='Driver'):
     return obj
 
 
+def _passenger_collar(k):
+    # Existing finite polo collar paths, separated from the short generic
+    # torso so the source-view garment can continue naturally to its crop.
+    k.push(s=1/200)
+    try:
+        k.p('M-34 -1 L-10 19 -35 45 -59 28 -67 31 -66 16Z','294b1e',6,'0d0908')
+        k.p('M4 19 L29 1 57 18 54 42 23 38 -4 52Z','294b1e',6,'0d0908')
+        k.p('M-8 24 L-16 69',None,4.5,'0d0908')
+    finally:
+        k.pop()
+
+
 def opening(H):
     # Actual M01 hair was behind the roof/visor and the foreground mirror.
     # A finite 2D support in front of those measured surfaces preserves the
@@ -118,8 +130,16 @@ def opening(H):
     pp=_place(H,1,(94,1152),400,'passenger',support_depth=.255)
     def draw_pass(k):
         passenger.passenger_profile_001(k)
-        pas.passenger_outfit(k,part='torso')
+        _passenger_collar(k)
     H.cel('Passenger.Opening',pp['depth'],lambda:H.attach(draw_pass,pp),[pp['world']])
+    def opening_polo(k):
+        # Only the observed foreground shirt field. Its lower contour meets
+        # the visible gray lap; there is no exposed waist closure or body rig.
+        k.p('M-120 1100 L100 1100 Q202 1070 280 1205 L276 1270 251 1355 '
+            'Q266 1452 330 1555 L-30 2020 -140 2020Z','294b1e',10,'0d0908')
+        k.p('M-100 1460 Q48 1510 166 1690 L-30 2020 -140 2020Z','213a18')
+        k.p('M130 1378 Q166 1395 198 1385',None,5,'192c13')
+    _pixel_layer(H,'Passenger.OpeningVisiblePolo',1,.258,opening_polo)
     sd=.245
     a=_point(H,1,(270,1195),sd)
     e=_point(H,1,(390,1385),.235)
@@ -137,7 +157,7 @@ def opening(H):
     _pixel_layer(H,'Driver.OpeningVisibleLap',1,.79,driver_lap)
     def passenger_lap(k):
         k.p('M300 1548 Q476 1505 654 1544 Q825 1586 1110 1775 '
-            'L1140 2010 238 2010Z','616063',14,'080505')
+            'L1140 2010 -90 2010Z','616063',14,'080505')
         k.p('M343 1580 Q490 1548 640 1586 L1040 1824 1100 1940 '
             'Q774 1740 467 1650Z','777579')
     _pixel_layer(H,'Passenger.OpeningVisibleLap',1,.25,passenger_lap)
@@ -153,12 +173,15 @@ def rear_heads(H):
     def driver(k):
         art.driver_rear_head_u03(k);art.driver_rear_hood_u03(k)
     def passenger(k):
-        art.passenger_rear_head_u03(k);art.passenger_rear_polo_u03(k)
+        art.passenger_rear_head_u03(k)
+        if H.frame<=60:
+            art.passenger_rear_polo_u03(k)
     H.cel('Driver.U03Rear',pd['depth'],lambda:H.attach(driver,pd),[pd['world']])
     H.cel('Passenger.U03Rear',pp['depth'],lambda:H.attach(passenger,pp),[pp['world']])
-    _pixel_layer(H,'Passenger.U03VisibleShoulder',57,.255,lambda k:k.p(
-        'M1040 1020 Q940 1060 845 1240 L790 1370 875 1430 '
-        '985 1190 1090 1080Z','294b1e',9,'0d0908'))
+    if H.frame<=60:
+        _pixel_layer(H,'Passenger.U03VisibleShoulder',57,.255,lambda k:k.p(
+            'M1040 1020 Q940 1060 845 1240 L790 1370 875 1430 '
+            '985 1190 1090 1080Z','294b1e',9,'0d0908'))
     def driver_lap(k):
         k.p('M165 1280 Q236 1238 300 1265 L368 1342 426 1465 '
             'L404 1550 240 1500 140 1380Z','616063',12,'080505')
@@ -166,19 +189,21 @@ def rear_heads(H):
             'L429 1460 375 1378Z','777579',9,'080505')
     _pixel_layer(H,'Driver.U03VisibleLap',57,.66,driver_lap)
     if H.frame>=61:
-        # Only the visible forward sleeve support at the observed skin/cloth
-        # edge. Its far closure remains behind the native seat; no hidden
-        # anatomical shoulder or full extra arm is manufactured.
-        depth=H.timeline['frames'][62]['anchors']['hero.passenger.back']['camera_depth_m']+.015
-        sleeve=H.source_placement('hero',63,(640,1530),400,depth=depth)
-        def support(k):
-            k.p('M.3375 -.3875 Q.15 -.3625 -.0375 -.15 L-.10 -.0375 '
-                'Q-.04 .0375 .085 .07 L.285 -.095Z','294b1e',.025,'0d0908')
-            k.p('M-.10 -.0375 Q-.04 .0375 .085 .07',None,.026,'0d0908')
-        H.cel('Passenger.U03ForwardSleeve',sleeve['depth'],lambda:H.attach(support,sleeve))
+        # One source-visible forward polo field replaces the three exposed
+        # support strips in M02. The outline follows the observed sleeve and
+        # lower cloth edge; the right closure is beyond crop/native seat.
+        def forward_polo(k):
+            k.p('M1140 970 L1040 1020 Q940 1060 850 1175 '
+                'Q744 1280 677 1320 Q639 1350 628 1398 '
+                'Q609 1460 623 1538 Q637 1597 674 1614 '
+                'Q720 1642 764 1626 Q817 1607 884 1620 '
+                'L1140 1660Z','294b1e',9,'0d0908')
+        # Frozen F63 rays: neck bolster0.3067m, far-right seat0.2813m.
+        #0.30m joins the visible neck/cuff while preserving the outer seat.
+        _pixel_layer(H,'Passenger.U03ForwardPolo',63,.30,forward_polo)
     H.note(scope='U03 cropped rear identities only',driver=pd,passenger=pp,
            crop_seams='Remain beyond the authored left/right crop; no unseen face completion',
-           forward_sleeve='F61-65 finite cloth support joins the observed forearm edge near640,1530; hidden closure remains seat-occluded')
+           forward_sleeve='F61-65 single connected source-visible polo field; obsolete rear strip, shoulder strip and short cuff support suppressed; face/lap/crossing unchanged')
 
 
 def driver_front(H,base,state,neck,scale):
@@ -218,20 +243,46 @@ def driver_front(H,base,state,neck,scale):
 
 def passenger_close(H,base,state,neck,scale,roll):
     art=H.load('uphill_passenger_candidate.py')
-    limbs=H.load('native_limb_parts.py')
     p=_place(H,base,neck,scale,'passenger',roll,support_depth=.55)
     def draw(k):
         art.passenger_head(k,state)
-        art.passenger_outfit(k,part='torso')
-        # Source close-up contains cropped bare forearm ends, no visible hand.
-        for side in (-1,1):
-            limbs.forearm(k,(side*.42,.32),(side*.53,2.8),
-                          skin='c78f82',outline='0d0908',radii=(.115,.095))
-            k.push(side*.42,.16,-.10*side,1)
-            art.passenger_outfit(k,part='sleeve');k.pop()
+        _passenger_collar(k)
     H.cel('Passenger.'+state,p['depth'],lambda:H.attach(draw,p),[p['world']])
-    H.note(scope='Passenger close-up finite view',base_frame=base,placement=p,
-           hidden_parts='No hands or full lower body; arm ends close below crop')
+    # M02's short generic torso exposed a hem and two excessively long bare
+    # arms. These are finite source-view cloth/forearm fields, registered once
+    # to the same rigid owner. No hands, hips or unseen joints are completed.
+    def visible_body(k):
+        if base==100:
+            # One visible near forearm, cut by the bottom crop. The far arm is
+            # outside the source frame and is not manufactured here.
+            k.p('M286 1652 Q384 1625 492 1724 L391 1945 197 2025 '
+                '220 1830Z','c78f82',10,'0d0908')
+            k.p('M438 1720 L492 1724 391 1945 326 1972Z','ae766d')
+            k.p('M-120 1090 Q80 942 272 1022 L344 1082 463 1140 '
+                '548 1144 620 1385 Q625 1432 603 1480 L489 1745 '
+                'Q400 1665 295 1685 L253 1818 81 2020 -150 2020Z',
+                '294b1e',12,'0d0908')
+            k.p('M478 1268 L592 1390 574 1475 475 1714 '
+                'Q376 1647 295 1670 L322 1544 410 1455Z','213a18')
+            k.p('M295 1685 Q397 1668 489 1745',None,10,'0d0908')
+            k.p('M40 1538 Q92 1588 155 1572 M296 1574 L278 1650',
+                None,6,'192c13')
+        else:
+            k.p('M49 1610 Q145 1580 242 1668 L230 2025 -87 2025 '
+                '-70 1812Z','c78f82',10,'0d0908')
+            k.p('M198 1664 L242 1668 230 2025 142 2025Z','ae766d')
+            k.p('M-140 1235 Q45 1010 275 1036 L409 1085 581 1140 '
+                '639 1200 625 1425 Q591 1575 405 1785 L242 1700 '
+                'Q139 1590 49 1642 L-90 1900 -150 2010Z',
+                '294b1e',12,'0d0908')
+            k.p('M532 1265 L611 1330 600 1448 Q562 1585 405 1785 '
+                'L242 1700 215 1665 Q347 1620 421 1485Z','213a18')
+            k.p('M49 1642 Q139 1590 242 1700',None,10,'0d0908')
+            k.p('M-5 1522 Q49 1587 116 1590',None,6,'192c13')
+    _pixel_layer(H,'Passenger.VisiblePolo.'+str(base),base,.555,visible_body)
+    H.note(scope='Passenger close-up finite source-view garment',base_frame=base,placement=p,
+           hidden_parts='Only the observed lower-cropped near forearm; no far arm, hands, hips or full lower body',
+           repair='Source-view cloth continuation replaces the visibly floating generic hem')
 
 
 def effort(H):

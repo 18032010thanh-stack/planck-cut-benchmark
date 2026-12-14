@@ -152,15 +152,14 @@ def _u02_draw(H, exposure, p, *, trail=False):
     normal = (delta[1]/length,-delta[0]/length)
     if normal[0]<0:
         normal = (-normal[0],-normal[1])
-    # The actual F43 canary exposed a full extra sleeve across the title.
-    # Retain the prior hand and only its local cuff ghost, not an inferred
-    # full-length previous arm. Main opaque sleeves still close off-crop.
-    extent = .45 if trail else 3.5
-    exit_point = (normal[0]*extent,normal[1]*extent)
+    # M02 exposed the short ghost cuff's rounded support closure. Keep only
+    # the translucent prior hand; the main opaque sleeve is unchanged.
+    exit_point = (normal[0]*3.5,normal[1]*3.5)
     def draw(ink):
-        # Only the visible cuff-to-right-crop sleeve, not an inferred elbow.
-        limbs.forearm(ink,exit_point,(0,0),skin='d10000',outline='080505',
-                       radii=(length*(.53 if trail else .72),length*.50),edge=.032)
+        if not trail:
+            # Visible main cuff-to-right-crop sleeve, no inferred elbow.
+            limbs.forearm(ink,exit_point,(0,0),skin='d10000',outline='080505',
+                           radii=(length*.72,length*.50),edge=.032)
         with _palette(ink,'driver'):
             getattr(art,exposure[4])(ink)
     H.attach(draw,p)
@@ -177,7 +176,7 @@ def _u02(H):
         _trail_materials(obj,H.frame)
         H.note(scope='U02 finite prior-position trail',frame=H.frame,
                prior_exposure=list(prior[:2]),alpha_inferred=TRAIL_ALPHA,
-               sleeve_extent_normalized=.45,
+               sleeve_geometry='OMITTED_PRIOR_HAND_ONLY',
                placement=p_old,continuous_motion=False)
     p = _u02_place(H,exposure,H.frame)
     obj = H.cel('U02.'+exposure[4],p['depth'],lambda:_u02_draw(H,exposure,p))
