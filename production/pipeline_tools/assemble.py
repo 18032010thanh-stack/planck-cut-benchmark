@@ -61,14 +61,19 @@ def main():
     p.add_argument('--audio-source', type=Path)
     a = p.parse_args()
     plan = json.loads(a.plan.read_text())
-    assert plan['config']['stage'] == 'production' and not plan.get('diagnostic_only'), 'Final assembly requires a production plan'
+    stage=plan['config']['stage']
+    assert stage in ('production','candidate') and not plan.get('diagnostic_only')
+    if stage=='candidate':
+        assert plan['config']['candidate_scope']['visual_approval'] is False
+        assert not a.audio_source, 'Public candidate assembly must not ingest reference audio'
     assert plan['config']['quality']['resolution_percentage'] == 100, 'Diagnostic images cannot become final output'
     chunks = collect(plan, a.film, a.cache)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     concat = a.out.with_suffix('.concat.txt')
     def quote(path):
         return "'" + str(path.resolve()).replace("'", "'\\''") + "'"
-    concat.write_text(''.join('file ' + quote(x['video']) + '\n' for x in chunks))
+    concat.write_text(''.join('file ' + quote(x['video']) + '\n' +
+                              'duration %.12f\n' % (len(x['frames'])/plan['config']['fps']) for x in chunks))
     cmd = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(concat)]
     if a.audio_source:
         cmd += ['-i', str(a.audio_source), '-map', '0:v:0', '-map', '1:a:0', '-c:a', 'copy']
@@ -78,7 +83,7 @@ def main():
     expected = cfg['films'][a.film]['total_frames']
     # The input chunks already have exact checked video coverage. Preserve the
     # entire supplied audio track, including its short original tail after video.
-    cmd += ['-c:v', 'copy', '-movflags', '+faststart', str(a.out)]
+    cmd += ['-c:v', 'copy', '-video_track_timescale', '15360', '-movflags', '+faststart', str(a.out)]
     subprocess.run(cmd, check=True, timeout=600)
     probe = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-count_frames', '-show_streams',
                                                '-show_format', '-of', 'json', str(a.out)]))
@@ -89,6 +94,7 @@ def main():
     assert n / d == cfg['fps']
     subprocess.run(['ffmpeg', '-v', 'error', '-i', str(a.out), '-f', 'null', '-'], check=True, timeout=600)
     result = {'schema': 'planck-fruit-delivery/1', 'film': a.film, 'technical_status': 'PASS',
+              'delivery_kind': 'FULL_LENGTH_CANDIDATE_NOT_APPROVED' if stage=='candidate' else 'PRODUCTION',
               'visual_status': 'NOT_REVIEWED', 'pixel_key': plan['pixel_key'], 'video_key': plan['video_key'],
               'frames': expected, 'fps': cfg['fps'], 'video_duration_seconds': expected / cfg['fps'],
               'chunks': [{k: str(v) if isinstance(v, Path) else v for k, v in x.items() if k != 'frames'} for x in chunks],

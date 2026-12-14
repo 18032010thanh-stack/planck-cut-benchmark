@@ -29,14 +29,15 @@ jobs:
         run: python3 production/pipeline_tools/plan.py --github-output
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: fruit-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          name: fruit-plan-${{ github.run_id }}
           path: render-plan.json
           if-no-files-found: error
-          retention-days: 1
+          overwrite: true
+          retention-days: 7
   render:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
@@ -48,7 +49,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: fruit-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          name: fruit-plan-${{ github.run_id }}
           path: .
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -94,4 +95,40 @@ jobs:
             pipeline-evidence/
           compression-level: 0
           if-no-files-found: warn
-          retention-days: 1
+          retention-days: ${{ needs.plan.outputs.stage == 'candidate' && 7 || 1 }}
+  assemble-candidate:
+    needs: [plan, render]
+    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.stage == 'candidate' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        film: [strawberry, watermelon]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: fruit-plan-${{ github.run_id }}
+          path: .
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: fruit-candidate-${{ matrix.film }}-*
+          path: candidate-chunks
+          merge-multiple: false
+      - name: Assemble all native frames and independently audit full duration
+        env:
+          FILM: ${{ matrix.film }}
+        run: python3 production/pipeline_tools/candidate_review.py --plan render-plan.json --film "$FILM" --cache candidate-chunks --out candidate-output
+      - name: Publish full candidate or exact recovery report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fruit-complete-candidate-${{ matrix.film }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate-output/
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 7

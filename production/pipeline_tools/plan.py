@@ -26,7 +26,7 @@ def make_plan(manifest, project_root):
     cfg = json.loads(manifest.read_text())
     assert cfg.get('schema') == 'planck-fruit-pipeline/1'
     assert cfg.get('authorized') is True, 'Current task has not authorized this manifest'
-    assert cfg['stage'] in ('canary', 'motion', 'production', 'diagnostic')
+    assert cfg['stage'] in ('canary', 'motion', 'production', 'diagnostic', 'candidate')
     assert cfg['fps'] == 60 and cfg['size'] == [1080, 1920], 'Native quality contract'
     assert 1 <= cfg['limits']['max_parallel'] <= 20
     assert cfg['runtime']['version'] == '4.3.2'
@@ -41,6 +41,22 @@ def make_plan(manifest, project_root):
         risk = item['risk_frames']
         assert len(risk) >= 10 and len(set(risk)) == len(risk)
         assert min(risk) >= 0 and max(risk) < item['total_frames']
+    if cfg['stage'] == 'candidate':
+        scope = cfg.get('candidate_scope', {})
+        assert scope.get('all_frames') is True and scope.get('visual_approval') is False
+        assert cfg.get('frame_independent') is True
+        assert cfg['quality'] == {'engine':'CYCLES','samples':16,'resolution_percentage':100}
+        assert {f:v['total_frames'] for f,v in cfg['films'].items()} == {'strawberry':3246,'watermelon':3224}
+        assert cfg.get('motion_gate',{}).get('accepted') is False
+        assert set(cfg.get('ranges',{})) == set(cfg['films'])
+        for film,item in cfg['films'].items():
+            cursor=0
+            for start,end in cfg['ranges'][film]:
+                assert start==cursor and start<=end<item['total_frames']
+                assert end-start+1<=cfg['limits']['chunk_frames']
+                assert end==item['total_frames']-1 or ((end-start+1)%3==0)
+                cursor=end+1
+            assert cursor==item['total_frames'], 'Full candidate cannot omit a frame'
     if cfg['stage'] == 'production':
         assert cfg.get('frame_independent') is True, 'Sharding requires independent scene state'
         gate = cfg.get('motion_gate', {})
@@ -224,7 +240,7 @@ def make_plan(manifest, project_root):
                 used.update(frames)
                 for first in range(start, end + 1, chunk):
                     last = min(end, first + chunk - 1)
-                    prefix = 'diagnostic-' if cfg['stage'] == 'diagnostic' else ''
+                    prefix = 'diagnostic-' if cfg['stage'] == 'diagnostic' else ('candidate-' if cfg['stage']=='candidate' else '')
                     batches.append({'id': f'{prefix}{film}-{first:06d}-{last:06d}', 'kind': 'range',
                                     'diagnostic_only': cfg['stage'] == 'diagnostic',
                                     'tasks': [{'film': film, 'start': first, 'end': last}]})
@@ -244,6 +260,15 @@ def make_plan(manifest, project_root):
         # account slots are available. No change to source frames or quality.
         for batch in batches:batch['estimated_native_seconds']=round(estimate(batch),2)
         batches.sort(key=lambda x:-x['estimated_native_seconds'])
+    if cfg['stage']=='candidate':
+        for row in batches:
+            t=row['tasks'][0]
+            cost=cfg['candidate_estimated_seconds'][t['film']][f"{t['start']}:{t['end']}"]
+            assert 0<cost<=3900
+            row['estimated_native_seconds']=cost
+        assert len(batches)==cfg['candidate_scope']['expected_jobs']
+        assert sum(t['end']-t['start']+1 for row in batches for t in row['tasks'])==6470
+        batches.sort(key=lambda x:(-x['estimated_native_seconds'],x['id']))
     assert 1 <= len(batches) <= 256, 'Split batches into explicit waves if necessary'
     assert len({b['id'] for b in batches}) == len(batches), 'Duplicate batch/profile identifier'
     video_key = hashlib.sha256(json.dumps({'pixel_key': pixel_key, 'encode': cfg['encode']}, sort_keys=True).encode()).hexdigest()

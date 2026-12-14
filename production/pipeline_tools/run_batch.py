@@ -287,10 +287,9 @@ def main():
                 output_cfg = copy.deepcopy(cfg)
                 output_cfg['size'] = output_size
                 record['video'] = encode(paths, task_dir, output_cfg, expected)
-                if cfg['stage'] == 'production':
-                    # Global evidence only: avoid hundreds of redundant chunk
-                    # previews consuming the shared artifact-storage allowance.
-                    approved = cfg['approved_risk_frames'][film]
+                if cfg['stage'] in ('production','candidate'):
+                    approved = (cfg['approved_risk_frames'][film] if cfg['stage']=='production'
+                                else cfg['candidate_review_frames'][film])
                     keep = {0, cfg['films'][film]['total_frames'] - 1}
                 else:
                     approved = cfg['films'][film]['risk_frames']

@@ -17,12 +17,19 @@ COLORS={
  'strawberry':((2103,245,212,193,.0),(2104,246,206,184,.04),
  (2107,241,202,177,.07),(2108,241,200,175,.08),(2112,235,192,165,.09),
  (2114,232,187,159,.10),(2115,230,185,156,.12),(2116,228,181,153,.14),
- (2120,217,171,137,.19),(2123,208,158,123,.24),(2124,203,155,121,.26)),
+ (2120,217,171,137,.19),(2123,208,158,123,.24),(2124,203,156,121,.26),
+ (2125,200,152,117,.27),(2126,196,148,114,.28),(2127,192,144,109,.29),
+ (2128,187,138,105,.30),(2129,181,133,101,.31),(2130,175,128,96,.32),
+ (2131,170,123,92,.33),(2132,163,118,92,.34),(2133,158,114,90,.35),
+ (2134,152,109,86,.36),(2135,147,106,83,.37)),
  'watermelon':((2149,245,212,193,.0),(2150,245,203,183,.04),
  (2152,242,199,177,.06),(2153,241,197,175,.08),(2154,240,196,174,.08),
  (2158,235,189,164,.10),(2159,234,188,161,.12),(2160,231,184,157,.13),
  (2161,229,182,153,.14),(2165,217,170,136,.19),(2168,208,158,125,.24),
- (2169,204,154,122,.26))}
+ (2169,204,154,122,.26),(2170,200,152,118,.27),(2171,196,146,112,.28),
+ (2172,191,141,107,.29),(2173,186,136,104,.30),(2174,182,131,100,.31),
+ (2175,175,125,97,.32),(2176,168,120,94,.33),(2177,163,117,91,.34),
+ (2178,156,111,89,.35),(2179,150,107,87,.36),(2180,145,104,85,.37))}
 # x/y center, apparent diameter, median RGB of visible remnant.
 # First/last partly occluded silhouette centers and diameters are estimates
 # constrained by the intervening measured components, not invented source pixels.
@@ -106,9 +113,9 @@ def apply(shot,stage,frame):
     if stage=='proton' and rows[0][0]<=frame<=rows[-1][0]+7:
         rgb=_interp(rows,frame,(1,2,3))
         edge=_interp(rows,frame,(4,))[0]
-        # The existing R20 volume reveal takes over after the last opaque
-        # color sample. Return to neutral smoothly, avoiding double dimming.
-        hold=1.-ease((frame-rows[-1][0])/7.)
+        # Measured source remains warm/dark through the next cut. Do not
+        # reset to bright pastel before the terminal volume takes over.
+        hold=1.-ease((frame-rows[-1][0])/5.)
         wanted=_color(rgb,edge)
         for ob in shot.slices:
             if ob.parent==shot.retain and _role(ob)=='lower':
