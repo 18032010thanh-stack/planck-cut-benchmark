@@ -1,21 +1,20 @@
 {
-  "request_id": "v01_r12y_optics_coastal_and_first_integrated_fx_canaries",
+  "request_id": "v01_r13_currency_name_recovery_and_dirty_material_hierarchy",
   "stage": "env_canary",
   "frames": [
-    36,
-    52,
-    181,
-    300,
-    309,
-    316,
-    329,
-    387
+    195,
+    210,
+    226,
+    290,
+    387,
+    393,
+    401
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 8,
+  "max_parallel": 7,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -23,7 +22,7 @@
   "chunks": [
     {
       "frames": [
-        36
+        195
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -32,7 +31,7 @@
     },
     {
       "frames": [
-        52
+        210
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -41,7 +40,7 @@
     },
     {
       "frames": [
-        181
+        226
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -50,34 +49,7 @@
     },
     {
       "frames": [
-        300
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        550
-      ]
-    },
-    {
-      "frames": [
-        309
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        550
-      ]
-    },
-    {
-      "frames": [
-        316
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        550
-      ]
-    },
-    {
-      "frames": [
-        329
+        290
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -87,6 +59,24 @@
     {
       "frames": [
         387
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        393
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        401
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -125,12 +115,39 @@
       ],
       "first_actual_integrated_capture_only": 387
     },
-    "deferred_until_recovery": {
-      "frame": 290,
-      "reason": "Recover component owner lookup before same-render component canary."
+    "campus_component_recovered": {
+      "run_id": 49197079760,
+      "git_sha": "3c01d8ec2c92807d6a13a7794984d251f9d591a7",
+      "verified_frames": [
+        290
+      ]
     }
   },
   "component_probe_frames": [
-    181
-  ]
+    290
+  ],
+  "recovery_of": {
+    "run_id": 49197079754,
+    "git_sha": "3c01d8ec2c92807d6a13a7794984d251f9d591a7",
+    "failed_frame": 387,
+    "reason": "Exact native .blend evidence: bNode.name[64] truncates the old 70-byte AlphaOver name, so the full-name verification lookup necessarily fails."
+  },
+  "quality_scope": {
+    "dirty_material": [
+      195,
+      210,
+      226
+    ],
+    "currency_integration": [
+      387,
+      393,
+      401
+    ],
+    "existing_component_candidate": [
+      290
+    ],
+    "full_video_qa_rounds": 0,
+    "visual_pass": false,
+    "motion_pass": false
+  }
 }

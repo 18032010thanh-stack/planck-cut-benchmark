@@ -40,3 +40,16 @@ Inspect W native currency recovery before any new FX capture. If construction pa
 V01 environment remains OPEN; current complete-video QA rounds remain 0. W nine construction FX checks and nine beauty canaries are preserved, with actual still review showing material, context, phone and cabin issues. X eight construction successes are preserved exactly. Three failed checks are recovered with one precondition frame: 181 → 195 → 290 → 343. Reset only the stale reflection World receipt when its graph is rebuilt; resolve the actual clean body's source-tagged owner for normal readback. No geometry/normal tolerances are relaxed.
 
 Independent beauty scopes 36/52/181/300/309/316/329 and first integrated FX/phone frame 387 proceed in parallel. F290 component beauty waits for its native recovery. No actor work, V02 production, final approval, 90% assertion, real-time playback or audio QA is implied by these canaries.
+
+
+## R13 authorized continuation — bounded recovery and wear hierarchy
+
+User confirmed production continuation on 2026-12-14 (UTC+7). Parent 3c01d8ec2c92807d6a13a7794984d251f9d591a7. Stage remains V01_ENV_OPEN; V02 environment and all final characters remain deferred in the required order.
+
+Actual R12Y run49197079754 produced seven beauty frames and failed F387 after the native currency capture. Inspection of the saved scene SDNA shows bNode.name[64]: the former70/74-byte AlphaOver and mask names truncate, so exact full-name guard lookup fails. R13 uses short stable identities with an immediate collision/truncation check. Premultiplied alpha, packed image/hash, graph links, independent optical camera and numeric guards are retained.
+
+Actual W F195/F210/F226 and their matching private reference frames show excessive pale wear coverage. R13 reduces the area/brightness of fine fragments and restores red gaps while retaining the physical metre fields, view-independent hood regions, geometry/UV/winding and all optical materials. Dirty optic revision stays unchanged for the verified winding contract. These are candidates, not acceptance.
+
+Next bounded GitHub request:195/210/226 material risk/holdout;290 resumed component probe after successful native run49197079760;387 integrated phone/currency recovery;393 cabin entrance;401 cleared-currency holdout. All720x1280/32samples; not final resolution. Need actual PNG, packed-scene and boundary-motion review before expansion.
+
+Full current video QA rounds:0. Visual/motion/environment pass:false. Other open defects: clean reflections/context, beach rear glass/lighting, S23 camera/trajectory/world registration and continuous motion, S24 depths/FX, cabin/phone appearance. Do not start V02 until full V01 environment acceptance.

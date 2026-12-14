@@ -19,23 +19,25 @@ import json
 from pathlib import Path
 
 
-REVISION = 'V01_R12_DIRTY_MATERIALS_R02_BINDING'
+REVISION = 'V01_R13_DIRTY_MATERIAL_HIERARCHY_R01'
+OPTICS_REVISION = 'V01_R12_DIRTY_MATERIALS_R02_BINDING'
 STATUS = 'CANDIDATE_PENDING_NATIVE_F195_F210_F226_AND_MOTION_QA'
 SOURCE_ASSET_SHA = '8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e'
 DATA_SHA = '59b1e69095b3162bfbe4056df2fc33eeac28c68dcca81698cc92eab2a69f4c39'
 BASE_REVISION = 'V01_DIRTY_PAINT_REGIONAL_SCRAPES_R03'
 PARAMETERS = {
-    'population_remap': [.40, .57],
-    'fragments_thresholds': [.515, .575],
-    'fragments_multiplier': 1.,
-    'lengthwise_scuff_thresholds': [.53, .61],
-    'cross_scuff_thresholds': [.555, .635],
-    'wear_colour_linear': [.58, .55, .46, 1.],
+    'population_remap': [.45, .62],
+    'fragments_thresholds': [.55, .615],
+    'fragments_multiplier': .75,
+    'lengthwise_scuff_thresholds': [.58, .65],
+    'cross_scuff_thresholds': [.605, .68],
+    'wear_colour_linear': [.39, .35, .29, 1.],
     'gray_primer_colour_linear': [.24, .245, .225, 1.],
     'core_gray_mix_maximum': .28,
     'artificial_view_coverage_multiplier': [1., 1.],
     'layer_order': ['surviving_red', 'thin_dust', 'lower_grime',
                     'pale_runoff', 'exposed_abrasion', 'hood_core', 'gray_scrape_band'],
+    'r13_reason': 'Actual W F195/F210/F226 over-cover red with pale fine fragments. Restore sparse regional wear while keeping the fixed hood regions, view-independent coverage, source winding and optics.',
     'unchanged': ['red substrate', 'dust/runoff fields', 'all metre noise frequencies',
                   'authored hood-region boundaries', 'BRDF exposure/roughness/coat formulas',
                   'bump amplitude', 'outer headlamp thin-sheet Fresnel', 'all emission remains zero'],
@@ -206,7 +208,9 @@ def _optic_copy(source, role):
                 tree.links.remove(link)
             socket.default_value = value
         material.diffuse_color = values['base']
-    material['dirty_state_material_revision'] = REVISION
+    # R13 changes body wear only. Preserve the exact optic revision consumed
+    # by the already verified kidney-winding save/reopen contract.
+    material['dirty_state_material_revision'] = OPTICS_REVISION
     material['dirty_optic_role'] = role
     material['dirty_optic_inference'] = values['interpretation']
     material['emission_enabled'] = False

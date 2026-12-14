@@ -23,7 +23,10 @@ STATUS = 'CANDIDATE_REQUIRES_NATIVE_LAYER_COLOR_EDGE_AND_MOTION_QA'
 FRAME_RANGE = (383, 402)
 ACTIVE_RANGE = (383, 400)
 CAMERA_NAME = 'V01 currency independent optical camera R12'
-NODE_PREFIX = 'V01 currency linear optical layer R12'
+# Blender 4.3.2 stores bNode.name in 64 bytes including its terminator.
+# R12Y's 70/74-byte AlphaOver/mask names were silently truncated, so the
+# strict native-binding lookup could not find them after save/reopen.
+NODE_PREFIX = 'V01 currency FX R12'
 DECLARATION = 'currency_optical_layer_json'
 CAPTURE_PROPERTY = 'currency_optical_capture_json'
 COMPOSITE_PROPERTY = 'currency_optical_composite_json'
@@ -34,6 +37,18 @@ RAY_FLAGS = ('visible_camera', 'visible_shadow', 'visible_diffuse', 'visible_glo
              'visible_transmission', 'visible_volume_scatter')
 CABIN_LOCATION = (-.48, -.50, 1.09)
 CABIN_TARGET = (.36, -.23, 1.00)
+
+
+def _new_named_node(tree, node_type, suffix):
+    """Create one exact native identity; reject truncation or auto-renaming."""
+    name = NODE_PREFIX + suffix
+    if len(name.encode('utf-8')) > 63 or tree.nodes.get(name) is not None:
+        raise RuntimeError('FX node identity is too long or already exists: ' + name)
+    node = tree.nodes.new(node_type)
+    node.name = name
+    if node.name != name:
+        raise RuntimeError('Blender changed the requested FX node identity: ' + name)
+    return node
 
 
 def _frame(frame):
@@ -537,7 +552,7 @@ def render_currency_capture(scene,frame,output,*,plan_id,git_sha,shot,title_visi
         settings.exr_codec = 'ZIP'; settings.color_management = 'OVERRIDE'
         settings.linear_colorspace_settings.name = 'Linear Rec.709'
         scene.render.filepath = str(path)
-        raw = tree.nodes.new('CompositorNodeRLayers'); raw.name = NODE_PREFIX+' temporary raw FX Combined'
+        raw = _new_named_node(tree, 'CompositorNodeRLayers', ' temporary raw FX Combined')
         raw.scene = scene; raw.layer = bpy.context.view_layer.name
         for link in list(composite.inputs['Image'].links): tree.links.remove(link)
         tree.links.new(raw.outputs['Image'],composite.inputs['Image']); composite.mute = False
@@ -653,9 +668,9 @@ def install_currency_composite(scene,frame,capture):
     source = previous.from_socket
     original_links = {(l.from_node.name,l.from_socket.identifier,l.to_node.name,l.to_socket.identifier) for l in tree.links}
     removed = (previous.from_node.name,previous.from_socket.identifier,previous.to_node.name,previous.to_socket.identifier)
-    image_node = tree.nodes.new('CompositorNodeImage'); image_node.name = NODE_PREFIX+' packed linear RGBA'
+    image_node = _new_named_node(tree, 'CompositorNodeImage', ' packed linear RGBA')
     image_node.image = image
-    over = tree.nodes.new('CompositorNodeAlphaOver'); over.name = NODE_PREFIX+' premultiplied over main Combined'
+    over = _new_named_node(tree, 'CompositorNodeAlphaOver', ' premultiplied over main Combined')
     over.inputs[0].default_value = 1.; over.premul = 0.; over.use_premultiply = False
     tree.links.new(source,over.inputs[1]); tree.links.new(image_node.outputs['Image'],over.inputs[2])
     tree.links.new(over.outputs['Image'],fade.inputs['Image'])
@@ -664,7 +679,7 @@ def install_currency_composite(scene,frame,capture):
         mask = bpy.data.images.get(capture['note_mask']['name'])
         if mask is None or not mask.packed_file or hashlib.sha256(mask.packed_file.data).hexdigest()!=capture['note_mask']['sha256']:
             raise RuntimeError('Packed note-only mask differs from the FX capture')
-        mask_node = tree.nodes.new('CompositorNodeImage'); mask_node.name = NODE_PREFIX+' packed note mask for title finishing'
+        mask_node = _new_named_node(tree, 'CompositorNodeImage', ' packed note mask for title finishing')
         mask_node.image = mask
         mask_node.label = 'DATA ONLY: native note Cryptomatte; consumed by the separate title finishing step'
     hidden = []

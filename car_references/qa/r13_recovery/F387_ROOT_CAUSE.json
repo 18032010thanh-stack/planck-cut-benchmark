@@ -1,0 +1,57 @@
+{
+  "schema": "R12Y_F387_ACTUAL_SAVED_BNODE_IDENTITY_AUDIT",
+  "source_commit": "3c01d8ec2c92807d6a13a7794984d251f9d591a7",
+  "run_id": 49197079754,
+  "job_id": 151345695072,
+  "scene_artifact_id": 16709934625,
+  "scene_artifact_sha256": "702c07ac8ae37808334356ced1d816bdacf408d4d783b2aa9d1a55d3a06920c6",
+  "blend_sha256": "ab3de4d61572a504c313db2d9df017cdd6f022edd9a7a79c80db8fbb15d98589",
+  "actual_bNode_name_field": {
+    "name": "name[64]",
+    "type": "char",
+    "offset": 48,
+    "size": 64
+  },
+  "actual_native_nodes": [
+    {
+      "name": "V01 currency linear optical layer R12 packed linear RGBA",
+      "name_utf8_bytes": 56,
+      "idname": "CompositorNodeImage"
+    },
+    {
+      "name": "V01 currency linear optical layer R12 premultiplied over main C",
+      "name_utf8_bytes": 63,
+      "idname": "CompositorNodeAlphaOver"
+    },
+    {
+      "name": "V01 currency linear optical layer R12 packed note mask for titl",
+      "name_utf8_bytes": 63,
+      "idname": "CompositorNodeImage"
+    }
+  ],
+  "actual_composite_json_uses_truncated_names": true,
+  "method": "Read .blend BHead/SDNA metadata bytes from the retained failed scene. No Blender execution.",
+  "local_blender_execution": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "lookups": [
+    {
+      "requested": "V01 currency linear optical layer R12 packed linear RGBA",
+      "requested_utf8_bytes": 56,
+      "stored": "V01 currency linear optical layer R12 packed linear RGBA",
+      "exact_lookup_would_match": true
+    },
+    {
+      "requested": "V01 currency linear optical layer R12 premultiplied over main Combined",
+      "requested_utf8_bytes": 70,
+      "stored": "V01 currency linear optical layer R12 premultiplied over main C",
+      "exact_lookup_would_match": false
+    },
+    {
+      "requested": "V01 currency linear optical layer R12 packed note mask for title finishing",
+      "requested_utf8_bytes": 74,
+      "stored": "V01 currency linear optical layer R12 packed note mask for titl",
+      "exact_lookup_would_match": false
+    }
+  ]
+}
