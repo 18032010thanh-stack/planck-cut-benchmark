@@ -1,0 +1,110 @@
+{
+  "status": "FROZEN_CANDIDATE_REQUIRES_GITHUB_NATIVE",
+  "changed_files": {
+    "action.py": "7e034dba4b84c4ae5b37a9478804dcafc794fcbfda7e36106f1eff8252339f1e"
+  },
+  "baseline_action_sha256": "0f8d86ae17c9bd731225af634a7429ee8ef75e092310eae3b52b80c5dc6843e6",
+  "profile_id": "dialogue.front.grit_compact_collar.v01-candidate",
+  "scope_frames": [
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191
+  ],
+  "integration": "Existing action.opening(f) dispatch; no worker/stage/shared-ink hook required.",
+  "reuse_method": "A+B: existing native2D actor, front grit head, grip hand, arm and leg methods plus a source-measured compact collar/upper-body guide; original hem drift retained as garment drape.",
+  "preserved": {
+    "head_paths_and_transform_all7_exact": true,
+    "fist_paths_args_all7_exact": true,
+    "screen_wrists_all7_exact": true,
+    "other_opening_frames_exact": 192,
+    "all192_199_paths_exact": true,
+    "source_hold_pairs": [
+      {
+        "frames": [
+          192,
+          193
+        ],
+        "native_geometry_identical": true
+      },
+      {
+        "frames": [
+          194,
+          195
+        ],
+        "native_geometry_identical": true
+      },
+      {
+        "frames": [
+          196,
+          197
+        ],
+        "native_geometry_identical": true
+      },
+      {
+        "frames": [
+          198,
+          199
+        ],
+        "native_geometry_identical": true
+      }
+    ],
+    "native_hem_bottom_all7_exact": true
+  },
+  "geometry": {
+    "all15_upper_limb_views_feasible": true,
+    "max_arm_fixed_length_error": 2.842170943040401e-14,
+    "max_leg_local_length_error": 5.684341886080802e-14,
+    "max_neck_endpoint_residual_source_pixels": 0.16539935895320923,
+    "head_neck_torso_connected_all7": true,
+    "all_fists_have_visible_distal_and_occluded_proximal_skin": true
+  },
+  "dependencies": {
+    "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+    "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+    "test.py": "d5bc6b3ca4ba27a397ad5333d1fb01963fb79fbd2a5b1535089e57f4830d54cc",
+    "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+    "stage/build.py": "5ac71059a8f22e0674d8441fb3a386be4fc65ab4d7c0e8eaad68c01be8c36968",
+    "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+    "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738"
+  },
+  "evidence": {
+    "S09_UPPERBODY_PREFLIGHT.json": "c02c10f3f38372f81381ab8f8a28104b602305289a447c35502f930c05b6cfe1",
+    "SOURCE_CLOTH_RED_SCAN.json": "d781c1b9192c32d45217447b3ba240c4a4e9196d9cc1fb1fbe466e9fd1d094f3",
+    "SOURCE_COLLAR_GRID_185_188_191.png": "8fa834bcfcd337808b471f67197e205b9fc7c7f9a3735b831b2f2da6b1c4c383",
+    "S09_BODY_NECK_185_191.jpg": "ebc120e0b0668b40d12e173bbd6a09f9a4bc2f3ef106f51de4926625ca648b4b",
+    "S09_BODY_NECK_192_198.jpg": "eef071de2805888e32d8f5f1ac2f3d60cd474ecf51b3370f6d9002a726d96845"
+  },
+  "native_gate": {
+    "frames": [
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191
+    ],
+    "mode": "foreground",
+    "reuse_existing_frame_matched_backgrounds": true,
+    "checks": [
+      "Compact source-like collar and neck across all7 native exposures",
+      "No head/fist view change or collar/face seam",
+      "Upper sleeve/cuff continuity after corrected shoulder guide",
+      "Retained hem placement and stable source exposure timing"
+    ]
+  },
+  "limits": [
+    "No local render or local authored-character rasterization.",
+    "The new native foreground is not yet visually reviewed.",
+    "Fixed-length out-of-plane limb construction is anatomical inference; final actor remains2D.",
+    "Latent legs translate with corrected body guide, preserving local bone lengths; feet are cropped and have no asserted support.",
+    "Existing lower garment seam can change slightly while joining the corrected shoulder to the retained hem; hem bottom is exact.",
+    "No release approval, aggregate similarity or audio pass."
+  ],
+  "release_set": [],
+  "purpose": "Correct actual native growing-neck failure across185..191; preserve verified fists/head and192..199; all7 foreground frames require native visual review."
+}

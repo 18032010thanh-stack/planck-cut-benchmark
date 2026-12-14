@@ -252,6 +252,65 @@ def _s05_rear_draw(v):
     p('M-81 -77 L-46 -115 51 -115 86 -77 74 -5 Q17 48 -68 22Z','2b1711',7)
     p('M-76 -76 L-43 -109 23 -110 -6 -73 -13 25 -66 18Z','351d17')
     pop();pop()
+def _s09_grit_actor(f,x,garment_y,s,head_y,hs,wrists,elbows):
+    """Compact front collar around a fixed head/shoulder guide,185–191.
+
+    The source throat stays near y550 while the loose hoodie hem descends.
+    The former independent moving torso origin elongated the exposed neck.
+    Here the anatomical body follows the preserved head guide; the original
+    hem motion is garment drape. The actual head and fist/wrist transforms
+    are unchanged. Unseen feet have no asserted floor contact.
+    """
+    if not 185<=f<=191:raise ValueError('S09 grit collar outside its source domain')
+    drape=(garment_y-head_y)/s
+    arms=[(elbows[j],((w[0]-x)/s,(w[1]-garment_y)/s),None,0) for j,w in enumerate(wrists)]
+    # Existing181/171-unit anatomy can project to these compact sleeves.
+    # Elbow/wrist depth is inferred, never rendered as a3D character.
+    for j,(e,w,_,_) in enumerate(arms):
+        a=((-1+2*j)*91,157-drape);e=(e[0],e[1]-drape)
+        upper=hypot(e[0]-a[0],e[1]-a[1]);lower=hypot(w[0]-e[0],w[1]-e[1])
+        if upper>=181 or lower>=171:raise ValueError('Unreachable S09 front arm view')
+    cvx=key(f,(185,1.),(188,.975),(191,.935))
+    cvy=key(f,(185,1.),(188,.99),(191,.982))
+    # Only the lower cloth/hem points retain the old world-screen drift.
+    # Shoulder/hip/leg proportions are the unchanged native body anatomy.
+    body={
+      'M-92 123 Q-16 92 92 123 L118 187 96 258 90 429 C77 472 -73 472 -91 430 L-95 269 -119 184Z':
+        f'M-92 {123-drape} Q-16 {92-drape} 92 {123-drape} L118 {187-drape} 96 {258-drape} 90 429 C77 472 -73 472 -91 430 L-95 {269-drape} -119 {184-drape}Z',
+      'M-92 126 L-31 110 14 166 C-22 234 4 365 -19 453 Q-81 450 -87 425 L-91 263 -112 169Z':
+        f'M-92 {126-drape} L-31 {110-drape} 14 {166-drape} C-22 {234-drape} 4 365 -19 453 Q-81 450 -87 425 L-91 {263-drape} -112 {169-drape}Z',
+      'M-96 242 L-90 425 C-73 472 74 472 90 429 L95 239 M-92 123 L-50 106 M50 105 L92 123':
+        f'M-96 {242-drape} L-90 425 C-73 472 74 472 90 429 L95 {239-drape} M-92 {123-drape} L-50 {106-drape} M50 {105-drape} L92 {123-drape}'}
+    collar={
+      'M-44 76 Q-64 76 -78 92 Q-83 107 -72 138 Q-52 158 -3 174 L-11 133 Q-37 116 -44 76Z':
+        'M-40 92 L-75 99 -76 122 Q-54 144 1 154 L-10 111 Q-31 106 -40 92Z',
+      'M44 78 Q66 77 82 94 L76 127 Q53 154 -3 174 L9 131 Q39 114 44 78Z':
+        'M39 92 L74 99 74 121 Q51 144 1 154 L9 111 Q30 105 39 92Z',
+      'M-25 116 Q-11 128 -5 149 L-3 172 7 144 15 124 Q1 132 -25 116Z':
+        'M-15 110 L-5 142 1 154 6 139 10 111 0 116Z',
+      'M-11 134 L-3 160 6 134Z':'M-7 114.5 L8 113.5 1 139.5Z'}
+    original=ink_state.p;original_arm=ink_state.arm;original_leg=ink_state.leg;seen=[]
+    def arm_view(a,e,w,*args,**kwargs):
+        return original_arm((a[0],a[1]-drape),(e[0],e[1]-drape),w,*args,**kwargs)
+    def leg_view(a,e,w,*args,**kwargs):
+        return original_leg((a[0],a[1]-drape),(e[0],e[1]-drape),(w[0],w[1]-drape),*args,**kwargs)
+    def viewed(path,c=None,w=0,k=K):
+        if path in body:seen.append('cloth');return original(body[path],c,w,k)
+        if path.startswith('M-40 ') and 'L-39 111 Q-17 137 0 139 Q24 130 42 109' in path:
+            seen.append('neck');push(0,-drape,0,1,cvy)
+            original('M-40 57 L-40 100 0 115.5 39 100 38 57Z',c,w,k);pop();return
+        if path in collar:
+            seen.append('collar');push(0,-drape,0,cvx,cvy)
+            original(collar[path],c,w,k);pop();return
+        return original(path,c,w,k)
+    ink_state.p=viewed;ink_state.arm=arm_view;ink_state.leg=leg_view
+    try:
+        actor(x,garment_y,s,f,'idle','grit',0,arms=arms,head_scale=hs,
+              head_offset=(0,(head_y-garment_y)/s),breath_scale=0,hood_profile='open_fold')
+        if seen.count('cloth')!=3 or seen.count('neck')!=1 or seen.count('collar')!=4:
+            raise ValueError('S09 compact collar no longer matches its native base paths')
+    finally:ink_state.p=original;ink_state.arm=original_arm;ink_state.leg=original_leg
+
 def opening(f):
     if f<=11:
         # The source holds a hanging rear arm on1–9, then folds it behind
@@ -339,7 +398,8 @@ def opening(f):
                 side=1-2*j
                 hand(*w,side*(pi-.35),'grip',side,False,s*fist_scale)
         before=ink_state.viseme;ink_state.viseme='frown' if f>=196 else ''
-        actor(x,y,s,f,'idle','grit' if f<196 else 'smug',0,arms=arms,head_scale=hs,head_offset=(0,(head_y-y)/s),breath_scale=0,hood_profile='open_fold')
+        if f<=191:_s09_grit_actor(f,x,y,s,head_y,hs,wrists,elbows)
+        else:actor(x,y,s,f,'idle','grit' if f<196 else 'smug',0,arms=arms,head_scale=hs,head_offset=(0,(head_y-y)/s),breath_scale=0,hood_profile='open_fold')
         ink_state.viseme=before
 def wide(f):
     z=ease((f-414)/14)
