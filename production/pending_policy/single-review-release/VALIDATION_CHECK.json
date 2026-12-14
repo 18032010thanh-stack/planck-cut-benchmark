@@ -1,0 +1,28 @@
+{
+  "status": "VALIDATOR_EXPECTATIONS_MET",
+  "synthetic_validation_only": true,
+  "actual_products_reviewed": false,
+  "requests_or_pass_records_created": false,
+  "case": "One in-memory structurally valid A/E/B release with rejection variants",
+  "checks": {
+    "exactly_one_entry_per_selected_scope": "accepted",
+    "pending_review": {
+      "rejected": true,
+      "reason": "A required actual scope review has not passed: E1"
+    },
+    "changed_exact_subject": {
+      "rejected": true,
+      "reason": "Scope review does not bind every exact product: A1"
+    },
+    "unreviewed_rights": {
+      "rejected": true,
+      "reason": "Incomplete content/rights review for uphill_video"
+    },
+    "legacy_extra_round": {
+      "rejected": true,
+      "reason": "Exactly one actual whole-result review must be supplied for every selected scope (A1/E1/B1)"
+    }
+  },
+  "candidate_python_syntax": "valid",
+  "catalog_json_syntax": "valid"
+}

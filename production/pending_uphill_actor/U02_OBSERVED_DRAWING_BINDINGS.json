@@ -1,0 +1,27 @@
+{
+  "schema": "uphill.u02-drawing-bindings/v1",
+  "status": "STANDALONE_CANDIDATES_NOT_INTEGRATED",
+  "timing_file": "production/pending_uphill_actor/u02-u03-source-timing/timing.json",
+  "candidate_files": [
+    "production/pending_uphill_actor/u02-hand-art/candidate.py",
+    "production/pending_uphill_actor/u02-hand-art-missing/candidate.py"
+  ],
+  "views": {
+    "27-28": "open_27",
+    "29-30": "over_knob_29",
+    "31-32": "folded_31",
+    "33-40": "spread_35",
+    "41-42": "edge_down_41",
+    "43-47": "fork_43",
+    "48-49": "cuff_curl_48",
+    "50-51": "curl_51",
+    "52-56": "open_56"
+  },
+  "limits": [
+    "View-family reuse does not replace the observed placement/foreshortening changes within33-40 and52-56.",
+    "Opaque hand contours exclude source trails; clear trail frames are separately recorded in the timing file.",
+    "Contact is not continuously pinned to the knob; exact hidden wraps and trail opacity remain unresolved.",
+    "New four views have command-only checks, no native render or visual approval.",
+    "Environment and Dream Master gates precede scene/timeline integration."
+  ]
+}

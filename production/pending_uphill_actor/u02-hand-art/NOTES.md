@@ -34,13 +34,9 @@ The five source frames are observed keys. The following is only a first-pass hel
 
 | Proposed exposure | Drawing | Status |
 |---|---|---|
-| F27–31 | `open_27` | Inferred hold around observed F27. |
-| F32–40 | `spread_35` | Inferred hold containing observed F35. |
-| F41–44 | `fork_43` | Brief inferred accent containing observed F43. |
-| F45–53 | `curl_51` | Inferred drawing hold containing observed F51; **not** proof of nine frames of contact. |
-| F54–56 | `open_56` | Inferred release/open hold ending at observed F56. |
+| Superseded | See `../u02-u03-source-timing/TIMING.md` | Every F27–65 has now been inspected; the five broad inferred holds are not source-accurate. |
 
-These ranges cover U02 once and preserve the observed order. Do not interpolate finger contours or add a periodic shake. The precise drawing-change and contact/release boundaries require later motion review.
+Use the exact observed short exposures there. The five functions remain valid drawing candidates for their named key families. Four brief views29–30,31–32,41–42,48–49 are not exact matches and have separate bounded drawing preparation. Exact contact assignment and trail opacity remain unmeasured.
 
 F43's translucent motion trail is **observed but not included** in this hand-art module. Current `meshink.Cel.record` accepts opaque six-digit fills and its material construction does not preserve a translucent painted hand. Do not pass an eight-digit alpha color and assume a faithful ghost will result. The trail remains a separately scoped native effect decision after the gates; it must not be held or repeated as a second opaque hand throughout the fork exposure.
 

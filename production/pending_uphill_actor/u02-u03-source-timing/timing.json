@@ -1,0 +1,307 @@
+{
+  "schema": "uphill.source-hand-timing/v1",
+  "status": "SOURCE_ONLY_OBSERVED_TIMING_NO_ANIMATION_OR_DRAWING_CHANGES",
+  "source": {
+    "sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+    "fps": 24,
+    "source_size": [
+      1080,
+      1920
+    ],
+    "sample_method": "video_view, 24 fps, 720 short side, paginated; every frame F27-65 viewed; no local extraction",
+    "inspected_frames": [
+      27,
+      65
+    ],
+    "frame_count": 39,
+    "timestamp_rule": "(frame - 1) / 24",
+    "boundary_precision": "Exact discrete sampled-frame boundary; no subframe timing inferred"
+  },
+  "u02": {
+    "frames": [
+      27,
+      56
+    ],
+    "prominent_opaque_exposure_or_placement_changes": [
+      29,
+      31,
+      33,
+      35,
+      37,
+      39,
+      41,
+      43,
+      45,
+      48,
+      50,
+      52,
+      54
+    ],
+    "observations": [
+      {
+        "frames": [
+          27,
+          28
+        ],
+        "view": "Open palm beside knob, upright thumb",
+        "candidate": "open_27",
+        "reuse": "Direct family match",
+        "placement": "Above/right of knob; visually held"
+      },
+      {
+        "frames": [
+          29,
+          30
+        ],
+        "view": "Top-down curved enclosure over knob",
+        "candidate": null,
+        "reuse": "Curled family, but curl_51 is a different projection",
+        "placement": "Moves left/down onto knob region; knob visible through centre"
+      },
+      {
+        "frames": [
+          31,
+          32
+        ],
+        "view": "Compact leftward folded/short-finger silhouette",
+        "candidate": null,
+        "reuse": "No exact match among the five existing views",
+        "placement": "Over knob, palm lower and more horizontal; F31 has prior-position trail"
+      },
+      {
+        "frames": [
+          33,
+          34
+        ],
+        "view": "Broad spread with long lowered thumb",
+        "candidate": "spread_35",
+        "reuse": "Same visible family; placement differs from F35 key",
+        "placement": "Opens across knob; F33 has trail, F34 settles"
+      },
+      {
+        "frames": [
+          35,
+          36
+        ],
+        "view": "Broad spread",
+        "candidate": "spread_35",
+        "reuse": "Direct key family",
+        "placement": "Small up/left change from F33-34; no new grasp inferred"
+      },
+      {
+        "frames": [
+          37,
+          38
+        ],
+        "view": "Spread flattened toward screen-left",
+        "candidate": "spread_35",
+        "reuse": "Family only; foreshortening differs, not an exact F35 hold",
+        "placement": "Steps up/left; wrist higher and fingers more horizontal; F37 trails"
+      },
+      {
+        "frames": [
+          39,
+          40
+        ],
+        "view": "Flatter spread/sideward fingers",
+        "candidate": "spread_35",
+        "reuse": "Family only; foreshortening differs",
+        "placement": "Further up/left step; F39 trails"
+      },
+      {
+        "frames": [
+          41,
+          42
+        ],
+        "view": "Narrow downward finger/edge view",
+        "candidate": null,
+        "reuse": "No exact match among the five existing views",
+        "placement": "High wrist with two dominant descending contours over knob; F41 trails"
+      },
+      {
+        "frames": [
+          43,
+          44
+        ],
+        "view": "Extended finger/thumb fork with foreground folded fingers",
+        "candidate": "fork_43",
+        "reuse": "Direct key family",
+        "placement": "Jumps right/down; strong F43 trail extends left/up; F44 settles"
+      },
+      {
+        "frames": [
+          45,
+          47
+        ],
+        "view": "Same fork and folds",
+        "candidate": "fork_43",
+        "reuse": "Same family with new placement",
+        "placement": "Steps lower at F45; F46-47 visibly hold. F45 has motion blur/ghosting, hand-trail attribution uncertain"
+      },
+      {
+        "frames": [
+          48,
+          49
+        ],
+        "view": "Small C-shaped enclosure largely hidden by sleeve",
+        "candidate": null,
+        "reuse": "Curl family, but not the exposed back-hand projection of curl_51",
+        "placement": "Sleeve reaches left over knob; only narrow hand opening and lower finger visible"
+      },
+      {
+        "frames": [
+          50,
+          51
+        ],
+        "view": "Large C-shaped curl at lower right",
+        "candidate": "curl_51",
+        "reuse": "Direct key family",
+        "placement": "Moves lower/right; F50 has broad prior-position trail; F51 settles"
+      },
+      {
+        "frames": [
+          52,
+          53
+        ],
+        "view": "Open finger fan at lower right",
+        "candidate": "open_56",
+        "reuse": "Same open-fan family, different placement/obliquity",
+        "placement": "Opens low/right; F52 has trail over knob; F53 settles"
+      },
+      {
+        "frames": [
+          54,
+          56
+        ],
+        "view": "Tall upright open fan above knob",
+        "candidate": "open_56",
+        "reuse": "Direct key family",
+        "placement": "Large up/left step at F54, slight settling by F55, then held through F56"
+      }
+    ],
+    "clear_translucent_prior_position_frames": [
+      31,
+      33,
+      37,
+      39,
+      41,
+      43,
+      50,
+      52
+    ],
+    "ambiguous_motion_blur_or_ghost_frame": [
+      45
+    ],
+    "trail_limit": "Opaque new contour and translucent old positions coexist. Do not treat ghosts as additional actors, exact intermediate finger poses, or a continuous shaking loop. Opacity and path between exposures were not measured.",
+    "fork_43_trail": {
+      "frame": 43,
+      "next_settled_frame": 44,
+      "description": "Sharp fork at right/down coexists with broad translucent hand/sleeve positions left/up across the knob; background trail is gone at F44."
+    },
+    "unmatched_brief_view_ranges": [
+      [
+        29,
+        30
+      ],
+      [
+        31,
+        32
+      ],
+      [
+        41,
+        42
+      ],
+      [
+        48,
+        49
+      ]
+    ],
+    "reuse_limit": "Five existing drawings cover the named families where noted; four brief views are not exact matches. No new variants authored. Family-only reuse must not be presented as an exact silhouette match.",
+    "contact_limit": "Visible overlap/enclosure does not establish exact knob depth or a continuous grip. Never infer a knob-locked fist for the entire insert."
+  },
+  "u03": {
+    "frames": [
+      57,
+      65
+    ],
+    "exact_visible_change_frames": [
+      59,
+      61
+    ],
+    "coordinate_basis": "Approximate visible hand bounds in 1080x1920, manually read from 720-wide display and scaled; about +/-20px. Not hidden joints or exact registration.",
+    "observations": [
+      {
+        "frames": [
+          57,
+          58
+        ],
+        "driver_console_hand": "Upright open fingers above console; visually held",
+        "driver_hand_bbox": [
+          515,
+          1305,
+          610,
+          1425
+        ],
+        "passenger_hand": "No raised console-side hand visible; lower arm/skin at seat side remains visible",
+        "passenger_hand_bbox": null
+      },
+      {
+        "frames": [
+          59,
+          60
+        ],
+        "driver_console_hand": "Changes to compact curl; exposed hand shortens at similar console position",
+        "driver_hand_bbox": [
+          515,
+          1350,
+          605,
+          1410
+        ],
+        "passenger_hand": "First raised open hand, beside right side of centre console",
+        "passenger_hand_bbox": [
+          640,
+          1270,
+          740,
+          1395
+        ],
+        "passenger_palm_guide": [
+          700,
+          1340
+        ],
+        "contact": "No hand-to-hand or control contact visibly established"
+      },
+      {
+        "frames": [
+          61,
+          65
+        ],
+        "driver_console_hand": "Remains compact; shifts slightly left/down and is partly hidden by passenger forearm",
+        "driver_visible_hand_fragment_bbox": [
+          505,
+          1385,
+          550,
+          1425
+        ],
+        "passenger_hand": "Open palm advances substantially left/up toward wheel/upper console, then visibly holds",
+        "passenger_hand_bbox": [
+          410,
+          1090,
+          555,
+          1275
+        ],
+        "passenger_palm_guide": [
+          490,
+          1190
+        ],
+        "contact": "Raised palm stays a visible free gesture; do not invent contact with wheel, driver hand or controls"
+      }
+    ],
+    "driver_wheel_hand": "Small opposite hand remains at upper-left rim throughout F57-65; no prominent drawing-family change observed.",
+    "timing_limit": "F59 and F61 are observed exposure changes. No hidden-joint path or eased in-between motion is specified. F65 is the end of the inspected domain."
+  },
+  "supersedes": "The broad inferred U02 holds 27-31 / 32-40 / 41-44 / 45-53 / 54-56 are not source-accurate exposures.",
+  "no_new_drawings": true,
+  "no_new_code": true,
+  "no_render": true,
+  "no_production_integration": true
+}

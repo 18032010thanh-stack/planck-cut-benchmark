@@ -1,0 +1,147 @@
+--- a/production/package_release.py
++++ b/production/package_release.py
+@@ -37,7 +37,11 @@
+     audio_is_project_or_licensed: true [videos],
+     redistribution_checked: true [ZIP masters], character_free: true [ENV]}}
+   rounds: {A1: {status: PASS, reviewer, evidence_sha256, subjects: {kind: sha256}},
+-           A2: ..., A3: ..., E1/E2/E3 or B1/B2/B3 when those scopes are selected}
++           E1: ... when E is selected, B1: ... when B is selected}
++The legacy field name `rounds` is retained. Exactly one actual whole-result
++review is required per selected scope; A1/E1/B1 identify scopes, not a schedule
++of repeated reviews. Record concrete fix verification in the same evidence
++report, bound to the final subjects. Do not invent a viewing or PASS record.
+ Required products: A = dream_house_video + character_master;
+ E = uphill_environment_master; B = uphill_video.
+ 
+@@ -286,14 +290,15 @@
+                 'Incomplete content/rights review for ' + kind)
+         require(checked['technical_checks']['status'] == 'PASS', 'Missing explicit product technical PASS')
+         full_hash(checked['technical_checks']['evidence_sha256'], 'Technical review evidence hash')
+-    gate_ids = {scope + str(round_) for scope in scopes for round_ in (1, 2, 3)}
+-    require(set(review['rounds']) == gate_ids, 'Exactly three required rounds must be supplied for every scope')
++    gate_ids = {scope + '1' for scope in scopes}
++    require(isinstance(review['rounds'], dict) and set(review['rounds']) == gate_ids,
++            'Exactly one actual whole-result review must be supplied for every selected scope (A1/E1/B1)')
+     for gate_id, gate in review['rounds'].items():
+-        require(gate['status'] == 'PASS', 'A required actual review round has not passed: ' + gate_id)
+-        label(gate['reviewer'], 'Round reviewer')
+-        full_hash(gate['evidence_sha256'], 'Round evidence hash')
++        require(gate['status'] == 'PASS', 'A required actual scope review has not passed: ' + gate_id)
++        label(gate['reviewer'], 'Scope reviewer')
++        full_hash(gate['evidence_sha256'], 'Scope review evidence hash')
+         expected = {kind: products[kind]['sha256'] for kind in SCOPES[gate_id[0]]}
+-        require(gate['subjects'] == expected, 'Review round does not bind every exact scope product: ' + gate_id)
++        require(gate['subjects'] == expected, 'Scope review does not bind every exact product: ' + gate_id)
+     return artifacts, products, support
+ 
+ 
+@@ -478,8 +483,8 @@
+                     artifact_producers=[{key: item[key] for key in
+                                          ('artifact_id', 'sha256', 'run_id', 'run_attempt', 'head_sha', 'workflow_path')}
+                                         for item in selection['artifacts']],
+-                    supplied_review_rounds={key: {'status': 'PASS', 'subjects': value['subjects'],
+-                                                  'evidence_sha256': value['evidence_sha256']}
++                    supplied_review_rounds={key: {'status': value['status'], 'reviewer': value['reviewer'],
++                                                  'subjects': value['subjects'], 'evidence_sha256': value['evidence_sha256']}
+                                             for key, value in sorted(review['rounds'].items())},
+                     verification_scope='Byte identity, explicit artifact provenance, complete file allowlists, and hash-bound coordinator review records. No new visual, motion, auditory, similarity, or legal assessment is performed by packaging.')
+     lines = ['# ' + selection['title'], '',
+--- a/production/build_master_bundle.py
++++ b/production/build_master_bundle.py
+@@ -19,9 +19,11 @@
+ 
+ Review inputs use pip.character-master-review/v1. Resource review is required
+ even for candidate .blend copies; actual visual approval is separate. A frozen
+-bundle requires supplied, byte-pinned A1/A2/A3 records plus every approved entry's
++bundle requires one supplied, byte-pinned A1 whole-result review plus every approved entry's
+ native review, exact subject hashes, domain and (for reusable entries) retarget
+-evidence. The builder checks these attestations; it does not perform their QA.
++evidence. The legacy `rounds` field contains only A1; concrete fix checks may be
++recorded in its evidence without inventing additional whole-result reviews.
++The builder checks these attestations; it does not perform their QA.
+ 
+ The source catalog's original candidate/status text is copied unchanged. The
+ generated MASTER_CATALOG.json alone states the supplied bounded release policy.
+@@ -465,13 +467,13 @@
+             require(row['pass'] in ('integrated', 'foreground'), 'Review position is not a visible actor pass')
+             full_hash(row['png_sha256'], 'Reviewed PNG hash'); full_hash(row['dependency_sha256'], 'Reviewed dependency closure')
+     if obj['kind'] == 'freeze':
+-        require(isinstance(obj['rounds'], dict) and set(obj['rounds']) == {'A1', 'A2', 'A3'}, 'Freeze review needs exactly three A rounds')
++        require(isinstance(obj['rounds'], dict) and set(obj['rounds']) == {'A1'}, 'Freeze review needs exactly one actual A whole-result review (A1)')
+         for row in obj['rounds'].values():
+             object_keys(row, ('status', 'reviewer', 'evidence_sha256', 'final_video_sha256', 'source_commit'))
+-            require(row['status'] in ('PASS', 'FAIL', 'NOT_REVIEWED'), 'Invalid A-round status')
+-            release.label(row['reviewer'], 'A-round reviewer')
++            require(row['status'] in ('PASS', 'FAIL', 'NOT_REVIEWED'), 'Invalid A-review status')
++            release.label(row['reviewer'], 'A-review reviewer')
+             for key in ('evidence_sha256', 'final_video_sha256', 'source_commit'):
+-                full_hash(row[key], 'A-round ' + key, 40 if key == 'source_commit' else 64)
++                full_hash(row[key], 'A-review ' + key, 40 if key == 'source_commit' else 64)
+ 
+ 
+ def read_evidence(entries, artifacts, git, request_commit):
+@@ -628,11 +630,11 @@
+                 and e['content_scope_sha256'] == content_scope(s)
+                 and set(e['approved_template_ids']) == approved, 'Freeze review differs from the exact content/approval scope')
+         full_hash(e['final_video_sha256'], 'Reviewed final Dream House video hash')
+-        require(set(e['rounds']) == {'A1', 'A2', 'A3'}, 'Frozen Master needs the actual three A QA rounds')
++        require(set(e['rounds']) == {'A1'}, 'Frozen Master needs one actual A whole-result review (A1)')
+         for key, review in e['rounds'].items():
+             require(review['status'] == 'PASS' and review['final_video_sha256'] == e['final_video_sha256']
+-                    and review['source_commit'] == s['source_commit'], 'A QA round does not bind the exact final subjects: ' + key)
+-            release.label(review['reviewer'], 'A QA reviewer'); full_hash(review['evidence_sha256'], 'A QA evidence hash')
++                    and review['source_commit'] == s['source_commit'], 'The A review does not bind the exact final subjects: ' + key)
++            release.label(review['reviewer'], 'A reviewer'); full_hash(review['evidence_sha256'], 'A review evidence hash')
+     return result
+ 
+ 
+--- a/motion_master/V02_USAGE.md
++++ b/motion_master/V02_USAGE.md
+@@ -92,14 +92,14 @@
+ 
+ The JSON contains the machine-readable checklist; every release gate remains open.
+ 
+-1. Finish Dream House A1 images, A2 motion and A3 full-film/audio review at original timing, with exact evidence and resolved issues.
++1. Perform one actual whole-result Dream House + Character Master review at original timing, covering image/composition, motion/contact and film/audio; retain exact subject hashes and evidence. Fix observed defects and check the affected result as needed, without a mandatory number of additional whole-result viewings.
+ 2. Resolve contracts, profile/hand/expression identities, interaction surfaces and one-owner transform rules for each proposed member.
+ 3. Review current GitHub native images and contiguous clips for silhouette, hands, anatomy, force, support, occlusion and cut seams.
+ 4. Demonstrate successful reuse in a different real position, view/camera or object. Record relevant multi-view cases; do not manufacture redundant tests or count a mesh orbit as artistic proof.
+ 5. Extract portable parameter/phase APIs for shot-specific methods proposed as general templates. Otherwise retain their limited classification.
+ 6. Package rights, asset licenses, known failure modes, reconstructible Blender source, reviewed samples/clips, hashes and reuse outcomes.
+ 7. Rebuild from a clean immutable checkout through GitHub Blender and freeze only approved members in `release_set`. Unused experiments can remain candidates.
+-8. Preserve the Dream House baseline for Uphill. Lock the actor-free `ENVIRONMENT_MASTER` after E1/E2/E3, then version missing driving/seat/steering/gear patterns separately without overwriting the benchmark environment.
++8. Preserve the Dream House baseline for Uphill. Lock the actor-free `ENVIRONMENT_MASTER` after one actual whole-film E review and any observed-defect fixes, then version missing driving/seat/steering/gear patterns separately without overwriting the benchmark environment.
+ 9. Record reuse categories, authoring time, revisions, runner cost and observed quality. Solver speed is not whole-production time saved, and an aggregate score cannot hide a hard failure.
+ 
+ The catalogue makes these decisions reproducible. It does not delay production to create unused patterns or classify unverified work as a finished Master.
+--- a/motion_master/library_v02.json
++++ b/motion_master/library_v02.json
+@@ -7621,7 +7621,7 @@
+     {
+       "id": "R01",
+       "status": "OPEN",
+-      "requirement": "Complete Dream House A1 image, A2 full motion and A3 full film/audio review against the original at24fps; retain exact frame/timestamp and issue-resolution evidence."
++      "requirement": "Complete one actual whole-result Dream House + Character Master review against the original at24fps, covering image/composition, motion/contact and film/audio; retain exact subject hashes, frame/timestamp evidence and scoped verification of any observed-defect fixes. No fixed number of further whole-result viewings is required."
+     },
+     {
+       "id": "R02",
+@@ -7661,7 +7661,7 @@
+     {
+       "id": "R09",
+       "status": "OPEN",
+-      "requirement": "For Uphill, lock the independent actor-free ENVIRONMENT_MASTER after E1/E2/E3, use the frozen Dream House library as a baseline and version new driving/seat/gear/steering views separately."
++      "requirement": "For Uphill, lock the independent actor-free ENVIRONMENT_MASTER after one actual whole-film E review and any observed-defect fixes, use the frozen Dream House library as a baseline and version new driving/seat/gear/steering views separately."
+     },
+     {
+       "id": "R10",
+--- a/production/pending_s12/BOUNDED_RELEASE_PLAN.md
++++ b/production/pending_s12/BOUNDED_RELEASE_PLAN.md
+@@ -36,7 +36,7 @@
+ 
+ 1. After the 29 repaired frames, perform **one actual whole-result review** of the assembled599 film, covering image/composition, motion/contact/timing, and audio/dialogue/sync. Make concrete scoped fixes and check the affected result as needed; there is no mandatory three-viewing ritual. Then create `production/master_bundles/<version>.json` using `pip.character-master-selection/v1`. Pin final source commit/files, explicit catalog pointers/APIs/domains, actor-library artifact/member hashes and evidence. Select only this bounded shortlist; `approved_template_ids`/`restricted_template_ids` partition it. Unlisted APIs remain restricted.
+ 2. Bind each library's artifact/run/attempt/head/request/job, actor-only blend SHA/bytes, receipt/job-metadata hashes, PNG/dependency hashes and source closure. Supply an actual resource review. Each approved entry needs an actual `pip.character-master-review/v1` tied to the exact source aggregate/domain/blend/frame pins, native sequence/reference/anatomy/contact review, and a reviewed second situation (`held_out_retarget_reviewed` plus evidence SHA). Archived samples additionally require `source_native_relationship_reviewed`.
+-3. Freeze records the genuine whole-result review and any concrete fix verification, bound to the final599 MP4 SHA/source commit, exact approved-ID set and content-scope hash. **A1/A2/A3 are legacy serialized fields, not three required viewing passes.** The current `build_master_bundle.validate_review_record()`/`validate_templates()` and `package_release.validate_records()` require those keys and exact subject/status/evidence pins, but do not require different reviewers, evidence hashes, or viewing sessions. Truthful compatibility mapping: A1 records image/composition/native appearance, A2 motion/contact/timing, and A3 audio/dialogue/sync from the same actual review. They may cite the same genuine report hash; that report must explicitly state one whole-result review, its actual observations, and any scoped fix checks. If fixes change the bytes, record both the whole-reviewed artifact and the final artifact plus the actual checks connecting them; do not claim a second full viewing that did not occur. No schema change is needed for this mapping; legacy docstrings/error text saying “three rounds” should be described as three aspects when next maintained. All three aspect results must be earned, and the independent native/resource/reuse evidence in step2 remains required. Film assembly alone grants no PASS or approval.
++3. Freeze records one genuine whole-result Dream House + Character Master review and any concrete fix verification, bound to the final599 MP4 SHA/source commit, exact approved-ID set and content-scope hash. The legacy `rounds` container now holds only `A1`; public-release records contain exactly one entry for each selected scope: `A1` (Dream + Character), `E1` (actor-free environment), and `B1` (complete Uphill). Image/composition, motion/contact/timing and audio/dialogue/sync belong in the same actual A/B review report, not mandatory separate viewing passes. If fixes change the bytes, record the whole-reviewed artifact, the final artifact and the actual scoped checks connecting them; never claim another full viewing that did not occur. The same genuine evidence report may support both freeze and release. Historical multi-round evidence remains unchanged; choose the actual current whole-result report rather than duplicating it into fabricated rounds. All subject/status/reviewer/evidence pins and the independent native/resource/reuse evidence in step2 remain required. Film assembly alone grants no PASS or approval.
+ 4. Create `production/master_bundle_request.json` with selection SHA and four implementation pins. `production/build_master_bundle.py::load_request`, `validate_selection`, `inspect_native`, `validate_templates`, `write_bundle` enforce this. The generated `MASTER_CATALOG.json` alone gets `APPROVED_WITHIN_DECLARED_DOMAIN`/`RESTRICTED`; the bundle becomes `FROZEN_VERIFIED_BOUNDED`. Trigger `.github/workflows/pip-master-bundle.yml` on `pip-dream-house-master-20261214` only when ready.
+ 
+ Public publication remains a separate `production/release_request.json` action through `production/package_release.py::validate_records/prepare/publish`. It is not implied by this plan or by a successful master bundle.

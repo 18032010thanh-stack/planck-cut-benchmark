@@ -4,7 +4,7 @@
   "stage_order": [
     "freeze_Uphill_environment",
     "complete_Dream_Master",
-    "author_Uphill_scoped_identities_and_pose_adapters",
+    "integrate_Uphill_scoped_identities_and_pose_adapters",
     "bind_and_review_actor_shots"
   ],
   "source": {
@@ -99,14 +99,15 @@
     "index_convention": "limb 0 is vehicle -X; limb 1 is vehicle +X; anchor names are not anatomical hand labels"
   },
   "integration_contract": [
-    "Read authoritative scene/control matrices after evaluate; do not evaluate or animate controls twice.",
+    "Replay the authoritative saved scene with frame_set, bind its paired timeline through frozen_context.py, and read evaluated roots/controls. Do not call scene.evaluate on the controls-only binder or animate controls twice.",
     "Current hero API has driver/passenger seat/back, wheel grips, gear grip, and pedal foot-anchor children.",
     "Current pickup/Skyline cabin APIs include driver/passenger seat/back, wheel grips, and driver_window sill/front/rear/top. The older note claiming missing queue anchors is superseded.",
     "Candidate snapshot_controls currently exposes only driver/controls, not passenger/window targets.",
-    "Project with meshink at 540x960 drawing coordinates; output is 1080x1920. Apply the same rigid vehicle root once.",
+    "Project inside calibrated_meshink() at540x960 drawing coordinates; output is1080x1920. Keep screen/cast/mark/drawing/done inside that context and apply the same rigid vehicle root once.",
     "Set breath_scale=0 and provide only observed facial state changes; do not inherit Dream frame dispatch, speech or blink state.",
     "Use scoped identities: red hoodie, gray-haired light-skinned passenger, capped pickup driver, anime girl. Dream Guest/workshop art is not a substitute.",
-    "A zero anchor error is not proof of visible wrap, seat compression, collision, force or visual quality."
+    "A zero anchor error is not proof of visible wrap, seat compression, collision, force or visual quality.",
+    "The provisional hybrid native-actor/raw-background route and integrated glass fallback are documented in HYBRID_ACTOR_PASS_PREPARATION.md; no pass or film approval is implied."
   ],
   "pose_families": [
     {
@@ -249,7 +250,7 @@
         438,
         454
       ],
-      "limit": "Separate head and glasses transforms are required. Exact release frame lies within the sampled 432–435 transition; no repeated removal or idle loop."
+      "limit": "Separate head and glasses transforms are required. Exact release frame lies within the sampled 432\u2013435 transition; no repeated removal or idle loop."
     }
   ],
   "shots": [
@@ -317,12 +318,37 @@
       "reuse_category": "shot_specific",
       "evidence_frames": [
         27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
         35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
         43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
         51,
+        52,
+        53,
+        54,
+        55,
         56
       ],
-      "observation": "A changing open/spread/forked/curled/open hand sequence plays around the gear knob. F43 contains a rapid-motion trail.",
+      "observation": "Exact F27\u201356 source inspection shows short drawing/placement exposures, with prior-position trails on selected change frames. The original five broad inferred holds are superseded.",
       "contacts": [
         "console-side arm",
         "intermittent knob contact; do not pin every palm to the knob"
@@ -330,36 +356,149 @@
       "sparse_keys": [
         {
           "frame": 27,
-          "time_seconds": 1.083333,
+          "time_seconds": 1.0833333333333333,
           "kind": "observed_state",
-          "description": "Open hand above/right of knob"
+          "description": "Open palm beside knob, upright thumb; Above/right of knob; visually held"
+        },
+        {
+          "frame": 29,
+          "time_seconds": 1.1666666666666667,
+          "kind": "observed_state",
+          "description": "Top-down curved enclosure over knob; Moves left/down onto knob region; knob visible through centre"
+        },
+        {
+          "frame": 31,
+          "time_seconds": 1.25,
+          "kind": "observed_state",
+          "description": "Compact leftward folded/short-finger silhouette; Over knob, palm lower and more horizontal; F31 has prior-position trail"
+        },
+        {
+          "frame": 33,
+          "time_seconds": 1.3333333333333333,
+          "kind": "observed_state",
+          "description": "Broad spread with long lowered thumb; Opens across knob; F33 has trail, F34 settles"
         },
         {
           "frame": 35,
-          "time_seconds": 1.416667,
+          "time_seconds": 1.4166666666666667,
           "kind": "observed_state",
-          "description": "Spread palm over knob area"
+          "description": "Broad spread; Small up/left change from F33-34; no new grasp inferred"
+        },
+        {
+          "frame": 37,
+          "time_seconds": 1.5,
+          "kind": "observed_state",
+          "description": "Spread flattened toward screen-left; Steps up/left; wrist higher and fingers more horizontal; F37 trails"
+        },
+        {
+          "frame": 39,
+          "time_seconds": 1.5833333333333333,
+          "kind": "observed_state",
+          "description": "Flatter spread/sideward fingers; Further up/left step; F39 trails"
+        },
+        {
+          "frame": 41,
+          "time_seconds": 1.6666666666666667,
+          "kind": "observed_state",
+          "description": "Narrow downward finger/edge view; High wrist with two dominant descending contours over knob; F41 trails"
         },
         {
           "frame": 43,
           "time_seconds": 1.75,
           "kind": "observed_state",
-          "description": "Extended/forked fingers with motion trail"
+          "description": "Extended finger/thumb fork with foreground folded fingers; Jumps right/down; strong F43 trail extends left/up; F44 settles"
         },
         {
-          "frame": 51,
-          "time_seconds": 2.083333,
+          "frame": 45,
+          "time_seconds": 1.8333333333333333,
           "kind": "observed_state",
-          "description": "Curled grasp-like hand at knob"
+          "description": "Same fork and folds; Steps lower at F45; F46-47 visibly hold. F45 has motion blur/ghosting, hand-trail attribution uncertain"
         },
         {
-          "frame": 56,
-          "time_seconds": 2.291667,
+          "frame": 48,
+          "time_seconds": 1.9583333333333333,
           "kind": "observed_state",
-          "description": "Open palm extending above the knob"
+          "description": "Small C-shaped enclosure largely hidden by sleeve; Sleeve reaches left over knob; only narrow hand opening and lower finger visible"
+        },
+        {
+          "frame": 50,
+          "time_seconds": 2.0416666666666665,
+          "kind": "observed_state",
+          "description": "Large C-shaped curl at lower right; Moves lower/right; F50 has broad prior-position trail; F51 settles"
+        },
+        {
+          "frame": 52,
+          "time_seconds": 2.125,
+          "kind": "observed_state",
+          "description": "Open finger fan at lower right; Opens low/right; F52 has trail over knob; F53 settles"
+        },
+        {
+          "frame": 54,
+          "time_seconds": 2.2083333333333335,
+          "kind": "observed_state",
+          "description": "Tall upright open fan above knob; Large up/left step at F54, slight settling by F55, then held through F56"
         }
       ],
-      "limits_or_inferences": "These are sampled states, not exact change boundaries. Interpolation/exposure durations and exact gear selection remain inferred; use source-specific silhouettes rather than generic shaking."
+      "limits_or_inferences": "Exposure boundaries are observed for all F27\u201356. Exact contact/lever choices and trail opacity remain unmeasured. Four brief views need separate bounded drawings; do not substitute generic shaking or a constant knob-locked fist.",
+      "source_timing_file": "production/pending_uphill_actor/u02-u03-source-timing/timing.json",
+      "observed_exposure_ranges": [
+        [
+          27,
+          28
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          45,
+          47
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          54,
+          56
+        ]
+      ]
     },
     {
       "shot": "U03",
@@ -383,29 +522,58 @@
       ],
       "reuse_category": "reuse_with_view_specific_art",
       "evidence_frames": [
-        57
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
       ],
-      "observation": "Rear view shows driver arm reaching to the centre console with an open hand; passenger remains seated at right.",
+      "observation": "F57\u201358: driver console hand open; F59\u201360: driver curls it while passenger raises an open hand; F61\u201365: passenger hand moves left/up across console and partly occludes driver hand.",
       "contacts": [
-        "seats/back",
-        "driver wheel-side hand if visible",
-        "open console hand: hover/contact ambiguous"
+        "existing seat/back support",
+        "driver opposite hand at upper-left wheel rim",
+        "passenger raised hand is a free visible gesture; no wheel/driver/control contact is established"
       ],
       "sparse_keys": [
         {
           "frame": 57,
-          "time_seconds": 2.333333,
+          "time_seconds": 2.3333333333333335,
           "kind": "observed_state",
-          "description": "Open console-side hand and rear seated silhouettes"
+          "description": "Upright open fingers above console; visually held; passenger: No raised console-side hand visible; lower arm/skin at seat side remains visible"
         },
         {
-          "frame": 65,
-          "time_seconds": 2.666667,
-          "kind": "proposed_hold",
-          "description": "Carry this arrangement to cut without adding a new gesture"
+          "frame": 59,
+          "time_seconds": 2.4166666666666665,
+          "kind": "observed_state",
+          "description": "Changes to compact curl; exposed hand shortens at similar console position; passenger: First raised open hand, beside right side of centre console"
+        },
+        {
+          "frame": 61,
+          "time_seconds": 2.5,
+          "kind": "observed_state",
+          "description": "Remains compact; shifts slightly left/down and is partly hidden by passenger forearm; passenger: Open palm advances substantially left/up toward wheel/upper console, then visibly holds"
         }
       ],
-      "limits_or_inferences": "The subtitle Stop! does not prove a passenger reach, body lunge or lip movement."
+      "limits_or_inferences": "F59 and F61 are exact observed changes, not an inferred subtitle response. Hidden joint paths and contact remain unresolved; no eased in-between or automatic hand loop is added.",
+      "source_timing_file": "production/pending_uphill_actor/u02-u03-source-timing/timing.json",
+      "observed_exposure_ranges": [
+        [
+          57,
+          58
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          61,
+          65
+        ]
+      ]
     },
     {
       "shot": "U04",
@@ -1312,5 +1480,6 @@
     "A_WHEEL_LEAN two fixed grasps with identity-specific proportions",
     "D_CONTROL_INSERT combined split-hand/foot pose without unverified pedal choice",
     "Reproject seated/window families and sparse observed face states for remaining shots"
-  ]
+  ],
+  "independent_preparation": "Standalone drawings and read-only source preparation may precede these gates; scene/timeline integration remains gated."
 }
