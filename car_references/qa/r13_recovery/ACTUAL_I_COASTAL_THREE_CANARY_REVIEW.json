@@ -1,0 +1,724 @@
+{
+  "actual_findings": {
+    "300": [
+      "Sunlit/shaded centre colors move toward source, but their areas become smooth isolated pale/brown spots instead of source irregular connected cloud masses.",
+      "Measured centre-color improvement does not establish shape/detail/motion similarity."
+    ],
+    "316": [
+      "Distinct round blurred brown spots appear in the upper-right sky, with little irregular white cloud structure.",
+      "The higher coarse contrast comes from those spots; it is not a visual acceptance metric.",
+      "Untouched clear-sky endpoint at source100,60 remains199/157/120 vs170/125/86 and should not be compensated by inventing cloud density."
+    ],
+    "329": [
+      "Actual high-cirrus decoded bytes remain identical to C and the remaining low depth is0.003285171294594102.",
+      "This preserves the late existing field but source cirrus remains broader/lumpier and source road brighter. Preservation is not reference acceptance."
+    ]
+  },
+  "all_frames_actual": [
+    300,
+    316,
+    329
+  ],
+  "frames": [
+    {
+      "C_PNG_sha256": "8fa9364757dc01be5c078552ccfd094f37f23727c11d73feec94915908ca137d",
+      "PNG_sha256": "f67daffd49bb245fe7a611b5d18a2a727fcf759dd15ca9d701766bfc3fa87d37",
+      "frame": 300,
+      "low_image": {
+        "dimensions": [
+          4096,
+          2048
+        ],
+        "encoded_RGBA8_sha256": "60da84d818b15775fcc3707580fb3edca8e675099e9b4ff402fd26521d531c29",
+        "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+        "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+        "maximum_encoded_channel_prior": {
+          "rational_depth": 0.84036763047479,
+          "source_fraction": 1.0
+        },
+        "packed_image_sha256": "b27a3ed6157242ab15f1da58d4eb3c50b55fc20272455755956693cea7659017"
+      },
+      "motion_pass": false,
+      "native_bindings": [
+        {
+          "finite_bank_and_opacity_ceiling_bound": 0.9,
+          "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+          "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+          "motion_pass": false,
+          "native_image_source_and_channel_bindings_checked": true,
+          "native_transmission_exp_minus_tau": true,
+          "native_weather_remaining_depth": 1.0,
+          "rational_R8_decode_exactly_bound": true,
+          "reference_pixels": false,
+          "schema": "V01_S16_R13_FINITE_CLOUD_MASSES_R01",
+          "status": "PASSED_IN_THIS_NATIVE_BUILD",
+          "visual_pass": false
+        },
+        {
+          "finite_bank_and_opacity_ceiling_bound": 0.9,
+          "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+          "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+          "motion_pass": false,
+          "native_image_source_and_channel_bindings_checked": true,
+          "native_transmission_exp_minus_tau": true,
+          "native_weather_remaining_depth": 1.0,
+          "rational_R8_decode_exactly_bound": true,
+          "reference_pixels": false,
+          "schema": "V01_S16_R13_FINITE_CLOUD_MASSES_R01",
+          "status": "PASSED_IN_THIS_NATIVE_BUILD",
+          "visual_pass": false
+        }
+      ],
+      "native_reopen_producer_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+      "no_independent_local_Blender_reopen": true,
+      "plan_id": "bf696eed814eabd578239a0ca956e14b7182a0b847684965028c35576a2abf0b",
+      "private_full_board": "/workspace/scratch/402d7626200e/evidence/r13i/PRIVATE_TRIPLE_F000300.jpg",
+      "private_sky_board": "/workspace/scratch/402d7626200e/evidence/r13i/PRIVATE_SKY_TRIPLE_F000300.jpg",
+      "radiance_bound": 9.785089917607213,
+      "reference_frame_sha256": "ae0c3a5574e037673b5cd43c1928599a8d9de9a6e545e4e0eb5ba6ded0e3a7ea",
+      "same_high_cirrus_decoded_bytes_as_C": true,
+      "source_commit": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+      "timestamp_seconds": 12.5,
+      "upper_sky_metrics": {
+        "C": {
+          "coarse_log_luma_abs_p90": 0.025463377221852275,
+          "coarse_log_luma_rms_sigma8_32": 0.01584760105623667,
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ]
+        },
+        "I": {
+          "coarse_log_luma_abs_p90": 0.027249607329756703,
+          "coarse_log_luma_rms_sigma8_32": 0.025302987691916745,
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ]
+        },
+        "reference": {
+          "coarse_log_luma_abs_p90": 0.04740210867546736,
+          "coarse_log_luma_rms_sigma8_32": 0.033481115665392205,
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ]
+        }
+      },
+      "visual_pass": false,
+      "witnesses": [
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              211.0,
+              187.0,
+              163.0
+            ],
+            "I": [
+              224.0,
+              216.0,
+              210.0
+            ],
+            "reference": [
+              230.0,
+              223.0,
+              218.0
+            ]
+          },
+          "source_pixel": [
+            425,
+            60
+          ]
+        },
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              214.0,
+              196.0,
+              176.0
+            ],
+            "I": [
+              193.0,
+              136.0,
+              68.0
+            ],
+            "reference": [
+              191.0,
+              130.0,
+              51.0
+            ]
+          },
+          "source_pixel": [
+            562,
+            60
+          ]
+        },
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              218.0,
+              199.0,
+              182.0
+            ],
+            "I": [
+              222.0,
+              204.0,
+              186.0
+            ],
+            "reference": [
+              208.0,
+              189.0,
+              164.0
+            ]
+          },
+          "source_pixel": [
+            100,
+            60
+          ]
+        },
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              224.0,
+              203.0,
+              182.0
+            ],
+            "I": [
+              229.0,
+              213.0,
+              196.0
+            ],
+            "reference": [
+              223.0,
+              202.0,
+              176.0
+            ]
+          },
+          "source_pixel": [
+            300,
+            120
+          ]
+        },
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              254.0,
+              244.0,
+              222.0
+            ],
+            "I": [
+              254.0,
+              244.0,
+              222.0
+            ],
+            "reference": [
+              251.0,
+              242.0,
+              219.0
+            ]
+          },
+          "source_pixel": [
+            540,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "C_PNG_sha256": "f24bf4dc91b82d8118fa4f53dc4cb3d3664befb0e1fcad8739bdaadf07e4b2e4",
+      "PNG_sha256": "5e547aff0df0792c36427607da587f0a9bd08e11e78307b42e82aab1169533ae",
+      "frame": 316,
+      "low_image": {
+        "dimensions": [
+          4096,
+          2048
+        ],
+        "encoded_RGBA8_sha256": "60da84d818b15775fcc3707580fb3edca8e675099e9b4ff402fd26521d531c29",
+        "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+        "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+        "maximum_encoded_channel_prior": {
+          "rational_depth": 0.84036763047479,
+          "source_fraction": 1.0
+        },
+        "packed_image_sha256": "b27a3ed6157242ab15f1da58d4eb3c50b55fc20272455755956693cea7659017"
+      },
+      "motion_pass": false,
+      "native_bindings": [
+        {
+          "finite_bank_and_opacity_ceiling_bound": 0.9,
+          "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+          "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+          "motion_pass": false,
+          "native_image_source_and_channel_bindings_checked": true,
+          "native_transmission_exp_minus_tau": true,
+          "native_weather_remaining_depth": 1.0,
+          "rational_R8_decode_exactly_bound": true,
+          "reference_pixels": false,
+          "schema": "V01_S16_R13_FINITE_CLOUD_MASSES_R01",
+          "status": "PASSED_IN_THIS_NATIVE_BUILD",
+          "visual_pass": false
+        },
+        {
+          "finite_bank_and_opacity_ceiling_bound": 0.9,
+          "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+          "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+          "motion_pass": false,
+          "native_image_source_and_channel_bindings_checked": true,
+          "native_transmission_exp_minus_tau": true,
+          "native_weather_remaining_depth": 1.0,
+          "rational_R8_decode_exactly_bound": true,
+          "reference_pixels": false,
+          "schema": "V01_S16_R13_FINITE_CLOUD_MASSES_R01",
+          "status": "PASSED_IN_THIS_NATIVE_BUILD",
+          "visual_pass": false
+        }
+      ],
+      "native_reopen_producer_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+      "no_independent_local_Blender_reopen": true,
+      "plan_id": "bf696eed814eabd578239a0ca956e14b7182a0b847684965028c35576a2abf0b",
+      "private_full_board": "/workspace/scratch/402d7626200e/evidence/r13i/PRIVATE_TRIPLE_F000316.jpg",
+      "private_sky_board": "/workspace/scratch/402d7626200e/evidence/r13i/PRIVATE_SKY_TRIPLE_F000316.jpg",
+      "radiance_bound": 9.785089917607213,
+      "reference_frame_sha256": "0180ca6f24d3983ad42307f6998dd10495ca29cea8751e8374237f635e3bfa84",
+      "same_high_cirrus_decoded_bytes_as_C": true,
+      "source_commit": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+      "timestamp_seconds": 13.166666666666666,
+      "upper_sky_metrics": {
+        "C": {
+          "coarse_log_luma_abs_p90": 0.022084271174973774,
+          "coarse_log_luma_rms_sigma8_32": 0.013035712744231846,
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ]
+        },
+        "I": {
+          "coarse_log_luma_abs_p90": 0.0463061413414744,
+          "coarse_log_luma_rms_sigma8_32": 0.04587702695713399,
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ]
+        },
+        "reference": {
+          "coarse_log_luma_abs_p90": 0.11370626890615738,
+          "coarse_log_luma_rms_sigma8_32": 0.0710946324092586,
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ]
+        }
+      },
+      "visual_pass": false,
+      "witnesses": [
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              199.0,
+              157.0,
+              120.0
+            ],
+            "I": [
+              199.0,
+              157.0,
+              120.0
+            ],
+            "reference": [
+              170.0,
+              125.0,
+              86.0
+            ]
+          },
+          "source_pixel": [
+            100,
+            60
+          ]
+        },
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              196.0,
+              158.0,
+              127.0
+            ],
+            "I": [
+              175.0,
+              115.0,
+              62.0
+            ],
+            "reference": [
+              151.0,
+              69.0,
+              9.0
+            ]
+          },
+          "source_pixel": [
+            700,
+            60
+          ]
+        },
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              202.0,
+              156.0,
+              112.0
+            ],
+            "I": [
+              197.0,
+              163.0,
+              132.0
+            ],
+            "reference": [
+              202.0,
+              148.0,
+              86.0
+            ]
+          },
+          "source_pixel": [
+            500,
+            120
+          ]
+        },
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              253.0,
+              223.0,
+              194.0
+            ],
+            "I": [
+              253.0,
+              223.0,
+              194.0
+            ],
+            "reference": [
+              252.0,
+              219.0,
+              186.0
+            ]
+          },
+          "source_pixel": [
+            540,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "C_PNG_sha256": "354f7a05fa4b6ac9b357651e84fbe25bc60c708edb0a10cadb6ca4d2f22561c6",
+      "PNG_sha256": "752fb613969761088eccebedfad6f41dd399f5eefd09b801acf8621ace6668b3",
+      "frame": 329,
+      "low_image": {
+        "dimensions": [
+          4096,
+          2048
+        ],
+        "encoded_RGBA8_sha256": "60da84d818b15775fcc3707580fb3edca8e675099e9b4ff402fd26521d531c29",
+        "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+        "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+        "maximum_encoded_channel_prior": {
+          "rational_depth": 0.84036763047479,
+          "source_fraction": 1.0
+        },
+        "packed_image_sha256": "b27a3ed6157242ab15f1da58d4eb3c50b55fc20272455755956693cea7659017"
+      },
+      "motion_pass": false,
+      "native_bindings": [
+        {
+          "finite_bank_and_opacity_ceiling_bound": 0.9,
+          "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+          "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+          "motion_pass": false,
+          "native_image_source_and_channel_bindings_checked": true,
+          "native_transmission_exp_minus_tau": true,
+          "native_weather_remaining_depth": 0.003285171294594102,
+          "rational_R8_decode_exactly_bound": true,
+          "reference_pixels": false,
+          "schema": "V01_S16_R13_FINITE_CLOUD_MASSES_R01",
+          "status": "PASSED_IN_THIS_NATIVE_BUILD",
+          "visual_pass": false
+        },
+        {
+          "finite_bank_and_opacity_ceiling_bound": 0.9,
+          "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+          "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+          "motion_pass": false,
+          "native_image_source_and_channel_bindings_checked": true,
+          "native_transmission_exp_minus_tau": true,
+          "native_weather_remaining_depth": 0.003285171294594102,
+          "rational_R8_decode_exactly_bound": true,
+          "reference_pixels": false,
+          "schema": "V01_S16_R13_FINITE_CLOUD_MASSES_R01",
+          "status": "PASSED_IN_THIS_NATIVE_BUILD",
+          "visual_pass": false
+        }
+      ],
+      "native_reopen_producer_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+      "no_independent_local_Blender_reopen": true,
+      "plan_id": "bf696eed814eabd578239a0ca956e14b7182a0b847684965028c35576a2abf0b",
+      "private_full_board": "/workspace/scratch/402d7626200e/evidence/r13i/PRIVATE_TRIPLE_F000329.jpg",
+      "private_sky_board": "/workspace/scratch/402d7626200e/evidence/r13i/PRIVATE_SKY_TRIPLE_F000329.jpg",
+      "radiance_bound": 9.785089917607213,
+      "reference_frame_sha256": "54fa79d48d475553541d293b90aa51a0208fbf75ff0fbaa5eccc0046f64a9835",
+      "same_high_cirrus_decoded_bytes_as_C": true,
+      "source_commit": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+      "timestamp_seconds": 13.708333333333334,
+      "upper_sky_metrics": {
+        "C": {
+          "coarse_log_luma_abs_p90": 0.019929887581487872,
+          "coarse_log_luma_rms_sigma8_32": 0.013480275026587767,
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ]
+        },
+        "I": {
+          "coarse_log_luma_abs_p90": 0.019928496603811765,
+          "coarse_log_luma_rms_sigma8_32": 0.013483358863169842,
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ]
+        },
+        "reference": {
+          "coarse_log_luma_abs_p90": 0.03169909419654339,
+          "coarse_log_luma_rms_sigma8_32": 0.021698329741268414,
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ]
+        }
+      },
+      "visual_pass": false,
+      "witnesses": [
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              108.0,
+              108.0,
+              143.0
+            ],
+            "I": [
+              108.0,
+              108.0,
+              143.0
+            ],
+            "reference": [
+              94.0,
+              101.0,
+              141.0
+            ]
+          },
+          "source_pixel": [
+            100,
+            60
+          ]
+        },
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              103.0,
+              105.0,
+              142.0
+            ],
+            "I": [
+              103.0,
+              105.0,
+              142.0
+            ],
+            "reference": [
+              105.0,
+              106.0,
+              144.0
+            ]
+          },
+          "source_pixel": [
+            700,
+            60
+          ]
+        },
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              115.0,
+              114.0,
+              145.0
+            ],
+            "I": [
+              115.0,
+              114.0,
+              145.0
+            ],
+            "reference": [
+              112.0,
+              111.0,
+              143.0
+            ]
+          },
+          "source_pixel": [
+            1000,
+            100
+          ]
+        },
+        {
+          "RGB8_median_5x5": {
+            "C": [
+              184.0,
+              125.0,
+              112.0
+            ],
+            "I": [
+              184.0,
+              125.0,
+              112.0
+            ],
+            "reference": [
+              186.0,
+              128.0,
+              114.0
+            ]
+          },
+          "source_pixel": [
+            540,
+            600
+          ]
+        }
+      ]
+    }
+  ],
+  "motion_pass": false,
+  "native_receipt_bindings": [
+    {
+      "actual_native_status": "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED",
+      "frame": 300,
+      "frame_records_sha256": "eac08ce2b2e15271398eed9240695f62078413afe710eecf4951f274e1407b21",
+      "generated_image_count": 11,
+      "generated_image_reopen_recomputed_exactly": true,
+      "runtime_binding_sha256": "9440c0648d3b7163c91f7a2a646fd10ebb05984e6d797702ba78934965dd9d3f"
+    },
+    {
+      "actual_native_status": "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED",
+      "frame": 316,
+      "frame_records_sha256": "c3e6ebef3b7fec40ca17c056779ddeb5a3b03f4eb6d38f675250fe048d7e5821",
+      "generated_image_count": 11,
+      "generated_image_reopen_recomputed_exactly": true,
+      "runtime_binding_sha256": "4ffed9ffbc39042d952155e4541859384a5f5d3aa90fd6e4f17a07fedd583b3d"
+    },
+    {
+      "actual_native_status": "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED",
+      "frame": 329,
+      "frame_records_sha256": "0ebb460dec5c3b42ca74828465a15e9cfb2d5dbe2603a51a3a410dc2097fb4d2",
+      "generated_image_count": 11,
+      "generated_image_reopen_recomputed_exactly": true,
+      "runtime_binding_sha256": "8fec0149724ed418ca2a4b5bb89b3f3c6143df7ff36748a3cf9ad75f23800f5a"
+    }
+  ],
+  "next_method_direction_not_implemented": "Use a connected finite density field with irregular multi-scale boundary/internal structure and derive shaded/sunlit optical moments from the same parent body or volume. Preserve coherent world transport/weather/horizon and late holdout. Separate the316 clear-palette endpoint issue; do not hide it using added opacity. Review a revised native still before a40-frame clip.",
+  "private_review_data_sha256": "8f34f980100149ff2192a4cdb6bfc97a8151f70f04177dfabf09204e129f4e31",
+  "private_source_pixels_public": false,
+  "producer_run": 49232095757,
+  "representation_root_cause": {
+    "consequence": "Shaded depth has independent smooth elliptical support. At the cap centers the nominal parent-body profile is only0..0.0814, including exact zero for2pairs, so the source-function split creates visibly separate smooth shadow spots. Nominal sparse diameters overstate the dense visible width.",
+    "detail_limitation": "Licensed internal coverage only multiplies depth by.65..1.35; moment residual has amplitude.18 and preserves endpoints. Neither perturbs the finite elliptical support or creates connected ragged cloud boundaries.",
+    "exact_module": "car_references/video01/coastal_cloud_masses_r13.py",
+    "example_alpha_max09_at_r_075": 0.06763606810541566,
+    "example_depth_strength5_at_r_075": 0.078125,
+    "finite_profile": "(1-r)^4*(4*r+1) for0<=r<=1",
+    "module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+    "not_a_native_pipeline_fault": "Actual bindings, channel decoding, source hashes, generated pack/reopen and previous forward transfer are verified; the render is expressing the coarse optical representation.",
+    "paired_fields": "lit=strength*body*exp(-3.5*cap); shade=strength*cap; depth+=lit+shade; moment+=lit",
+    "profile_at_r_075": 0.015625,
+    "profile_at_r_half": 0.1875,
+    "shaded_cap_parent_support": [
+      {
+        "id": "early_upper_body",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.0
+      },
+      {
+        "id": "early_top_fragment",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.0004663467513641728
+      },
+      {
+        "id": "left_upper_body",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.007160879042004403
+      },
+      {
+        "id": "left_middle_body",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.003095413977679882
+      },
+      {
+        "id": "left_lower_body",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.023291751782037372
+      },
+      {
+        "id": "middle_upper_body",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.002442818225246724
+      },
+      {
+        "id": "middle_lower_body",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.027034924785492406
+      },
+      {
+        "id": "middle_vertical_body",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.0008994936640575216
+      },
+      {
+        "id": "right_upper_body",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.0
+      },
+      {
+        "id": "right_lower_body",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.057587815907284956
+      },
+      {
+        "id": "far_right_upper_fragment",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.0028642328328745497
+      },
+      {
+        "id": "far_right_middle_fragment",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.038559058594217745
+      },
+      {
+        "id": "far_right_lower_fragment",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.08140762867449568
+      },
+      {
+        "id": "upper_cut_fragment",
+        "sunlit_parent_profile_at_shaded_cap_centre": 0.009800400631620668
+      }
+    ]
+  },
+  "schema": "ACTUAL_R13I_COASTAL_THREE_CANARY_REVIEW_R01",
+  "scope_preserved": {
+    "local_Blender_execution": false,
+    "measured_native_upper_bound": 9.785089917607213,
+    "new_exposure_or_HDR_rotation_patch": false,
+    "production_code_modified_after_actual": false,
+    "radiance_ceiling": 10.0,
+    "source_reference_raster_used_as_texture": false
+  },
+  "source_commit": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+  "technical_verdict": "PASS_NATIVE_BINDINGS_R8_DECODE_RADIANCE_BOUNDS_AND_REOPEN",
+  "three_stills_are_not_motion_review": true,
+  "visual_pass": false,
+  "visual_verdict": "REJECT_CURRENT_LOW_CLOUD_SHAPE_FOR_ACCEPTANCE"
+}

@@ -717,6 +717,14 @@ def build_native_scene(frame, shot_override=None):
                 or shot_override is not None):
             raise RuntimeError('S23 diagnostic prebuild exclusion requires explicit supported V01 canaries')
         arguments['s23_static_diagnostic'] = True
+    if frame in request.get('s23_joint_diagnostic_frames', []):
+        if (request['stage'] != 'env_canary'
+                or config['builder_module'] != 'car_references.video01.environment'
+                or type(frame) is not int or frame not in (500,512,515,525)
+                or shot_override is not None
+                or request.get('s23_pose_diagnostic_frames')):
+            raise RuntimeError('R15 joint prebuild exclusion requires explicit static V01 canaries')
+        arguments['s23_joint_diagnostic'] = True
     result = module.build_scene(frame, request['width'], request['height'], request['samples'], **arguments)
     if not isinstance(result, dict):
         raise TypeError('build_scene must return a dict with scene/shot metadata')
@@ -784,6 +792,11 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
             raise RuntimeError('Static S23 optics diagnostics cannot replace production or transition frames')
         from car_references.video01.departure_pose_diagnostic import apply_s23_pose_diagnostic
         apply_s23_pose_diagnostic(scene, result, frame)
+    if frame in request.get('s23_joint_diagnostic_frames', []):
+        if request['stage'] != 'env_canary' or transition or shot_override is not None:
+            raise RuntimeError('R15 joint snapshots cannot replace production or transition motion')
+        from car_references.video01.departure_joint_native_r15 import apply_s23_joint_candidate
+        apply_s23_joint_candidate(scene, result, frame)
     metadata = record_json({k: v for k, v in result.items() if k != 'scene'})
     dirty_winding_before = None
     if metadata.get('dirty_kidney_winding_refinement', {}).get('applied'):
@@ -876,6 +889,9 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         after = state_signature(scene)
         if before != after:
             raise RuntimeError('Scene transforms/camera/profile changed after save/reopen')
+        if frame in request.get('s23_joint_diagnostic_frames', []):
+            from car_references.video01.departure_joint_native_r15 import verify_s23_joint_candidate
+            metadata['s23_joint_native_persistence'] = verify_s23_joint_candidate(scene, frame)
         if dirty_winding_before is not None:
             dirty_winding_after = verify_dirty_winding(scene, required=True)
             if dirty_winding_before != dirty_winding_after:
@@ -922,8 +938,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     paint_probe = None
     paint_probe_record = None
     if frame in request.get('component_probe_frames', []):
-        if transition or shot_override is not None or frame not in (181, 290):
-            raise RuntimeError('Clean paint components require an explicitly requested standalone F181/F290 beauty')
+        if transition or shot_override is not None or frame not in (181, 290, 515):
+            raise RuntimeError('Native components require an explicitly requested standalone F181/F290/F515 beauty')
         from car_references.qa.clean_paint_r12.native_component_probe import (
             prepare_clean_paint_component_probe,
             finish_clean_paint_component_probe,

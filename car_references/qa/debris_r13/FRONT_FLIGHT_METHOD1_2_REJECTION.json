@@ -1,0 +1,135 @@
+{
+  "schema": "S24_FRONT_FLIGHT_CORRESPONDENCE_REJECTION_R13",
+  "status": "TWO_MODELS_REJECTED_NO_PRODUCTION_CHANGE",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_clock": "zero-based24fps; gravity9.81 per screen-second is an explicit working hypothesis, not measured playback speed",
+  "locked_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "camera_source_sha256": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647",
+  "geometry_npz_sha256": "0c552ee78e97914a1c54e6acbabb505f3424bd35aed2c76fca5eb4c83b43eb4f",
+  "geometry_vertex_count": 3331,
+  "geometry_triangle_count": 6105,
+  "geometry_dimensions_m": [
+    1.4845997691,
+    1.3031813502,
+    0.4236282706
+  ],
+  "same_shell_573_587_identity": "INFERRED_HYPOTHESIS_NOT_RECOVERED",
+  "failed_methods": [
+    {
+      "method": "M1",
+      "source_sha256": "e4d2c1323707fb202b12582100d65b68e7d469d072a2fa7054a7636593358ab0",
+      "result_sha256": "bb5025476aca6cea60f206e481376c5013c6324d71cb7f729fd01953d4c3b328",
+      "method_scope": "one shared gravity9.81 COM; principal-axis constant spin",
+      "parameters": [
+        2.7357417851988615,
+        -2.8223783090768686,
+        1.6300122011882234,
+        0.20874769456594325,
+        6.264526140878917,
+        5.087521426466151,
+        166.96354114346994,
+        31.81171340293605,
+        22.69573327922794,
+        -17.586016771070188
+      ],
+      "objective_rms_not_comparable_across_methods": 1.786889771860894,
+      "evaluations": 103,
+      "elapsed_seconds": 2.7762205849994643,
+      "frame_edge_RMS_px": {
+        "573": 102.0861591975343,
+        "574": null,
+        "575": null,
+        "584": null,
+        "586": null,
+        "587": 94.90611275368487,
+        "588": 143.12260192115983,
+        "590": 137.53291134901997,
+        "592": 91.81336082000766,
+        "594": 68.21184214875055,
+        "596": 59.141825544794976
+      },
+      "status": "REJECTED_BEFORE_NATIVE"
+    },
+    {
+      "method": "M2",
+      "source_sha256": "ba57b491a79987b538519caededa5eb061018c4b485ba222c2a8a8ac43f564f6",
+      "result_sha256": "af964d732dd069e32d985510afd16d29d8c10e70ad015c2a1c807d771d9a8752",
+      "method_scope": "one shared gravity9.81 COM; four natural cubic unwrapped Euler controls",
+      "parameters": [
+        2.443041281550823,
+        -2.799311373755548,
+        1.8422036766187029,
+        -0.08132092744949386,
+        2.67729753466326,
+        4.61462364100067,
+        438.6879863266503,
+        5.341984565132228,
+        77.92659322207918,
+        130.01276039499461,
+        15.220268771868318,
+        64.53634490226383,
+        50.1009951890555,
+        23.16335923353366,
+        57.8705248419549,
+        -36.200823489244804,
+        13.43649243803607,
+        -62.76658770856287
+      ],
+      "objective_rms_not_comparable_across_methods": 0.6237202541654663,
+      "evaluations": 969,
+      "elapsed_seconds": 11.015128631999687,
+      "frame_edge_RMS_px": {
+        "573": 15.745248287587252,
+        "574": null,
+        "575": null,
+        "584": null,
+        "586": null,
+        "587": 27.142379449556135,
+        "588": 40.481366508941015,
+        "590": 46.79287428528848,
+        "592": 48.70698676867806,
+        "594": 63.973300396857475,
+        "596": 32.852845109684964
+      },
+      "status": "REJECTED_BEFORE_NATIVE"
+    }
+  ],
+  "decisive_failures": [
+    {
+      "frame": 573,
+      "finding": "M2 nearest-edge RMS15.75px did not bind the actual tip and its two incident edges; projected side enters the right crop much earlier than the observed lower-right tip."
+    },
+    {
+      "frame": 578,
+      "type": "independent temporal holdout",
+      "finding": "M2 exposes a large upper V-shaped shell envelope in a source region without the corresponding red shell."
+    },
+    {
+      "frame": 590,
+      "finding": "Nearest outer-hull fit does not preserve the observed vent/hood-edge semantic orientation."
+    },
+    {
+      "frame": 594,
+      "finding": "M2 envelope is too wide/left; edge RMS63.97px and33 extra clear-region samples on the coarse grid."
+    },
+    {
+      "frame": 596,
+      "finding": "M2 crosses above/behind the head and extends too far left; source shell is at the right crop."
+    }
+  ],
+  "additional_risks": {
+    "M2_min_forward_depth573_m": 0.04778769393076733,
+    "near_plane": "Near-camera triangles require clipping-aware analysis; positive projected-vertex depth alone is insufficient.",
+    "convex_hull": "Convex hull fills real concavities/holes. It cannot serve as exact mesh coverage or semantic corner correspondence.",
+    "mass_COM": "Area-weighted uniform-sheet centroid is a declared mass inference; material mass/thickness was not recovered.",
+    "M2_min_geometry_world_z568_596_m": 0.26086263744446075,
+    "M2_max_angular_speed_deg_s": 930.3144762349446,
+    "rotation": "C1 is continuity only, not torque-free motion proof."
+  },
+  "new_method_required": "Bind true rear corners and rear-vent/kidney geometry to source identities; evaluate whole-mesh clear-region visibility including578 and near-plane clipping. Derive a credible shared initial state before one changed physical-flight method. Do not keep tuning the rejected closest-contour objectives.",
+  "native_render_started_for_these_candidates": false,
+  "local_Blender_used": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "similarity_percent": null
+}

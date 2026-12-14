@@ -1,0 +1,1372 @@
+{
+  "all_checks_pass": true,
+  "c2_boundary_checks": [
+    {
+      "acceleration_difference_m_s2": 2.0565141956238157e-06,
+      "frame": 506.6,
+      "position_difference_m": 4.4018564687855386e-07,
+      "two_sided_epsilon_frames": 3.3e-07,
+      "velocity_difference_m_s": 1.6513713222963028e-06,
+      "yaw_acceleration_difference": 9.824941165637036e-07,
+      "yaw_difference_rad": 5.098187383367758e-08,
+      "yaw_rate_difference": 6.093122895123315e-09
+    },
+    {
+      "acceleration_difference_m_s2": 4.64507100635211e-06,
+      "frame": 513.2,
+      "position_difference_m": 7.435161934374268e-07,
+      "two_sided_epsilon_frames": 3.3e-07,
+      "velocity_difference_m_s": 1.287631562713859e-06,
+      "yaw_acceleration_difference": 8.941223619274297e-07,
+      "yaw_difference_rad": 1.523877657394479e-08,
+      "yaw_rate_difference": 2.538566407084275e-07
+    },
+    {
+      "acceleration_difference_m_s2": 5.363430540702353e-06,
+      "frame": 519.8,
+      "position_difference_m": 7.837092884590196e-07,
+      "two_sided_epsilon_frames": 3.3e-07,
+      "velocity_difference_m_s": 1.552069185146674e-06,
+      "yaw_acceleration_difference": 2.1930090952082537e-06,
+      "yaw_difference_rad": 8.812231971910833e-08,
+      "yaw_rate_difference": 4.978604022376487e-07
+    },
+    {
+      "acceleration_difference_m_s2": 2.6865967181437245e-06,
+      "frame": 526.4,
+      "position_difference_m": 8.270349339218626e-07,
+      "two_sided_epsilon_frames": 3.3e-07,
+      "velocity_difference_m_s": 1.7111954470066803e-06,
+      "yaw_acceleration_difference": 7.313656169571914e-07,
+      "yaw_difference_rad": 2.563711665182211e-08,
+      "yaw_rate_difference": 9.522984172338766e-07
+    }
+  ],
+  "candidate_payload_sha256": "f35ce07f42472812fbb5bb3c5521b76f0a13871b14094727daebe355dfdfca57",
+  "checks": {
+    "all_candidates_inactive": true,
+    "exact_same_q_as_immediate_checkpoint": true,
+    "heldout_measurements_not_in_solver_objective": true,
+    "native_widebody_contract_matches": true,
+    "no_blender_or_native_render_executed": true,
+    "outside_scope_and_nonfinite_inputs_fail_closed": true,
+    "plain_python_evaluator_matches_scipy_b_spline_under1e-9": true,
+    "wheel_integral_derivative_matches_tangent_under0_01_m_s": true,
+    "widened_wheel_instant_state_matches_solver_under1e-9": true
+  },
+  "evaluator_sha256": "2d02ed7d42268cdb074ee8bd1d70935246c23823e6585ac2fda66d70c5325470",
+  "known_limits": [
+    "Source outer curves and region constraints replace the old vertex-pair method; old failures are preserved and not overwritten.",
+    "This candidate covers500..533 with one C2 hero path and constant common-clock traffic. S22 continuity and source staging before500 remain OPEN; no isolated clock shift or spatial teleport was introduced.",
+    "The500 root position is a world gauge retained from production, not a measured author coordinate.",
+    "Finite static depths remain nuisance estimates, not recovered architectural locations; current city placement must be reevaluated under the candidate camera.",
+    "Old road/traffic candidates remain inactive. Ground-lane/topology and source-silhouette quality require native diagnosis; positive vehicle separation alone is not road acceptance.",
+    "Acceleration penalties are explicit cinematic priors, not a guarantee of ordinary-road physics. Actual extrema are reported without relabeling.",
+    "Rear-track derivative stays+.12m per side; front track, rim diameter, wheelbase, roof/window anatomy and all asset scales are fixed.",
+    "No Blender run, image generation, production hook, native guard bypass, commit or GitHub dispatch occurred in this diagnostic."
+  ],
+  "max_evaluator_errors": {
+    "acceleration_m_s2": 7.105427357601002e-15,
+    "camera_m": 0.0,
+    "position_m": 1.4210854715202004e-14,
+    "traffic_m": 0.0,
+    "velocity_m_s": 1.0658141036401503e-14,
+    "yaw_acceleration_rad_s2": 7.105427357601002e-15,
+    "yaw_rad": 3.3306690738754696e-16,
+    "yaw_rate_rad_s": 1.3322676295501878e-15
+  },
+  "negative_input_cases": {
+    "499.999": true,
+    "533.001": true,
+    "True": true,
+    "nan": true
+  },
+  "physics_and_visual_acceptance_not_implied_by_evaluator_match": true,
+  "sample_count": 137,
+  "schema": "R15_PLAIN_PYTHON_CANDIDATE_EVALUATOR_PROOF_01",
+  "solver_result_sha256": "695d1e2e7068a60fb037303280b67650587a7e47baca8420915adfa9f1b0f910",
+  "wheel_instant_state_max_error": 7.105427357601002e-15,
+  "wheel_integral_derivative_max_error_m_s": 9.32745791715206e-09,
+  "wheel_records": {
+    "500": {
+      "all_wheels_share_hero_world_path": true,
+      "basis": "Integral of actual widened hub velocity projected onto that wheel rolling axis",
+      "lateral_drift_excluded_from_roll": true,
+      "motion_pass": false,
+      "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+      "rear_widening_included_in_hub_velocity": true,
+      "schema": "V01_R15_CONTOUR_COMMON_CLOCK_NATIVE_DIAGNOSTIC_01",
+      "wheel_no_slip_pass": false,
+      "wheels": {
+        "front_left": {
+          "distance_from500_m": 0.0,
+          "ground_contact_m": [
+            0.35648239309386925,
+            -2.196654821697246,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            1.443866919934107,
+            -6.556322268291144,
+            0.0
+          ],
+          "hub_world_m": [
+            0.35648239309386925,
+            -2.196654821697246,
+            0.3208164572715759
+          ],
+          "lateral_m_per_s": 2.220446049250313e-16,
+          "longitudinal_m_per_s": 6.713427840393486,
+          "native_candidate_pivot_m": [
+            0.7402719259262085,
+            -1.4547739028930664,
+            0.3208164572715759
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3208164572715759,
+          "rolling_axis_world": [
+            0.21507148870307652,
+            -0.976598307774001,
+            0.0
+          ],
+          "slip_angle_rad": 3.307469897703062e-17,
+          "spin_from500_rad": 0.0,
+          "steer_rad": 0.24724019531056174,
+          "wheel_no_slip_pass": false
+        },
+        "front_right": {
+          "distance_from500_m": 0.0,
+          "ground_contact_m": [
+            -1.1098364986398879,
+            -2.1807530357843072,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            1.4510509719769988,
+            -5.893873956676065,
+            0.0
+          ],
+          "hub_world_m": [
+            -1.1098364986398879,
+            -2.1807530357843072,
+            0.3220483660697937
+          ],
+          "lateral_m_per_s": 0.0,
+          "longitudinal_m_per_s": 6.06986813204865,
+          "native_candidate_pivot_m": [
+            -0.7258506417274475,
+            -1.4835588932037354,
+            0.3220483660697937
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3220483660697937,
+          "rolling_axis_world": [
+            0.2390580718410521,
+            -0.9710052720184573,
+            0.0
+          ],
+          "slip_angle_rad": 0.0,
+          "spin_from500_rad": 0.0,
+          "steer_rad": 0.2718708447046137,
+          "wheel_no_slip_pass": false
+        },
+        "rear_left": {
+          "distance_from500_m": 0.0,
+          "ground_contact_m": [
+            0.556422529700644,
+            0.5025242245797343,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            2.6632923887274593,
+            -6.646650509075547,
+            0.0
+          ],
+          "hub_world_m": [
+            0.556422529700644,
+            0.5025242245797343,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 2.8645821512286114,
+          "longitudinal_m_per_s": 6.562412546960935,
+          "native_candidate_pivot_m": [
+            0.8578740310668945,
+            1.2492440938949585,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            -0.03047044730127447,
+            -0.9995356681185821,
+            0.0
+          ],
+          "slip_angle_rad": 0.41158219029275334,
+          "spin_from500_rad": 0.0,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        },
+        "rear_right": {
+          "distance_from500_m": 0.0,
+          "ground_contact_m": [
+            -1.1615350537902163,
+            0.5548953589713919,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            2.6869524327674696,
+            -5.870517768083432,
+            0.0
+          ],
+          "hub_world_m": [
+            -1.1615350537902163,
+            0.5548953589713919,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 2.864582097372664,
+          "longitudinal_m_per_s": 5.785919257019608,
+          "native_candidate_pivot_m": [
+            -0.860881621837616,
+            1.249243974685669,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            -0.03047044730127447,
+            -0.9995356681185821,
+            0.0
+          ],
+          "slip_angle_rad": 0.45971624876912043,
+          "spin_from500_rad": 0.0,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        }
+      }
+    },
+    "508": {
+      "all_wheels_share_hero_world_path": true,
+      "basis": "Integral of actual widened hub velocity projected onto that wheel rolling axis",
+      "lateral_drift_excluded_from_roll": true,
+      "motion_pass": false,
+      "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+      "rear_widening_included_in_hub_velocity": true,
+      "schema": "V01_R15_CONTOUR_COMMON_CLOCK_NATIVE_DIAGNOSTIC_01",
+      "wheel_no_slip_pass": false,
+      "wheels": {
+        "front_left": {
+          "distance_from500_m": 4.103582289458792,
+          "ground_contact_m": [
+            -0.5596683406275393,
+            -6.150648955851262,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -7.217783018075956,
+            -18.467598264753075,
+            0.0
+          ],
+          "hub_world_m": [
+            -0.5596683406275393,
+            -6.150648955851262,
+            0.3208164572715759
+          ],
+          "lateral_m_per_s": 8.881784197001252e-16,
+          "longitudinal_m_per_s": 19.82797461578808,
+          "native_candidate_pivot_m": [
+            0.7402719259262085,
+            -1.4547739028930664,
+            0.3208164572715759
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3208164572715759,
+          "rolling_axis_world": [
+            -0.36402018652620105,
+            -0.9313910584719126,
+            0.0
+          ],
+          "slip_angle_rad": 4.4794208027324725e-17,
+          "spin_from500_rad": 12.791059175574178,
+          "steer_rad": 0.1486617790147354,
+          "wheel_no_slip_pass": false
+        },
+        "front_right": {
+          "distance_from500_m": 3.385633725975309,
+          "ground_contact_m": [
+            -1.8454253014478068,
+            -5.4455440014276215,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -5.959015288742261,
+            -16.17223874431165,
+            0.0
+          ],
+          "hub_world_m": [
+            -1.8454253014478068,
+            -5.4455440014276215,
+            0.3220483660697937
+          ],
+          "lateral_m_per_s": 0.0,
+          "longitudinal_m_per_s": 17.235172445162213,
+          "native_candidate_pivot_m": [
+            -0.7258506417274475,
+            -1.4835588932037354,
+            0.3220483660697937
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3220483660697937,
+          "rolling_axis_world": [
+            -0.3457473551658552,
+            -0.9383276434145037,
+            0.0
+          ],
+          "slip_angle_rad": 0.0,
+          "spin_from500_rad": 10.512811374554781,
+          "steer_rad": 0.16820723215204952,
+          "wheel_no_slip_pass": false
+        },
+        "rear_left": {
+          "distance_from500_m": 4.146927228599503,
+          "ground_contact_m": [
+            0.88880350150046,
+            -3.8642822082253767,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -3.13611452138299,
+            -21.05343970620151,
+            0.0
+          ],
+          "hub_world_m": [
+            0.88880350150046,
+            -3.8642822082253767,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 7.7640846061107816,
+          "longitudinal_m_per_s": 19.8192211749868,
+          "native_candidate_pivot_m": [
+            0.8578740310668945,
+            1.2492440938949585,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            -0.4979579119876159,
+            -0.8672011980439913,
+            0.0
+          ],
+          "slip_angle_rad": 0.3733699705180981,
+          "spin_from500_rad": 12.945716783683027,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        },
+        "rear_right": {
+          "distance_from500_m": 3.303418308917862,
+          "ground_contact_m": [
+            -0.6017035192044231,
+            -3.0084143354665738,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -1.6082017588313695,
+            -18.39255620759917,
+            0.0
+          ],
+          "hub_world_m": [
+            -0.6017035192044231,
+            -3.0084143354665738,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 7.76408439329593,
+          "longitudinal_m_per_s": 16.75086356820393,
+          "native_candidate_pivot_m": [
+            -0.860881621837616,
+            1.249243974685669,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            -0.4979579119876159,
+            -0.8672011980439913,
+            0.0
+          ],
+          "slip_angle_rad": 0.43402654703851085,
+          "spin_from500_rad": 10.312483313030398,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        }
+      }
+    },
+    "512": {
+      "all_wheels_share_hero_world_path": true,
+      "basis": "Integral of actual widened hub velocity projected onto that wheel rolling axis",
+      "lateral_drift_excluded_from_roll": true,
+      "motion_pass": false,
+      "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+      "rear_widening_included_in_hub_velocity": true,
+      "schema": "V01_R15_CONTOUR_COMMON_CLOCK_NATIVE_DIAGNOSTIC_01",
+      "wheel_no_slip_pass": false,
+      "wheels": {
+        "front_left": {
+          "distance_from500_m": 7.951866011885844,
+          "ground_contact_m": [
+            -2.156887290499181,
+            -9.649669513403426,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -12.034945647241393,
+            -22.90894523571286,
+            0.0
+          ],
+          "hub_world_m": [
+            -2.156887290499181,
+            -9.649669513403426,
+            0.3208164572715759
+          ],
+          "lateral_m_per_s": 1.7763568394002505e-15,
+          "longitudinal_m_per_s": 25.877783686879866,
+          "native_candidate_pivot_m": [
+            0.7402719259262085,
+            -1.4547739028930664,
+            0.3208164572715759
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3208164572715759,
+          "rolling_axis_world": [
+            -0.46506863929553444,
+            -0.8852746244775122,
+            0.0
+          ],
+          "slip_angle_rad": 6.864408717895227e-17,
+          "spin_from500_rad": 24.786340699331614,
+          "steer_rad": 0.28016682735616955,
+          "wheel_no_slip_pass": false
+        },
+        "front_right": {
+          "distance_from500_m": 6.88637271800993,
+          "ground_contact_m": [
+            -3.2355711897082786,
+            -8.656298986038339,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -11.066665386794554,
+            -21.85750642401744,
+            0.0
+          ],
+          "hub_world_m": [
+            -3.2355711897082786,
+            -8.656298986038339,
+            0.3220483660697937
+          ],
+          "lateral_m_per_s": 0.0,
+          "longitudinal_m_per_s": 24.499421827039924,
+          "native_candidate_pivot_m": [
+            -0.7258506417274475,
+            -1.4835588932037354,
+            0.3220483660697937
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3220483660697937,
+          "rolling_axis_world": [
+            -0.4517112879202853,
+            -0.8921641734374886,
+            0.0
+          ],
+          "slip_angle_rad": 0.0,
+          "spin_from500_rad": 21.383038833730733,
+          "steer_rad": 0.29519643056963124,
+          "wheel_no_slip_pass": false
+        },
+        "rear_left": {
+          "distance_from500_m": 7.9187636236256616,
+          "ground_contact_m": [
+            -0.20151534068432797,
+            -7.778289242062428,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -10.210832160267385,
+            -24.814928963516092,
+            0.0
+          ],
+          "hub_world_m": [
+            -0.20151534068432797,
+            -7.778289242062428,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 9.791341276815043,
+          "longitudinal_m_per_s": 24.98342308152425,
+          "native_candidate_pivot_m": [
+            0.8578740310668945,
+            1.2492440938949585,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            -0.6917278733657792,
+            -0.7221582577308499,
+            0.0
+          ],
+          "slip_angle_rad": 0.3735158945023119,
+          "spin_from500_rad": 24.720489532923473,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        },
+        "rear_right": {
+          "distance_from500_m": 6.658221684223268,
+          "ground_contact_m": [
+            -1.442729010911287,
+            -6.589378135531353,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -9.051950228332476,
+            -23.605065510988037,
+            0.0
+          ],
+          "hub_world_m": [
+            -1.442729010911287,
+            -6.589378135531353,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 9.791341160616707,
+          "longitudinal_m_per_s": 23.308079264294996,
+          "native_candidate_pivot_m": [
+            -0.860881621837616,
+            1.249243974685669,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            -0.6917278733657792,
+            -0.7221582577308499,
+            0.0
+          ],
+          "slip_angle_rad": 0.3976990286545846,
+          "spin_from500_rad": 20.785378535818026,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        }
+      }
+    },
+    "515": {
+      "all_wheels_share_hero_world_path": true,
+      "basis": "Integral of actual widened hub velocity projected onto that wheel rolling axis",
+      "lateral_drift_excluded_from_roll": true,
+      "motion_pass": false,
+      "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+      "rear_widening_included_in_hub_velocity": true,
+      "schema": "V01_R15_CONTOUR_COMMON_CLOCK_NATIVE_DIAGNOSTIC_01",
+      "wheel_no_slip_pass": false,
+      "wheels": {
+        "front_left": {
+          "distance_from500_m": 11.376711864423914,
+          "ground_contact_m": [
+            -3.879433377283652,
+            -12.608950579395254,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -14.849465371878079,
+            -24.406859238156734,
+            0.0
+          ],
+          "hub_world_m": [
+            -3.879433377283652,
+            -12.608950579395254,
+            0.3208164572715759
+          ],
+          "lateral_m_per_s": -3.552713678800501e-15,
+          "longitudinal_m_per_s": 28.569238696573677,
+          "native_candidate_pivot_m": [
+            0.7402719259262085,
+            -1.4547739028930664,
+            0.3208164572715759
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3208164572715759,
+          "rolling_axis_world": [
+            -0.5197711261959171,
+            -0.8543055521141297,
+            0.0
+          ],
+          "slip_angle_rad": -1.2435450998652546e-16,
+          "spin_from500_rad": 35.4617464489777,
+          "steer_rad": 0.26918827270604834,
+          "wheel_no_slip_pass": false
+        },
+        "front_right": {
+          "distance_from500_m": 10.237789058319564,
+          "ground_contact_m": [
+            -4.905140081989476,
+            -11.560966936883572,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -15.089395126023538,
+            -24.641688817076115,
+            0.0
+          ],
+          "hub_world_m": [
+            -4.905140081989476,
+            -11.560966936883572,
+            0.3220483660697937
+          ],
+          "lateral_m_per_s": -1.7763568394002505e-15,
+          "longitudinal_m_per_s": 28.8946824351277,
+          "native_candidate_pivot_m": [
+            -0.7258506417274475,
+            -1.4835588932037354,
+            0.3220483660697937
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3220483660697937,
+          "rolling_axis_world": [
+            -0.5222204867591531,
+            -0.8528105083833297,
+            0.0
+          ],
+          "slip_angle_rad": -6.147694626471156e-17,
+          "spin_from500_rad": 31.78960099459362,
+          "steer_rad": 0.26631868587579566,
+          "wheel_no_slip_pass": false
+        },
+        "rear_left": {
+          "distance_from500_m": 11.220346678031941,
+          "ground_contact_m": [
+            -1.829626868872712,
+            -10.841512642673516,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -15.254109998399791,
+            -23.937567970947555,
+            0.0
+          ],
+          "hub_world_m": [
+            -1.829626868872712,
+            -10.841512642673516,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 6.9788921332855995,
+          "longitudinal_m_per_s": 27.513453014824933,
+          "native_candidate_pivot_m": [
+            0.8578740310668945,
+            1.2492440938949585,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            -0.728254389156541,
+            -0.6853068981662401,
+            0.0
+          ],
+          "slip_angle_rad": 0.2484145739579527,
+          "spin_from500_rad": 35.02724361951144,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        },
+        "rear_right": {
+          "distance_from500_m": 9.87061451368558,
+          "ground_contact_m": [
+            -3.0075020608850815,
+            -9.589821376253138,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -15.540677427160887,
+            -24.207235639191158,
+            0.0
+          ],
+          "hub_world_m": [
+            -3.0075020608850815,
+            -9.589821376253138,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 6.978892160577871,
+          "longitudinal_m_per_s": 27.906952115869252,
+          "native_candidate_pivot_m": [
+            -0.860881621837616,
+            1.249243974685669,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            -0.728254389156541,
+            -0.6853068981662401,
+            0.0
+          ],
+          "slip_angle_rad": 0.24505131101591038,
+          "spin_from500_rad": 30.813702033116986,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        }
+      }
+    },
+    "522": {
+      "all_wheels_share_hero_world_path": true,
+      "basis": "Integral of actual widened hub velocity projected onto that wheel rolling axis",
+      "lateral_drift_excluded_from_roll": true,
+      "motion_pass": false,
+      "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+      "rear_widening_included_in_hub_velocity": true,
+      "schema": "V01_R15_CONTOUR_COMMON_CLOCK_NATIVE_DIAGNOSTIC_01",
+      "wheel_no_slip_pass": false,
+      "wheels": {
+        "front_left": {
+          "distance_from500_m": 19.427245855687246,
+          "ground_contact_m": [
+            -6.555608152877773,
+            -20.077562414535567,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -0.11232388472825416,
+            -25.04815469477853,
+            0.0
+          ],
+          "hub_world_m": [
+            -6.555608152877773,
+            -20.077562414535567,
+            0.3208164572715759
+          ],
+          "lateral_m_per_s": 4.163336342344337e-17,
+          "longitudinal_m_per_s": 25.048406541507507,
+          "native_candidate_pivot_m": [
+            0.7402719259262085,
+            -1.4547739028930664,
+            0.3208164572715759
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3208164572715759,
+          "rolling_axis_world": [
+            -0.004484272663896732,
+            -0.9999899455987924,
+            0.0
+          ],
+          "slip_angle_rad": 1.6621162449776224e-18,
+          "spin_from500_rad": 60.55563988490089,
+          "steer_rad": 0.14427154065338754,
+          "wheel_no_slip_pass": false
+        },
+        "front_right": {
+          "distance_from500_m": 19.245580751695005,
+          "ground_contact_m": [
+            -8.009805374269636,
+            -19.888738686294857,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -0.8786346362279334,
+            -30.94978038523714,
+            0.0
+          ],
+          "hub_world_m": [
+            -8.009805374269636,
+            -19.888738686294857,
+            0.3220483660697937
+          ],
+          "lateral_m_per_s": -8.881784197001252e-16,
+          "longitudinal_m_per_s": 30.962249671469113,
+          "native_candidate_pivot_m": [
+            -0.7258506417274475,
+            -1.4835588932037354,
+            0.3220483660697937
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3220483660697937,
+          "rolling_axis_world": [
+            -0.02837760968763103,
+            -0.9995972745403103,
+            0.0
+          ],
+          "slip_angle_rad": -2.868584902984482e-17,
+          "spin_from500_rad": 59.75990807394483,
+          "steer_rad": 0.1203744085828642,
+          "wheel_no_slip_pass": false
+        },
+        "rear_left": {
+          "distance_from500_m": 18.935497341502646,
+          "ground_contact_m": [
+            -6.038548215026532,
+            -17.420836496651617,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -10.894219007924985,
+            -22.949750043854273,
+            0.0
+          ],
+          "hub_world_m": [
+            -6.038548215026532,
+            -17.420836496651617,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": -7.372573524126806,
+          "longitudinal_m_per_s": 24.310906904090757,
+          "native_candidate_pivot_m": [
+            0.8578740310668945,
+            1.2492440938949585,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            -0.14820781618141188,
+            -0.9889562392860145,
+            0.0
+          ],
+          "slip_angle_rad": -0.2944467343969675,
+          "spin_from500_rad": 59.112102100731214,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        },
+        "rear_right": {
+          "distance_from500_m": 18.732201781562377,
+          "ground_contact_m": [
+            -7.738322359442304,
+            -17.166103592677953,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -11.928011555580387,
+            -29.848010204921007,
+            0.0
+          ],
+          "hub_world_m": [
+            -7.738322359442304,
+            -17.166103592677953,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": -7.372573040335065,
+          "longitudinal_m_per_s": 31.286200466468475,
+          "native_candidate_pivot_m": [
+            -0.860881621837616,
+            1.249243974685669,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            -0.14820781618141188,
+            -0.9889562392860145,
+            0.0
+          ],
+          "slip_angle_rad": -0.23142724489993896,
+          "spin_from500_rad": 58.47746189672267,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        }
+      }
+    },
+    "525": {
+      "all_wheels_share_hero_world_path": true,
+      "basis": "Integral of actual widened hub velocity projected onto that wheel rolling axis",
+      "lateral_drift_excluded_from_roll": true,
+      "motion_pass": false,
+      "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+      "rear_widening_included_in_hub_velocity": true,
+      "schema": "V01_R15_CONTOUR_COMMON_CLOCK_NATIVE_DIAGNOSTIC_01",
+      "wheel_no_slip_pass": false,
+      "wheels": {
+        "front_left": {
+          "distance_from500_m": 22.5622236702593,
+          "ground_contact_m": [
+            -6.283599205981833,
+            -23.19757925883035,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            3.934255459488933,
+            -25.876895631863647,
+            0.0
+          ],
+          "hub_world_m": [
+            -6.283599205981833,
+            -23.19757925883035,
+            0.3208164572715759
+          ],
+          "lateral_m_per_s": -8.881784197001252e-16,
+          "longitudinal_m_per_s": 26.174263954558153,
+          "native_candidate_pivot_m": [
+            0.7402719259262085,
+            -1.4547739028930664,
+            0.3208164572715759
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3208164572715759,
+          "rolling_axis_world": [
+            0.15031007046919448,
+            -0.9886389041078374,
+            0.0
+          ],
+          "slip_angle_rad": -3.3933272058466126e-17,
+          "spin_from500_rad": 70.32751331444334,
+          "steer_rad": -0.1493459179717048,
+          "wheel_no_slip_pass": false
+        },
+        "front_right": {
+          "distance_from500_m": 23.036881015489378,
+          "ground_contact_m": [
+            -7.675628039167931,
+            -23.658664594347634,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            5.145080799292391,
+            -29.532409384145158,
+            0.0
+          ],
+          "hub_world_m": [
+            -7.675628039167931,
+            -23.658664594347634,
+            0.3220483660697937
+          ],
+          "lateral_m_per_s": -1.7763568394002505e-15,
+          "longitudinal_m_per_s": 29.977242375908965,
+          "native_candidate_pivot_m": [
+            -0.7258506417274475,
+            -1.4835588932037354,
+            0.3220483660697937
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3220483660697937,
+          "rolling_axis_world": [
+            0.17163289187090824,
+            -0.9851609769108951,
+            0.0
+          ],
+          "slip_angle_rad": -5.925684614765664e-17,
+          "spin_from500_rad": 71.53236421170622,
+          "steer_rad": -0.12774089895868798,
+          "wheel_no_slip_pass": false
+        },
+        "rear_left": {
+          "distance_from500_m": 22.005605433111555,
+          "ground_contact_m": [
+            -6.9709379881607525,
+            -20.57973492033353,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -2.940290349166799,
+            -27.681870005117567,
+            0.0
+          ],
+          "hub_world_m": [
+            -6.9709379881607525,
+            -20.57973492033353,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": -10.995345098745553,
+          "longitudinal_m_per_s": 25.57408102898564,
+          "native_candidate_pivot_m": [
+            0.8578740310668945,
+            1.2492440938949585,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            0.2957378408528688,
+            -0.9552691398175088,
+            0.0
+          ],
+          "slip_angle_rad": -0.40604823521155003,
+          "spin_from500_rad": 68.69624661505034,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        },
+        "rear_right": {
+          "distance_from500_m": 22.57400305161658,
+          "ground_contact_m": [
+            -8.612812187012628,
+            -21.08803611995413,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            -1.6054745887335664,
+            -31.993485950372083,
+            0.0
+          ],
+          "hub_world_m": [
+            -8.612812187012628,
+            -21.08803611995413,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": -10.995344785698016,
+          "longitudinal_m_per_s": 30.08759021515928,
+          "native_candidate_pivot_m": [
+            -0.860881621837616,
+            1.249243974685669,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            0.2957378408528688,
+            -0.9552691398175088,
+            0.0
+          ],
+          "slip_angle_rad": -0.35036705494870435,
+          "spin_from500_rad": 70.47064828261252,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        }
+      }
+    },
+    "530": {
+      "all_wheels_share_hero_world_path": true,
+      "basis": "Integral of actual widened hub velocity projected onto that wheel rolling axis",
+      "lateral_drift_excluded_from_roll": true,
+      "motion_pass": false,
+      "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+      "rear_widening_included_in_hub_velocity": true,
+      "schema": "V01_R15_CONTOUR_COMMON_CLOCK_NATIVE_DIAGNOSTIC_01",
+      "wheel_no_slip_pass": false,
+      "wheels": {
+        "front_left": {
+          "distance_from500_m": 29.027678790277307,
+          "ground_contact_m": [
+            -4.9257690373585,
+            -29.51512785658038,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            9.28197691162791,
+            -33.04328923778463,
+            0.0
+          ],
+          "hub_world_m": [
+            -4.9257690373585,
+            -29.51512785658038,
+            0.3208164572715759
+          ],
+          "lateral_m_per_s": 0.0,
+          "longitudinal_m_per_s": 34.32220941372928,
+          "native_candidate_pivot_m": [
+            0.7402719259262085,
+            -1.4547739028930664,
+            0.3208164572715759
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3208164572715759,
+          "rolling_axis_world": [
+            0.27043646286695666,
+            -0.9627378249305515,
+            0.0
+          ],
+          "slip_angle_rad": 0.0,
+          "spin_from500_rad": 90.48064128987292,
+          "steer_rad": -0.02138164073141517,
+          "wheel_no_slip_pass": false
+        },
+        "front_right": {
+          "distance_from500_m": 29.493402060215978,
+          "ground_contact_m": [
+            -6.320085804516721,
+            -29.969247567528917,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            8.597870738935562,
+            -30.94282831502703,
+            0.0
+          ],
+          "hub_world_m": [
+            -6.320085804516721,
+            -29.969247567528917,
+            0.3220483660697937
+          ],
+          "lateral_m_per_s": 0.0,
+          "longitudinal_m_per_s": 32.11513670182151,
+          "native_candidate_pivot_m": [
+            -0.7258506417274475,
+            -1.4835588932037354,
+            0.3220483660697937
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3220483660697937,
+          "rolling_axis_world": [
+            0.26772019744969383,
+            -0.9634967025773866,
+            0.0
+          ],
+          "slip_angle_rad": 0.0,
+          "spin_from500_rad": 91.58066044596613,
+          "steer_rad": -0.024201924116477206,
+          "wheel_no_slip_pass": false
+        },
+        "rear_left": {
+          "distance_from500_m": 28.373508926606053,
+          "ground_contact_m": [
+            -5.600010538458586,
+            -26.89387968437666,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            13.230741987289456,
+            -32.02758178957788,
+            0.0
+          ],
+          "hub_world_m": [
+            -5.600010538458586,
+            -26.89387968437666,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 3.339643993809151,
+          "longitudinal_m_per_s": 34.49152514483724,
+          "native_candidate_pivot_m": [
+            0.8578740310668945,
+            1.2492440938949585,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            0.2909579927304311,
+            -0.9567358289863919,
+            0.0
+          ],
+          "slip_angle_rad": 0.0965241694939171,
+          "spin_from500_rad": 88.57532106903976,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        },
+        "rear_right": {
+          "distance_from500_m": 28.933313080135466,
+          "ground_contact_m": [
+            -7.244405618180335,
+            -27.393965493191637,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            12.477390436061722,
+            -29.550391750782016,
+            0.0
+          ],
+          "hub_world_m": [
+            -7.244405618180335,
+            -27.393965493191637,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 3.3396438142269638,
+          "longitudinal_m_per_s": 31.902315024347466,
+          "native_candidate_pivot_m": [
+            -0.860881621837616,
+            1.249243974685669,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            0.2909579927304311,
+            -0.9567358289863919,
+            0.0
+          ],
+          "slip_angle_rad": 0.1043035311014775,
+          "spin_from500_rad": 90.32289599052413,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        }
+      }
+    },
+    "533": {
+      "all_wheels_share_hero_world_path": true,
+      "basis": "Integral of actual widened hub velocity projected onto that wheel rolling axis",
+      "lateral_drift_excluded_from_roll": true,
+      "motion_pass": false,
+      "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+      "rear_widening_included_in_hub_velocity": true,
+      "schema": "V01_R15_CONTOUR_COMMON_CLOCK_NATIVE_DIAGNOSTIC_01",
+      "wheel_no_slip_pass": false,
+      "wheels": {
+        "front_left": {
+          "distance_from500_m": 33.31211300153334,
+          "ground_contact_m": [
+            -3.4944749473938757,
+            -33.54901140902281,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            13.97488133232639,
+            -30.749920961829375,
+            0.0
+          ],
+          "hub_world_m": [
+            -3.4944749473938757,
+            -33.54901140902281,
+            0.3208164572715759
+          ],
+          "lateral_m_per_s": 0.0,
+          "longitudinal_m_per_s": 33.77654433791826,
+          "native_candidate_pivot_m": [
+            0.7402719259262085,
+            -1.4547739028930664,
+            0.3208164572715759
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3208164572715759,
+          "rolling_axis_world": [
+            0.41374514789062933,
+            -0.9103927463446538,
+            0.0
+          ],
+          "slip_angle_rad": 0.0,
+          "spin_from500_rad": 103.83542441943413,
+          "steer_rad": 0.2233985784824543,
+          "wheel_no_slip_pass": false
+        },
+        "front_right": {
+          "distance_from500_m": 33.64302476224596,
+          "ground_contact_m": [
+            -4.924635505432178,
+            -33.8730248922023,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            14.19239991477939,
+            -31.71002451743466,
+            0.0
+          ],
+          "hub_world_m": [
+            -4.924635505432178,
+            -33.8730248922023,
+            0.3220483660697937
+          ],
+          "lateral_m_per_s": 0.0,
+          "longitudinal_m_per_s": 34.741184064987436,
+          "native_candidate_pivot_m": [
+            -0.7258506417274475,
+            -1.4835588932037354,
+            0.3220483660697937
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.3220483660697937,
+          "rolling_axis_world": [
+            0.40851802541418414,
+            -0.9127502522112475,
+            0.0
+          ],
+          "slip_angle_rad": 0.0,
+          "spin_from500_rad": 104.46575206332489,
+          "steer_rad": 0.2176644060583026,
+          "wheel_no_slip_pass": false
+        },
+        "rear_left": {
+          "distance_from500_m": 32.62945447104962,
+          "ground_contact_m": [
+            -3.9248830875425527,
+            -30.87687884962745,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            12.181010038012994,
+            -31.038865013177727,
+            0.0
+          ],
+          "hub_world_m": [
+            -3.9248830875425527,
+            -30.87687884962745,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 5.667748398021536,
+          "longitudinal_m_per_s": 32.85825276774719,
+          "native_candidate_pivot_m": [
+            0.8578740310668945,
+            1.2492440938949585,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            0.20177066105241087,
+            -0.9794327952128584,
+            0.0
+          ],
+          "slip_angle_rad": 0.17081005615801056,
+          "spin_from500_rad": 101.86136700810755,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        },
+        "rear_right": {
+          "distance_from500_m": 33.031025560843986,
+          "ground_contact_m": [
+            -5.608288716901781,
+            -31.223673430659048,
+            0.0
+          ],
+          "hub_velocity_world_m_per_s": [
+            12.413822157212948,
+            -32.16897849672302,
+            0.0
+          ],
+          "hub_world_m": [
+            -5.608288716901781,
+            -31.223673430659048,
+            0.32033199071884155
+          ],
+          "lateral_m_per_s": 5.6677484780498,
+          "longitudinal_m_per_s": 34.01209763103569,
+          "native_candidate_pivot_m": [
+            -0.860881621837616,
+            1.249243974685669,
+            0.32033199071884155
+          ],
+          "phase_before500_implemented": false,
+          "phase_origin_frame": 500,
+          "reference_radius_m": 0.32033199071884155,
+          "rolling_axis_world": [
+            0.20177066105241087,
+            -0.9794327952128584,
+            0.0
+          ],
+          "slip_angle_rad": 0.1651219454903395,
+          "spin_from500_rad": 103.11497608066136,
+          "steer_rad": 0.0,
+          "wheel_no_slip_pass": false
+        }
+      }
+    }
+  }
+}

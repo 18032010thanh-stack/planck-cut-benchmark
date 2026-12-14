@@ -1,0 +1,101 @@
+{
+  "request_id": "v01_r13q_smoked_rear_lamps_and_contour_joint_static",
+  "stage": "env_canary",
+  "frames": [
+    32,
+    329,
+    500,
+    512,
+    515,
+    525
+  ],
+  "frame_count": 623,
+  "width": 720,
+  "height": 1280,
+  "samples": 32,
+  "max_parallel": 6,
+  "threads": 4,
+  "chunk_size": 1,
+  "save_blend": true,
+  "render_timeout_minutes": 30,
+  "chunks": [
+    {
+      "frames": [
+        32
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        600
+      ]
+    },
+    {
+      "frames": [
+        329
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        600
+      ]
+    },
+    {
+      "frames": [
+        500
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        600
+      ]
+    },
+    {
+      "frames": [
+        512
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        600
+      ]
+    },
+    {
+      "frames": [
+        515
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        600
+      ]
+    },
+    {
+      "frames": [
+        525
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        600
+      ]
+    }
+  ],
+  "asset_manifest": "car_references/assets/manifest.json",
+  "quality_scope": {
+    "rear_lamps": "Native optical candidate32/329; lowerneutraltransmission.45, upperdiffusetransmission.65 and reflectionroughness.16. Physicalmesh/internalmaterialsunchanged.",
+    "joint_frames": [
+      500,
+      512,
+      515,
+      525
+    ],
+    "joint_mode": "STATIC_DIAGNOSTIC_ONLY_NO_SMOKE_DEPOSIT_HISTORY",
+    "camera_and_ego": "Single frozenR15 changed-contour solve with fixed+.12mreartrack derivative",
+    "traffic": "Same physical clock and metric asset sizes; actual groundSAT measured",
+    "world": "Retained current world remains unregistered to jointcalibration; notenvironmentacceptance",
+    "motion": "Numericalpath accel62.2m/s2 rejected; no S22 bridge and no motionpass",
+    "visual_pass": false,
+    "motion_pass": false,
+    "complete_current_video_QA_rounds": 0
+  },
+  "s23_joint_diagnostic_frames": [
+    500,
+    512,
+    515,
+    525
+  ]
+}

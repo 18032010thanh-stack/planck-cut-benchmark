@@ -33,6 +33,8 @@ def inputs(plan_path, receipt_inputs, frame_directory, start, end):
     needed = set(range(start, end+1))
     if needed.intersection(plan['request'].get('s23_pose_diagnostic_frames', [])):
         raise ValueError('Static S23 optics snapshots cannot be assembled as motion evidence')
+    if needed.intersection(plan['request'].get('s23_joint_diagnostic_frames', [])):
+        raise ValueError('R15 static joint snapshots have no accepted motion or FX history')
     if not needed.issubset(plan['request']['frames']):
         raise ValueError('Plan lacks intermediate frames; sampled stills are not motion evidence')
     jobs = {row['id']: row for row in plan['jobs']}

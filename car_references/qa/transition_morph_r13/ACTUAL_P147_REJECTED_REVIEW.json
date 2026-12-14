@@ -1,0 +1,372 @@
+{
+  "actual_flow_evidence": {
+    "A_to_B": {
+      "accepted_transport_fraction": 0.05800130208333333,
+      "displacement_bounded_fraction": 0.9704079861111111,
+      "displacement_px": {
+        "maximum": 485.880126953125,
+        "mean": 104.67222517579611,
+        "minimum": 0.004318757448345423,
+        "p50_p90_p95_p99": [
+          66.4048957824707,
+          256.23973388671874,
+          311.1008987426757,
+          430.7701477050781
+        ]
+      },
+      "inside_corresponding_component_fraction": 0.9819802517361111,
+      "native_correspondence_rgb8_error": {
+        "maximum": 253.3333282470703,
+        "mean": 53.57541304362999,
+        "minimum": 0.0,
+        "p50_p90_p95_p99": [
+          51.0,
+          97.0,
+          143.3333282470703,
+          189.3333282470703
+        ]
+      },
+      "photometric_error_used_to_erase_content": false,
+      "roundtrip_consistent_fraction": 0.06276584201388889,
+      "roundtrip_error_px": {
+        "maximum": 547.2464599609375,
+        "mean": 118.09382079412183,
+        "minimum": 0.0038544698618352413,
+        "p50_p90_p95_p99": [
+          82.14569473266602,
+          306.03616027832027,
+          366.48866882324216,
+          437.7602020263672
+        ]
+      },
+      "transport_determinant": {
+        "maximum": 1386.4416543803418,
+        "mean": 0.8559428776199776,
+        "minimum": -688.3123190185834,
+        "p50_p90_p95_p99": [
+          0.7951938875501976,
+          1.928082832300504,
+          2.9924834802316482,
+          8.534791952282994
+        ]
+      },
+      "transport_jacobian_allowed_fraction": 0.7522840711805555,
+      "transport_maximum_singular_value": {
+        "maximum": 196.8771119867291,
+        "mean": 2.1092475992800783,
+        "minimum": 0.09629401053369556,
+        "p50_p90_p95_p99": [
+          1.255809880333199,
+          3.3914632663432185,
+          5.202003565166239,
+          14.776219870372287
+        ]
+      },
+      "transport_minimum_singular_value": {
+        "maximum": 14.996434816155737,
+        "mean": 0.6331470293314188,
+        "minimum": 1.070760158733224e-06,
+        "p50_p90_p95_p99": [
+          0.6599397049523669,
+          0.9992916556537738,
+          1.0836563821098257,
+          1.4371203453701322
+        ]
+      }
+    },
+    "B_to_A": {
+      "accepted_transport_fraction": 0.07204318576388889,
+      "displacement_bounded_fraction": 1.0,
+      "displacement_px": {
+        "maximum": 214.2150115966797,
+        "mean": 77.91443524810427,
+        "minimum": 0.2517930269241333,
+        "p50_p90_p95_p99": [
+          76.1772689819336,
+          121.23660812377929,
+          135.54953079223634,
+          178.3013134765625
+        ]
+      },
+      "inside_corresponding_component_fraction": 0.810576171875,
+      "native_correspondence_rgb8_error": {
+        "maximum": 255.0,
+        "mean": 71.48001086078662,
+        "minimum": 0.0,
+        "p50_p90_p95_p99": [
+          67.0,
+          125.66666412353516,
+          182.3333282470703,
+          229.0
+        ]
+      },
+      "photometric_error_used_to_erase_content": false,
+      "roundtrip_consistent_fraction": 0.073828125,
+      "roundtrip_error_px": {
+        "maximum": 552.4788208007812,
+        "mean": 108.311193496035,
+        "minimum": 0.004756321664899588,
+        "p50_p90_p95_p99": [
+          82.05888748168945,
+          282.2930450439453,
+          357.7239395141602,
+          440.0687826538086
+        ]
+      },
+      "transport_determinant": {
+        "maximum": 159.63161725831694,
+        "mean": 1.0476539588275862,
+        "minimum": -117.10199320649149,
+        "p50_p90_p95_p99": [
+          0.9349911214545016,
+          1.8331532464249496,
+          2.6158949044400366,
+          5.4504949396521685
+        ]
+      },
+      "transport_jacobian_allowed_fraction": 0.8941026475694445,
+      "transport_maximum_singular_value": {
+        "maximum": 46.34683284541572,
+        "mean": 1.5580413380433928,
+        "minimum": 0.09699764434750005,
+        "p50_p90_p95_p99": [
+          1.1372030517668161,
+          2.5223503327192733,
+          3.5695790506887612,
+          7.1400356346713565
+        ]
+      },
+      "transport_minimum_singular_value": {
+        "maximum": 6.39437448561445,
+        "mean": 0.7456499932663544,
+        "minimum": 5.906877435625334e-06,
+        "p50_p90_p95_p99": [
+          0.812177314489245,
+          0.9999151366409581,
+          1.0478786371623532,
+          1.2488517864050233
+        ]
+      }
+    },
+    "native_review_ROIs": {
+      "native_lower_phone_UI": {
+        "bounds_native720_xyxy": [
+          100,
+          850,
+          650,
+          1190
+        ],
+        "fraction_pixels_any_channel_change_above3": 0.002433155080213904,
+        "mean_absolute_RGB8_change": 0.02696613190730838,
+        "p99_absolute_RGB8_change": 1.0,
+        "purpose": "READ_ONLY_ERROR_REVIEW_NOT_OPERATOR_MASK"
+      },
+      "native_overlapping_cars": {
+        "bounds_native720_xyxy": [
+          110,
+          540,
+          620,
+          850
+        ],
+        "fraction_pixels_any_channel_change_above3": 0.29181530676786843,
+        "mean_absolute_RGB8_change": 9.24718743411343,
+        "p99_absolute_RGB8_change": 109.0,
+        "purpose": "READ_ONLY_ERROR_REVIEW_NOT_OPERATOR_MASK"
+      },
+      "native_upper_phone_UI": {
+        "bounds_native720_xyxy": [
+          90,
+          260,
+          640,
+          450
+        ],
+        "fraction_pixels_any_channel_change_above3": 0.002354066985645933,
+        "mean_absolute_RGB8_change": 0.030341307814992027,
+        "p99_absolute_RGB8_change": 1.0,
+        "purpose": "READ_ONLY_ERROR_REVIEW_NOT_OPERATOR_MASK"
+      }
+    },
+    "transport": {
+      "a_destination_coverage": {
+        "maximum": 3.6419756412506104,
+        "mean": 0.036122525470640036,
+        "minimum": 0.0,
+        "p50_p90_p95_p99": [
+          0.0,
+          0.0,
+          0.18693814128637146,
+          0.9258287167549133
+        ]
+      },
+      "a_partial_or_missing_destination_fraction": 0.9948231336805555,
+      "b_destination_coverage": {
+        "maximum": 2.5520260334014893,
+        "mean": 0.04316712800444956,
+        "minimum": 0.0,
+        "p50_p90_p95_p99": [
+          0.0,
+          0.0,
+          0.24569150581955534,
+          1.0477267420291902
+        ]
+      },
+      "b_partial_or_missing_destination_fraction": 0.9848513454861111,
+      "both_unsupported_fraction": 0.9157638888888889,
+      "difference_from_uniform_rgb8": {
+        "maximum": 223.0,
+        "mean": 1.7599540653935186,
+        "minimum": 0.0,
+        "p50_p90_p95_p99": [
+          0.0,
+          0.0,
+          3.0,
+          56.0
+        ]
+      },
+      "incoming_weight": 0.64,
+      "maximum_display_quantization_error": 0.5,
+      "motion_pass": false,
+      "original_uniform_blend_used_for_both_holes": true,
+      "visual_pass": false
+    }
+  },
+  "actual_postprocess": {
+    "archive_bytes": 23271156,
+    "archive_sha256": "0d75d02944b73d6e9992e232486fac85146273ab198bd188b25b4dfbf39feaf0",
+    "artifact_id": 16733296895,
+    "job_id": 151516554314,
+    "receipt_sha256": "145e93d5eca0bbf33279069a23aa3268567894dd0f2f3c9cb198e6fe4d72d37a",
+    "run_id": 49249756862,
+    "source_commit": "113ceb974f43feb1191401dd1d5e5ee792c994a4"
+  },
+  "future_action": "Retain the isolated runtime/provenance operator and reject this unconstrained flow candidate; no source or guard edits made after actual failure.",
+  "input_native_producer": {
+    "artifact": {
+      "bytes": 8267322,
+      "id": 16709255283,
+      "name": "car-receipts-49186658948-1-v01-005-000147-000147",
+      "sha256": "7c02a8be0d5a2253c53a17d9ff19e406b98549a63431b4ae769d08e886dda45a"
+    },
+    "font_sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980",
+    "git_sha": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+    "job_id": 151318235102,
+    "job_name": "render (v01-005-000147-000147, 30)",
+    "matrix_job_id": "v01-005-000147-000147",
+    "native_final_png_sha256": "1785fbdfa3f8abc826cc8d4f96d9fe2103e85a83e313ddf689c1be0419bdbcd5",
+    "phone_source_sha256": {
+      "car_references/video01/listing_phone_motion_refinement.py": "ff8626c99bdc38b8ad05e8133cfb00a5e200b972fc2b5c1db6ea0a94dc606a95",
+      "car_references/video01/overlay.py": "6e084a54f6e3ef0d829c84635d456dd98e3fa7f150ea309eeb5c550a1d32c41f",
+      "car_references/video01/phone.py": "2c1511bd84666daad1aee92fec22b07b904e0e80b9278486371e76b5f9157227",
+      "car_references/video01/physical_phone.py": "f688deaefe71fcc2bc16bbbe114f492a0826a94b9bb93cd97734c638ce87f20d"
+    },
+    "plan_id": "230f09c9171e3cc8e7fc10b93d4db8566c75be86fa52c1d2023fb4961c50c9d5",
+    "receipt_file_sha256": {
+      "driver_config.json": "20e9e5cdee6d481447d7c5adbeee9b8d4e88e67ac02f1924843fd132a506f947",
+      "frame_records.json": "e72db180e1ae90ab918d5c2334b70a4958635d9f19bf117d0358cd4dad799bfe",
+      "job_receipt.json": "22a9f22da33ffd12749ca680507ce5523054bbe48bb7a7286aa17dadfc77ce81"
+    },
+    "run_attempt": "1",
+    "run_id": "49186658948",
+    "runtime_contract": "EXACT_REVIEWED_R12S_ARCHIVE",
+    "title_module_sha256": "6e084a54f6e3ef0d829c84635d456dd98e3fa7f150ea309eeb5c550a1d32c41f"
+  },
+  "limits": [
+    "One still operator diagnostic on historical R12S input; no current L visual equivalence or original-author algorithm claim.",
+    "Deterministic repeated calculation is not two visual correction rounds or motion verification.",
+    "A rejected still does not justify an expensive full transition clip.",
+    "Do not relax consistency, displacement or Jacobian bounds merely to remove the native UI ghost.",
+    "Current L147 may isolate the effect of improved native camera/world inputs without rerender, once available; any further method change needs explicit semantic/coherent correspondence evidence."
+  ],
+  "motion_pass": false,
+  "private_board": "evidence/r13p/PRIVATE_SOURCE_BASELINE_MORPH_F000147.jpg",
+  "production_activated": false,
+  "root_cause": "Unconstrained classical cross-scene correspondence is unsupported for most pixels of these actual R12S147 native inputs. Median forward/backward roundtrip error is about82px in both directions, accepted transport is5.80%/7.20%, and91.58% of destination pixels fall back for both components. This is an image-correspondence/scene-geometry mismatch, not an exporter/runtime/OCIO failure.",
+  "schema": "ACTUAL_NATIVE_MORPH_P_F147_REJECTED_STILL_R13",
+  "source_frame_zero_based": 147,
+  "source_reference_pixels_in_public_report": false,
+  "technical_verification": {
+    "additional_Blender_renders": 0,
+    "archive_CRC_SHA_size": true,
+    "deterministic_two_replays": true,
+    "exact_native_uniform_baseline_before_and_after_title": true,
+    "field_NPY_and_array_hashes": true,
+    "pinned_OpenCV_runtime_actual": {
+      "build_information_sha256": "48f8ec94132cbcc9234820dc03d1cb766767c898c1239bac89fd1e3fa6e90e9e",
+      "container_image": "ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+      "cv2_extension": "/__w/_temp/native-morph-49249756862/package/cv2/cv2.abi3.so",
+      "cv2_extension_sha256": "72c7fe9b389ecd9549b6e9cdca35ee11940de15d13d46722b8412865cafabc78",
+      "cv2_module": "/__w/_temp/native-morph-49249756862/package/cv2/__init__.py",
+      "cv2_module_sha256": "936bd94c5a5debf0212fc751af79d3a163652f3e850259df2159db6aa3ed8ad8",
+      "cv2_version": "4.10.0",
+      "dependency_status": "SHA_LOCKED_NATIVE_CPU_RUNTIME_NOT_VISUAL_PASS",
+      "glibc": [
+        "glibc",
+        "2.39"
+      ],
+      "learned_weights_loaded": false,
+      "machine": "x86_64",
+      "numpy_init_sha256": "22cd1535fa14d74ef6f457cca149ffdc80875f460be313b8f895273f78bc402e",
+      "numpy_path": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+      "numpy_version": "1.26.4",
+      "opencl": false,
+      "opencv_threads": 1,
+      "optimized_dispatch": false,
+      "pip_invoked": false,
+      "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "python_path": "/usr/bin/python3.12",
+      "python_soabi": "cpython-312-x86_64-linux-gnu",
+      "system_environment_modified": false,
+      "unused_bundled_classifier_files_omitted": [
+        "cv2/data/haarcascade_righteye_2splits.xml",
+        "cv2/data/haarcascade_frontalface_alt2.xml",
+        "cv2/data/haarcascade_frontalcatface.xml",
+        "cv2/data/haarcascade_upperbody.xml",
+        "cv2/data/haarcascade_profileface.xml",
+        "cv2/data/haarcascade_fullbody.xml",
+        "cv2/data/haarcascade_eye_tree_eyeglasses.xml",
+        "cv2/data/haarcascade_smile.xml",
+        "cv2/data/haarcascade_frontalface_alt_tree.xml",
+        "cv2/data/haarcascade_frontalface_default.xml",
+        "cv2/data/haarcascade_frontalface_alt.xml",
+        "cv2/data/haarcascade_frontalcatface_extended.xml",
+        "cv2/data/haarcascade_lowerbody.xml",
+        "cv2/data/haarcascade_eye.xml",
+        "cv2/data/haarcascade_russian_plate_number.xml",
+        "cv2/data/haarcascade_license_plate_rus_16stages.xml",
+        "cv2/data/haarcascade_lefteye_2splits.xml"
+      ],
+      "userspace": {
+        "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+        "HOME_URL": "https://www.ubuntu.com/",
+        "ID": "ubuntu",
+        "ID_LIKE": "debian",
+        "LOGO": "ubuntu-logo",
+        "NAME": "Ubuntu",
+        "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+        "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+        "SUPPORT_URL": "https://help.ubuntu.com/",
+        "UBUNTU_CODENAME": "noble",
+        "VERSION": "24.04.5 LTS (Noble Numbat)",
+        "VERSION_CODENAME": "noble",
+        "VERSION_ID": "24.04"
+      },
+      "wheel_bytes": 49858781,
+      "wheel_name": "opencv_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "wheel_sha256": "377d08a7e48a1405b5e84afcbe4798464ce7ee17081c1c23619c8b398ff18295",
+      "wheel_url": "https://files.pythonhosted.org/packages/d1/09/248f86a404567303cdf120e4a301f389b68e3b18e5c0cc428de327da609c/opencv_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    "postprocess_modules_equal_frozen_source": true,
+    "reference_pixels_used": false,
+    "selected_PNG_hashes": true,
+    "title_applied_once_after_flow": true
+  },
+  "timestamp_seconds": 6.125,
+  "visual_findings": [
+    "Actually viewed source147/exact R12S baseline/P147 side by side at the same timestamp.",
+    "Phone silhouette, notch, SellRaze header and lower controls largely retain the uniform-blend ghost; they do not reproduce the source selective spatial collapse/disappearance.",
+    "Accepted local transports tear and repeat the car lamps/grille/hood/door edges and parts of distant facades, making these regions worse than the baseline.",
+    "The main native title remains applied exactly once after the morph."
+  ],
+  "visual_pass": false,
+  "visual_verdict": "REJECTED_DO_NOT_ACTIVATE"
+}

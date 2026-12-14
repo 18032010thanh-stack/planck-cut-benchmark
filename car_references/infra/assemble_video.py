@@ -52,7 +52,7 @@ def load_plan(path: Path) -> dict:
     if actual != expected:
         raise ValueError("Immutable plan identity does not match its contents")
     request = plan["request"]
-    if request.get("s23_pose_diagnostic_frames"):
+    if request.get("s23_pose_diagnostic_frames") or request.get("s23_joint_diagnostic_frames"):
         raise ValueError("Static S23 optics diagnostics cannot enter whole-video assembly")
     if request["frames"] != list(range(FRAME_COUNT)):
         raise ValueError("Video 1 assembly requires the explicit complete frame list 0..622")

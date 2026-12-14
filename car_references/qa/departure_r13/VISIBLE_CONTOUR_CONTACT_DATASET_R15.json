@@ -1,0 +1,1495 @@
+{
+  "dimensions_px": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "front_ground_regions": {
+    "508": {
+      "boundary_uncertainty_px": 8,
+      "fitted": true,
+      "rectangle_px": [
+        803,
+        1250,
+        875,
+        1300
+      ],
+      "region_kind": "Smoke-obscured broad inferred front tire contact region",
+      "tight_contact_y_observed": false
+    },
+    "512": {
+      "boundary_uncertainty_px": 3,
+      "fitted": true,
+      "rectangle_px": [
+        842,
+        1177,
+        900,
+        1188
+      ],
+      "tight_contact_y_observed": true,
+      "visible_tread_extent_px": [
+        845,
+        1180,
+        897,
+        1185
+      ]
+    },
+    "515": {
+      "boundary_uncertainty_px": 4,
+      "fitted": true,
+      "rectangle_px": [
+        914,
+        1121,
+        960,
+        1134
+      ],
+      "tight_contact_y_observed": true,
+      "visible_tread_extent_px": [
+        917,
+        1124,
+        956,
+        1129
+      ]
+    },
+    "518": {
+      "boundary_uncertainty_px": 3,
+      "fitted": true,
+      "rectangle_px": [
+        979,
+        1079,
+        1021,
+        1091
+      ],
+      "tight_contact_y_observed": true,
+      "visible_tread_extent_px": [
+        982,
+        1082,
+        1018,
+        1087
+      ]
+    }
+  },
+  "held_out_checks": {
+    "painted_front_max_x": {
+      "508": {
+        "bound_px": 4,
+        "witness_y_range": [
+          1107,
+          1127
+        ],
+        "x": 858
+      },
+      "512": {
+        "bound_px": 4,
+        "witness_y_range": [
+          1059,
+          1074
+        ],
+        "x": 910
+      }
+    },
+    "painted_roof_y": {
+      "508": [
+        1008,
+        6
+      ],
+      "512": [
+        964,
+        7
+      ],
+      "515": [
+        946,
+        8
+      ],
+      "518": [
+        931,
+        6
+      ],
+      "522": [
+        926,
+        4
+      ]
+    }
+  },
+  "inferred_rear_rim_regions": {
+    "508": {
+      "bounds_px": [
+        8,
+        18
+      ],
+      "measured_cap": false,
+      "pixel": [
+        774,
+        1320
+      ]
+    },
+    "518": {
+      "bounds_px": [
+        10,
+        10
+      ],
+      "measured_cap": false,
+      "pixel": [
+        911,
+        1077
+      ]
+    }
+  },
+  "late_front_cap_regions": {
+    "522": {
+      "bounds_px": [
+        10,
+        10
+      ],
+      "pixel": [
+        786,
+        1012
+      ]
+    },
+    "526": {
+      "bounds_px": [
+        9,
+        9
+      ],
+      "pixel": [
+        635,
+        995
+      ]
+    },
+    "533": {
+      "bounds_px": [
+        8,
+        8
+      ],
+      "pixel": [
+        347,
+        987
+      ]
+    }
+  },
+  "limits": [
+    "F508 ground region is broad because smoke obscures the actual contact; do not report it as a precise contact measurement.",
+    "F508 andF518 rear rims are inferred regions, not measured tight cap points.",
+    "F522 far-right rounded corner is excluded from tight fitting because outer-trim and foreground body edges merge.",
+    "A painted-body front envelope holdout may expose shape mismatch even when contact regions fit.",
+    "Source traces are private numeric derivatives only; source images and annotated crops are not redistributable project assets."
+  ],
+  "method": {
+    "contact_regions_are_not_exact_hub_centres": true,
+    "fixed_rear_delta_per_side_m": 0.12,
+    "frame_effective_contour_constraint_count": 8,
+    "front_track_wheelbase_tire_diameter_roof_window_geometry_preserved": true,
+    "new_geometry_prediction_used_to_trace_source": false,
+    "no_tight_closure_across_unresolved_source_arcs": true,
+    "old_datasets_modified": false,
+    "point_to_native_outer_polyline_not_named_vertex_pairing": true,
+    "prior_actual_native_and_old_predictions_seen": true,
+    "source_samples_correlated_not_independent_measurements": true,
+    "source_trace_visual_review_completed_before_new_solve": true,
+    "uncertainties_are_manual_bounds_not_statistical_CI": true
+  },
+  "moderate_rear_caps": {
+    "512": {
+      "bounds_px": [
+        8,
+        8
+      ],
+      "pixel": [
+        699,
+        1185
+      ]
+    },
+    "515": {
+      "bounds_px": [
+        8,
+        8
+      ],
+      "pixel": [
+        754,
+        1117
+      ]
+    },
+    "522": {
+      "bounds_px": [
+        10,
+        10
+      ],
+      "pixel": [
+        827,
+        1027
+      ]
+    },
+    "526": {
+      "bounds_px": [
+        9,
+        9
+      ],
+      "pixel": [
+        742,
+        1008
+      ]
+    }
+  },
+  "native_outer_trim_boundary": {
+    "boundary_edges": 79,
+    "closed_outer_vertex_ids": [
+      677,
+      678,
+      679,
+      683,
+      681,
+      680,
+      682,
+      643,
+      642,
+      640,
+      641,
+      644,
+      645,
+      639,
+      637,
+      638,
+      636,
+      525,
+      635,
+      526,
+      531,
+      646,
+      634,
+      647,
+      495,
+      633,
+      631,
+      632,
+      648,
+      685,
+      669,
+      670,
+      671,
+      578,
+      684,
+      560,
+      580,
+      672,
+      674,
+      673,
+      675,
+      583,
+      676,
+      677
+    ],
+    "direct_native_validation_frames": [
+      508,
+      515
+    ],
+    "gltf_node_id": 19,
+    "inner_edges": 36,
+    "material": "Window_Border",
+    "name": "Object_141",
+    "outer_edges": 43,
+    "rear_component_triangles": 313,
+    "rear_component_vertices": 196,
+    "validation": "Projected with actual native receipt camera and vehicle pose, not fitted to source; visual outer trim/paint edge agreement at native720x1280. Inner loop was drawn separately to exclude convention confusion.",
+    "vertices": 686
+  },
+  "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+  "protected_prior_datasets": {
+    "car_references/qa/V01_R12_S23_METRIC_SOURCE_SUPPLEMENT.json": "536b01507d7272873f74c5ebb101110954fa9f6dd0a678d950cb04a08934be6e",
+    "car_references/qa/V01_R12_S23_VERIFIED_LANDMARK_DATASET.json": "cfb4acacb89a890ff149e2c6c6e12c40577e260cc606fe2f6a66e324923b4ba0",
+    "car_references/qa/departure_r13/JOINT_CAMERA_METRIC_SINGLE_SOLVE.json": "663eb312bc484157407ca92470490bd5d3131d79a004f507f5ba34090bf71a14",
+    "car_references/qa/departure_r13/WIDEBODY_CAMERA_METRIC_SINGLE_SOLVE.json": "2882bb5f47978f1fed0ba142c9c1303ae1f2691cced35beb96620b99ec0b8229"
+  },
+  "schema": "V01_R15_VISIBLE_CONTOUR_AND_CONTACT_REGIONS_DATASET_01",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "status": "NEW_METHOD_DATASET_FROZEN_BEFORE_SINGLE_SOLVE",
+  "window_curves": {
+    "504": {
+      "annotation_private": "departure_r15_work/PRIVATE_OUTER_WINDOW_F504_ANNOTATED.png",
+      "points": [
+        {
+          "index": 0,
+          "manual_bound_px": 4,
+          "pixel": [
+            510,
+            1155
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 1,
+          "manual_bound_px": 4,
+          "pixel": [
+            530,
+            1150
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 2,
+          "manual_bound_px": 4,
+          "pixel": [
+            570,
+            1146
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 3,
+          "manual_bound_px": 4,
+          "pixel": [
+            620,
+            1144
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 4,
+          "manual_bound_px": 4,
+          "pixel": [
+            680,
+            1143
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 5,
+          "manual_bound_px": 4,
+          "pixel": [
+            740,
+            1143
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 6,
+          "manual_bound_px": 4,
+          "pixel": [
+            800,
+            1144
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 7,
+          "manual_bound_px": 4,
+          "pixel": [
+            850,
+            1145
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 8,
+          "manual_bound_px": 4,
+          "pixel": [
+            874,
+            1147
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 9,
+          "manual_bound_px": 4,
+          "pixel": [
+            889,
+            1152
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 10,
+          "manual_bound_px": 4,
+          "pixel": [
+            899,
+            1173
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 11,
+          "manual_bound_px": 4,
+          "pixel": [
+            913,
+            1203
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 12,
+          "manual_bound_px": 4,
+          "pixel": [
+            927,
+            1233
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 13,
+          "manual_bound_px": 4,
+          "pixel": [
+            941,
+            1261
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 14,
+          "manual_bound_px": 4,
+          "pixel": [
+            953,
+            1282
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 15,
+          "manual_bound_px": 4,
+          "pixel": [
+            958,
+            1289
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 16,
+          "manual_bound_px": 4,
+          "pixel": [
+            945,
+            1292
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 17,
+          "manual_bound_px": 4,
+          "pixel": [
+            900,
+            1294
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 18,
+          "manual_bound_px": 4,
+          "pixel": [
+            840,
+            1296
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 19,
+          "manual_bound_px": 4,
+          "pixel": [
+            780,
+            1297
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 20,
+          "manual_bound_px": 4,
+          "pixel": [
+            720,
+            1298
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 21,
+          "manual_bound_px": 4,
+          "pixel": [
+            650,
+            1298
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 22,
+          "manual_bound_px": 4,
+          "pixel": [
+            570,
+            1300
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 23,
+          "manual_bound_px": 4,
+          "pixel": [
+            500,
+            1301
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 24,
+          "manual_bound_px": 4,
+          "pixel": [
+            469,
+            1299
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 25,
+          "manual_bound_px": 4,
+          "pixel": [
+            468,
+            1288
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 26,
+          "manual_bound_px": 4,
+          "pixel": [
+            474,
+            1260
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 27,
+          "manual_bound_px": 4,
+          "pixel": [
+            481,
+            1230
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 28,
+          "manual_bound_px": 4,
+          "pixel": [
+            487,
+            1200
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 29,
+          "manual_bound_px": 4,
+          "pixel": [
+            494,
+            1175
+          ],
+          "usable_for_tight_fit": true
+        }
+      ],
+      "source_png_private": "departure_r13_work/joint_camera_review/PRIVATE_SOURCE_F504.png",
+      "source_png_sha256": "19021c303439ffa90f101852147c6830b0a0c60aeb3fb88d7a4e08152a3a9ffa"
+    },
+    "508": {
+      "independent_trace_file": "car_references/qa/departure_r13/REAR_WINDOW_OUTER_CURVE_SOURCE_F508_F512.json",
+      "independent_trace_sha256": "eeea6e3f486485b3bf1dbeb062116c4da4a10b29f6b1c555822420d9e4258d8e",
+      "points": [
+        {
+          "index": 0,
+          "manual_bound_px": 6,
+          "pixel": [
+            367,
+            1072
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 1,
+          "manual_bound_px": 3,
+          "pixel": [
+            420,
+            1064
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 2,
+          "manual_bound_px": 3,
+          "pixel": [
+            480,
+            1061
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 3,
+          "manual_bound_px": 3,
+          "pixel": [
+            540,
+            1059
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 4,
+          "manual_bound_px": 3,
+          "pixel": [
+            600,
+            1059
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 5,
+          "manual_bound_px": 4,
+          "pixel": [
+            630,
+            1062
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 6,
+          "manual_bound_px": 4,
+          "pixel": [
+            638,
+            1072
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 7,
+          "manual_bound_px": 3,
+          "pixel": [
+            638,
+            1100
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 8,
+          "manual_bound_px": 3,
+          "pixel": [
+            638,
+            1130
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 9,
+          "manual_bound_px": 4,
+          "pixel": [
+            637,
+            1158
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 10,
+          "manual_bound_px": 4,
+          "pixel": [
+            631,
+            1161
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 11,
+          "manual_bound_px": 3,
+          "pixel": [
+            560,
+            1161
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 12,
+          "manual_bound_px": 3,
+          "pixel": [
+            480,
+            1163
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 13,
+          "manual_bound_px": 3,
+          "pixel": [
+            400,
+            1164
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 14,
+          "manual_bound_px": 3,
+          "pixel": [
+            320,
+            1165
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 15,
+          "manual_bound_px": 6,
+          "pixel": [
+            296,
+            1163
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 16,
+          "manual_bound_px": 6,
+          "pixel": [
+            323,
+            1124
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 17,
+          "manual_bound_px": 6,
+          "pixel": [
+            349,
+            1090
+          ],
+          "usable_for_tight_fit": false
+        }
+      ],
+      "source_png_private": "evidence/r13f_motion/private_reference/reference_000508.png",
+      "source_png_sha256": "23ac196bd95e78058d3aa23b2c2fbb86e59a44cdb0d7ad198e9a563a7e1dcef4"
+    },
+    "512": {
+      "independent_trace_file": "car_references/qa/departure_r13/REAR_WINDOW_OUTER_CURVE_SOURCE_F508_F512.json",
+      "independent_trace_sha256": "eeea6e3f486485b3bf1dbeb062116c4da4a10b29f6b1c555822420d9e4258d8e",
+      "points": [
+        {
+          "index": 0,
+          "manual_bound_px": 3,
+          "pixel": [
+            460,
+            995
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 1,
+          "manual_bound_px": 3,
+          "pixel": [
+            500,
+            995
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 2,
+          "manual_bound_px": 3,
+          "pixel": [
+            540,
+            994
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 3,
+          "manual_bound_px": 3,
+          "pixel": [
+            580,
+            995
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 4,
+          "manual_bound_px": 3,
+          "pixel": [
+            610,
+            996
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 5,
+          "manual_bound_px": 4,
+          "pixel": [
+            623,
+            999
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 6,
+          "manual_bound_px": 4,
+          "pixel": [
+            624,
+            1006
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 7,
+          "manual_bound_px": 3,
+          "pixel": [
+            617,
+            1029
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 8,
+          "manual_bound_px": 3,
+          "pixel": [
+            608,
+            1051
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 9,
+          "manual_bound_px": 4,
+          "pixel": [
+            603,
+            1058
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 10,
+          "manual_bound_px": 4,
+          "pixel": [
+            596,
+            1060
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 11,
+          "manual_bound_px": 3,
+          "pixel": [
+            550,
+            1059
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 12,
+          "manual_bound_px": 3,
+          "pixel": [
+            500,
+            1058
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 13,
+          "manual_bound_px": 3,
+          "pixel": [
+            450,
+            1057
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 14,
+          "manual_bound_px": 3,
+          "pixel": [
+            400,
+            1056
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 15,
+          "manual_bound_px": 4,
+          "pixel": [
+            384,
+            1056
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 16,
+          "manual_bound_px": 6,
+          "pixel": [
+            402,
+            1041
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 17,
+          "manual_bound_px": 6,
+          "pixel": [
+            432,
+            1015
+          ],
+          "usable_for_tight_fit": false
+        }
+      ],
+      "source_png_private": "evidence/r13f_motion/private_reference/reference_000512.png",
+      "source_png_sha256": "e30a30b25eec17779d7a1ca09643e9b60c075939b5e372c45b0c975f8e5544d6"
+    },
+    "515": {
+      "annotation_private": "departure_r15_work/PRIVATE_OUTER_WINDOW_F515_ANNOTATED.png",
+      "points": [
+        {
+          "index": 0,
+          "manual_bound_px": 6,
+          "pixel": [
+            580,
+            960
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 1,
+          "manual_bound_px": 3,
+          "pixel": [
+            600,
+            959
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 2,
+          "manual_bound_px": 3,
+          "pixel": [
+            620,
+            959
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 3,
+          "manual_bound_px": 3,
+          "pixel": [
+            640,
+            960
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 4,
+          "manual_bound_px": 3,
+          "pixel": [
+            660,
+            961
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 5,
+          "manual_bound_px": 3,
+          "pixel": [
+            690,
+            963
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 6,
+          "manual_bound_px": 3,
+          "pixel": [
+            705,
+            965
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 7,
+          "manual_bound_px": 3,
+          "pixel": [
+            714,
+            969
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 8,
+          "manual_bound_px": 3,
+          "pixel": [
+            715,
+            973
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 9,
+          "manual_bound_px": 3,
+          "pixel": [
+            705,
+            987
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 10,
+          "manual_bound_px": 3,
+          "pixel": [
+            695,
+            1000
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 11,
+          "manual_bound_px": 3,
+          "pixel": [
+            686,
+            1011
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 12,
+          "manual_bound_px": 3,
+          "pixel": [
+            680,
+            1015
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 13,
+          "manual_bound_px": 3,
+          "pixel": [
+            670,
+            1014
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 14,
+          "manual_bound_px": 3,
+          "pixel": [
+            640,
+            1012
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 15,
+          "manual_bound_px": 3,
+          "pixel": [
+            610,
+            1010
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 16,
+          "manual_bound_px": 3,
+          "pixel": [
+            580,
+            1008
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 17,
+          "manual_bound_px": 3,
+          "pixel": [
+            550,
+            1005
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 18,
+          "manual_bound_px": 3,
+          "pixel": [
+            530,
+            1003
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 19,
+          "manual_bound_px": 6,
+          "pixel": [
+            520,
+            1000
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 20,
+          "manual_bound_px": 6,
+          "pixel": [
+            535,
+            988
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 21,
+          "manual_bound_px": 6,
+          "pixel": [
+            554,
+            975
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 22,
+          "manual_bound_px": 6,
+          "pixel": [
+            570,
+            965
+          ],
+          "usable_for_tight_fit": false
+        }
+      ],
+      "source_png_private": "departure_r13_work/joint_camera_review/PRIVATE_SOURCE_F515.png",
+      "source_png_sha256": "251ee83e501cdae1f28472a7ff3b1319f88519f28c0315619aaa4c5485f0cbee"
+    },
+    "518": {
+      "annotation_private": "departure_r15_work/PRIVATE_OUTER_WINDOW_F518_ANNOTATED.png",
+      "points": [
+        {
+          "index": 0,
+          "manual_bound_px": 6,
+          "pixel": [
+            749,
+            944
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 1,
+          "manual_bound_px": 3,
+          "pixel": [
+            775,
+            944
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 2,
+          "manual_bound_px": 3,
+          "pixel": [
+            800,
+            945
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 3,
+          "manual_bound_px": 3,
+          "pixel": [
+            825,
+            947
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 4,
+          "manual_bound_px": 3,
+          "pixel": [
+            850,
+            949
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 5,
+          "manual_bound_px": 3,
+          "pixel": [
+            867,
+            952
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 6,
+          "manual_bound_px": 3,
+          "pixel": [
+            874,
+            957
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 7,
+          "manual_bound_px": 3,
+          "pixel": [
+            873,
+            965
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 8,
+          "manual_bound_px": 3,
+          "pixel": [
+            869,
+            977
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 9,
+          "manual_bound_px": 3,
+          "pixel": [
+            864,
+            988
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 10,
+          "manual_bound_px": 3,
+          "pixel": [
+            860,
+            992
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 11,
+          "manual_bound_px": 3,
+          "pixel": [
+            835,
+            990
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 12,
+          "manual_bound_px": 3,
+          "pixel": [
+            810,
+            987
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 13,
+          "manual_bound_px": 3,
+          "pixel": [
+            780,
+            984
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 14,
+          "manual_bound_px": 3,
+          "pixel": [
+            750,
+            981
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 15,
+          "manual_bound_px": 3,
+          "pixel": [
+            720,
+            978
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 16,
+          "manual_bound_px": 6,
+          "pixel": [
+            708,
+            976
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 17,
+          "manual_bound_px": 6,
+          "pixel": [
+            717,
+            969
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 18,
+          "manual_bound_px": 6,
+          "pixel": [
+            731,
+            955
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 19,
+          "manual_bound_px": 6,
+          "pixel": [
+            743,
+            948
+          ],
+          "usable_for_tight_fit": false
+        }
+      ],
+      "source_png_private": "departure_r13_work/joint_camera_review/PRIVATE_SOURCE_F518.png",
+      "source_png_sha256": "228a46724e9b40087f2b44ab34822a4a276bebe74d55d8747e517e3be4e84a94"
+    },
+    "522": {
+      "annotation_private": "departure_r15_work/PRIVATE_OUTER_WINDOW_F522_ANNOTATED.png",
+      "points": [
+        {
+          "index": 0,
+          "manual_bound_px": 6,
+          "pixel": [
+            866,
+            933
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 1,
+          "manual_bound_px": 4,
+          "pixel": [
+            886,
+            933
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 2,
+          "manual_bound_px": 4,
+          "pixel": [
+            910,
+            935
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 3,
+          "manual_bound_px": 4,
+          "pixel": [
+            934,
+            937
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 4,
+          "manual_bound_px": 4,
+          "pixel": [
+            950,
+            940
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 5,
+          "manual_bound_px": 4,
+          "pixel": [
+            966,
+            944
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 6,
+          "manual_bound_px": 4,
+          "pixel": [
+            974,
+            951
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 7,
+          "manual_bound_px": 4,
+          "pixel": [
+            983,
+            961
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 8,
+          "manual_bound_px": 6,
+          "pixel": [
+            989,
+            968
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 9,
+          "manual_bound_px": 6,
+          "pixel": [
+            981,
+            967
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 10,
+          "manual_bound_px": 4,
+          "pixel": [
+            962,
+            964
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 11,
+          "manual_bound_px": 4,
+          "pixel": [
+            938,
+            962
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 12,
+          "manual_bound_px": 4,
+          "pixel": [
+            912,
+            960
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 13,
+          "manual_bound_px": 4,
+          "pixel": [
+            888,
+            958
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 14,
+          "manual_bound_px": 4,
+          "pixel": [
+            864,
+            957
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 15,
+          "manual_bound_px": 4,
+          "pixel": [
+            860,
+            955
+          ],
+          "usable_for_tight_fit": true
+        },
+        {
+          "index": 16,
+          "manual_bound_px": 6,
+          "pixel": [
+            860,
+            947
+          ],
+          "usable_for_tight_fit": false
+        },
+        {
+          "index": 17,
+          "manual_bound_px": 6,
+          "pixel": [
+            862,
+            939
+          ],
+          "usable_for_tight_fit": false
+        }
+      ],
+      "source_png_private": "departure_r13_work/joint_camera_review/PRIVATE_SOURCE_F522.png",
+      "source_png_sha256": "6f7062250fb31922197463883fe4e46b36a4ca333a75d028a1e02846f0f8cb9a"
+    }
+  }
+}

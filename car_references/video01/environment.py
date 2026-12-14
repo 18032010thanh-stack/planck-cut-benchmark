@@ -98,6 +98,8 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'city_sale_geometry_status',
     'city_sale_sidewalk_top_z',
     'city_surface_r13_json',
+    's23_joint_native_candidate_json',
+    'pose_diagnostic_only',
     'coastal_atmosphere_diagnostics_json',
     'coastal_finishing_json',
     'coastal_radiance_refinement_json',
@@ -554,7 +556,7 @@ def _fallback_vehicle_anchor(vehicle,name,local,shot_id,start,end,extras):
 
 
 def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
-                s23_static_diagnostic=False):
+                s23_static_diagnostic=False, s23_joint_diagnostic=False):
     frame=int(frame)
     if not 0 <= frame < FRAME_COUNT:
         raise ValueError(f'Video 1 requires reference frame 0..622, got {frame}')
@@ -572,6 +574,12 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if s23_static_diagnostic and (shot != 23 or shot_override is not None
             or frame not in (500,508,515,522,530)):
         raise ValueError('Static S23 builder mode is limited to explicit optics canaries')
+    if type(s23_joint_diagnostic) is not bool:
+        raise ValueError('s23_joint_diagnostic must be boolean')
+    if s23_joint_diagnostic and (shot != 23 or shot_override is not None
+            or s23_static_diagnostic or frame not in (500,512,515,525)):
+        raise ValueError('R15 joint builder mode is limited to its explicit static canaries')
+    exclude_s23_motion_history = s23_static_diagnostic or s23_joint_diagnostic
     shot_id=f'V01_S{shot:02d}'
     raw_progress=(frame-start)/max(1,end-start)
     # Alternate transition components continue their native motion at the
@@ -604,6 +612,16 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
                                  'build_departure_tire_deposits'],
             'production_history_guard_unchanged':True,
             'production_motion_callback_supplied':False,
+        }
+    if s23_joint_diagnostic:
+        receipt['s23_joint_diagnostic_build']={
+            'schema':'V01_S23_R15_JOINT_DIAGNOSTIC_PREBUILD_EXCLUSION_01',
+            'enabled':True,'frame_zero_based':frame,
+            'excluded_builders':['legacy_s23_puff_streams','refine_departure_smoke',
+                                 'build_departure_tire_deposits'],
+            'production_history_guard_unchanged':True,
+            'production_motion_callback_supplied':False,
+            'native_static_candidate_only':True,
         }
     if shot_override is not None:
         receipt['transition_component']={
@@ -846,7 +864,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         spin=departure['wheel_spin'];steer=departure['steer']
         camera_location=optics['location'];target=optics['target'];lens=optics['lens']
         roll=optics['roll'];shift_y=optics['shift_y'];focus=optics['focus']
-        if not s23_static_diagnostic:
+        if not exclude_s23_motion_history:
             smoke.append((_departure_rear_emitter(u),u,.72*6.,_departure_rear_emitter))
             smoke.append(((.5,-1.2,.07),u,.30*4.*(1-.40*u)))
         receipt['departure_motion_fit']={'vehicle':departure,'camera':optics,
@@ -895,6 +913,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             receipt['rear_glass_tint_r13']=refine_rear_glass(vehicle)
             from .gear_material_r13 import refine_gear_knob_material
             receipt['gear_material_r13']=refine_gear_knob_material(vehicle)
+            from .rear_lamp_surface_r13 import refine_rear_lamp_surfaces
+            receipt['rear_lamp_surface_r13']=refine_rear_lamp_surfaces(vehicle)
         if state=='dirty':
             from .dirty_paint_refinement import refine_dirty_paint
             receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)
@@ -1113,14 +1133,14 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if shot==23:
         from .approach_yaris_refinement import refine_approaching_car
         from .city_facade_refinement import refine_city_facade
-        if not s23_static_diagnostic:
+        if not exclude_s23_motion_history:
             from .departure_smoke_vdb import refine_departure_smoke
             receipt['departure_smoke_refinement']=refine_departure_smoke(
                 cam,frame,_departure_pose,
                 legacy_diagnostics=receipt.get('departure_smoke_native_streams'))
         receipt['approaching_compact_car']=refine_approaching_car(cam,frame)
         receipt['city_facade_refinement']=refine_city_facade(cam,frame)
-        if not s23_static_diagnostic:
+        if not exclude_s23_motion_history:
             from .departure_contact_history import build_departure_tire_deposits
             deposits=build_departure_tire_deposits(
                 frame,vehicle,

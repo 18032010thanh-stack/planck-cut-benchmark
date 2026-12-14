@@ -1,0 +1,45 @@
+--- original-single-solve-io
++++ authorized-identical-io-recovery
+@@ -334,13 +334,37 @@
+         'one_solve_lock_exists':LOCK.exists(),'heldout_used_in_objective':False,'traffic_scale_fixed':{'van':AT.T.VAN_SCALE,'yaris':YARIS_SCALE}}
+     print(json.dumps({'preflight':pre},indent=2),flush=True)
+     if '--solve'not in sys.argv:return
+-    if LOCK.exists()or OUT.exists():raise RuntimeError('One-solve lock/result prevents rerun')
++    recovery='--authorized-identical-io-recovery' in sys.argv
++    previous=json.loads(LOCK.read_text()) if LOCK.exists() else None
++    if OUT.exists():raise RuntimeError('Existing completed result prevents rerun')
++    if LOCK.exists() and (not recovery or previous.get('state')!='STARTED' or previous.get('recovery_started')):
++        raise RuntimeError('One-solve lock prevents an unapproved or repeated execution')
++    if recovery and not LOCK.exists():raise RuntimeError('Recovery requires the preserved failed-run lock')
+     if not pre['finite']or not pre['strictly_in_bounds']:raise RuntimeError('Preflight failed')
+-    LOCK.write_text(json.dumps({'schema':'ONE_NONLINEAR_SOLVE_LOCK','script_sha256':sha(__file__),'dataset_sha256':DATA_SHA,'state':'STARTED','prior_results_immutable':True},indent=2)+'\n')
++    initial_record={'q0':[float(v) for v in q],'lower_bounds':[float(v) for v in lo],
++        'upper_bounds':[float(v) for v in hi],'dataset_sha256':DATA_SHA,'max_nfev':85}
++    (HERE/'CONTOUR_POSE_R15_INITIAL_CHECKPOINT.json').write_text(json.dumps(initial_record,indent=2)+'\n')
++    np.save(HERE/'CONTOUR_POSE_R15_Q0.npy',q,allow_pickle=False)
++    current={'schema':'ONE_NONLINEAR_SOLVE_LOCK','script_sha256':sha(__file__),
++        'dataset_sha256':DATA_SHA,'state':'STARTED','prior_results_immutable':True}
++    if recovery:current.update(recovery_started=True,original_failed_run=previous,
++        recovery_reason='Original optimizer finished but report JSON failed on numpy.int64 before q was persisted; root authorized one exact execution with unchanged objective/initial/bounds and immediate q checkpoint')
++    LOCK.write_text(json.dumps(current,indent=2)+'\n')
+     start=time.monotonic();result=least_squares(residual,q,bounds=(lo,hi),max_nfev=85,x_scale='jac',ftol=2e-6,xtol=2e-6,gtol=2e-5,loss='linear')
+-    rec=report(result.x,result,start,(q,lo,hi));OUT.write_text(json.dumps(rec,indent=2,sort_keys=True)+'\n')
++    np.save(HERE/'CONTOUR_POSE_R15_Q_RESULT.npy',result.x,allow_pickle=False)
++    numeric={'params':[float(v) for v in result.x],'initial_params':[float(v) for v in q],
++        'residual':[float(v) for v in result.fun],'success':bool(result.success),
++        'message':str(result.message),'nfev':int(result.nfev),'cost':float(result.cost),
++        'optimality':float(result.optimality),'elapsed_seconds_before_report':float(time.monotonic()-start),
++        'dataset_sha256':DATA_SHA,'recovery_execution':recovery}
++    (HERE/'CONTOUR_POSE_R15_NUMERIC_CHECKPOINT.json').write_text(json.dumps(numeric,indent=2)+'\n')
++    rec=report(result.x,result,start,(q,lo,hi))
++    rec['technical_recovery_execution']=recovery
++    rec['technical_recovery_reason']=current.get('recovery_reason')
++    serializer=lambda value:value.tolist() if isinstance(value,np.ndarray) else value.item()
++    OUT.write_text(json.dumps(rec,indent=2,sort_keys=True,default=serializer)+'\n')
+     lock=json.loads(LOCK.read_text());lock.update(state='COMPLETED',result_sha256=sha(OUT));LOCK.write_text(json.dumps(lock,indent=2)+'\n')
+-    print(json.dumps({k:rec[k]for k in('status','solver_success','solver_message','function_evaluations','elapsed_seconds','measurement_groups','tire_errors_px','camera_parameters','static_track_rms_all34frames_px','kinematics','active_bound_indices')},indent=2),flush=True)
++    print(json.dumps({k:rec[k]for k in('status','solver_success','solver_message','function_evaluations','elapsed_seconds','measurement_groups','tire_errors_px','camera_parameters','static_track_rms_all34frames_px','kinematics','active_bound_indices')},indent=2,default=serializer),flush=True)
+     print(json.dumps({'curves':[{k:r[k]for k in('frame','source_point_count','within_manual_bound_count','RMS_distance_px','max_distance_px')}for r in rec['curves']],
+-        'footprint_min_m':rec['footprint_checks']['minimum_sat_axis_gap_m'],'heldouts':[r for r in rec['observations']if r['kind']=='holdout']},indent=2),flush=True)
++        'footprint_min_m':rec['footprint_checks']['minimum_sat_axis_gap_m'],'heldouts':[r for r in rec['observations']if r['kind']=='holdout']},indent=2,default=serializer),flush=True)
+ if __name__=='__main__':main()

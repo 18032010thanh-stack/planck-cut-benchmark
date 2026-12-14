@@ -70,6 +70,19 @@ def validate_request(request: dict) -> dict:
                 or not set(diagnostic).issubset(frames)
                 or request["stage"] != "env_canary"):
             raise ValueError("Static S23 optics diagnostics require explicit supported canary frames; they are not production motion")
+    if "s23_joint_diagnostic_frames" in request:
+        joint = request["s23_joint_diagnostic_frames"]
+        if (not isinstance(joint, list) or not joint
+                or any(isinstance(v, bool) or not isinstance(v, int) for v in joint)
+                or joint != sorted(set(joint))
+                or not set(joint).issubset({500, 512, 515, 525})
+                or not set(joint).issubset(frames)
+                or request["stage"] != "env_canary"
+                or request.get("s23_pose_diagnostic_frames")
+                or request.get("audit_mode")
+                or request.get("native_shot_overrides")
+                or request.get("component_probe_frames")):
+            raise ValueError("R15 joint diagnostics require their four explicit static canaries without legacy pose, motion, audit or component-probe substitution")
     integer(request.get("width"), "width", 16, 7680)
     integer(request.get("height"), "height", 16, 7680)
     integer(request.get("samples"), "samples", 1, 4096)

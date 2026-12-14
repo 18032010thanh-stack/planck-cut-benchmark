@@ -1,0 +1,46 @@
+{
+  "schema": "R15_NATIVE_ADAPTER_SOURCE_PREFLIGHT_01",
+  "native_executed": false,
+  "no_local_blender": true,
+  "parsed_source_files": [
+    "car_references/video01/departure_contour_candidate_r15.py",
+    "car_references/video01/departure_joint_native_r15.py",
+    "car_references/qa/departure_r13/diagnose_contour_pose_r15.py",
+    "car_references/qa/departure_r13/export_contour_candidate_r15.py",
+    "car_references/video01/environment.py",
+    "car_references/infra/render_job.py"
+  ],
+  "entrypoint": "apply_s23_joint_candidate(scene,result,frame)",
+  "post_save_reopen_entrypoint": "verify_s23_joint_candidate(scene,frame)",
+  "allowed_frames": [
+    500,
+    512,
+    515,
+    525
+  ],
+  "prebuild_schema": "V01_S23_R15_JOINT_DIAGNOSTIC_PREBUILD_EXCLUSION_01",
+  "guard_categories": [
+    "exact frame/build scope",
+    "source GLB SHA",
+    "native original pivots",
+    "fixed source scale",
+    "exact wheel partitions",
+    "unchanged unowned world transforms and road mesh",
+    "actual native road support measurement retained",
+    "explicit pose-only receipts",
+    "owned native witness after save/reopen"
+  ],
+  "world_registration": "UNREGISTERED",
+  "support_misses_concealed": false,
+  "motion_rejected": true,
+  "pending_native_checks": [
+    "original-source rear flare mount/readback",
+    "van source quaternion conversion guard",
+    "actual traffic road support",
+    "post-save/reopen native mesh/transform witness",
+    "actual source/native static visual comparison"
+  ],
+  "adapter_sha256": "9ef0d2393e8f744754b7c02a1af6469a2cfb059c11d60505f092221c4f585a65",
+  "evaluator_sha256": "2d02ed7d42268cdb074ee8bd1d70935246c23823e6585ac2fda66d70c5325470",
+  "exact_van_root_selection_excludes_asset_tagged_wheel_empties": true
+}
