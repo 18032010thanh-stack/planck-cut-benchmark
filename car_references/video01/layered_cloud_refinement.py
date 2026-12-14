@@ -39,8 +39,12 @@ HIGH_REFERENCE_FRAME = 329.
 LOW_REFERENCE_FRAME = 309.
 HIGH_DISPLACEMENT_OVER_HEIGHT_PER_FRAME = (-.009798234683113164, .0035476855101051114)
 LOW_DISPLACEMENT_OVER_HEIGHT_PER_FRAME = (-.05049240570868795, .012372942789495255)
-LOW_BANK_CENTER_RF = (.35, 1.75)
-LOW_BANK_HALF_WIDTH_RF = (.90, .65)
+# R13 actual Y support audit: at F300/F309/F316 the previous finite bank
+# becomes zero below roughly y400/1920, while reference cloud structure
+# continues into the middle sky. Expand its world-plane support along F;
+# keep the licensed texture, density limits, advection and all high cirrus.
+LOW_BANK_CENTER_RF = (.35, 2.20)
+LOW_BANK_HALF_WIDTH_RF = (.90, 1.25)
 LOW_TEXTURE_ROTATION_Z = 0.  # Fixed sector selected by the bounded coverage/coherence audit.
 LOW_OPACITY_MAX = .90
 HIGH_SOURCE_RATIO_RANGE = (.10, 3.40)

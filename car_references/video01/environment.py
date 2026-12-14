@@ -925,6 +925,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if shot==16:
         from .beach_camera_refinement import refine_beach_context
         receipt['beach_camera_refinement']=refine_beach_context(frame,cam)
+        from .coastal_finishing import refine_coastal_finishing
+        receipt['coastal_finishing']=refine_coastal_finishing(frame,scene)
     if shot==15 or shot in {19,20,21,22,23,24}:
         from .day_light_refinement import refine_day_light
         receipt['day_light_refinement']=refine_day_light(shot,frame)
@@ -1284,6 +1286,10 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if vehicle and state=='clean':
         from .front_intake_geometry import refine_front_intake_geometry
         receipt['front_intake_geometry']=refine_front_intake_geometry(vehicle)
+        # Apply after the physical intake derivative has inherited the source
+        # paint, so every effective body/intake slot gets the same candidate.
+        from .clean_coat_refinement import refine_clean_coat
+        receipt['clean_coat_refinement']=refine_clean_coat(vehicle)
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     receipt['interactions']=_export_interactions(vehicle,extras,shot_id,start,end)
     receipt['vehicle_transform']={'location':list(position),'yaw_radians':yaw,

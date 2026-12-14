@@ -354,7 +354,7 @@ def refine_dirty_state_materials(vehicle):
         raise RuntimeError('Dirty material refinement changed a source object transform')
     if any((obj.hide_render,obj.hide_viewport) != visibility[obj.name] for obj in objects):
         raise RuntimeError('Dirty material refinement changed a source visibility flag')
-    receipt = {'applied':True,'revision':REVISION,'status':STATUS,'state':state,
+    receipt = {'applied':True,'revision':REVISION,'optics_revision':OPTICS_REVISION,'status':STATUS,'state':state,
         'source_asset_sha256':SOURCE_ASSET_SHA,'selection_manifest_sha256':DATA_SHA,
         'binding_revision':data['binding_revision'],
         'source_reference_frames':[195,210,217,226],'required_canaries':[195,210,226],

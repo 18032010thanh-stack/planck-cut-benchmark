@@ -21,7 +21,7 @@ REFERENCE_SHA256='f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af
 FROZEN_INPUT_SHA256={
     'coastal_atmosphere.py':'fb30e1cbdfa77d430b09549c8c2e949cd9e501b109a0157e481e1f04c6de13bb',
     'coastal_palette.py':'99cbd310397fc7b26be690181e16b6e7b6e960ddee21526f2cc91e18dc079298',
-    'layered_cloud_refinement.py':'e5af9f0f0216fff8c33c13ceda07bd0814d5d3faf8afa7ab0b0813b0a6711fa3',
+    'layered_cloud_refinement.py':'1047cd3fd72785f7c95def1842ef4b939f7e78ddabd37dce3e39f5c93d4829b7',
     'beach_camera_refinement.py':'ca9782cd56d428b4ed9fba3641403c52b49a5585684b2ed368b4f6730a0b7117',
     'cloud_structure_refinement.py':'f450853cb22a61bffe0959e0f91bfd71020c1847e045de3129180a8e203c014d',
 }

@@ -1,0 +1,383 @@
+{
+  "schema": "V01_R13_ACTUAL_CURRENCY_STILL_ARTIFACT_AUDIT_R01",
+  "run_id": "49221066081",
+  "run_attempt": 1,
+  "git_sha": "2e08be8296743076966b79fed4ead8dcd316d611",
+  "validator_source_sha256": {
+    "car_references/infra/currency_optical_verification.py": "3174bf46e7f32771d35bbab3a66c4329577bc5f0bb45f9a083839e39c83c9fa3",
+    "car_references/video01/currency_optical_layer.py": "c1580369c0223e09386b037290dcc098bc4bba7d057ed9b5da464d1d790f8bd8",
+    "car_references/infra/money_occlusion.py": "0b8eea50109811e6c44fcde24525035de98958e6ad91aaac3c62ed1976b7a513",
+    "car_references/infra/generated_image_resources.py": "c4b7af582975549d4d1d5c6a19d818ff02b443533ddef746638338c93891bdd8",
+    "car_references/infra/render_job.py": "81332c8da2e38a818c77cfb490f91abe27224d528cff57ab3bf577a2a230c1ba",
+    "car_references/video01/photo_return_refinement.py": "faac963c0edc2fa2c248c87408eed96ad2ec7ba772e5f4bcbd0f378b5ad3a0ee"
+  },
+  "frames": [
+    {
+      "frame": 387,
+      "timestamp_seconds": 16.125,
+      "shot": "V01_S18",
+      "PNG": {
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "bytes": 1493895,
+        "sha256": "61e02e4f3f7dafb93a916bb03795c5c5ad7e9f3366e8558a20a61aa50b537427"
+      },
+      "FX": {
+        "enabled": true,
+        "files": [
+          {
+            "role": "RGBA",
+            "file": "receipts/currency_fx/frame_000387_V01_S18_linear.exr",
+            "width": 720,
+            "height": 1280,
+            "channels": {
+              "A": {
+                "pixel_type": "FLOAT32",
+                "p_linear": 0
+              },
+              "B": {
+                "pixel_type": "FLOAT32",
+                "p_linear": 0
+              },
+              "G": {
+                "pixel_type": "FLOAT32",
+                "p_linear": 0
+              },
+              "R": {
+                "pixel_type": "FLOAT32",
+                "p_linear": 0
+              }
+            },
+            "data_window": [
+              0,
+              0,
+              719,
+              1279
+            ],
+            "compression": "ZIP",
+            "scanline_blocks": 80,
+            "chromaticities": null,
+            "bytes": 7994675,
+            "sha256": "dc8ba786b884710df830ca26b7e3180f3fa00778036b0cfc20d9eeee71347331",
+            "decoded_float32_sha256": "d46530c30a4ef79f634ac79bf4c2a59f2aef3f32a3c784c407f04ca20805047c"
+          },
+          {
+            "role": "note_mask",
+            "file": "receipts/title_occlusion/frame_000387_FX_V01_S18_0387.png",
+            "width": 720,
+            "height": 1280,
+            "channels": 3,
+            "bytes": 59638,
+            "sha256": "c0d1356d9ab3f0787783084d4026ea141a7a40e3892211ef02f597a07265d9d4",
+            "decoded_float32_sha256": "943581392db7a22d97616929dbec0e2c7a90040fbbe1b1ff37010d3763764697"
+          }
+        ],
+        "additional_scene_renders": 1,
+        "render_seconds": 9.9878,
+        "main_composite_sha256": "a8bcae1eeb0c120a6f5ff903cb80202f1f984b287a9ceb63b397c07c20a89c5c"
+      },
+      "identity": {
+        "frame": 387,
+        "shot": "V01_S18",
+        "plan_id": "a8cba1431911f0fd77dab00cfb9b88dc80a0be9b1c733d9ca156f69f1cbdd086",
+        "git_sha": "2e08be8296743076966b79fed4ead8dcd316d611",
+        "run_id": "49221066081",
+        "run_attempt": "1",
+        "width": 720,
+        "height": 1280,
+        "samples": 32
+      },
+      "native_binding": {
+        "frame_zero_based": 387,
+        "enabled": true,
+        "native_binding_verified": true,
+        "RGBA_sha256": "dc8ba786b884710df830ca26b7e3180f3fa00778036b0cfc20d9eeee71347331",
+        "note_mask_sha256": "c0d1356d9ab3f0787783084d4026ea141a7a40e3892211ef02f597a07265d9d4",
+        "composite_sha256": "a8bcae1eeb0c120a6f5ff903cb80202f1f984b287a9ceb63b397c07c20a89c5c",
+        "main_camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9383049011230469,
+            -0.036568332463502884,
+            0.3438701033592224,
+            3.0196216106414795,
+            0.34580305218696594,
+            0.0933639332652092,
+            -0.9336506128311157,
+            -8.796077728271484,
+            0.002036980353295803,
+            0.9949602484703064,
+            0.1002492755651474,
+            1.3498045206069946,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "type": "PERSP",
+          "lens": 27.880756378173828,
+          "sensor_fit": "VERTICAL",
+          "sensor_height": 36.0,
+          "sensor_width": 36.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "clip_start": 0.02500000037252903,
+          "clip_end": 2500.0,
+          "DOF": {
+            "use": false,
+            "focus_distance": 10.0,
+            "aperture_fstop": 2.799999952316284
+          },
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "parent": null
+        }
+      },
+      "native_reopen_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+      "native_reopen_image_count": 34,
+      "native_reopen_expected_images": [
+        "Lookout return world cloud coverage and source moment R12",
+        "V01_OWN_BLENDER_CURRENCY_FX_LINEAR_F000387",
+        "V01_OWN_BLENDER_CURRENCY_NOTE_MASK_F000387"
+      ],
+      "native_reopen_all_pixels_exact": true,
+      "native_reopen_all_payloads_exact": true,
+      "scene_snapshot": {
+        "file": "VIDEO_01_ENV_V01_S18_F000387.blend",
+        "sha256": "6e9277112c62d206f58d479d1ea15b4f8b92bce5620d8d10852475ad3fa52892",
+        "bytes": 46909138,
+        "state_sha256": "4c5aaf20c8fedd40bf5e98dd6d056f5c108cae8f29919d671997bf2ad56c6ef1",
+        "status": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF"
+      },
+      "native_snapshot_independently_opened_locally": false,
+      "compositor_nodes": [
+        "V01 currency FX R12 packed linear RGBA",
+        "V01 currency FX R12 premultiplied over main Combined",
+        "V01 currency FX R12 packed note mask for title finishing"
+      ],
+      "capture_restored_exact": true,
+      "FX_note_count": 37,
+      "additional_FX_renders": 1,
+      "native_beauty_sha256": "a08b0e935ed728721f0235a1119bd7a402ebcbfb09b81f532c263b26f237c115",
+      "technical_status": "RETAINED_ARTIFACTS_AND_EXACT_NATIVE_BINDING_RECEIPT_VERIFIED",
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    {
+      "frame": 393,
+      "timestamp_seconds": 16.375,
+      "shot": "V01_S19",
+      "PNG": {
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "bytes": 1002490,
+        "sha256": "29091a1b5fc4056bd1e8e603c8fb267fa8049cffd79067b50ff29140a7a8310d"
+      },
+      "FX": {
+        "enabled": true,
+        "files": [
+          {
+            "role": "RGBA",
+            "file": "receipts/currency_fx/frame_000393_V01_S19_linear.exr",
+            "width": 720,
+            "height": 1280,
+            "channels": {
+              "A": {
+                "pixel_type": "FLOAT32",
+                "p_linear": 0
+              },
+              "B": {
+                "pixel_type": "FLOAT32",
+                "p_linear": 0
+              },
+              "G": {
+                "pixel_type": "FLOAT32",
+                "p_linear": 0
+              },
+              "R": {
+                "pixel_type": "FLOAT32",
+                "p_linear": 0
+              }
+            },
+            "data_window": [
+              0,
+              0,
+              719,
+              1279
+            ],
+            "compression": "ZIP",
+            "scanline_blocks": 80,
+            "chromaticities": null,
+            "bytes": 5048543,
+            "sha256": "5cf50b5f55671071004b5541c2b4e1f851b0261064ab729e07606a80d244297f",
+            "decoded_float32_sha256": "5e3a49768d985a3ba7c6940ed4204954e2f6779cab191ee4da11d3634cde1297"
+          },
+          {
+            "role": "note_mask",
+            "file": "receipts/title_occlusion/frame_000393_FX_V01_S19_0393.png",
+            "width": 720,
+            "height": 1280,
+            "channels": 3,
+            "bytes": 68111,
+            "sha256": "f957dc66e0e3732648ff0995f81219a9d0300fd6b50fa6cab51979eac7048151",
+            "decoded_float32_sha256": "241185b802419ddd96f7a248a78ee15b5f598cd8624317f81442a60f7ea0b53e"
+          }
+        ],
+        "additional_scene_renders": 1,
+        "render_seconds": 15.5579,
+        "main_composite_sha256": "c3855c8dc9be8432251d20e6ffa4959dee9f1a1b7040cb1a38401c5d028618c8"
+      },
+      "identity": {
+        "frame": 393,
+        "shot": "V01_S19",
+        "plan_id": "a8cba1431911f0fd77dab00cfb9b88dc80a0be9b1c733d9ca156f69f1cbdd086",
+        "git_sha": "2e08be8296743076966b79fed4ead8dcd316d611",
+        "run_id": "49221066081",
+        "run_attempt": "1",
+        "width": 720,
+        "height": 1280,
+        "samples": 32
+      },
+      "native_binding": {
+        "frame_zero_based": 393,
+        "enabled": true,
+        "native_binding_verified": true,
+        "RGBA_sha256": "5cf50b5f55671071004b5541c2b4e1f851b0261064ab729e07606a80d244297f",
+        "note_mask_sha256": "f957dc66e0e3732648ff0995f81219a9d0300fd6b50fa6cab51979eac7048151",
+        "composite_sha256": "c3855c8dc9be8432251d20e6ffa4959dee9f1a1b7040cb1a38401c5d028618c8",
+        "main_camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.3060091733932495,
+            0.09660866856575012,
+            -0.947114109992981,
+            -0.47999998927116394,
+            -0.9520285725593567,
+            0.03105279803276062,
+            -0.3044295310974121,
+            -0.5,
+            1.220143985847244e-08,
+            0.9948379397392273,
+            0.10147665441036224,
+            1.090000033378601,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "type": "PERSP",
+          "lens": 24.0,
+          "sensor_fit": "VERTICAL",
+          "sensor_height": 36.0,
+          "sensor_width": 36.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "clip_start": 0.006000000052154064,
+          "clip_end": 2500.0,
+          "DOF": {
+            "use": false,
+            "focus_distance": 10.0,
+            "aperture_fstop": 2.799999952316284
+          },
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "parent": null
+        }
+      },
+      "native_reopen_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+      "native_reopen_image_count": 33,
+      "native_reopen_expected_images": [
+        "V01_OWN_BLENDER_CURRENCY_FX_LINEAR_F000393",
+        "V01_OWN_BLENDER_CURRENCY_NOTE_MASK_F000393"
+      ],
+      "native_reopen_all_pixels_exact": true,
+      "native_reopen_all_payloads_exact": true,
+      "scene_snapshot": {
+        "file": "VIDEO_01_ENV_V01_S19_F000393.blend",
+        "sha256": "9577706d9f91d123ff9f0d3e8a666f1e6efa804b2cc6a5a4eeecb5034419b09b",
+        "bytes": 52766884,
+        "state_sha256": "1bc6704c93e708f74f302daaf72cd71fda3e6b8d78be331d0885d0944935e75e",
+        "status": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF"
+      },
+      "native_snapshot_independently_opened_locally": false,
+      "compositor_nodes": [
+        "V01 currency FX R12 packed linear RGBA",
+        "V01 currency FX R12 premultiplied over main Combined",
+        "V01 currency FX R12 packed note mask for title finishing"
+      ],
+      "capture_restored_exact": true,
+      "FX_note_count": 30,
+      "additional_FX_renders": 1,
+      "native_beauty_sha256": "2d5697e02d041c45bd97ca30b9bec3848de6209dc51e44ceeb07a3f932e15a63",
+      "technical_status": "RETAINED_ARTIFACTS_AND_EXACT_NATIVE_BINDING_RECEIPT_VERIFIED",
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    {
+      "frame": 401,
+      "timestamp_seconds": 16.708333333333332,
+      "shot": "V01_S19",
+      "PNG": {
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "bytes": 802388,
+        "sha256": "c0ab66d291bfdaaad23f6edb6990b54ac003843c1389a53afa1fb16bedaa0180"
+      },
+      "FX": {
+        "enabled": false,
+        "additional_scene_renders": 0
+      },
+      "identity": {
+        "frame": 401,
+        "shot": "V01_S19",
+        "plan_id": "a8cba1431911f0fd77dab00cfb9b88dc80a0be9b1c733d9ca156f69f1cbdd086",
+        "git_sha": "2e08be8296743076966b79fed4ead8dcd316d611",
+        "run_id": "49221066081",
+        "run_attempt": "1",
+        "width": 720,
+        "height": 1280,
+        "samples": 32
+      },
+      "native_binding": {
+        "frame_zero_based": 401,
+        "enabled": false,
+        "native_binding_verified": true
+      },
+      "native_reopen_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+      "native_reopen_image_count": 31,
+      "native_reopen_expected_images": [],
+      "native_reopen_all_pixels_exact": true,
+      "native_reopen_all_payloads_exact": true,
+      "scene_snapshot": {
+        "file": "VIDEO_01_ENV_V01_S19_F000401.blend",
+        "sha256": "4a7491429e91cb5b67ad0b65342e231860caf111deeaa5dc45465f809787d402",
+        "bytes": 46968532,
+        "state_sha256": "7f98c997c6c04f7088a9d438c2138cfc5d33361bca396c59a41b297907c08bfa",
+        "status": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF"
+      },
+      "native_snapshot_independently_opened_locally": false,
+      "compositor_nodes": [],
+      "capture_restored_exact": null,
+      "FX_note_count": 0,
+      "additional_FX_renders": 0,
+      "native_beauty_sha256": "779faec8749637499f2eac37340bd3150bdc890e9f2e194cadd5195e36413b0f",
+      "technical_status": "RETAINED_ARTIFACTS_AND_EXACT_NATIVE_BINDING_RECEIPT_VERIFIED",
+      "visual_pass": false,
+      "motion_pass": false
+    }
+  ],
+  "local_blender_executions": 0,
+  "scope": "Downloaded real GitHub PNG/receipts; exact retained artifact hashes/headers plus strict native-binding/reopen receipt validation, no independent local .blend opening and no new render",
+  "visual_pass": false,
+  "motion_pass": false,
+  "current_complete_QA_round_increment": 0
+}

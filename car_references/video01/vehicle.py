@@ -751,6 +751,98 @@ def _separate_headlamp_lens(obj):
     return count
 
 
+def _clean_rear_lamp_lenses(imported, root):
+    """Give only the existing rear covers real thin-sheet transmission.
+
+    The source clear/red covers use glTF alpha=.75 with very dark surface
+    RGB and no transmission extension. That leaves a mostly opaque diffuse
+    veil over the native reflector/lens geometry. Keep every original rear
+    triangle and its internal detail; separate the shared front indicators.
+    Tint is an optical prior awaiting the F32/F309/F329 native canaries.
+    """
+    if root.get('vehicle_state') != 'clean':
+        raise RuntimeError('Rear lens refinement is restricted to the clean car')
+    specs = (
+        ('Object_48/side-indicator-light_22/GLTF_SceneRootNode/root/Sketchfab_model',
+         'Glass_-_Clear_-_Bumps', (592, 992), 402, 'clear', (.965, .98, .995, 1.)),
+        ('Object_256/tail-light-cover_127/GLTF_SceneRootNode/root/Sketchfab_model',
+         'Glass_ext-red', (219, 364), 364, 'red', (.85, .07, .03, 1.)),
+    )
+    def shape_hashes(mesh):
+        return {
+            'positions': _position_hash(mesh),
+            'topology': hashlib.sha256(b''.join(
+                struct.pack('<I', len(poly.vertices)) +
+                b''.join(struct.pack('<I', vi) for vi in poly.vertices)
+                for poly in mesh.polygons)).hexdigest(),
+            'corner_normals': hashlib.sha256(b''.join(
+                struct.pack('<3f', *normal.vector) for normal in mesh.corner_normals)).hexdigest(),
+            'uv': hashlib.sha256(b''.join(
+                layer.name.encode('utf-8') + b'\0' + b''.join(
+                    struct.pack('<2f', *row.uv) for row in layer.data)
+                for layer in mesh.uv_layers)).hexdigest(),
+        }
+    records = []
+    inverse = root.matrix_world.inverted()
+    for source_part, source_material, counts, expected_faces, role, tint in specs:
+        matches = [obj for obj in imported if obj.type == 'MESH'
+                   and obj.get('sourcePart') == source_part]
+        if len(matches) != 1:
+            raise RuntimeError('Rear lens source owner is missing or ambiguous: ' + source_part)
+        obj = matches[0]; mesh = obj.data
+        if (len(mesh.vertices), len(mesh.polygons)) != counts:
+            raise RuntimeError('Rear lens source topology changed: ' + obj.name)
+        matrix = inverse @ obj.matrix_world
+        points = [matrix @ vertex.co for vertex in mesh.vertices]
+        source_slots = {i for i, mat in enumerate(mesh.materials)
+                        if mat and _source_material_name(mat) == source_material}
+        if len(source_slots) != 1:
+            raise RuntimeError('Rear lens source material is not unique: ' + obj.name)
+        faces = [poly for poly in mesh.polygons if poly.material_index in source_slots
+                 and all(points[vi].y > 1.5 for vi in poly.vertices)]
+        if len(faces) != expected_faces:
+            raise RuntimeError('Rear lens face partition differs from the locked source: ' + obj.name)
+        chosen = [points[vi] for poly in faces for vi in poly.vertices]
+        bounds = [[min(p[k] for p in chosen) for k in range(3)],
+                  [max(p[k] for p in chosen) for k in range(3)]]
+        if not (bounds[0][1] > 1.8 and bounds[0][2] > .68 and bounds[1][2] < .90):
+            raise RuntimeError('Rear lens selection contains unrelated car geometry')
+        before = shape_hashes(mesh)
+        slots_before = [poly.material_index for poly in mesh.polygons]
+        original = mesh.materials[next(iter(source_slots))]
+        lens = original.copy(); lens.name = 'V01 clean rear ' + role + ' dielectric lens'
+        if lens.node_tree is original.node_tree:
+            raise RuntimeError('Rear lens material copy unexpectedly shares its source node graph')
+        _thin_glass(lens, tint)
+        lens['vehicle_component'] = 'rear_' + role + '_lamp_cover'
+        lens['derivation'] = 'Original rear cover triangles; thin dielectric transmission replaces opaque alpha veil; no emission'
+        lens['source_license'] = 'CC-BY-4.0'; lens['source_author'] = AUTHOR
+        slot = len(mesh.materials); mesh.materials.append(lens)
+        selected = {poly.index for poly in faces}
+        for poly in faces:
+            poly.material_index = slot
+        after = shape_hashes(mesh)
+        unchanged_slots = all(poly.material_index == slots_before[poly.index]
+                              for poly in mesh.polygons if poly.index not in selected)
+        if before != after or not unchanged_slots:
+            raise RuntimeError('Rear lens assignment altered geometry, UV, normals or another material face')
+        records.append({'role': role, 'object': obj.name, 'source_part': source_part,
+            'source_material': source_material, 'source_topology': list(counts),
+            'selected_face_count': len(faces), 'selected_face_ids': sorted(selected),
+            'selected_bounds_car_m': bounds, 'before': before, 'after': after,
+            'all_other_faces_material_unchanged': unchanged_slots,
+            'new_material': lens.name, 'transmission_tint': list(tint),
+            'fresnel_ior': 1.45, 'cover_emission_strength': 0.,
+            'original_source_material_retained': original.name})
+    return {'schema': 'V01_CLEAN_REAR_LAMP_THIN_COVERS_R13',
+        'source_sha256': ASSET_SHA256, 'roles': records,
+        'only_original_clean_rear_lens_material_faces_changed': True,
+        'geometry_camera_world_cabin_glass_front_lights_unchanged': True,
+        'canary_frames': [32, 309, 329], 'front_holdout_frames': [343],
+        'status': 'CANDIDATE_PENDING_GITHUB_REAR_LAMP_VISUAL_AND_MOTION_QA',
+        'visual_pass': False, 'motion_pass': False}
+
+
 def _add_source_roof_lining(source, root):
     """Opaque cabin lining derived only from the original curved roof island.
 
@@ -2100,6 +2192,105 @@ def _clean_splitter(root, intake_record=None):
     return objects
 
 
+def _clean_rear_trunk_retention_straps(imported, root):
+    """Two small observed retainers, attached to native trunk triangles.
+
+    F32/F509 resolve two thin strands terminating in rectangular mounts;
+    F309 shows the nearer one on the trunk face below the rear glass. They
+    are not a raised rear wing. Dimensions are a physical prior, pending
+    the same-time rear-view canaries. No body or cabin surface is altered.
+    """
+    from mathutils.bvhtree import BVHTree
+    if root.get('vehicle_state') != 'clean':
+        raise RuntimeError('Rear trunk retainers are restricted to the clean car')
+    source_part = 'Object_12/door_4/GLTF_SceneRootNode/root/Sketchfab_model'
+    owners = [obj for obj in imported if obj.type == 'MESH'
+              and obj.get('sourcePart') == source_part
+              and (len(obj.data.vertices), len(obj.data.polygons)) == (5889, 8117)]
+    if len(owners) != 1:
+        raise RuntimeError('Rear trunk retainers need the unique native body source')
+    body = owners[0]; source = body.data
+    before = _position_hash(source)
+    matrix = root.matrix_world.inverted() @ body.matrix_world
+    points = [matrix @ v.co for v in source.vertices]
+    source.calc_loop_triangles()
+    triangles = [tuple(t.vertices) for t in source.loop_triangles
+                 if min(points[i].y for i in t.vertices) > 1.5
+                 and min(points[i].z for i in t.vertices) < 1.06
+                 and max(points[i].z for i in t.vertices) > .84]
+    if not triangles:
+        raise RuntimeError('Native rear trunk triangle surface was not found')
+    surface = BVHTree.FromPolygons(points, triangles, all_triangles=True)
+    steel = bpy.data.materials.new('V01 rear trunk retention steel')
+    _set(steel, 'Base Color', (.24, .255, .265, 1))
+    _set(steel, 'Metallic', .85); _set(steel, 'Roughness', .29)
+    _set(steel, 'Emission Strength', 0)
+    objects, records = [], []
+    for side in (-1, 1):
+        vertices, faces, samples = [], [], []
+        def contact(x, z, clearance):
+            hit, normal, index, distance = surface.ray_cast(
+                Vector((x, 2.5, z)), Vector((0, -1, 0)), 1.)
+            if hit is None or normal.y < .1 or not 1.8 < hit.y < 2.2:
+                raise RuntimeError('Rear retention anchor missed the native trunk')
+            point = hit + normal * clearance
+            samples.append({'position': list(point), 'source_contact': list(hit),
+                            'source_triangle': list(triangles[index]),
+                            'normal': list(normal), 'clearance_m': clearance})
+            return point
+        # Every ribbon vertex follows the actual curved trunk; 1.2 mm outer
+        # clearance and 1.4 mm thickness prevent coplanar flicker or floating
+        # rods. The bottom mount overlaps the strand by 8 mm.
+        centers = [(side * (.285 + .003 * math.sin(math.pi * i / 12)),
+                    1.002 - .125 * i / 12) for i in range(13)]
+        for clearance in (.0012, .0026):
+            for x, z in centers:
+                vertices.extend(tuple(contact(x + dx, z, clearance))
+                                for dx in (-.0023, .0023))
+        count = 2 * len(centers)
+        for i in range(len(centers) - 1):
+            a = 2 * i; b = a + 2
+            faces.extend([(a, b, b+1, a+1),
+                          (count+a, count+a+1, count+b+1, count+b),
+                          (a, count+a, count+b, b),
+                          (a+1, b+1, count+b+1, count+a+1)])
+        faces.extend([(0, 1, count+1, count),
+                      (count-2, 2*count-2, 2*count-1, count-1)])
+        for z, half_width, half_height in ((.877, .020, .008), (1.002, .006, .005)):
+            start = len(vertices)
+            for clearance in (.0006, .0028):
+                vertices.extend(tuple(contact(side*.285 + dx, z+dz, clearance))
+                                for dx, dz in ((-half_width,-half_height),
+                                               (half_width,-half_height),
+                                               (half_width,half_height),
+                                               (-half_width,half_height)))
+            faces.extend(tuple(start+k for k in f) for f in
+                         ((0,1,2,3),(4,7,6,5),(0,4,5,1),
+                          (1,5,6,2),(2,6,7,3),(3,7,4,0)))
+        mesh = bpy.data.meshes.new('V01 surface-bound rear trunk retainer mesh')
+        mesh.from_pydata(vertices, [], faces); mesh.materials.append(steel); mesh.update()
+        obj = bpy.data.objects.new('V01 rear trunk retainer ' + str(side), mesh)
+        bpy.context.scene.collection.objects.link(obj); obj.parent = root
+        obj['derivation'] = 'F32/F309/F509 observed thin trunk retainer, bound to licensed native body triangles'
+        obj['asset_license'] = 'CC-BY-4.0'; obj['asset_author'] = AUTHOR
+        objects.append(obj)
+        records.append({'object': obj.name, 'side': side,
+                        'source_contacts': samples, 'mesh_sha256': _position_hash(mesh),
+                        'strand_width_m': .0046, 'strand_thickness_m': .0014,
+                        'bottom_mount_size_xz_m': [.040, .016]})
+    after = _position_hash(source)
+    if before != after:
+        raise RuntimeError('Adding rear trunk retainers altered the native body')
+    return objects, {'schema': 'V01_CLEAN_REAR_TRUNK_RETAINERS_R13',
+        'source_part': source_part, 'source_sha256': ASSET_SHA256,
+        'source_body_positions_before': before, 'source_body_positions_after': after,
+        'reference_frames': [32, 309, 509], 'retainers': records,
+        'rear_wing_added': False, 'cabin_glass_roofliner_unchanged': True,
+        'canary_frames': [32, 309, 509], 'front_holdout_frames': [343],
+        'status': 'CANDIDATE_PENDING_GITHUB_S02_S16_S23_VISUAL_AND_MOTION_QA',
+        'visual_pass': False, 'motion_pass': False}
+
+
 def _rear_registration_plate(root):
     """Observed rear plate, fitted inside the actual source trunk recess.
 
@@ -2340,6 +2531,7 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
         diagnostics['clean_intake_grille']=_align_clean_intake_grille(imported)
         optic_additions,diagnostics['clean_front_optics']=_clean_front_optics(imported,root)
         imported.extend(optic_additions)
+        diagnostics['clean_rear_lamp_lenses'] = _clean_rear_lamp_lenses(imported, root)
     imported.extend(interior_additions)
     imported.extend(dirty_additions)
     diagnostics['thin_sheet_fresnel']=[{
@@ -2421,6 +2613,9 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
         plate_objects, plate_record = _rear_registration_plate(root)
         imported.extend(plate_objects)
         diagnostics['rear_plate'] = plate_record
+        retainer_objects, retainer_record = _clean_rear_trunk_retention_straps(imported, root)
+        imported.extend(retainer_objects)
+        diagnostics['rear_trunk_retainers'] = retainer_record
     # S11 (dirty) retains all wheels. S12 (bare metal) shows the passenger-front
     # wheel removed, then rolled upright toward the empty arch by the owner.
     if state == 'repair':

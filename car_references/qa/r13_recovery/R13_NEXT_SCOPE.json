@@ -1,0 +1,96 @@
+{
+  "schema": "CAR_R13_BOUNDED_CAUSAL_CANDIDATES_01",
+  "parent": "2e08be8296743076966b79fed4ead8dcd316d611",
+  "stage": "V01_ENV_OPEN",
+  "full_video_qa_rounds": 0,
+  "candidates": {
+    "dirty_contract_recovery": {
+      "actual_failed_run": 49221066081,
+      "frames": [
+        195,
+        210,
+        226
+      ],
+      "cause": "Material helper changed overall revision while frozen winding consumed it as an optics revision. Separate exact optics_revision preserves old optic contract; no normal/geometry tolerance changed."
+    },
+    "clean_coat": {
+      "risk_frames": [
+        52,
+        181,
+        290
+      ],
+      "one_shader_input": "Coat Weight .48 to .12",
+      "preserve": [
+        "red pigment",
+        "metallic.36",
+        "roughness.18",
+        "coatroughness.12",
+        "R12Y world patch",
+        "SUN",
+        "camera",
+        "geometry",
+        "normals"
+      ],
+      "evidence": "ACTUAL_R12Y_PAINT_FACTOR_FINDINGS.md",
+      "hypothesis_only": true
+    },
+    "coastal_low_bank": {
+      "frames": [
+        300,
+        316,
+        329
+      ],
+      "old_support_RF": [
+        [
+          0.35,
+          1.75
+        ],
+        [
+          0.9,
+          0.65
+        ]
+      ],
+      "new_support_RF": [
+        [
+          0.35,
+          2.2
+        ],
+        [
+          0.9,
+          1.25
+        ]
+      ],
+      "actual_failure": "Old finite bank contribution is zero below approximately native y400 at300/309/316; observed middle-sky cloud structure survives there.",
+      "preserve": [
+        "licensed4Ksourcepixels",
+        "allopacitymaxima",
+        "cloudadvection",
+        "highcirrus",
+        "worldlights",
+        "solarpath"
+      ]
+    },
+    "coastal_finishing": {
+      "frames": [
+        300,
+        316,
+        329
+      ],
+      "changes": [
+        "Sun-driven Fog Glow size7 to9, threshold10 preserved",
+        "Physical paving retains licensedtexture and mapping, with warmer brown albedo"
+      ],
+      "preserve": [
+        "exposure",
+        "geometry",
+        "camera",
+        "solarposition",
+        "radiancebounds"
+      ],
+      "hypothesis_only": true
+    }
+  },
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false
+}

@@ -53,3 +53,14 @@ Actual W F195/F210/F226 and their matching private reference frames show excessi
 Next bounded GitHub request:195/210/226 material risk/holdout;290 resumed component probe after successful native run49197079760;387 integrated phone/currency recovery;393 cabin entrance;401 cleared-currency holdout. All720x1280/32samples; not final resolution. Need actual PNG, packed-scene and boundary-motion review before expansion.
 
 Full current video QA rounds:0. Visual/motion/environment pass:false. Other open defects: clean reflections/context, beach rear glass/lighting, S23 camera/trajectory/world registration and continuous motion, S24 depths/FX, cabin/phone appearance. Do not start V02 until full V01 environment acceptance.
+
+
+## R13B — actual integrated currency recovered; next bounded visual candidates
+
+R13 run49221066081 produced actual F290/F387/F393/F401. Native FX binding, PNG/EXR/mask hashes and packed reopen pixel/resource equality are verified for387/393/401. This is construction success only: actual same-time imagery still shows currency distribution/contrast, phone capture warmth and cabin differences. No visual or motion gate passes. Three dirty frames failed before rendering because the winding consumer read the overall material revision as the frozen optical revision. Producer now exposes optics_revision and consumer validates that field, falling back to legacy revision; exact native geometry/normal/optical bounds are unchanged. Do not rerun the obsolete failed source.
+
+R12Q/Y F181 same-render passes show retained weather improvements (pale-pixel count2200→1423, not a similarity score); remaining neutral hood radiance is97.52% glossy and87.62% WORLD in the measured selection. New one-factor clean coat weight .48→.12 is a hypothesis. Apply after intake construction to cover every effective body/intake material slot. Preserve red pigment, metallic/base roughness, normal geometry, camera, physical sun and previous world improvements. Actual native52/181/290 are required before accepting.
+
+Rear lens candidate uses only existing clear/red cover faces and native thin transmission. Two narrow trunk retainers follow source body triangles; source32/309/509 supports retainers, not a high GT wing. Cross-view32 plus300/316/329 review attachment and lamp-off state. Glass/roof lining remains unchanged pending a demonstrated shape defect. S16 lower cloud bank support is extended within the existing physical cloud field; size9 native solar glare and warm paving are scoped candidates. Source bounds/hash pins are updated explicitly, not disabled.
+
+Next request32/52/181/195/210/226/290/300/316/329 at720×1280/32samples, max10 independent runners,181 only receives same-render component sidecars. This is still V01_ENV_OPEN. No final actors, V02 production, full-video QA, motion acceptance, 90% assertion or final delivery is claimed. The S23 joint trajectory/camera fit is independently in progress and excluded from this request.

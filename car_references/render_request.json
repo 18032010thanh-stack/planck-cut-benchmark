@@ -1,20 +1,23 @@
 {
-  "request_id": "v01_r13_currency_name_recovery_and_dirty_material_hierarchy",
+  "request_id": "v01_r13b_scoped_paint_cloud_rear_optics_and_dirty_recovery",
   "stage": "env_canary",
   "frames": [
+    32,
+    52,
+    181,
     195,
     210,
     226,
     290,
-    387,
-    393,
-    401
+    300,
+    316,
+    329
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 7,
+  "max_parallel": 10,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -22,11 +25,38 @@
   "chunks": [
     {
       "frames": [
+        32
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        52
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        181
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        850
+      ]
+    },
+    {
+      "frames": [
         195
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        550
+        650
       ]
     },
     {
@@ -35,7 +65,7 @@
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        550
+        650
       ]
     },
     {
@@ -44,7 +74,7 @@
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        550
+        650
       ]
     },
     {
@@ -53,101 +83,75 @@
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        550
+        650
       ]
     },
     {
       "frames": [
-        387
+        300
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        1200
+        650
       ]
     },
     {
       "frames": [
-        393
+        316
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        1200
+        650
       ]
     },
     {
       "frames": [
-        401
+        329
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        1200
+        650
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
-  "native_construction_gate": {
-    "optical_and_coastal": {
-      "run_id": 49196065624,
-      "git_sha": "b761819129471fa6d19b6461cc47e81db743ad63",
-      "verified_frames": [
-        36,
-        52,
-        181,
-        300,
-        309,
-        316,
-        329
-      ]
-    },
-    "currency": {
-      "run_id": 49195323640,
-      "git_sha": "04d4b51599271cf09eeb7bd2e16c6c85f419ca27",
-      "verified_frames": [
-        383,
-        387,
-        390,
-        392,
-        393,
-        394,
-        400,
-        401,
-        402
-      ],
-      "first_actual_integrated_capture_only": 387
-    },
-    "campus_component_recovered": {
-      "run_id": 49197079760,
-      "git_sha": "3c01d8ec2c92807d6a13a7794984d251f9d591a7",
-      "verified_frames": [
-        290
-      ]
-    }
-  },
   "component_probe_frames": [
-    290
+    181
   ],
-  "recovery_of": {
-    "run_id": 49197079754,
-    "git_sha": "3c01d8ec2c92807d6a13a7794984d251f9d591a7",
-    "failed_frame": 387,
-    "reason": "Exact native .blend evidence: bNode.name[64] truncates the old 70-byte AlphaOver name, so the full-name verification lookup necessarily fails."
-  },
   "quality_scope": {
-    "dirty_material": [
+    "clean_coat_single_factor": [
+      52,
+      181,
+      290
+    ],
+    "dirty_contract_recovery": [
       195,
       210,
       226
     ],
-    "currency_integration": [
-      387,
-      393,
-      401
+    "coastal_cloud_surface_solar": [
+      300,
+      316,
+      329
     ],
-    "existing_component_candidate": [
-      290
+    "rear_lens_and_trunk_retainers": [
+      32,
+      300,
+      316,
+      329
     ],
     "full_video_qa_rounds": 0,
     "visual_pass": false,
     "motion_pass": false
+  },
+  "recovery_of": {
+    "run_id": 49221066081,
+    "git_sha": "2e08be8296743076966b79fed4ead8dcd316d611",
+    "failed_frames": [
+      195,
+      210,
+      226
+    ],
+    "reason": "Consumer conflated overall dirty material revision and frozen optics revision; explicit optics_revision preserves the verified winding contract."
   }
 }

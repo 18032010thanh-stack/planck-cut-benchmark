@@ -588,7 +588,7 @@ def refine_dirty_kidney_winding(vehicle):
             return record
         raise RuntimeError('Another dirty kidney correction already exists')
     material_record=vehicle.get('diagnostics',{}).get('dirty_state_material_r12')
-    if not material_record or material_record.get('revision')!=MATERIAL_REVISION or not material_record.get('applied'):
+    if not material_record or material_record.get('optics_revision', material_record.get('revision'))!=MATERIAL_REVISION or not material_record.get('applied'):
         raise RuntimeError('Dirty kidney winding must run after the frozen dirty material helper')
     if vehicle.get('source_sha256')!=ASSET_SHA256:
         raise RuntimeError('Dirty kidney vehicle source mismatch')
