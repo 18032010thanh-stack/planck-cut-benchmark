@@ -1,24 +1,10 @@
 {
-  "request_id": "v01_r12u_native_return_camera_currency_and_cabin",
+  "request_id": "v01_r12v_native_dirty_fan_entry_and_actual_reopen",
   "stage": "env_canary",
   "audit_mode": "BUILD_NATIVE_GEOMETRY_ONLY_NO_RENDER",
   "asset_probe": "retain_verified_R12N_cloud_layers_4k",
   "frames": [
-    343,
-    356,
-    382,
-    383,
-    387,
-    390,
-    392,
-    393,
-    394,
-    400,
-    401,
-    402,
-    410,
-    456,
-    466
+    195
   ],
   "frame_count": 623,
   "width": 720,
@@ -26,61 +12,31 @@
   "samples": 32,
   "max_parallel": 1,
   "threads": 4,
-  "chunk_size": 5,
-  "save_blend": false,
+  "chunk_size": 1,
+  "save_blend": true,
   "render_timeout_minutes": 30,
   "chunks": [
     {
       "frames": [
-        343,
-        356,
-        382,
-        383,
-        387
+        195
       ],
       "timeout_minutes": 20,
       "frame_reservation_seconds": [
-        60,
-        60,
-        60,
-        60,
-        60
-      ]
-    },
-    {
-      "frames": [
-        390,
-        392,
-        393,
-        394,
-        400
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        60,
-        60,
-        60,
-        60,
-        60
-      ]
-    },
-    {
-      "frames": [
-        401,
-        402,
-        410,
-        456,
-        466
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        60,
-        60,
-        60,
-        60,
-        60
+        300
       ]
     }
   ],
-  "asset_manifest": "car_references/assets/manifest.json"
+  "asset_manifest": "car_references/assets/manifest.json",
+  "recovery_of": {
+    "run_id": 49191807288,
+    "git_sha": "2083f2e887ac00355a13bfebb597da5dbfb1fdb6",
+    "reason": "Actual T1 six-corner beta-zero encoding dead band at source vertex11642",
+    "deferred_identical_dirty_scopes": [
+      210,
+      226
+    ]
+  },
+  "dirty_normal_diagnostic_frames": [
+    195
+  ]
 }

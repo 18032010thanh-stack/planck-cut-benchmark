@@ -1,0 +1,1521 @@
+{
+  "schema": "V01_R12_S23_VERIFIED_PANEL_AND_HOLDOUT_AUDIT",
+  "status": "READ_ONLY_DIAGNOSIS_NO_TRAJECTORY_OR_STATIC_DERIVATIVE_APPROVAL",
+  "input_sha256": "cfb4acacb89a890ff149e2c6c6e12c40577e260cc606fe2f6a66e324923b4ba0",
+  "script_sha256": "ddc59091619ebaaea6e124d4e9e499db50b28b9bc6a153ba791b284e98e24142",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "native_panel_contract": {
+    "vehicle_module_sha256": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591",
+    "boxes": {
+      "V01 rear plate recessed holder": {
+        "center_m": [
+          0,
+          2.149,
+          0.754
+        ],
+        "size_m": [
+          0.54,
+          0.01,
+          0.126
+        ]
+      },
+      "V01 observed rear registration plate": {
+        "center_m": [
+          0,
+          2.157,
+          0.754
+        ],
+        "size_m": [
+          0.52,
+          0.004,
+          0.11
+        ]
+      },
+      "V01 observed blue PARAGUAY band": {
+        "center_m": [
+          0,
+          2.16,
+          0.793
+        ],
+        "size_m": [
+          0.513,
+          0.0008,
+          0.019
+        ]
+      }
+    },
+    "actual_panel_not_text_bbox": true,
+    "panel_front_face_y_m": 2.159,
+    "text_objects_are_separate_native_FONT_geometry": true
+  },
+  "early_rows": [
+    {
+      "frame": 504,
+      "diagnostic_window_only_pose": {
+        "position_m": [
+          -0.2664133863561575,
+          -1.712013503204377,
+          0.0
+        ],
+        "yaw_rad": -0.44077995473462306
+      },
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            538.0,
+            1156.0
+          ],
+          "projected_pixel": [
+            491.2075833349261,
+            1199.4563119672441
+          ],
+          "error_candidate_minus_source_px": [
+            -46.792416665073915,
+            43.45631196724412
+          ],
+          "measurement_bound_px": 15.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            882.0,
+            1146.0
+          ],
+          "projected_pixel": [
+            849.5094582995752,
+            1189.7899421031866
+          ],
+          "error_candidate_minus_source_px": [
+            -32.49054170042484,
+            43.789942103186604
+          ],
+          "measurement_bound_px": 15.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            479.0,
+            1293.0
+          ],
+          "projected_pixel": [
+            472.46848455088804,
+            1356.3267499394155
+          ],
+          "error_candidate_minus_source_px": [
+            -6.531515449111964,
+            63.32674993941555
+          ],
+          "measurement_bound_px": 14.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            954.0,
+            1285.0
+          ],
+          "projected_pixel": [
+            954.8008049596888,
+            1337.908178701541
+          ],
+          "error_candidate_minus_source_px": [
+            0.8008049596887759,
+            52.90817870154092
+          ],
+          "measurement_bound_px": 14.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        }
+      },
+      "window_fit_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            538.0,
+            1156.0
+          ],
+          "projected_pixel": [
+            541.9244465977804,
+            1158.5779819357786
+          ],
+          "error_candidate_minus_source_px": [
+            3.9244465977803884,
+            2.5779819357785527
+          ],
+          "measurement_bound_px": 15.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            882.0,
+            1146.0
+          ],
+          "projected_pixel": [
+            873.5738893476904,
+            1161.5114948872535
+          ],
+          "error_candidate_minus_source_px": [
+            -8.426110652309603,
+            15.511494887253548
+          ],
+          "measurement_bound_px": 15.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            479.0,
+            1293.0
+          ],
+          "projected_pixel": [
+            496.848896078788,
+            1290.2964287946595
+          ],
+          "error_candidate_minus_source_px": [
+            17.848896078788016,
+            -2.703571205340495
+          ],
+          "measurement_bound_px": 14.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            954.0,
+            1285.0
+          ],
+          "projected_pixel": [
+            939.8930356406066,
+            1295.7626500892952
+          ],
+          "error_candidate_minus_source_px": [
+            -14.106964359393373,
+            10.76265008929522
+          ],
+          "measurement_bound_px": 14.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        }
+      },
+      "window_fit_component_rms_px": 11.036227589159546,
+      "legacy_independent_wheel_holdout_rms_px": null,
+      "window_fit_independent_wheel_holdout_rms_px": null,
+      "window_translation_residual_px": [
+        -0.18993308378364304,
+        6.537138926746707
+      ],
+      "window_centred_shape_residual_rms_px": 10.020638175175025,
+      "retained_native_panel_centred_shape_rms_px": 15.386071341729648,
+      "panel_dimensions_at_window_only_pose": {
+        "width_height_m": [
+          0.4167986914514783,
+          0.12948147230707174
+        ],
+        "aspect": 3.2189832570255263,
+        "centred_shape_component_rms_px": 2.313779388360974,
+        "panel_centre_error_px": [
+          -12.678185096068432,
+          -4.302323917882859
+        ],
+        "interpretation": "Pose-dependent dimensions; not recovered physical dimensions"
+      }
+    },
+    {
+      "frame": 508,
+      "diagnostic_window_only_pose": {
+        "position_m": [
+          -0.4069884884906633,
+          -3.992733383368558,
+          0.0
+        ],
+        "yaw_rad": -0.518449362847401
+      },
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            382.0,
+            1068.0
+          ],
+          "projected_pixel": [
+            431.57148852258683,
+            1086.412365484068
+          ],
+          "error_candidate_minus_source_px": [
+            49.57148852258683,
+            18.412365484068005
+          ],
+          "measurement_bound_px": 12.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            613.0,
+            1066.0
+          ],
+          "projected_pixel": [
+            672.398692751259,
+            1099.2597947532179
+          ],
+          "error_candidate_minus_source_px": [
+            59.39869275125898,
+            33.259794753217875
+          ],
+          "measurement_bound_px": 12.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            303.0,
+            1161.0
+          ],
+          "projected_pixel": [
+            349.0627740377539,
+            1173.1844852730337
+          ],
+          "error_candidate_minus_source_px": [
+            46.06277403775391,
+            12.184485273033715
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            630.0,
+            1159.0
+          ],
+          "projected_pixel": [
+            657.7518635505943,
+            1195.6931739231936
+          ],
+          "error_candidate_minus_source_px": [
+            27.751863550594294,
+            36.693173923193626
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            770.0,
+            1332.0
+          ],
+          "projected_pixel": [
+            743.5527949427672,
+            1362.3840417842168
+          ],
+          "error_candidate_minus_source_px": [
+            -26.44720505723285,
+            30.384041784216834
+          ],
+          "measurement_bound_px": 12.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            850.0,
+            1273.0
+          ],
+          "projected_pixel": [
+            835.0474030676899,
+            1268.973234534284
+          ],
+          "error_candidate_minus_source_px": [
+            -14.952596932310144,
+            -4.0267654657159255
+          ],
+          "measurement_bound_px": 12.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        }
+      },
+      "window_fit_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            382.0,
+            1068.0
+          ],
+          "projected_pixel": [
+            374.4693079052419,
+            1073.5859490215603
+          ],
+          "error_candidate_minus_source_px": [
+            -7.530692094758081,
+            5.585949021560282
+          ],
+          "measurement_bound_px": 12.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            613.0,
+            1066.0
+          ],
+          "projected_pixel": [
+            609.6978909139896,
+            1077.9794265331652
+          ],
+          "error_candidate_minus_source_px": [
+            -3.3021090860104323,
+            11.979426533165224
+          ],
+          "measurement_bound_px": 12.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            303.0,
+            1161.0
+          ],
+          "projected_pixel": [
+            318.2773636910341,
+            1156.9929838724956
+          ],
+          "error_candidate_minus_source_px": [
+            15.277363691034111,
+            -4.007016127504357
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            630.0,
+            1159.0
+          ],
+          "projected_pixel": [
+            621.9334113614933,
+            1164.6681646364839
+          ],
+          "error_candidate_minus_source_px": [
+            -8.066588638506687,
+            5.66816463648388
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            770.0,
+            1332.0
+          ],
+          "projected_pixel": [
+            685.6535730765644,
+            1314.6400778234688
+          ],
+          "error_candidate_minus_source_px": [
+            -84.34642692343562,
+            -17.3599221765312
+          ],
+          "measurement_bound_px": 12.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            850.0,
+            1273.0
+          ],
+          "projected_pixel": [
+            686.6381722219058,
+            1235.853372068479
+          ],
+          "error_candidate_minus_source_px": [
+            -163.36182777809415,
+            -37.146627931520925
+          ],
+          "measurement_bound_px": 12.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        }
+      },
+      "window_fit_component_rms_px": 8.580331408083234,
+      "legacy_independent_wheel_holdout_rms_px": 21.577996000673757,
+      "window_fit_independent_wheel_holdout_rms_px": 94.18418839487897,
+      "window_translation_residual_px": [
+        -0.9055065320602722,
+        4.806631015926257
+      ],
+      "window_centred_shape_residual_rms_px": 7.85240505648464,
+      "retained_native_panel_centred_shape_rms_px": 9.478531308544778,
+      "panel_dimensions_at_window_only_pose": {
+        "width_height_m": [
+          0.4251211996381114,
+          0.12956328232791509
+        ],
+        "aspect": 3.2811857804139377,
+        "centred_shape_component_rms_px": 2.0459102840790653,
+        "panel_centre_error_px": [
+          22.654760736632852,
+          -12.603808915895115
+        ],
+        "interpretation": "Pose-dependent dimensions; not recovered physical dimensions"
+      }
+    },
+    {
+      "frame": 512,
+      "diagnostic_window_only_pose": {
+        "position_m": [
+          -1.8246833474328386,
+          -7.109584359933256,
+          0.0
+        ],
+        "yaw_rad": -0.6686302425948916
+      },
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            447.0,
+            998.0
+          ],
+          "projected_pixel": [
+            472.43621505419014,
+            1015.5810538085769
+          ],
+          "error_candidate_minus_source_px": [
+            25.436215054190143,
+            17.58105380857694
+          ],
+          "measurement_bound_px": 9.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            625.0,
+            1002.0
+          ],
+          "projected_pixel": [
+            601.5129676067461,
+            1027.9107094318533
+          ],
+          "error_candidate_minus_source_px": [
+            -23.487032393253912,
+            25.91070943185332
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            382.0,
+            1058.0
+          ],
+          "projected_pixel": [
+            391.4051915380828,
+            1065.927383181956
+          ],
+          "error_candidate_minus_source_px": [
+            9.405191538082818,
+            7.927383181955975
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            601.0,
+            1060.0
+          ],
+          "projected_pixel": [
+            546.5294110066338,
+            1085.977729846891
+          ],
+          "error_candidate_minus_source_px": [
+            -54.470588993366164,
+            25.977729846890952
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            700.0,
+            1191.0
+          ],
+          "projected_pixel": [
+            624.1061046301173,
+            1209.7136375462123
+          ],
+          "error_candidate_minus_source_px": [
+            -75.89389536988267,
+            18.71363754621234
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            879.0,
+            1184.0
+          ],
+          "projected_pixel": [
+            872.5744373096294,
+            1189.8009526944113
+          ],
+          "error_candidate_minus_source_px": [
+            -6.425562690370612,
+            5.800952694411308
+          ],
+          "measurement_bound_px": 12.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        }
+      },
+      "window_fit_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            447.0,
+            998.0
+          ],
+          "projected_pixel": [
+            447.44892266076914,
+            1007.444557324802
+          ],
+          "error_candidate_minus_source_px": [
+            0.4489226607691421,
+            9.444557324801963
+          ],
+          "measurement_bound_px": 9.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            625.0,
+            1002.0
+          ],
+          "projected_pixel": [
+            603.8285837182806,
+            1011.972337654236
+          ],
+          "error_candidate_minus_source_px": [
+            -21.171416281719416,
+            9.972337654235957
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            382.0,
+            1058.0
+          ],
+          "projected_pixel": [
+            400.07616241848643,
+            1058.462801467422
+          ],
+          "error_candidate_minus_source_px": [
+            18.076162418486433,
+            0.4628014674219685
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            601.0,
+            1060.0
+          ],
+          "projected_pixel": [
+            596.0378551224675,
+            1065.9633621829266
+          ],
+          "error_candidate_minus_source_px": [
+            -4.962144877532523,
+            5.96336218292663
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            700.0,
+            1191.0
+          ],
+          "projected_pixel": [
+            649.2673341658935,
+            1174.3004131071505
+          ],
+          "error_candidate_minus_source_px": [
+            -50.732665834106456,
+            -16.69958689284954
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            879.0,
+            1184.0
+          ],
+          "projected_pixel": [
+            714.6794759306109,
+            1148.312906862536
+          ],
+          "error_candidate_minus_source_px": [
+            -164.32052406938908,
+            -35.68709313746399
+          ],
+          "measurement_bound_px": 12.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        }
+      },
+      "window_fit_component_rms_px": 11.314945777426972,
+      "legacy_independent_wheel_holdout_rms_px": 39.32245698286282,
+      "window_fit_independent_wheel_holdout_rms_px": 88.21491205015687,
+      "window_translation_residual_px": [
+        -1.9021190199990912,
+        6.46076465734663
+      ],
+      "window_centred_shape_residual_rms_px": 10.263928564842102,
+      "retained_native_panel_centred_shape_rms_px": 6.526430728759132,
+      "panel_dimensions_at_window_only_pose": {
+        "width_height_m": [
+          0.4144502872082731,
+          0.13578541842539232
+        ],
+        "aspect": 3.0522444310616015,
+        "centred_shape_component_rms_px": 0.4981078911130927,
+        "panel_centre_error_px": [
+          31.69875072403454,
+          -9.371088741692802
+        ],
+        "interpretation": "Pose-dependent dimensions; not recovered physical dimensions"
+      }
+    },
+    {
+      "frame": 515,
+      "diagnostic_window_only_pose": {
+        "position_m": [
+          -4.039671526683474,
+          -10.104549655986776,
+          0.0
+        ],
+        "yaw_rad": -0.8522525339167274
+      },
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            589.0,
+            962.0
+          ],
+          "projected_pixel": [
+            584.0833921914125,
+            976.7508112541162
+          ],
+          "error_candidate_minus_source_px": [
+            -4.916607808587514,
+            14.750811254116229
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            710.0,
+            970.0
+          ],
+          "projected_pixel": [
+            643.0978373727428,
+            985.6122566818825
+          ],
+          "error_candidate_minus_source_px": [
+            -66.90216262725721,
+            15.612256681882513
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            523.0,
+            1005.0
+          ],
+          "projected_pixel": [
+            515.8837524532474,
+            1009.7822103947858
+          ],
+          "error_candidate_minus_source_px": [
+            -7.116247546752561,
+            4.782210394785807
+          ],
+          "measurement_bound_px": 6.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            681.0,
+            1014.0
+          ],
+          "projected_pixel": [
+            582.3591336719912,
+            1023.4952940727877
+          ],
+          "error_candidate_minus_source_px": [
+            -98.64086632800877,
+            9.495294072787715
+          ],
+          "measurement_bound_px": 6.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            754.0,
+            1117.0
+          ],
+          "projected_pixel": [
+            640.150294166816,
+            1116.4393700842295
+          ],
+          "error_candidate_minus_source_px": [
+            -113.84970583318398,
+            -0.5606299157705052
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            945.0,
+            1132.0
+          ],
+          "projected_pixel": [
+            926.6808629577499,
+            1131.3238293778334
+          ],
+          "error_candidate_minus_source_px": [
+            -18.319137042250077,
+            -0.6761706221666373
+          ],
+          "measurement_bound_px": 14.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        }
+      },
+      "window_fit_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            589.0,
+            962.0
+          ],
+          "projected_pixel": [
+            580.4527309268101,
+            973.1433036687147
+          ],
+          "error_candidate_minus_source_px": [
+            -8.54726907318991,
+            11.14330366871468
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            710.0,
+            970.0
+          ],
+          "projected_pixel": [
+            692.2552750655807,
+            977.2402449240288
+          ],
+          "error_candidate_minus_source_px": [
+            -17.74472493441931,
+            7.240244924028843
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            523.0,
+            1005.0
+          ],
+          "projected_pixel": [
+            538.9352438458477,
+            1008.6030443842352
+          ],
+          "error_candidate_minus_source_px": [
+            15.935243845847708,
+            3.6030443842352042
+          ],
+          "measurement_bound_px": 6.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            681.0,
+            1014.0
+          ],
+          "projected_pixel": [
+            676.3202085928086,
+            1015.1777522262597
+          ],
+          "error_candidate_minus_source_px": [
+            -4.679791407191374,
+            1.177752226259713
+          ],
+          "measurement_bound_px": 6.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            754.0,
+            1117.0
+          ],
+          "projected_pixel": [
+            720.8806872981388,
+            1098.5375847002704
+          ],
+          "error_candidate_minus_source_px": [
+            -33.11931270186119,
+            -18.462415299729628
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            945.0,
+            1132.0
+          ],
+          "projected_pixel": [
+            814.7417793045818,
+            1094.1689816640398
+          ],
+          "error_candidate_minus_source_px": [
+            -130.25822069541823,
+            -37.83101833596015
+          ],
+          "measurement_bound_px": 14.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        }
+      },
+      "window_fit_component_rms_px": 10.336385417564404,
+      "legacy_independent_wheel_holdout_rms_px": 57.65873267096668,
+      "window_fit_independent_wheel_holdout_rms_px": 70.42041546954866,
+      "window_translation_residual_px": [
+        -3.759135392238221,
+        5.79108630080961
+      ],
+      "window_centred_shape_residual_rms_px": 9.110816307013149,
+      "retained_native_panel_centred_shape_rms_px": 3.5991599327954185,
+      "panel_dimensions_at_window_only_pose": {
+        "width_height_m": [
+          0.45312453282739057,
+          0.15965489740601085
+        ],
+        "aspect": 2.838149910773303,
+        "centred_shape_component_rms_px": 0.5738733342820661,
+        "panel_centre_error_px": [
+          27.699508352894327,
+          -8.947564287849673
+        ],
+        "interpretation": "Pose-dependent dimensions; not recovered physical dimensions"
+      }
+    },
+    {
+      "frame": 518,
+      "diagnostic_window_only_pose": {
+        "position_m": [
+          -6.901930630705778,
+          -12.755587885434997,
+          0.0
+        ],
+        "yaw_rad": -0.7719455724541759
+      },
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            754.0,
+            950.0
+          ],
+          "projected_pixel": [
+            755.0166826344622,
+            962.0519121646564
+          ],
+          "error_candidate_minus_source_px": [
+            1.0166826344621995,
+            12.051912164656414
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            861.0,
+            959.0
+          ],
+          "projected_pixel": [
+            836.9342851763253,
+            966.859347406839
+          ],
+          "error_candidate_minus_source_px": [
+            -24.06571482367474,
+            7.859347406838992
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            719.0,
+            980.0
+          ],
+          "projected_pixel": [
+            708.8857089590136,
+            990.3315014327604
+          ],
+          "error_candidate_minus_source_px": [
+            -10.114291040986359,
+            10.331501432760433
+          ],
+          "measurement_bound_px": 7.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            854.0,
+            989.0
+          ],
+          "projected_pixel": [
+            807.0278741656957,
+            997.854739333405
+          ],
+          "error_candidate_minus_source_px": [
+            -46.97212583430428,
+            8.85473933340495
+          ],
+          "measurement_bound_px": 7.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            911.0,
+            1077.0
+          ],
+          "projected_pixel": [
+            851.2429210953936,
+            1071.241059610904
+          ],
+          "error_candidate_minus_source_px": [
+            -59.757078904606374,
+            -5.758940389096097
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            1008.0,
+            1087.0
+          ],
+          "projected_pixel": [
+            1003.3075638955437,
+            1078.754357639964
+          ],
+          "error_candidate_minus_source_px": [
+            -4.692436104456306,
+            -8.245642360036072
+          ],
+          "measurement_bound_px": 14.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        }
+      },
+      "window_fit_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            754.0,
+            950.0
+          ],
+          "projected_pixel": [
+            755.2608363369371,
+            957.5383472557041
+          ],
+          "error_candidate_minus_source_px": [
+            1.2608363369371318,
+            7.538347255704139
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            861.0,
+            959.0
+          ],
+          "projected_pixel": [
+            852.1888985306707,
+            959.8227044918597
+          ],
+          "error_candidate_minus_source_px": [
+            -8.811101469329287,
+            0.8227044918596675
+          ],
+          "measurement_bound_px": 8.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            719.0,
+            980.0
+          ],
+          "projected_pixel": [
+            729.9387215443712,
+            985.7697396622015
+          ],
+          "error_candidate_minus_source_px": [
+            10.93872154437122,
+            5.769739662201459
+          ],
+          "measurement_bound_px": 7.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            854.0,
+            989.0
+          ],
+          "projected_pixel": [
+            848.9831714879418,
+            989.3940175418614
+          ],
+          "error_candidate_minus_source_px": [
+            -5.016828512058169,
+            0.39401754186144444
+          ],
+          "measurement_bound_px": 7.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            911.0,
+            1077.0
+          ],
+          "projected_pixel": [
+            879.8578311769381,
+            1056.4087139507549
+          ],
+          "error_candidate_minus_source_px": [
+            -31.142168823061866,
+            -20.591286049245127
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            1008.0,
+            1087.0
+          ],
+          "projected_pixel": [
+            919.2132882851544,
+            1058.3123298460341
+          ],
+          "error_candidate_minus_source_px": [
+            -88.78671171484564,
+            -28.687670153965882
+          ],
+          "measurement_bound_px": 14.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        }
+      },
+      "window_fit_component_rms_px": 6.274931098600127,
+      "legacy_independent_wheel_holdout_rms_px": 30.389486044274182,
+      "window_fit_independent_wheel_holdout_rms_px": 50.249125206723185,
+      "window_translation_residual_px": [
+        -0.4070930250197762,
+        3.6312022379066775
+      ],
+      "window_centred_shape_residual_rms_px": 5.718311208773084,
+      "retained_native_panel_centred_shape_rms_px": 2.4210877864460136,
+      "panel_dimensions_at_window_only_pose": {
+        "width_height_m": [
+          0.47400861477441625,
+          0.1508474757500105
+        ],
+        "aspect": 3.142303922671926,
+        "centred_shape_component_rms_px": 0.9935652313612844,
+        "panel_centre_error_px": [
+          19.740424100665564,
+          -6.806472187962527
+        ],
+        "interpretation": "Pose-dependent dimensions; not recovered physical dimensions"
+      }
+    },
+    {
+      "frame": 522,
+      "diagnostic_window_only_pose": {
+        "position_m": [
+          -10.607089839368149,
+          -17.257090950479427,
+          0.0
+        ],
+        "yaw_rad": -0.4968223815193944
+      },
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            865.0,
+            934.0
+          ],
+          "projected_pixel": [
+            876.7418127941476,
+            954.5442447855742
+          ],
+          "error_candidate_minus_source_px": [
+            11.741812794147563,
+            20.544244785574165
+          ],
+          "measurement_bound_px": 9.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            965.0,
+            942.0
+          ],
+          "projected_pixel": [
+            958.0975517180038,
+            953.9384508195609
+          ],
+          "error_candidate_minus_source_px": [
+            -6.902448281996158,
+            11.938450819560899
+          ],
+          "measurement_bound_px": 9.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            863.0,
+            958.0
+          ],
+          "projected_pixel": [
+            884.6977545929024,
+            979.269213477457
+          ],
+          "error_candidate_minus_source_px": [
+            21.697754592902356,
+            21.269213477457015
+          ],
+          "measurement_bound_px": 9.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            983.0,
+            966.0
+          ],
+          "projected_pixel": [
+            984.5909233501116,
+            978.3122055700203
+          ],
+          "error_candidate_minus_source_px": [
+            1.5909233501115523,
+            12.312205570020296
+          ],
+          "measurement_bound_px": 9.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "rear_left_cap": {
+          "source_pixel": [
+            827.0,
+            1027.0
+          ],
+          "projected_pixel": [
+            854.5696085076233,
+            1035.8275019864654
+          ],
+          "error_candidate_minus_source_px": [
+            27.569608507623343,
+            8.82750198646545
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        },
+        "front_left_cap": {
+          "source_pixel": [
+            786.0,
+            1012.0
+          ],
+          "projected_pixel": [
+            789.1340918983387,
+            1016.1910593717969
+          ],
+          "error_candidate_minus_source_px": [
+            3.1340918983387382,
+            4.191059371796882
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        }
+      },
+      "window_fit_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            865.0,
+            934.0
+          ],
+          "projected_pixel": [
+            878.5819440476782,
+            944.9786122330137
+          ],
+          "error_candidate_minus_source_px": [
+            13.581944047678235,
+            10.978612233013678
+          ],
+          "measurement_bound_px": 9.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            965.0,
+            942.0
+          ],
+          "projected_pixel": [
+            956.1330852362369,
+            945.4454709047898
+          ],
+          "error_candidate_minus_source_px": [
+            -8.866914763763134,
+            3.4454709047897722
+          ],
+          "measurement_bound_px": 9.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            863.0,
+            958.0
+          ],
+          "projected_pixel": [
+            873.2199789753448,
+            966.5407936707018
+          ],
+          "error_candidate_minus_source_px": [
+            10.219978975344816,
+            8.54079367070176
+          ],
+          "measurement_bound_px": 9.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            983.0,
+            966.0
+          ],
+          "projected_pixel": [
+            968.3364823697307,
+            967.274109303259
+          ],
+          "error_candidate_minus_source_px": [
+            -14.663517630269325,
+            1.2741093032590243
+          ],
+          "measurement_bound_px": 9.0,
+          "independent_holdout": false,
+          "rigid_fit_eligible": true
+        },
+        "rear_left_cap": {
+          "source_pixel": [
+            827.0,
+            1027.0
+          ],
+          "projected_pixel": [
+            853.3902277327643,
+            1016.51499062525
+          ],
+          "error_candidate_minus_source_px": [
+            26.390227732764288,
+            -10.485009374750007
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        },
+        "front_left_cap": {
+          "source_pixel": [
+            786.0,
+            1012.0
+          ],
+          "projected_pixel": [
+            844.9896499991542,
+            1000.9108319331107
+          ],
+          "error_candidate_minus_source_px": [
+            58.98964999915415,
+            -11.089168066889329
+          ],
+          "measurement_bound_px": 10.0,
+          "independent_holdout": true,
+          "rigid_fit_eligible": false
+        }
+      },
+      "window_fit_component_rms_px": 9.934333196373784,
+      "legacy_independent_wheel_holdout_rms_px": 14.708803616115656,
+      "window_fit_independent_wheel_holdout_rms_px": 33.20063251210051,
+      "window_translation_residual_px": [
+        0.0678726572476478,
+        6.0597465279410585
+      ],
+      "window_centred_shape_residual_rms_px": 8.962611712906364,
+      "retained_native_panel_centred_shape_rms_px": 1.8614135211849974,
+      "panel_dimensions_at_window_only_pose": {
+        "width_height_m": [
+          0.5118471543807992,
+          0.16585951757118342
+        ],
+        "aspect": 3.0860282356791804,
+        "centred_shape_component_rms_px": 1.0100424286820027,
+        "panel_centre_error_px": [
+          -8.997671183122975,
+          -3.485101849684156
+        ],
+        "interpretation": "Pose-dependent dimensions; not recovered physical dimensions"
+      }
+    }
+  ],
+  "late_rigid_fit_frames": [],
+  "late_rejected_frames": [
+    526,
+    530,
+    533
+  ],
+  "independent_wheel_holdout_component_rms_px": {
+    "legacy": 35.989622820054066,
+    "window_only_diagnostic": 71.04762283112265
+  },
+  "orientation_dependent_aspect_audit": {
+    "aspect": 3.1581452197972015,
+    "diagnostic_per_view_scale": {
+      "504": 1.1978338858562385,
+      "508": 1.2195685957166498,
+      "512": 1.1971330945449254,
+      "515": 1.3204161549766646,
+      "518": 1.365116061696324,
+      "522": 1.4763919665497511
+    },
+    "weighted_component_rms": 0.5873485473441199
+  },
+  "source_identification_sensitivity": {
+    "seed": 1223504,
+    "samples": 48,
+    "perturbation": "Uniform within each stated manual pixel bound; re-fit only early windows and centered panel aspect.",
+    "aspect_min_max": [
+      3.016542901263677,
+      3.297645127352887
+    ],
+    "aspect_percentiles_5_50_95": [
+      3.04363647777754,
+      3.1630765768092184,
+      3.270853066607451
+    ],
+    "confidence_interval": false,
+    "exclusions": "Does not model camera absolute calibration, native/source body differences, pixel correlation or systematic contour bias."
+  },
+  "heldout_S02": {
+    "frame": 32,
+    "pose_camera_unchanged": true,
+    "retained_panel_centred_shape_rms_px": 16.277429901896305,
+    "diagnostic_shape_fit_width_height_m": [
+      0.36535453000576223,
+      0.10582489910932392
+    ],
+    "diagnostic_shape_fit_aspect": 3.452443924641284,
+    "diagnostic_shape_fit_rms_px": 1.8479779778072591,
+    "yaw_identifiability_probe": [
+      {
+        "diagnostic_yaw_offset_deg": -10.0,
+        "width_height_m": [
+          0.2978145360805386,
+          0.10171259069181847
+        ],
+        "aspect": 2.928000693472594
+      },
+      {
+        "diagnostic_yaw_offset_deg": 0.0,
+        "width_height_m": [
+          0.36535453000576223,
+          0.10582489910932392
+        ],
+        "aspect": 3.452443924641284
+      },
+      {
+        "diagnostic_yaw_offset_deg": 10.0,
+        "width_height_m": [
+          0.5055297174181117,
+          0.11237740615116847
+        ],
+        "aspect": 4.4984996071014525
+      }
+    ],
+    "limits": "Fixed source-model pose is not ground truth; these are centered shape tests, not a new S02 fit."
+  },
+  "interpretation": [
+    "A long thin native carrier is supported as a static mismatch. Aspect and absolute physical dimensions are different claims.",
+    "Per-view dimension estimates cannot be baked into one changing vehicle; they diagnose calibration/model coupling only.",
+    "Independent wheel errors must be assessed separately from fitted window errors. Low fitted RMS is not a motion pass.",
+    "This audit cannot identify a body/window derivative from ambiguous late glass boundaries.",
+    "Existing production camera, car geometry, pose callback, spin, smoke and trail histories remain unchanged."
+  ],
+  "required_next": [
+    "Parent review of verified source identities and independent holdout failures",
+    "Any static panel candidate must be separately rendered at S02F32 and early S23F504/515",
+    "No late pose optimization until reliable independent features are available",
+    "Native image and24FPS full-motion review remain required"
+  ]
+}

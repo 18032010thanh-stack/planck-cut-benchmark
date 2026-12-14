@@ -42,10 +42,20 @@ def main():
     scoped_q_recovery = request.get('request_id') == 'v01_r12q_native_api_corner_basis_recovery'
     scoped_s07_audit = request.get('request_id') == 'v01_r12s_native_rigid_s07_contacts'
     scoped_t_recovery = request.get('request_id') == 'v01_r12t1_native_sky_recovery_and_dirty_normal_diagnostic'
-    scoped_t_audit = scoped_t_recovery or request.get('request_id') == 'v01_r12t_native_dirty_material_winding_and_lookout_sky'
+    scoped_v_normal = request.get('request_id') == 'v01_r12v_native_dirty_fan_entry_and_actual_reopen'
+    scoped_t_audit = scoped_v_normal or scoped_t_recovery or request.get('request_id') == 'v01_r12t_native_dirty_material_winding_and_lookout_sky'
     scoped_u_audit = request.get('request_id') == 'v01_r12u_native_return_camera_currency_and_cabin'
     diagnostic_extension = scoped_q_recovery or request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
-    if scoped_u_audit:
+    if scoped_v_normal:
+        if (request.get('component_probe_frames') or request.get('native_shot_overrides')
+                or request.get('s23_pose_diagnostic_frames') or not request.get('save_blend')
+                or request.get('dirty_normal_diagnostic_frames') != [195]
+                or not recovery or recovery.get('run_id') != 49191807288
+                or recovery.get('git_sha') != '2083f2e887ac00355a13bfebb597da5dbfb1fdb6'
+                or recovery.get('deferred_identical_dirty_scopes') != [210, 226]):
+            raise RuntimeError('V normal recovery requires one diagnosed F195 and actual save/reopen')
+        expected_frames = [195]
+    elif scoped_u_audit:
         if (recovery or request.get('component_probe_frames') or request.get('native_shot_overrides')
                 or request.get('s23_pose_diagnostic_frames')):
             raise RuntimeError('U construction is restricted to its new return-camera, currency and cabin scopes')
@@ -261,6 +271,44 @@ def main():
                         raise RuntimeError('Native dirty coherent-shell winding/corner-preservation guards did not execute')
                 elif material or winding:
                     raise RuntimeError('Dirty material/winding candidate was applied outside its dirty state')
+                if scoped_v_normal:
+                    permutation = winding.get('face_record_permutation') or {}
+                    post = winding.get('post_source_triangle_binding') or {}
+                    if (winding.get('revision') != 'V01_R12_DIRTY_KIDNEY_COHERENT_WINDING_R02_FAN_ENTRY'
+                            or winding.get('normal_vector_limit') != .008
+                            or winding.get('sharp_edge_count') != 0
+                            or not winding.get('sharp_edges_unchanged')
+                            or permutation.get('changed_first_incidence_source_vertices') != [11642]
+                            or [r.get('raw_source_face') for r in permutation.get('swapped_source_faces', [])] != [9243,9244]
+                            or permutation.get('target_normals_modified') is not False
+                            or permutation.get('new_sharp_edges') is not False
+                            or post.get('raw_to_native_index_mapping_sha256') != permutation.get('raw_to_native_after_sha256')
+                            or not post.get('complete_unique_source_triangle_membership')
+                            or not post.get('selected_reversed_other_cycles_exact')
+                            or winding.get('preceding_material_receipt_phase') != 'BEFORE_WINDING_AND_FACE_RECORD_PERMUTATION'):
+                        raise RuntimeError('V normal recovery lost its exact source-identity/preservation contract')
+                    from car_references.infra.dirty_winding_persistence import verify_scene
+                    before_reopen = verify_scene(scene, required=True)
+                    target_blend = root/'car_native_audit/scenes/V01_F000195_DIRTY_FAN_ENTRY.blend'
+                    target_blend.parent.mkdir(parents=True, exist_ok=True)
+                    bpy.ops.file.pack_all()
+                    bpy.ops.wm.save_as_mainfile(filepath=str(target_blend), compress=True, relative_remap=False)
+                    blend_sha = hashlib.sha256(target_blend.read_bytes()).hexdigest()
+                    bpy.ops.wm.open_mainfile(filepath=str(target_blend), load_ui=False, use_scripts=False)
+                    scene = bpy.context.scene
+                    if scene.frame_current != frame:
+                        raise RuntimeError('V native frame changed after actual saved-scene reopen')
+                    after_reopen = verify_scene(scene, required=True)
+                    if before_reopen != after_reopen:
+                        raise RuntimeError('V dirty winding persistence proof changed on actual reopen')
+                    receipt['dirty_winding_actual_save_reopen'] = {
+                        'actual_native_save_reopen_performed': True,
+                        'blend_file': str(target_blend.relative_to(root/'car_native_audit')),
+                        'blend_sha256': blend_sha, 'blend_bytes': target_blend.stat().st_size,
+                        'before': before_reopen, 'after': after_reopen,
+                        'beauty_or_auxiliary_renders': 0, 'visual_pass': False,
+                    }
+                    summary['saved_scene_reopen_checked'] = True
                 if frame == 392 and (receipt.get('handheld_phone') or scene.get('auxiliary_camera')):
                     raise RuntimeError('Phone/capture or stale state survived the white return transition')
             if frame == 52 or (scoped_q_recovery and frame in (181, 290)):

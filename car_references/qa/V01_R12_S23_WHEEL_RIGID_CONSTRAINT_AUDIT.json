@@ -1,0 +1,1353 @@
+{
+  "schema": "V01_R12_S23_WHEEL_GROUND_RIGID_IDENTIFIABILITY",
+  "status": "READ_ONLY_DIAGNOSIS_NOT_A_PRODUCTION_TRAJECTORY",
+  "input_sha256": "cfb4acacb89a890ff149e2c6c6e12c40577e260cc606fe2f6a66e324923b4ba0",
+  "script_sha256": "dd55c57485c4640de2a8e43737bd4f3b1c9258a448a90029b85059d91d1cbaf9",
+  "native_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "training_frames": [
+    508,
+    515,
+    522
+  ],
+  "independent_temporal_holdout_frames": [
+    512,
+    518
+  ],
+  "heldout_geometry": "All rear-window and plate observations excluded from optimization",
+  "native_metric_geometry_preserved": {
+    "wheelbase_m": 2.7040179,
+    "rear_pivot_track_m": 1.4787556529045105,
+    "wheel_radii_m": {
+      "front_left": 0.32033197629789356,
+      "front_right": 0.32033200218575075,
+      "rear_left": 0.32033199071884155,
+      "rear_right": 0.32033199071884155
+    },
+    "root_z_m": 0.0,
+    "scale_xyz": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "camera": "Unchanged current 32mm vertical36 gate, same position and orientation at every source frame.",
+  "root_anchor": [
+    500,
+    [
+      0.0,
+      -0.72,
+      0.0
+    ]
+  ],
+  "F504_observability": "No reliable hub/contact pair; do not invent a wheel constraint. No F504 fitted key produced.",
+  "late_frames": "F526-F533 not fitted, extrapolated or promoted.",
+  "group_component_rms_px": {
+    "legacy_train": 36.54443992567839,
+    "diagnostic_train": 6.467960843599289,
+    "legacy_holdout": 35.14097668822134,
+    "diagnostic_holdout": 37.14037107941244
+  },
+  "rows": [
+    {
+      "frame": 508,
+      "role": "TRAIN",
+      "separation": {
+        "witness_names": [
+          "rear_right_cap",
+          "front_right_ground"
+        ],
+        "witness_height_planes_m": [
+          0.32033199071884155,
+          0.0
+        ],
+        "source_ray_intersections_m": [
+          [
+            -0.7190863619363159,
+            -2.1430392827690223,
+            0.32033199071884155
+          ],
+          [
+            -2.186940938824885,
+            -3.8569288555310894,
+            0.0
+          ]
+        ],
+        "inferred_source_pair_separation_xy_m": 2.2565492519586763,
+        "retained_native_pair_separation_xy_m": 2.7353290562618255,
+        "source_to_native_separation_ratio": 0.8249644578566856,
+        "corner_perturbation_separation_range_m": [
+          1.8154783220743793,
+          2.704334444664352
+        ],
+        "uniform_pixel_bound_sensitivity_percentiles_5_50_95_m": [
+          1.9799858680243168,
+          2.257728497609924,
+          2.542172377032667
+        ],
+        "confidence_interval": false,
+        "limits": "Conditional on current absolute camera, native radius/height and feature identities. A common scale discrepancy is not proof of a short source wheelbase."
+      },
+      "diagnostic_pose": {
+        "position_m": [
+          -0.8525767558623526,
+          -3.5255825129103044,
+          0.0
+        ],
+        "yaw_rad": -0.7276668128061937,
+        "coupled_existing_countersteer_rad": 0.3757845062882055
+      },
+      "pose_fit_rank": {
+        "weighted_jacobian_singular_values": [
+          38.67182266909239,
+          24.092469100156418,
+          7.125755292153325
+        ],
+        "weighted_jacobian_rank": 3,
+        "weighted_jacobian_condition": 5.427048934963663,
+        "image_scalar_constraints": 4,
+        "rigid_parameters": 3,
+        "weighted_component_rms": 0.7894548359094345,
+        "parameter_bounds_active": [
+          0,
+          0,
+          0
+        ]
+      },
+      "legacy_wheel_component_rms_px": 21.577996000673757,
+      "diagnostic_wheel_component_rms_px": 9.473458030913214,
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            382.0,
+            1068.0
+          ],
+          "projected_pixel": [
+            431.57148852258683,
+            1086.412365484068
+          ],
+          "error_candidate_minus_source_px": [
+            49.57148852258683,
+            18.412365484068005
+          ],
+          "measurement_bound_px": 12.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            613.0,
+            1066.0
+          ],
+          "projected_pixel": [
+            672.398692751259,
+            1099.2597947532179
+          ],
+          "error_candidate_minus_source_px": [
+            59.39869275125898,
+            33.259794753217875
+          ],
+          "measurement_bound_px": 12.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            303.0,
+            1161.0
+          ],
+          "projected_pixel": [
+            349.0627740377539,
+            1173.1844852730337
+          ],
+          "error_candidate_minus_source_px": [
+            46.06277403775391,
+            12.184485273033715
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            630.0,
+            1159.0
+          ],
+          "projected_pixel": [
+            657.7518635505943,
+            1195.6931739231936
+          ],
+          "error_candidate_minus_source_px": [
+            27.751863550594294,
+            36.693173923193626
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            770.0,
+            1332.0
+          ],
+          "projected_pixel": [
+            743.5527949427672,
+            1362.3840417842168
+          ],
+          "error_candidate_minus_source_px": [
+            -26.44720505723285,
+            30.384041784216834
+          ],
+          "measurement_bound_px": 12.0,
+          "role": "WHEEL_CONSTRAINT"
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            850.0,
+            1273.0
+          ],
+          "projected_pixel": [
+            835.0474030676899,
+            1268.973234534284
+          ],
+          "error_candidate_minus_source_px": [
+            -14.952596932310144,
+            -4.0267654657159255
+          ],
+          "measurement_bound_px": 12.0,
+          "role": "WHEEL_CONSTRAINT"
+        }
+      },
+      "diagnostic_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            382.0,
+            1068.0
+          ],
+          "projected_pixel": [
+            466.5832482821355,
+            1077.2208400106358
+          ],
+          "error_candidate_minus_source_px": [
+            84.58324828213551,
+            9.220840010635811
+          ],
+          "measurement_bound_px": 12.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            613.0,
+            1066.0
+          ],
+          "projected_pixel": [
+            699.9009916187322,
+            1089.1531319732978
+          ],
+          "error_candidate_minus_source_px": [
+            86.90099161873218,
+            23.153131973297832
+          ],
+          "measurement_bound_px": 12.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            303.0,
+            1161.0
+          ],
+          "projected_pixel": [
+            389.70427186261526,
+            1159.9498875729412
+          ],
+          "error_candidate_minus_source_px": [
+            86.70427186261526,
+            -1.0501124270588207
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            630.0,
+            1159.0
+          ],
+          "projected_pixel": [
+            688.1300030867042,
+            1180.7270794643985
+          ],
+          "error_candidate_minus_source_px": [
+            58.130003086704164,
+            21.727079464398457
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            770.0,
+            1332.0
+          ],
+          "projected_pixel": [
+            769.1633652818402,
+            1341.5871417363724
+          ],
+          "error_candidate_minus_source_px": [
+            -0.8366347181597575,
+            9.58714173637236
+          ],
+          "measurement_bound_px": 12.0,
+          "role": "WHEEL_CONSTRAINT"
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            850.0,
+            1273.0
+          ],
+          "projected_pixel": [
+            851.1669112645636,
+            1256.7208506969926
+          ],
+          "error_candidate_minus_source_px": [
+            1.1669112645636233,
+            -16.279149303007443
+          ],
+          "measurement_bound_px": 12.0,
+          "role": "WHEEL_CONSTRAINT"
+        }
+      }
+    },
+    {
+      "frame": 512,
+      "role": "HOLDOUT",
+      "separation": {
+        "witness_names": [
+          "rear_right_cap",
+          "front_right_ground"
+        ],
+        "witness_height_planes_m": [
+          0.32033199071884155,
+          0.0
+        ],
+        "source_ray_intersections_m": [
+          [
+            -1.769013572391097,
+            -5.053250346393957,
+            0.32033199071884155
+          ],
+          [
+            -3.7157592163406563,
+            -6.204481732979794,
+            0.0
+          ]
+        ],
+        "inferred_source_pair_separation_xy_m": 2.261670247338664,
+        "retained_native_pair_separation_xy_m": 2.7353290562618255,
+        "source_to_native_separation_ratio": 0.8268366258023535,
+        "corner_perturbation_separation_range_m": [
+          1.588760984813808,
+          2.973371651531182
+        ],
+        "uniform_pixel_bound_sensitivity_percentiles_5_50_95_m": [
+          1.855051385279414,
+          2.2602046087216694,
+          2.7023271698717295
+        ],
+        "confidence_interval": false,
+        "limits": "Conditional on current absolute camera, native radius/height and feature identities. A common scale discrepancy is not proof of a short source wheelbase."
+      },
+      "diagnostic_pose": {
+        "position_m": [
+          -2.4544786854944176,
+          -6.245606253919794,
+          0.0
+        ],
+        "yaw_rad": -1.0587505603204324,
+        "coupled_existing_countersteer_rad": 0.46498691383171975
+      },
+      "pose_fit_rank": null,
+      "legacy_wheel_component_rms_px": 39.32245698286282,
+      "diagnostic_wheel_component_rms_px": 20.354109430879454,
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            447.0,
+            998.0
+          ],
+          "projected_pixel": [
+            472.43621505419014,
+            1015.5810538085769
+          ],
+          "error_candidate_minus_source_px": [
+            25.436215054190143,
+            17.58105380857694
+          ],
+          "measurement_bound_px": 9.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            625.0,
+            1002.0
+          ],
+          "projected_pixel": [
+            601.5129676067461,
+            1027.9107094318533
+          ],
+          "error_candidate_minus_source_px": [
+            -23.487032393253912,
+            25.91070943185332
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            382.0,
+            1058.0
+          ],
+          "projected_pixel": [
+            391.4051915380828,
+            1065.927383181956
+          ],
+          "error_candidate_minus_source_px": [
+            9.405191538082818,
+            7.927383181955975
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            601.0,
+            1060.0
+          ],
+          "projected_pixel": [
+            546.5294110066338,
+            1085.977729846891
+          ],
+          "error_candidate_minus_source_px": [
+            -54.470588993366164,
+            25.977729846890952
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            700.0,
+            1191.0
+          ],
+          "projected_pixel": [
+            624.1061046301173,
+            1209.7136375462123
+          ],
+          "error_candidate_minus_source_px": [
+            -75.89389536988267,
+            18.71363754621234
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "WHEEL_CONSTRAINT"
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            879.0,
+            1184.0
+          ],
+          "projected_pixel": [
+            872.5744373096294,
+            1189.8009526944113
+          ],
+          "error_candidate_minus_source_px": [
+            -6.425562690370612,
+            5.800952694411308
+          ],
+          "measurement_bound_px": 12.0,
+          "role": "WHEEL_CONSTRAINT"
+        }
+      },
+      "diagnostic_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            447.0,
+            998.0
+          ],
+          "projected_pixel": [
+            548.8772242709738,
+            1010.6396091219689
+          ],
+          "error_candidate_minus_source_px": [
+            101.87722427097378,
+            12.639609121968874
+          ],
+          "measurement_bound_px": 9.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            625.0,
+            1002.0
+          ],
+          "projected_pixel": [
+            685.6941757811054,
+            1021.3880001222274
+          ],
+          "error_candidate_minus_source_px": [
+            60.6941757811054,
+            19.388000122227368
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            382.0,
+            1058.0
+          ],
+          "projected_pixel": [
+            476.359222936208,
+            1059.9176244410537
+          ],
+          "error_candidate_minus_source_px": [
+            94.35922293620803,
+            1.9176244410537038
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            601.0,
+            1060.0
+          ],
+          "projected_pixel": [
+            642.6783049414281,
+            1077.4288992462912
+          ],
+          "error_candidate_minus_source_px": [
+            41.67830494142811,
+            17.428899246291166
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            700.0,
+            1191.0
+          ],
+          "projected_pixel": [
+            714.1428704830021,
+            1196.0684361155986
+          ],
+          "error_candidate_minus_source_px": [
+            14.14287048300207,
+            5.068436115598615
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "WHEEL_CONSTRAINT"
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            879.0,
+            1184.0
+          ],
+          "projected_pixel": [
+            916.0330645296995,
+            1176.2539439532686
+          ],
+          "error_candidate_minus_source_px": [
+            37.03306452969946,
+            -7.746056046731383
+          ],
+          "measurement_bound_px": 12.0,
+          "role": "WHEEL_CONSTRAINT"
+        }
+      }
+    },
+    {
+      "frame": 515,
+      "role": "TRAIN",
+      "separation": {
+        "witness_names": [
+          "rear_right_cap",
+          "front_right_ground"
+        ],
+        "witness_height_planes_m": [
+          0.32033199071884155,
+          0.0
+        ],
+        "source_ray_intersections_m": [
+          [
+            -3.443788189989555,
+            -7.7101071765476705,
+            0.32033199071884133
+          ],
+          [
+            -5.506297426488771,
+            -8.245186056021911,
+            0.0
+          ]
+        ],
+        "inferred_source_pair_separation_xy_m": 2.1307871216768675,
+        "retained_native_pair_separation_xy_m": 2.735329056261826,
+        "source_to_native_separation_ratio": 0.7789874921260327,
+        "corner_perturbation_separation_range_m": [
+          1.3605522715644744,
+          3.1727888924095637
+        ],
+        "uniform_pixel_bound_sensitivity_percentiles_5_50_95_m": [
+          1.6381077744073118,
+          2.1513981095664603,
+          2.743141884016061
+        ],
+        "confidence_interval": false,
+        "limits": "Conditional on current absolute camera, native radius/height and feature identities. A common scale discrepancy is not proof of a short source wheelbase."
+      },
+      "diagnostic_pose": {
+        "position_m": [
+          -4.211439495583349,
+          -8.843436244181172,
+          0.0
+        ],
+        "yaw_rad": -1.182176306718281,
+        "coupled_existing_countersteer_rad": 0.48
+      },
+      "pose_fit_rank": {
+        "weighted_jacobian_singular_values": [
+          30.92111742638404,
+          11.281733958365972,
+          2.9095492902846587
+        ],
+        "weighted_jacobian_rank": 3,
+        "weighted_jacobian_condition": 10.62745956208181,
+        "image_scalar_constraints": 4,
+        "rigid_parameters": 3,
+        "weighted_component_rms": 0.44425003207377967,
+        "parameter_bounds_active": [
+          0,
+          0,
+          0
+        ]
+      },
+      "legacy_wheel_component_rms_px": 57.65873267096668,
+      "diagnostic_wheel_component_rms_px": 5.853452023190525,
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            589.0,
+            962.0
+          ],
+          "projected_pixel": [
+            584.0833921914125,
+            976.7508112541162
+          ],
+          "error_candidate_minus_source_px": [
+            -4.916607808587514,
+            14.750811254116229
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            710.0,
+            970.0
+          ],
+          "projected_pixel": [
+            643.0978373727428,
+            985.6122566818825
+          ],
+          "error_candidate_minus_source_px": [
+            -66.90216262725721,
+            15.612256681882513
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            523.0,
+            1005.0
+          ],
+          "projected_pixel": [
+            515.8837524532474,
+            1009.7822103947858
+          ],
+          "error_candidate_minus_source_px": [
+            -7.116247546752561,
+            4.782210394785807
+          ],
+          "measurement_bound_px": 6.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            681.0,
+            1014.0
+          ],
+          "projected_pixel": [
+            582.3591336719912,
+            1023.4952940727877
+          ],
+          "error_candidate_minus_source_px": [
+            -98.64086632800877,
+            9.495294072787715
+          ],
+          "measurement_bound_px": 6.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            754.0,
+            1117.0
+          ],
+          "projected_pixel": [
+            640.150294166816,
+            1116.4393700842295
+          ],
+          "error_candidate_minus_source_px": [
+            -113.84970583318398,
+            -0.5606299157705052
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "WHEEL_CONSTRAINT"
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            945.0,
+            1132.0
+          ],
+          "projected_pixel": [
+            926.6808629577499,
+            1131.3238293778334
+          ],
+          "error_candidate_minus_source_px": [
+            -18.319137042250077,
+            -0.6761706221666373
+          ],
+          "measurement_bound_px": 14.0,
+          "role": "WHEEL_CONSTRAINT"
+        }
+      },
+      "diagnostic_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            589.0,
+            962.0
+          ],
+          "projected_pixel": [
+            638.5148628091233,
+            980.0548169969999
+          ],
+          "error_candidate_minus_source_px": [
+            49.514862809123315,
+            18.054816996999875
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            710.0,
+            970.0
+          ],
+          "projected_pixel": [
+            736.9619613244802,
+            987.4013977098099
+          ],
+          "error_candidate_minus_source_px": [
+            26.96196132448017,
+            17.401397709809885
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            523.0,
+            1005.0
+          ],
+          "projected_pixel": [
+            579.3372832314244,
+            1016.0871505099325
+          ],
+          "error_candidate_minus_source_px": [
+            56.33728323142441,
+            11.087150509932485
+          ],
+          "measurement_bound_px": 6.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            681.0,
+            1014.0
+          ],
+          "projected_pixel": [
+            697.2144232852434,
+            1027.7327235674154
+          ],
+          "error_candidate_minus_source_px": [
+            16.214423285243356,
+            13.732723567415405
+          ],
+          "measurement_bound_px": 6.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            754.0,
+            1117.0
+          ],
+          "projected_pixel": [
+            753.608492022989,
+            1119.9012853237543
+          ],
+          "error_candidate_minus_source_px": [
+            -0.3915079770109742,
+            2.901285323754337
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "WHEEL_CONSTRAINT"
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            945.0,
+            1132.0
+          ],
+          "projected_pixel": [
+            946.3886222310044,
+            1120.750440203064
+          ],
+          "error_candidate_minus_source_px": [
+            1.3886222310044332,
+            -11.249559796935955
+          ],
+          "measurement_bound_px": 14.0,
+          "role": "WHEEL_CONSTRAINT"
+        }
+      }
+    },
+    {
+      "frame": 518,
+      "role": "HOLDOUT",
+      "separation": {
+        "witness_names": [
+          "rear_right_cap",
+          "front_right_ground"
+        ],
+        "witness_height_planes_m": [
+          0.32033199071884155,
+          0.0
+        ],
+        "source_ray_intersections_m": [
+          [
+            -6.0205651305791985,
+            -9.784428978248947,
+            0.32033199071884155
+          ],
+          [
+            -7.892371990693146,
+            -10.8858155092929,
+            -4.440892098500626e-16
+          ]
+        ],
+        "inferred_source_pair_separation_xy_m": 2.1717995331831776,
+        "retained_native_pair_separation_xy_m": 2.735329056261825,
+        "source_to_native_separation_ratio": 0.793981085460781,
+        "corner_perturbation_separation_range_m": [
+          0.6903207357052976,
+          4.0514188651639325
+        ],
+        "uniform_pixel_bound_sensitivity_percentiles_5_50_95_m": [
+          1.1697863745843455,
+          2.1703271813406113,
+          3.389563145677969
+        ],
+        "confidence_interval": false,
+        "limits": "Conditional on current absolute camera, native radius/height and feature identities. A common scale discrepancy is not proof of a short source wheelbase."
+      },
+      "diagnostic_pose": {
+        "position_m": [
+          -6.2362644291850575,
+          -11.805893358482779,
+          0.0
+        ],
+        "yaw_rad": -0.9324654807257851,
+        "coupled_existing_countersteer_rad": 0.3220515520097438
+      },
+      "pose_fit_rank": null,
+      "legacy_wheel_component_rms_px": 30.389486044274182,
+      "diagnostic_wheel_component_rms_px": 48.4202907582007,
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            754.0,
+            950.0
+          ],
+          "projected_pixel": [
+            755.0166826344622,
+            962.0519121646564
+          ],
+          "error_candidate_minus_source_px": [
+            1.0166826344621995,
+            12.051912164656414
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            861.0,
+            959.0
+          ],
+          "projected_pixel": [
+            836.9342851763253,
+            966.859347406839
+          ],
+          "error_candidate_minus_source_px": [
+            -24.06571482367474,
+            7.859347406838992
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            719.0,
+            980.0
+          ],
+          "projected_pixel": [
+            708.8857089590136,
+            990.3315014327604
+          ],
+          "error_candidate_minus_source_px": [
+            -10.114291040986359,
+            10.331501432760433
+          ],
+          "measurement_bound_px": 7.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            854.0,
+            989.0
+          ],
+          "projected_pixel": [
+            807.0278741656957,
+            997.854739333405
+          ],
+          "error_candidate_minus_source_px": [
+            -46.97212583430428,
+            8.85473933340495
+          ],
+          "measurement_bound_px": 7.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            911.0,
+            1077.0
+          ],
+          "projected_pixel": [
+            851.2429210953936,
+            1071.241059610904
+          ],
+          "error_candidate_minus_source_px": [
+            -59.757078904606374,
+            -5.758940389096097
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "WHEEL_CONSTRAINT"
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            1008.0,
+            1087.0
+          ],
+          "projected_pixel": [
+            1003.3075638955437,
+            1078.754357639964
+          ],
+          "error_candidate_minus_source_px": [
+            -4.692436104456306,
+            -8.245642360036072
+          ],
+          "measurement_bound_px": 14.0,
+          "role": "WHEEL_CONSTRAINT"
+        }
+      },
+      "diagnostic_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            754.0,
+            950.0
+          ],
+          "projected_pixel": [
+            728.0529795091638,
+            963.3134171827089
+          ],
+          "error_candidate_minus_source_px": [
+            -25.947020490836167,
+            13.313417182708918
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            861.0,
+            959.0
+          ],
+          "projected_pixel": [
+            824.6848232089019,
+            966.8304986316838
+          ],
+          "error_candidate_minus_source_px": [
+            -36.31517679109811,
+            7.830498631683781
+          ],
+          "measurement_bound_px": 8.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            719.0,
+            980.0
+          ],
+          "projected_pixel": [
+            692.2452522317344,
+            992.9305899860159
+          ],
+          "error_candidate_minus_source_px": [
+            -26.754747768265588,
+            12.930589986015889
+          ],
+          "measurement_bound_px": 7.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            854.0,
+            989.0
+          ],
+          "projected_pixel": [
+            810.2157642204328,
+            998.5026266999813
+          ],
+          "error_candidate_minus_source_px": [
+            -43.78423577956721,
+            9.502626699981306
+          ],
+          "measurement_bound_px": 7.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "rear_right_cap": {
+          "source_pixel": [
+            911.0,
+            1077.0
+          ],
+          "projected_pixel": [
+            848.7255064214512,
+            1070.7296016917592
+          ],
+          "error_candidate_minus_source_px": [
+            -62.2744935785488,
+            -6.2703983082408286
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "WHEEL_CONSTRAINT"
+        },
+        "front_right_ground": {
+          "source_pixel": [
+            1008.0,
+            1087.0
+          ],
+          "projected_pixel": [
+            935.4556957303366,
+            1072.9290476137335
+          ],
+          "error_candidate_minus_source_px": [
+            -72.54430426966337,
+            -14.070952386266526
+          ],
+          "measurement_bound_px": 14.0,
+          "role": "WHEEL_CONSTRAINT"
+        }
+      }
+    },
+    {
+      "frame": 522,
+      "role": "TRAIN",
+      "separation": {
+        "witness_names": [
+          "rear_left_cap",
+          "front_left_cap"
+        ],
+        "witness_height_planes_m": [
+          0.32033199071884155,
+          0.3208164572715759
+        ],
+        "source_ray_intersections_m": [
+          [
+            -8.176192308243387,
+            -15.36471187237433,
+            0.32033199071884133
+          ],
+          [
+            -8.77685930325024,
+            -17.50476030231492,
+            0.3208164572715759
+          ]
+        ],
+        "inferred_source_pair_separation_xy_m": 2.222747876251769,
+        "retained_native_pair_separation_xy_m": 2.697482649467517,
+        "source_to_native_separation_ratio": 0.8240082199196126,
+        "corner_perturbation_separation_range_m": [
+          0.8402260321104853,
+          5.258836299135153
+        ],
+        "uniform_pixel_bound_sensitivity_percentiles_5_50_95_m": [
+          0.6539475138245835,
+          2.1815720785096078,
+          4.238588800042947
+        ],
+        "confidence_interval": false,
+        "limits": "Conditional on current absolute camera, native radius/height and feature identities. A common scale discrepancy is not proof of a short source wheelbase."
+      },
+      "diagnostic_pose": {
+        "position_m": [
+          -9.269443735679497,
+          -16.12678604969678,
+          0.0
+        ],
+        "yaw_rad": -0.31701657625943136,
+        "coupled_existing_countersteer_rad": -0.29008324080032155
+      },
+      "pose_fit_rank": {
+        "weighted_jacobian_singular_values": [
+          14.955153889964748,
+          10.608626684059017,
+          0.9458244230669328
+        ],
+        "weighted_jacobian_rank": 3,
+        "weighted_jacobian_condition": 15.811765403002733,
+        "image_scalar_constraints": 4,
+        "rigid_parameters": 3,
+        "weighted_component_rms": 0.11322267169396356,
+        "parameter_bounds_active": [
+          0,
+          0,
+          0
+        ]
+      },
+      "legacy_wheel_component_rms_px": 14.708803616115656,
+      "diagnostic_wheel_component_rms_px": 1.2223930512456183,
+      "legacy_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            865.0,
+            934.0
+          ],
+          "projected_pixel": [
+            876.7418127941476,
+            954.5442447855742
+          ],
+          "error_candidate_minus_source_px": [
+            11.741812794147563,
+            20.544244785574165
+          ],
+          "measurement_bound_px": 9.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            965.0,
+            942.0
+          ],
+          "projected_pixel": [
+            958.0975517180038,
+            953.9384508195609
+          ],
+          "error_candidate_minus_source_px": [
+            -6.902448281996158,
+            11.938450819560899
+          ],
+          "measurement_bound_px": 9.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            863.0,
+            958.0
+          ],
+          "projected_pixel": [
+            884.6977545929024,
+            979.269213477457
+          ],
+          "error_candidate_minus_source_px": [
+            21.697754592902356,
+            21.269213477457015
+          ],
+          "measurement_bound_px": 9.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            983.0,
+            966.0
+          ],
+          "projected_pixel": [
+            984.5909233501116,
+            978.3122055700203
+          ],
+          "error_candidate_minus_source_px": [
+            1.5909233501115523,
+            12.312205570020296
+          ],
+          "measurement_bound_px": 9.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "rear_left_cap": {
+          "source_pixel": [
+            827.0,
+            1027.0
+          ],
+          "projected_pixel": [
+            854.5696085076233,
+            1035.8275019864654
+          ],
+          "error_candidate_minus_source_px": [
+            27.569608507623343,
+            8.82750198646545
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "WHEEL_CONSTRAINT"
+        },
+        "front_left_cap": {
+          "source_pixel": [
+            786.0,
+            1012.0
+          ],
+          "projected_pixel": [
+            789.1340918983387,
+            1016.1910593717969
+          ],
+          "error_candidate_minus_source_px": [
+            3.1340918983387382,
+            4.191059371796882
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "WHEEL_CONSTRAINT"
+        }
+      },
+      "diagnostic_features": {
+        "window_top_plus": {
+          "source_pixel": [
+            865.0,
+            934.0
+          ],
+          "projected_pixel": [
+            850.7406111067461,
+            950.868478864444
+          ],
+          "error_candidate_minus_source_px": [
+            -14.259388893253913,
+            16.868478864444
+          ],
+          "measurement_bound_px": 9.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_top_minus": {
+          "source_pixel": [
+            965.0,
+            942.0
+          ],
+          "projected_pixel": [
+            931.3974684324442,
+            950.6975203201681
+          ],
+          "error_candidate_minus_source_px": [
+            -33.60253156755584,
+            8.69752032016811
+          ],
+          "measurement_bound_px": 9.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_plus": {
+          "source_pixel": [
+            863.0,
+            958.0
+          ],
+          "projected_pixel": [
+            852.9020838696892,
+            974.3912233436745
+          ],
+          "error_candidate_minus_source_px": [
+            -10.09791613031075,
+            16.391223343674483
+          ],
+          "measurement_bound_px": 9.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "window_bottom_minus": {
+          "source_pixel": [
+            983.0,
+            966.0
+          ],
+          "projected_pixel": [
+            951.9711192808876,
+            974.1216127287529
+          ],
+          "error_candidate_minus_source_px": [
+            -31.028880719112408,
+            8.121612728752893
+          ],
+          "measurement_bound_px": 9.0,
+          "role": "BODY_DIAGNOSTIC_ONLY"
+        },
+        "rear_left_cap": {
+          "source_pixel": [
+            827.0,
+            1027.0
+          ],
+          "projected_pixel": [
+            827.0058437898433,
+            1028.3987927025928
+          ],
+          "error_candidate_minus_source_px": [
+            0.005843789843311242,
+            1.3987927025928002
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "WHEEL_CONSTRAINT"
+        },
+        "front_left_cap": {
+          "source_pixel": [
+            786.0,
+            1012.0
+          ],
+          "projected_pixel": [
+            785.8025044825356,
+            1010.0046756071232
+          ],
+          "error_candidate_minus_source_px": [
+            -0.19749551746440375,
+            -1.995324392876796
+          ],
+          "measurement_bound_px": 10.0,
+          "role": "WHEEL_CONSTRAINT"
+        }
+      }
+    }
+  ],
+  "interpretation": [
+    "Rank3 for a two-witness pose does not prove geometric consistency; one scalar residual remains and absolute camera calibration is conditional.",
+    "Observed wheel separation is shorter under this camera than the unchanged native wheelbase at every audited frame.",
+    "The current evidence cannot distinguish absolute camera calibration, source geometry differences and feature bias by optimizing rigid poses alone.",
+    "F522 is a useful check because both witnesses are hubs; front support-edge ambiguity cannot by itself explain all five cases.",
+    "No camera, vehicle mesh, wheelbase, track, uniform scale, smoke source or production motion was changed."
+  ],
+  "next_evidence_needed": [
+    "Additional same-wheel ground/hub support pairs with explicit edge-vs-centre identity",
+    "Independent absolute camera/ground calibration before attributing scale discrepancy to the source asset",
+    "Native motion/beauty review only after a physically consistent candidate survives holdouts"
+  ]
+}

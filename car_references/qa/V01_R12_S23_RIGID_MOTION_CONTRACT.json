@@ -1,0 +1,251 @@
+{
+  "schema": "V01_R12_S23_RIGID_MOTION_INTEGRATION_NUMERIC",
+  "status": "INVALIDATED_SOURCE_PINS_NO_PRODUCTION_APPROVAL",
+  "module_sha256": "73ab8a13a27470df77a7cafc2cf502a1a840af0001137fba48f4f08c8fcb37ed",
+  "fit_key_and_interpolation_equivalence_max": 7.105427357601002e-15,
+  "start_continuity": {
+    "F499_S22_root": [
+      0,
+      -0.72,
+      0
+    ],
+    "F500_S23_root": [
+      0.0,
+      -0.72,
+      0.0
+    ],
+    "yaw_before_and_after": 0.0,
+    "travel_before_and_after_m": 0.72,
+    "shared_spin_before_and_after_rad": 2.2443890274314215,
+    "S22_left_derivative_at499_m_per_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "S22_last_discrete_frame_forward_speed_m_per_s": 0.592592592592593,
+    "S23_right_velocity_at500_m_per_s": [
+      0.42716695456054427,
+      -6.211296290103973,
+      0.0
+    ],
+    "position_yaw_phase_join_exact": true,
+    "velocity_join_pass": false
+  },
+  "interior_C1_path_joins": [
+    {
+      "frame": 504,
+      "root_velocity_left_m_per_s": [
+        8.543266094562796e-06,
+        -7.916329606771909,
+        0.0
+      ],
+      "root_velocity_right_m_per_s": [
+        -7.906052479356163e-05,
+        -7.91640319857123,
+        0.0
+      ],
+      "near_join_velocity_difference_m_per_s": 0.00011441231186059608
+    },
+    {
+      "frame": 508,
+      "root_velocity_left_m_per_s": [
+        -5.8161602776607415,
+        -12.953369005685998,
+        0.0
+      ],
+      "root_velocity_right_m_per_s": [
+        -5.816156100202362,
+        -12.95341576188491,
+        0.0
+      ],
+      "near_join_velocity_difference_m_per_s": 4.6942446626307775e-05
+    },
+    {
+      "frame": 512,
+      "root_velocity_left_m_per_s": [
+        -10.64814502278466,
+        -18.309979316200042,
+        0.0
+      ],
+      "root_velocity_right_m_per_s": [
+        -10.648262754742177,
+        -18.310069027904774,
+        0.0
+      ],
+      "near_join_velocity_difference_m_per_s": 0.00014801690371869363
+    },
+    {
+      "frame": 515,
+      "root_velocity_left_m_per_s": [
+        -18.096238685672006,
+        -21.518118508367934,
+        0.0
+      ],
+      "root_velocity_right_m_per_s": [
+        -18.096386546062604,
+        -21.51805368555415,
+        0.0
+      ],
+      "near_join_velocity_difference_m_per_s": 0.00016144563262779552
+    },
+    {
+      "frame": 518,
+      "root_velocity_left_m_per_s": [
+        -20.235318054773188,
+        -25.233648233324853,
+        0.0
+      ],
+      "root_velocity_right_m_per_s": [
+        -20.235297761672655,
+        -25.233816171521536,
+        0.0
+      ],
+      "near_join_velocity_difference_m_per_s": 0.00016915982925677644
+    },
+    {
+      "frame": 522,
+      "root_velocity_left_m_per_s": [
+        -6.316533165318105,
+        -32.384937722440554,
+        0.0
+      ],
+      "root_velocity_right_m_per_s": [
+        -6.316296081365635,
+        -32.38492800221593,
+        0.0
+      ],
+      "near_join_velocity_difference_m_per_s": 0.00023728312895278286
+    },
+    {
+      "frame": 526,
+      "root_velocity_left_m_per_s": [
+        -5.1142023949068964e-05,
+        -39.09747225065985,
+        0.0
+      ],
+      "root_velocity_right_m_per_s": [
+        3.0358648928086037e-05,
+        -39.09786326801168,
+        0.0
+      ],
+      "near_join_velocity_difference_m_per_s": 0.0003994207419652845
+    },
+    {
+      "frame": 530,
+      "root_velocity_left_m_per_s": [
+        4.83316519392929,
+        -23.692417525467132,
+        0.0
+      ],
+      "root_velocity_right_m_per_s": [
+        4.8336049275121695,
+        -23.691748484111482,
+        0.0
+      ],
+      "near_join_velocity_difference_m_per_s": 0.0008006134894455048
+    }
+  ],
+  "speed_m_per_s_range": [
+    5.671663101028695,
+    52.30672057763478
+  ],
+  "root_acceleration_m_per_s2_range": [
+    0.19385266288742875,
+    575.4740607686449
+  ],
+  "inherited_shared_spin_mapping": {
+    "formula": "spin_rad=travel/.3208 with root key-polyline phase",
+    "phase_is_continuous": true,
+    "phase_speed_is_continuous": false,
+    "key_speed_steps": [
+      {
+        "frame": 504,
+        "legacy_phase_speed_before_m_per_s": 6.225971831952392,
+        "legacy_phase_speed_after_m_per_s": 11.831665828410108,
+        "speed_step_m_per_s": 5.605693996457716
+      },
+      {
+        "frame": 508,
+        "legacy_phase_speed_before_m_per_s": 11.831665828410108,
+        "legacy_phase_speed_after_m_per_s": 17.82322916135115,
+        "speed_step_m_per_s": 5.991563332941043
+      },
+      {
+        "frame": 512,
+        "legacy_phase_speed_before_m_per_s": 17.823229160285337,
+        "legacy_phase_speed_after_m_per_s": 26.11888821064667,
+        "speed_step_m_per_s": 8.295659050361333
+      },
+      {
+        "frame": 515,
+        "legacy_phase_speed_before_m_per_s": 26.11888821064667,
+        "legacy_phase_speed_after_m_per_s": 31.144272449523665,
+        "speed_step_m_per_s": 5.025384238876995
+      },
+      {
+        "frame": 518,
+        "legacy_phase_speed_before_m_per_s": 31.14427245378692,
+        "legacy_phase_speed_after_m_per_s": 35.54621248440526,
+        "speed_step_m_per_s": 4.401940030618338
+      },
+      {
+        "frame": 522,
+        "legacy_phase_speed_before_m_per_s": 35.54621248440526,
+        "legacy_phase_speed_after_m_per_s": 34.884196446682836,
+        "speed_step_m_per_s": -0.6620160377224238
+      },
+      {
+        "frame": 526,
+        "legacy_phase_speed_before_m_per_s": 34.884196446682836,
+        "legacy_phase_speed_after_m_per_s": 44.88898000829521,
+        "speed_step_m_per_s": 10.004783561612378
+      },
+      {
+        "frame": 530,
+        "legacy_phase_speed_before_m_per_s": 44.8889799997687,
+        "legacy_phase_speed_after_m_per_s": 26.485700732337133,
+        "speed_step_m_per_s": -18.403279267431568
+      }
+    ],
+    "circumferential_minus_longitudinal_speed_m_per_s": {
+      "front_left": [
+        -5.940738839382604,
+        23.18792918348814
+      ],
+      "front_right": [
+        -7.661156006930405,
+        20.252541222288738
+      ],
+      "rear_left": [
+        -4.65034556043188,
+        23.750281176549514
+      ],
+      "rear_right": [
+        -6.138511158549441,
+        20.56900747933343
+      ]
+    },
+    "spin_recipe_was_changed_by_candidate": false,
+    "interpretation": "New rigid keys alter phase distances, but the inherited shared-spin formula remains. Step changes and front/rear mismatch are explicitly unresolved; rear burnout slip is intentional, not forced to0."
+  },
+  "new_pose_tire_deposit_prefix_invariance": {
+    "vertex_max_error_m": 0.0,
+    "uv_max_error": 0.0,
+    "face_prefix_changes": 0
+  },
+  "remaining_actions": [
+    "Inspect native rigid pose first against9keyframe observations and all34frames.",
+    "Measure wheel rotation direction/visible spoke phase at native speed; exact source RPM may be aliased at24FPS.",
+    "Consider continuous root arc-length phase to remove polyline speed steps, then wheel-specific front rolling / rear burnout spin as separate evidence-based scope.",
+    "Review S22\u2192S23 start velocity across the camera cut; do not label positional continuity as a motion pass.",
+    "If absolute speed/acceleration remains implausible, revisit joint physical camera/world scale from multi-view evidence rather than forcing no-slip or retiming this shot silently."
+  ],
+  "limits": [
+    "High acceleration reflects an image-fitted short reference action and an inherited unproven absolute32mm/depth calibration; it is not a validated force simulation.",
+    "Native geometry/root support/BVH guards must execute on GitHub.",
+    "No environment/FX/material/mesh/lighting change was made by this audit.",
+    "No local Blender execution/render."
+  ],
+  "invalidated_by": "V01_R12_S23_VERIFIED_LANDMARK_DATASET.json",
+  "invalidated_reason": "F504 plate reading +100px; late near-window corners confused with seat/reflection. Numeric RMS and candidate keys cannot approve any motion or derivative."
+}

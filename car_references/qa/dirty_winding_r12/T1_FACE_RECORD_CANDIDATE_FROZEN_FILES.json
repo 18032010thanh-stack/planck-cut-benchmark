@@ -1,0 +1,43 @@
+{
+  "schema": "V01_R12_T1_FACE_RECORD_CANDIDATE_FROZEN_R01",
+  "status": "FROZEN_FOR_ROOT_REVIEW_NATIVE_F195_PENDING",
+  "production_scope": [
+    "car_references/video01/dirty_kidney_winding_refinement.py"
+  ],
+  "baseline_module_sha256": "ac019219990d7b743bbcda69e53a346f367670cd6d257141c68b0997e2f63230",
+  "unchanged_shared_modules": [
+    "car_references/video01/dirty_source_binding.py",
+    "car_references/video01/dirty_state_material_refinement.py"
+  ],
+  "api": "refine_dirty_kidney_winding(vehicle)",
+  "read_only_persistence_api": "verify_dirty_kidney_winding_persistence(vehicle)",
+  "required_first_native_frame": 195,
+  "required_actual_save_reopen": true,
+  "normal_vector_limit_unchanged": 0.008,
+  "no_local_Blender": true,
+  "no_git_write": true,
+  "native_pass": false,
+  "visual_pass": false,
+  "files": [
+    {
+      "path": "car_references/video01/dirty_kidney_winding_refinement.py",
+      "sha256": "9bfe6af56be32b64ea609e1ec47a9807d3b12bda19f4223989c7c55c0ad66d34",
+      "bytes": 51857
+    },
+    {
+      "path": "car_references/qa/dirty_winding_r12/audit_t1_face_record_candidate.py",
+      "sha256": "f55e9f6648e719b0c26cd761d94fc8b6e07bf5e6e77b09b6604596d58ea20d67",
+      "bytes": 15242
+    },
+    {
+      "path": "car_references/qa/dirty_winding_r12/T1_FACE_RECORD_CANDIDATE_PROOF.json",
+      "sha256": "4f8cb32058d1afe4163f592cf55f2cfe06269bbce8b69cc064280a47c7e0a151",
+      "bytes": 10192
+    },
+    {
+      "path": "car_references/qa/dirty_winding_r12/T1_FACE_RECORD_CANDIDATE.md",
+      "sha256": "1ecdb7d7b73058568b44f1a190c99f25c64af3eba3b254183c6fd2f562466e6d",
+      "bytes": 9469
+    }
+  ]
+}
