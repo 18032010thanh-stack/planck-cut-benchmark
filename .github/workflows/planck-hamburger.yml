@@ -1,0 +1,129 @@
+name: Hamburger native full candidate
+on:
+  push:
+    branches: [planck-hamburger-native-20261214]
+    paths:
+      - hamburger/**
+      - .github/workflows/planck-hamburger.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hamburger-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  asset-plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.lock.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: lock
+        run: python3 hamburger/plan.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hamburger-input-${{ github.run_id }}
+          path: burger-input/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+  preflight:
+    needs: asset-plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: hamburger-input-${{ github.run_id }}
+          path: burger-input
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/planck-blender
+          key: planck-blender-4.3.2-linux-x64-4da1c956673c0485
+      - run: bash production/pipeline_tools/setup_blender.sh
+      - name: Validate imported asset and all major native stage transitions
+        run: |
+          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python hamburger/render_burger.py -- --asset burger-input/burger.glb --lock burger-input/asset_lock.json --output preflight-validation --frames 0,26,59,91,158,221,222,357,720,1100,1264,1448,1543,1596,1722,1898,2074,2103,2158,2185,2422,2599,2815,2852,2859,3223 --validate-only
+      - name: Render actual imported burger opening and orthogonal cut
+        run: |
+          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python hamburger/render_burger.py -- --asset burger-input/burger.glb --lock burger-input/asset_lock.json --output preflight-render --frames 0,59,158,222 --save-blend
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hamburger-native-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            preflight-validation/
+            preflight-render/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: warn
+  render:
+    needs: [asset-plan, preflight]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.asset-plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: hamburger-input-${{ github.run_id }}
+          path: burger-input
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/planck-blender
+          key: planck-blender-4.3.2-linux-x64-4da1c956673c0485
+      - run: bash production/pipeline_tools/setup_blender.sh
+      - env:
+          BATCH: ${{ matrix.id }}
+        run: python3 hamburger/batch.py --batch "$BATCH"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: burger-chunk-${{ matrix.id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: burger-output/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: warn
+  assemble:
+    needs: [asset-plan, preflight, render]
+    if: ${{ always() && needs.asset-plan.result == 'success' && needs.preflight.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: hamburger-input-${{ github.run_id }}
+          path: burger-input
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: burger-chunk-*
+          path: burger-chunks
+          merge-multiple: false
+      - run: python3 hamburger/assemble_burger.py --cache burger-chunks --out burger-delivery
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: HAMBURGER-complete-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: burger-delivery/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: warn
