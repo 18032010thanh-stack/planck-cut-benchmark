@@ -1,0 +1,1100 @@
+{
+  "schema": "uphill.actual-archive-technical-facts/v1",
+  "inspection_kind": "READ_ONLY_TECHNICAL_FACTS_NOT_APPROVAL",
+  "artifact": {
+    "repository": "18032010thanh-stack/planck-cut-benchmark",
+    "artifact_id": 16750763637,
+    "name": "uphill-49277233998-environment-20-1",
+    "size_in_bytes": 58016972,
+    "digest": "sha256:4deaf20834b0aaf6263606a4c72246375b702eedab1f814bf17f409bc6eac84e",
+    "run_id": 49277233998,
+    "head_sha": "ded5aa7f4ed2be0068571355abf961dcfb0b6ff0",
+    "head_branch": "pip-uphill-environment-20261214",
+    "created_at": "2026-12-14T12:34:01Z",
+    "expires_at": "2027-01-13T12:33:59Z",
+    "expired": false
+  },
+  "recovery": {
+    "archive_path": "/workspace/scratch/96cf9fbbbff1/results/production_e08/artifacts/uphill-49277233998-environment-20-1.zip",
+    "extraction_path": "/workspace/scratch/96cf9fbbbff1/results/production_e08/environment-20",
+    "zip_bytes": 58016972,
+    "zip_sha256": "4deaf20834b0aaf6263606a4c72246375b702eedab1f814bf17f409bc6eac84e",
+    "zip_crc_error": null,
+    "member_count": 25,
+    "unique_members": true,
+    "extracted_file_count": 25
+  },
+  "binding": {
+    "expected_source_commit": "ded5aa7f4ed2be0068571355abf961dcfb0b6ff0",
+    "receipt_source_commit": "ded5aa7f4ed2be0068571355abf961dcfb0b6ff0",
+    "timeline_source_commit": "ded5aa7f4ed2be0068571355abf961dcfb0b6ff0",
+    "receipt_run_id": "49277233998",
+    "receipt_run_attempt": "1",
+    "job_id": "environment-20",
+    "request_id": "uphill-e08-environment-production-454",
+    "worker_technical_status": "COMPLETE",
+    "source_hashes_compared_to_git_commit": 30,
+    "source_hash_mismatches": [],
+    "receipt_timeline_source_hashes_equal": true,
+    "blend_sha256": "0c1dcde934eafc8bb6dc99c43d58ec919cd512d68013c353f9fed02ec89a6c6a",
+    "blend_matches_receipt": true,
+    "blend_matches_timeline_pair": true,
+    "timeline_sha256": "e8287d0e40934dcbfe965c96d168d257e1de7d10faaee27322dc7ec13e2426e1",
+    "timeline_matches_receipt": true
+  },
+  "native_load": {
+    "loaded_file": "/workspace/scratch/96cf9fbbbff1/results/production_e08/environment-20/UPHILL_ENVIRONMENT_CANDIDATE.blend",
+    "blender_version": "4.3.2",
+    "saved_file_version": [
+      4,
+      3,
+      32
+    ],
+    "autoexec_enabled": false,
+    "scene": "Scene",
+    "actor_free_property": true,
+    "frame_start": 1,
+    "frame_end": 454,
+    "fps": 24,
+    "fps_base": 1.0,
+    "duration_seconds": 18.916666666666668,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "resolution_percentage": 100,
+    "engine": "CYCLES",
+    "samples": 32,
+    "camera": "Uphill.Camera"
+  },
+  "timeline": {
+    "schema": "uphill.interaction-timeline/v1",
+    "frame_count": 454,
+    "declared_frame_count": 454,
+    "fps": 24.0,
+    "first_last": [
+      1,
+      454
+    ],
+    "time_first_last": [
+      0.0,
+      18.875
+    ],
+    "frame_sequence_complete": true,
+    "frame_record_failures": [],
+    "anchors_per_frame": 38,
+    "dynamic_objects_per_frame": 40,
+    "vehicles": 20,
+    "shot_count": 24,
+    "control_evidence": {
+      "gear": {
+        "source_observed": "27-56 hand shifting; late launch state371+",
+        "inferred": "Lever angles, travel, late held pose and exact selected gear are not measured from source",
+        "gear_index": null,
+        "pose_owner": "uphill.scene.evaluate"
+      },
+      "pedals": {
+        "source_observed": "The source contains a footwell insert; source contract says partly inferred",
+        "inferred": "All modeled travel amplitudes, depression/release timing and clutch engagement; no foot contact asserted",
+        "condition_rule": "Read baked local X angle: zero is modeled rest, nonzero is modeled actuation",
+        "pose_owner": "uphill.scene.evaluate"
+      },
+      "queue_controls": {
+        "source_observed": "Pickup open-window seating; R34 steering rim/hub and seat are visible",
+        "inferred": "Native dimensions and fixed rest poses; no unobserved shifting or pedal action added"
+      },
+      "missing_queue_controls": {
+        "pickup": [
+          "gear",
+          "pedals"
+        ],
+        "skyline": [
+          "gear",
+          "pedals"
+        ]
+      }
+    },
+    "authoritative_transform_owner": "uphill.scene.evaluate",
+    "visual_status": "NOT_REVIEWED"
+  },
+  "inventory": {
+    "scene_objects": 3999,
+    "all_data_objects": 3999,
+    "types": {
+      "LIGHT": 1,
+      "EMPTY": 206,
+      "MESH": 3080,
+      "CURVE": 615,
+      "FONT": 96,
+      "CAMERA": 1
+    },
+    "materials": 120,
+    "collections": 0,
+    "cameras": [
+      {
+        "object": "Uphill.Camera",
+        "parent": null,
+        "object_animation": {
+          "action": "Uphill.CameraAction",
+          "frame_range": [
+            1.0,
+            454.0
+          ],
+          "channels": 6,
+          "keyframe_points": 2724
+        },
+        "data_animation": {
+          "action": "Uphill.CameraAction.001",
+          "frame_range": [
+            1.0,
+            454.0
+          ],
+          "channels": 4,
+          "keyframe_points": 1816
+        }
+      }
+    ],
+    "vehicle_roots": {
+      "hero": {
+        "object": "Mercedes190E.HERO",
+        "parent": null,
+        "driver_side": "+X",
+        "forward": "-Y"
+      },
+      "pickup": {
+        "object": "Gray pickup.SPEAKER_BED",
+        "parent": null,
+        "driver_side": "+X",
+        "forward": "-Y"
+      },
+      "skyline": {
+        "object": "Pink Skyline.R34",
+        "parent": null,
+        "driver_side": "-X",
+        "forward": "-Y"
+      },
+      "traffic_01": {
+        "object": "Queue.04",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_02": {
+        "object": "Queue.05",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_03": {
+        "object": "Queue.06",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_04": {
+        "object": "Queue.07",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_05": {
+        "object": "Queue.08",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_06": {
+        "object": "Queue.09",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_07": {
+        "object": "Queue.10",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_08": {
+        "object": "Queue.11",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_09": {
+        "object": "Queue.12",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_10": {
+        "object": "Queue.13",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_11": {
+        "object": "Queue.14",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_12": {
+        "object": "Queue.15",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_13": {
+        "object": "Queue.16",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_14": {
+        "object": "Queue.17",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_15": {
+        "object": "Queue.18",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_16": {
+        "object": "Queue.19",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      },
+      "traffic_17": {
+        "object": "Queue.20",
+        "parent": null,
+        "driver_side": null,
+        "forward": "-Y"
+      }
+    },
+    "anchor_inventory": [
+      {
+        "key": "hero.steering.left",
+        "object": "Steering.left.GripAnchor",
+        "object_type": "EMPTY",
+        "parent": "Steering.control",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.steering.right",
+        "object": "Steering.right.GripAnchor",
+        "object_type": "EMPTY",
+        "parent": "Steering.control",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.driver.seat",
+        "object": "Driver.SeatAnchor",
+        "object_type": "EMPTY",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.driver.back",
+        "object": "Driver.BackAnchor",
+        "object_type": "EMPTY",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.passenger.seat",
+        "object": "Passenger.SeatAnchor",
+        "object_type": "EMPTY",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.passenger.back",
+        "object": "Passenger.BackAnchor",
+        "object_type": "EMPTY",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "pickup.steering.left",
+        "object": "Pickup.Steering.left.GripAnchor",
+        "object_type": "EMPTY",
+        "parent": "Pickup.Steering.control",
+        "owner": "Gray pickup.SPEAKER_BED",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "pickup.steering.right",
+        "object": "Pickup.Steering.right.GripAnchor",
+        "object_type": "EMPTY",
+        "parent": "Pickup.Steering.control",
+        "owner": "Gray pickup.SPEAKER_BED",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "pickup.driver.seat",
+        "object": "Pickup.driver.SeatAnchor",
+        "object_type": "EMPTY",
+        "parent": "Gray pickup.SPEAKER_BED",
+        "owner": "Gray pickup.SPEAKER_BED",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "pickup.driver.back",
+        "object": "Pickup.driver.BackAnchor",
+        "object_type": "EMPTY",
+        "parent": "Gray pickup.SPEAKER_BED",
+        "owner": "Gray pickup.SPEAKER_BED",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "pickup.passenger.seat",
+        "object": "Pickup.passenger.SeatAnchor",
+        "object_type": "EMPTY",
+        "parent": "Gray pickup.SPEAKER_BED",
+        "owner": "Gray pickup.SPEAKER_BED",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "pickup.passenger.back",
+        "object": "Pickup.passenger.BackAnchor",
+        "object_type": "EMPTY",
+        "parent": "Gray pickup.SPEAKER_BED",
+        "owner": "Gray pickup.SPEAKER_BED",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "pickup.driver_window.sill",
+        "object": "Pickup.DriverWindow.sill.Anchor",
+        "object_type": "EMPTY",
+        "parent": "Gray pickup.SPEAKER_BED",
+        "owner": "Gray pickup.SPEAKER_BED",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "pickup.driver_window.front",
+        "object": "Pickup.DriverWindow.front.Anchor",
+        "object_type": "EMPTY",
+        "parent": "Gray pickup.SPEAKER_BED",
+        "owner": "Gray pickup.SPEAKER_BED",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "pickup.driver_window.rear",
+        "object": "Pickup.DriverWindow.rear.Anchor",
+        "object_type": "EMPTY",
+        "parent": "Gray pickup.SPEAKER_BED",
+        "owner": "Gray pickup.SPEAKER_BED",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "pickup.driver_window.top",
+        "object": "Pickup.DriverWindow.top.Anchor",
+        "object_type": "EMPTY",
+        "parent": "Gray pickup.SPEAKER_BED",
+        "owner": "Gray pickup.SPEAKER_BED",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "skyline.steering.left",
+        "object": "Skyline.Steering.left.GripAnchor",
+        "object_type": "EMPTY",
+        "parent": "Skyline.Steering.control",
+        "owner": "Pink Skyline.R34",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "skyline.steering.right",
+        "object": "Skyline.Steering.right.GripAnchor",
+        "object_type": "EMPTY",
+        "parent": "Skyline.Steering.control",
+        "owner": "Pink Skyline.R34",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "skyline.driver.seat",
+        "object": "Skyline.driver.SeatAnchor",
+        "object_type": "EMPTY",
+        "parent": "Pink Skyline.R34",
+        "owner": "Pink Skyline.R34",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "skyline.driver.back",
+        "object": "Skyline.driver.BackAnchor",
+        "object_type": "EMPTY",
+        "parent": "Pink Skyline.R34",
+        "owner": "Pink Skyline.R34",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "skyline.passenger.seat",
+        "object": "Skyline.passenger.SeatAnchor",
+        "object_type": "EMPTY",
+        "parent": "Pink Skyline.R34",
+        "owner": "Pink Skyline.R34",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "skyline.passenger.back",
+        "object": "Skyline.passenger.BackAnchor",
+        "object_type": "EMPTY",
+        "parent": "Pink Skyline.R34",
+        "owner": "Pink Skyline.R34",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "skyline.driver_window.sill",
+        "object": "Skyline.DriverWindow.sill.Anchor",
+        "object_type": "EMPTY",
+        "parent": "Pink Skyline.R34",
+        "owner": "Pink Skyline.R34",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "skyline.driver_window.front",
+        "object": "Skyline.DriverWindow.front.Anchor",
+        "object_type": "EMPTY",
+        "parent": "Pink Skyline.R34",
+        "owner": "Pink Skyline.R34",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "skyline.driver_window.rear",
+        "object": "Skyline.DriverWindow.rear.Anchor",
+        "object_type": "EMPTY",
+        "parent": "Pink Skyline.R34",
+        "owner": "Pink Skyline.R34",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "skyline.driver_window.top",
+        "object": "Skyline.DriverWindow.top.Anchor",
+        "object_type": "EMPTY",
+        "parent": "Pink Skyline.R34",
+        "owner": "Pink Skyline.R34",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.gear.grip",
+        "object": "Gear.GripAnchor",
+        "object_type": "EMPTY",
+        "parent": "Gear.control",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.foot.clutch",
+        "object": "Pedal.clutch.FootAnchor",
+        "object_type": "EMPTY",
+        "parent": "Pedal.clutch",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.foot.brake",
+        "object": "Pedal.brake.FootAnchor",
+        "object_type": "EMPTY",
+        "parent": "Pedal.brake",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.foot.accelerator",
+        "object": "Pedal.accelerator.FootAnchor",
+        "object_type": "EMPTY",
+        "parent": "Pedal.accelerator",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "basis": "authored interaction empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.driver_window.sill",
+        "object": "Hero.Glass Front side 1",
+        "object_type": "MESH",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.6894999742507935,
+          -0.2199999839067459,
+          0.8859999775886536
+        ],
+        "basis": "explicit mesh-local sample of existing glazed pane; not an Empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.driver_window.front",
+        "object": "Hero.Glass Front side 1",
+        "object_type": "MESH",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.6890000104904175,
+          -0.7149999737739563,
+          0.8859999775886536
+        ],
+        "basis": "explicit mesh-local sample of existing glazed pane; not an Empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.driver_window.rear",
+        "object": "Hero.Glass Front side 1",
+        "object_type": "MESH",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.6899999976158142,
+          0.2750000059604645,
+          0.8859999775886536
+        ],
+        "basis": "explicit mesh-local sample of existing glazed pane; not an Empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.driver_window.top",
+        "object": "Hero.Glass Front side 1",
+        "object_type": "MESH",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          0.5149999856948853,
+          0.054999999701976776,
+          1.2960000038146973
+        ],
+        "basis": "explicit mesh-local sample of existing glazed pane; not an Empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.passenger_window.sill",
+        "object": "Hero.Glass Front side -1",
+        "object_type": "MESH",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          -0.6894999742507935,
+          -0.2199999839067459,
+          0.8859999775886536
+        ],
+        "basis": "explicit mesh-local sample of existing glazed pane; not an Empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.passenger_window.front",
+        "object": "Hero.Glass Front side -1",
+        "object_type": "MESH",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          -0.6890000104904175,
+          -0.7149999737739563,
+          0.8859999775886536
+        ],
+        "basis": "explicit mesh-local sample of existing glazed pane; not an Empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.passenger_window.rear",
+        "object": "Hero.Glass Front side -1",
+        "object_type": "MESH",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          -0.6899999976158142,
+          0.2750000059604645,
+          0.8859999775886536
+        ],
+        "basis": "explicit mesh-local sample of existing glazed pane; not an Empty",
+        "matches_declared_parent": true
+      },
+      {
+        "key": "hero.passenger_window.top",
+        "object": "Hero.Glass Front side -1",
+        "object_type": "MESH",
+        "parent": "Mercedes190E.HERO",
+        "owner": "Mercedes190E.HERO",
+        "owner_present": true,
+        "object_local_sample": [
+          -0.5149999856948853,
+          0.054999999701976776,
+          1.2960000038146973
+        ],
+        "basis": "explicit mesh-local sample of existing glazed pane; not an Empty",
+        "matches_declared_parent": true
+      }
+    ],
+    "dynamic_roles": {
+      "vehicle_root": 20,
+      "steering_control": 3,
+      "gear_control": 1,
+      "pedal_control": 3,
+      "road_wheel": 4,
+      "smoke_visibility_and_transform": 9
+    },
+    "timeline_object_inventory_matches": true,
+    "object_inventory_mismatches": [],
+    "scene_objects_not_in_timeline": [],
+    "actions": 40,
+    "animated_objects": 39
+  },
+  "saved_playhead_comparison": {
+    "saved_frame": 1,
+    "subframe": 0.0,
+    "timeline_record_present": true,
+    "comparison_tolerance": 1e-05,
+    "max_dynamic_world_error": 0.0,
+    "max_anchor_world_error": 0.0,
+    "camera_world_error": 0.0,
+    "failures": []
+  },
+  "resources": {
+    "inventory": [
+      {
+        "kind": "image",
+        "name": "Image_0",
+        "source": "FILE",
+        "filepath": "",
+        "packed": true,
+        "packed_files": 1,
+        "builtin": false,
+        "generated": false,
+        "external_file_exists": false,
+        "available_without_original_runner_path": true
+      },
+      {
+        "kind": "image",
+        "name": "Image_0.001",
+        "source": "FILE",
+        "filepath": "",
+        "packed": true,
+        "packed_files": 1,
+        "builtin": false,
+        "generated": false,
+        "external_file_exists": false,
+        "available_without_original_runner_path": true
+      },
+      {
+        "kind": "image",
+        "name": "Image_1",
+        "source": "FILE",
+        "filepath": "",
+        "packed": true,
+        "packed_files": 1,
+        "builtin": false,
+        "generated": false,
+        "external_file_exists": false,
+        "available_without_original_runner_path": true
+      },
+      {
+        "kind": "image",
+        "name": "Image_2",
+        "source": "FILE",
+        "filepath": "",
+        "packed": true,
+        "packed_files": 1,
+        "builtin": false,
+        "generated": false,
+        "external_file_exists": false,
+        "available_without_original_runner_path": true
+      },
+      {
+        "kind": "image",
+        "name": "Image_3",
+        "source": "FILE",
+        "filepath": "",
+        "packed": true,
+        "packed_files": 1,
+        "builtin": false,
+        "generated": false,
+        "external_file_exists": false,
+        "available_without_original_runner_path": true
+      },
+      {
+        "kind": "image",
+        "name": "Image_4",
+        "source": "FILE",
+        "filepath": "",
+        "packed": true,
+        "packed_files": 1,
+        "builtin": false,
+        "generated": false,
+        "external_file_exists": false,
+        "available_without_original_runner_path": true
+      },
+      {
+        "kind": "image",
+        "name": "Image_5",
+        "source": "FILE",
+        "filepath": "",
+        "packed": true,
+        "packed_files": 1,
+        "builtin": false,
+        "generated": false,
+        "external_file_exists": false,
+        "available_without_original_runner_path": true
+      },
+      {
+        "kind": "font",
+        "name": "Bfont Regular",
+        "source": null,
+        "filepath": "<builtin>",
+        "packed": false,
+        "packed_files": 0,
+        "builtin": true,
+        "generated": false,
+        "external_file_exists": false,
+        "available_without_original_runner_path": true
+      }
+    ],
+    "material_image_uses": [
+      {
+        "material": "material",
+        "node": "Image Texture",
+        "image": "Image_0"
+      },
+      {
+        "material": "Material.008",
+        "node": "Image Texture",
+        "image": "Image_0.001"
+      },
+      {
+        "material": "Material.009",
+        "node": "Image Texture",
+        "image": "Image_1"
+      },
+      {
+        "material": "Material.009",
+        "node": "Image Texture.001",
+        "image": "Image_1"
+      },
+      {
+        "material": "Material.010",
+        "node": "Image Texture",
+        "image": "Image_2"
+      },
+      {
+        "material": "Material.011",
+        "node": "Image Texture",
+        "image": "Image_3"
+      },
+      {
+        "material": "Material.011",
+        "node": "Image Texture.001",
+        "image": "Image_4"
+      },
+      {
+        "material": "Material.032",
+        "node": "Image Texture",
+        "image": "Image_5"
+      }
+    ],
+    "unavailable_resources": [],
+    "linked_libraries": []
+  },
+  "obvious_contamination_scan": {
+    "basis": "Names, object types, resource references and node/sequence inventories; no pixel-content semantic classification",
+    "actor_name_flags": [],
+    "actor_material_flags": [],
+    "armature_or_grease_pencil_objects": [],
+    "image_empty_objects": [],
+    "camera_background_images": {},
+    "reference_or_movie_resource_flags": [],
+    "compositor_media_inputs": [],
+    "sequence_strips": [],
+    "embedded_text_blocks": []
+  },
+  "worker_outputs": {
+    "finished_frames": [
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      375,
+      395,
+      415,
+      435
+    ],
+    "retained_native_frames": [
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      375,
+      395,
+      415,
+      435
+    ],
+    "finished_hash_mismatches": [],
+    "native_hash_mismatches": []
+  },
+  "limits": {
+    "not_rendered": true,
+    "not_saved": true,
+    "not_rebuilt": true,
+    "no_frame_replay": true,
+    "frozen_context_binder_not_invoked": true,
+    "actors_not_integrated": true,
+    "environment_not_frozen": true,
+    "no_visual_approval": true,
+    "full_film_assembly_not_checked_or_claimed": true,
+    "receipt_visual_status": "NOT_REVIEWED",
+    "timeline_visual_status": "NOT_REVIEWED"
+  },
+  "originals_unchanged": true,
+  "original_file_hashes": {
+    "native_F0040.png": "2de6f7ec974e9a98e07e425e6f0ea233504c84b71df35b5a4c082d6dcf5a5603",
+    "receipt.json": "eb36fc16a7379e303a2ad058f30bcf904fc594b7bc219e1db3017b8c136b7d1c",
+    "F0415.png": "2edb9c3bb80b02c071ad70760de36ecb085b00e3d3f3d3b9152034fba7e7aea5",
+    "F0020.png": "a859b2efa5eb389aa8288ff98d15f3fb4ef62cedc42f867144254ec51e75d3db",
+    "native_F0120.png": "f2600b59c9c59ec335944e26f729ef2c640a963ba6d034d02fa2d2691e1609f4",
+    "F0040.png": "110d9ec1310a865bbd500919f170027c218dc09de8a526d80573a9825a34ad07",
+    "native_F0415.png": "a3ce4826024ac486c88ae491935fbc7b140f880ec235243e7cec8f94cf3ad1fb",
+    "INTERACTION_TIMELINE.json": "e8287d0e40934dcbfe965c96d168d257e1de7d10faaee27322dc7ec13e2426e1",
+    "native_F0100.png": "a809cd21db7ea8eb3e4b164921b3bf688515717ef7f76422728a3fc7cbf519e3",
+    "F0120.png": "231a95ab794e3054b5de9e839a1b3fec8573d97a283888fe991723634a060171",
+    "asset_receipt.json": "0b5d603dc2d94e24a75d8ee880980f9932290c68e9ffca610a4e8d53e1e6353d",
+    "F0100.png": "c36bec7805ca09d2351baef939dbb936161b6ce1e5914498bf89a5ee1072fe16",
+    "F0375.png": "e956b523adfcc6b478a95103d0c75d4456a9c80d6e31032a599f39aeddad3091",
+    "F0395.png": "bbd7665a254d8ea819a0144a7d8139c26097105a792ab329b52aa982a7d3790b",
+    "native_F0435.png": "9dfe99ec9425d1f65e7a4d7f603585a3d2c94d7f46a14b1cf9003fdc75bc6926",
+    "native_F0020.png": "5428efe24053aeeb6bcc0042216a4148e90bc0031edd2b1a50c0ca9ce302b23e",
+    "native_F0395.png": "cf5143d9112b3ecc75b415691bb7d2cee729738a9eea331b522dd0b0f97b36e0",
+    "native_F0080.png": "5adfc0739505d110087f98a625c0de2603b55d7958c571d124472ef698bd721f",
+    "F0080.png": "6fe0362a05e2cb945fd8e5f69ce5cdb6c2bffb0ad5727ece2c5968c8314d1bb9",
+    "UPHILL_ENVIRONMENT_CANDIDATE.blend": "0c1dcde934eafc8bb6dc99c43d58ec919cd512d68013c353f9fed02ec89a6c6a",
+    "asset_manifest.json": "639168e8b3299e7b22a7817485f5132d603a41e4ea6451a240fc2e128af7891a",
+    "native_F0375.png": "a4c02fba543b1d2151adc799cfc2de0222d675df60abf487629caa4a0b200d97",
+    "F0060.png": "0cada13cf0bd15b8de68e995911b78bc6b2b0f23e5bee50f03da830598986b0f",
+    "F0435.png": "b3a8a38558086c0d8886e6ee7bd35c77bf7b42ebf22f236629af2d35ed9934e0",
+    "native_F0060.png": "60facced5ced1ea410d9671e87fd1659aa956e65bbf3b1b226c41721723ad8cd"
+  }
+}
