@@ -151,11 +151,9 @@ def arm(b, side, wrist, kind, angle):
     dx, dy = wrist[0]-shoulder[0], wrist[1]-shoulder[1]
     dist = max(1,hypot(dx,dy))
     arc = sqrt(max(0,106**2-(dist*.5)**2))
-    # Elbows stay low as the wrist passes the shoulder on a shrug.
-    bend = -side if dy>0 and side*dx<0 else side
-    elbow = (shoulder[0]+dx*.5-bend*dy/dist*arc, shoulder[1]+dy*.5+bend*dx/dist*arc)
-    if dy>0 and side*dx>=0:
-        elbow = (shoulder[0]+dx*.5+side*arc*dy/dist, shoulder[1]+dy*.5-abs(dx)/dist*arc)
+    # Follow one IK branch through the horizontal to avoid an elbow flip.
+    elbow = (shoulder[0]+dx*.5-side*dy/dist*arc,
+             shoulder[1]+dy*.5+side*dx/dist*arc)
     segment(shoulder,elbow,30,25,COAT[b],DARK[b])
     segment(elbow,wrist,25,19,COAT[b],DARK[b])
     oval(*elbow,24,23,COAT[b])

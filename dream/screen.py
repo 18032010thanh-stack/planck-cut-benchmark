@@ -29,12 +29,27 @@ if __name__ == '__main__':
     test = args[0]=='test'
     if not test:
         from performance import draw
-    for frame in range(4) if test else range(*map(int,args)):
+    save = args[0] == 'library'
+    if save:
+        args = args[1:]
+    scene.frame_start = 1
+    scene.frame_end = 720
+    for frame in range(4) if test else range(*map(int,args),2):
         (draw_test if test else draw)(frame)
         cel = build(scene, material, f'Ink {frame:03}')
+        if save and cel.data.polygons:
+            for key, hidden in [(frame,True), (frame+1,False), (frame+3,True)]:
+                for prop in ('hide_render', 'hide_viewport'):
+                    setattr(cel, prop, hidden)
+                    cel.keyframe_insert(data_path=prop, frame=key)
+            continue
         if cel.data.polygons and os.getenv('GITHUB_ACTIONS')=='true':
             scene.render.filepath = str(out/f'{frame:03}.png')
             bpy.ops.render.render(write_still=True)
         mesh = cel.data
         bpy.data.objects.remove(cel, do_unlink=True)
         bpy.data.meshes.remove(mesh)
+
+    if save:
+        scene.frame_set(int(args[0])+1)
+        bpy.ops.wm.save_as_mainfile(filepath=str(out/f'Ink-{args[0]}.blend'),compress=True)
