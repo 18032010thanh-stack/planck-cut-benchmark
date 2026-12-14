@@ -165,7 +165,7 @@ def five(f,notes):
  t=ease(sample-588);a=ease((sample-591)/7);wind=ease((sample-582)/6)
  recoil=sin(pi*ease((sample-589)/8))
  hit=m.cast(270+34*a,451+8*a+4*recoil,2.726)
- J={};free_view={}
+ J={};free_view={};active_views={}
  for d,g,home,other in [(1,False,165,247),(-1,True,370,352)]:
   name='Guest' if g else 'Host'
   s=.36;u=ease((sample-590)/6)
@@ -202,8 +202,49 @@ def five(f,notes):
   dest=local(ix-d*8,iy+9)
   start=V((100 if g else -72-32*wind,22-39*wind if g else 50-8*wind,0))
   w=start.lerp(dest,t)
-  shoulder=V((28,154,0)) if g else V((-36,164,0))
-  elbow=joint(shoulder,w,181,171,V((-.95*(1-t),1,0)))
+  if g:shoulder=V((28,154,0))
+  else:
+   # Source confirms this is the front/near arm, but the proximal joint at
+   # contact is hidden by the burst. Its bounded protracted three-quarter
+   # view stays inside the authored torso [-98,82] and returns to the visible
+   # settled shoulder. This is anatomical inference, not a measured joint.
+   shoulder=V((key(sample,(582,-36),(588,-36),(589,36),(592,6),(595,-18),(599,-36)),
+               key(sample,(582,142),(588,142),(589,142),(592,154),(595,160),(599,164)),0))
+  # One projected fixed-bone family is used before and after contact. A
+  # coplanar181/171 solver forces a horizontal windup elbow or a deep hanging
+  # V at the clasp; neither is the source view. The same positive elbow-depth
+  # branch supplies foreshortening throughout. Final artwork remains2D.
+  progress=2*sat((sample-582)/6)-sat((sample-582)/6)**2
+  if sample<=588:
+   ep=(353+11*progress,444-4*progress) if g else (140-8*progress,464-4*progress)
+   status='visible source elbow/cuff center; uncertainty4px'
+  elif not g:
+   ep=(key(sample,(589,239),(592,246),(595,247),(598,246),(599,246)),
+       key(sample,(589,480),(592,486),(595,488),(598,489),(599,494)))
+   status='visible source center589/592/598/599;595–597 inferred along partly visible forearm'
+  else:
+   # The Guest far elbow is hidden by the Host/grip in the source. Keep the
+   # forearm compact next to the shared wrist, behind the front arm/body;
+   # this is bounded anatomical inference, not an invented measurement.
+   ratio=.30*(1-a)
+   projected=w+(shoulder-w)*ratio
+   projected.y+=(12+2*a)/s
+   ep=None;status='source-occluded Guest far elbow; bounded anatomical inference'
+  if ep is not None:projected=local(*ep)
+  upper_xy=(projected-shoulder).length;lower_xy=(w-projected).length
+  if upper_xy>=181 or lower_xy>=171:
+   raise ValueError(('unreachable S23 active-arm view',sample,name,upper_xy,lower_xy))
+  projected.z=sqrt(181**2-upper_xy**2)
+  target=w.copy();target.z=projected.z-sqrt(171**2-lower_xy**2)
+  elbow=joint(shoulder,target,181,171,projected-shoulder)
+  if (elbow-projected).length>.001:
+   raise ValueError(('S23 active-arm projection mismatch',sample,name,tuple(elbow),tuple(projected)))
+  active_views[name]={'profile':'highfive.active.foreshortened.v03','bone_lengths':[181,171],
+                      'shoulder_local':list(shoulder),'elbow_local':list(elbow),'wrist_view_local':list(target),
+                      'source_elbow_pixel':ep,'evidence':status,'retarget_residual_px':0,
+                      'shoulder_view':'far/occluded arm, existing torso attachment' if g else 'near arm; burst-hidden proximal joint uses bounded protracted view, returns to original settled shoulder599',
+                      'preserved':'original wrist/palm goals, body/sole roots and exposure sample',
+                      'depth':'view construction only; final actor is native drawn2D'}
   def world(q):
    xx=q.x*cos(lean)-(q.y-offset)*sin(lean)
    yy=offset+q.x*sin(lean)+(q.y-offset)*cos(lean)
@@ -247,7 +288,7 @@ def five(f,notes):
    J[name+'Knee'+str(i)]=m.cast(x+d*s*knee.x,y+s*knee.y,z)
   previous_viseme=ink.viseme
   ink.viseme='closed'
-  sidebody(x,y,s,d,g,.05-.115*recoil,0,near,far,legs,lean,'smug',leg_profile='highfive')
+  sidebody(x,y,s,d,g,.05-.115*recoil,0,near,far,legs,lean,'smug',leg_profile='highfive',near_shoulder=(-36,164) if g else tuple(shoulder)[:2])
   ink.viseme=previous_viseme
   cel.done()
   J[name+'Shoulder']=world(shoulder);J[name+'Elbow']=world(elbow);J[name+'Wrist']=world(w);J[name+'Palm']=hit if t==1 else world(w)
@@ -265,6 +306,7 @@ def five(f,notes):
  memo(notes,f,'windup' if f<589 else 'slap' if f==589 else 'settle','opposite palm',[J['HostPalm'],J['GuestPalm']],m.M.to_3x3()@X,'V2 foundation floor',J)
  notes[-1]['actor_exposure']={'pose_sample':sample,'hold':[589,591] if 589<=f<=591 else [592,594] if 592<=f<=594 else [595,596] if 595<=f<=596 else [f,f], 'source':'measured source actor holds; burst and output frame remain independent'}
  notes[-1]['guest_free_arm_view']=free_view
+ notes[-1]['active_arm_views']=active_views
 def act(f,notes):
  if f<=413:return speaker(f,notes)
  if f<=432:return reverse(f,notes)

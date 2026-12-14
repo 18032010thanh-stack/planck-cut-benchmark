@@ -1,0 +1,626 @@
+{
+  "schema": "dream-house.scoped-repair-evidence/v1",
+  "status": "CANDIDATE_GEOMETRY_PASS_NATIVE_PENDING",
+  "files": {
+    "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+    "stage/pair.py": "eae8803b5a965e0dcbeff07597be35c8092fce4425a1ab97b268f7f568886122",
+    "test.py": "d5bc6b3ca4ba27a397ad5333d1fb01963fb79fbd2a5b1535089e57f4830d54cc",
+    "production/environment_s15_camera.py": "f9a56b7ec6951e7920b65407ddc4131b511adeef71066982152b9c61526193a0",
+    "production/environment_s17_camera.py": "67f8d2ff5d916c18c6849df1106536fa0aac35be339481fe8315bf9a44614ee8",
+    "stage/shutter.py": "39dee2485e005f30152ae5243019e5e8ea62dfd0456294af9519781aa9ca4728"
+  },
+  "S02": {
+    "changed_native_paths_frames": [
+      33,
+      34,
+      35
+    ],
+    "all24_body_mouth_paths_exact": true,
+    "outside_close_AST_exact": true
+  },
+  "S04": {
+    "status": "FROZEN_PENDING_GITHUB_64_65_66",
+    "files": {
+      "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+      "stage/build.py": "008f7de7ab162fad520595abc1c029b41e4fd0e3dd80fcc334296918da1322ab"
+    },
+    "actual_native_path_cases": 87,
+    "changed_frames": [
+      64,
+      65,
+      66
+    ],
+    "all_other_S04_S06_S08_native_paths_exact": true,
+    "32_default_face_path_cases_exact": true,
+    "root_S17_dispatch_and_all_other_build_bytes_preserved": true,
+    "ink_only_new_opt_in_branch_added": true,
+    "frame64_native_line_endpoints_540": [
+      [
+        284.0076211288367,
+        523.7758009166713
+      ],
+      [
+        229.62543358392975,
+        519.6894721095499
+      ]
+    ],
+    "source_line_evidence_540_bbox_approx": [
+      226,
+      515,
+      285,
+      525
+    ],
+    "source_evidence": "references/dream_house/F0064.jpg,F0065.jpg,F0066.jpg; S04_FACE_PAGE_64.jpg",
+    "limits": "RecordingSurface vector path inspection only; no raster image creation or local Blender render. Updated actual GitHub FG64\u201366 needed for final expression gate."
+  },
+  "S05": {
+    "background_policy": "Own native background for every69..85 frame; reuse only actual72/80",
+    "reason": "Motion blur0.45 CENTER requires subframe evidence; equal integer snapshots do not prove holds",
+    "missing_positions": [
+      69,
+      70,
+      71,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      81,
+      82,
+      83,
+      84,
+      85
+    ],
+    "source_run": 49181922946
+  },
+  "S15": {
+    "all_asset_mesh_bytes_and_other_object_states_unchanged": true,
+    "held_quarter_frame_samples": 73,
+    "first_derivative_zero": true,
+    "guest_rect_samples": 325,
+    "guest_rect_front_occluders": [],
+    "stage_pixel_targets_unchanged": true
+  },
+  "S17": {
+    "source_scene_sha256": "a96895321417144ba9b676d05733ec62006cbe9db1e4ef36f00c0226ba6dd3cb",
+    "fixed_root": [
+      0.4916163682937622,
+      -0.7139783501625061,
+      0.003000000026077032
+    ],
+    "fixed_soles": [
+      [
+        0.4308687746524811,
+        -0.6585347056388855,
+        0.003000000026077032
+      ],
+      [
+        0.5523302555084229,
+        -0.7694588899612427,
+        0.003000000026077032
+      ]
+    ],
+    "world_sole_max_drift_m": [
+      0.0,
+      0.0
+    ],
+    "world_root_max_drift_m": 0.0,
+    "body_height_m": 1.1665781019730497,
+    "native_mesh_sha256": "bc37d21668526e5bac7485f48fe886eddfc21fef59882dbb92cd3b7f511de1ef",
+    "frame_count": 30,
+    "visibility_rays": 240,
+    "environment_preserved": true,
+    "door_physical_path_preserved": true,
+    "not_approved": [
+      "camera/whole-frame visual similarity",
+      "new front-rounded shoe drawing",
+      "released-thumb/fob appearance",
+      "three-frame native canary",
+      "complete30-frame final motion and audio"
+    ]
+  },
+  "S23": {
+    "bindings": {
+      "profile": "highfive.active.foreshortened.v03",
+      "bones": [
+        181,
+        171
+      ],
+      "depth_branch": "positive elbow depth throughout; wrist depth chosen on same branch; onlyXY projection authored",
+      "Host_windup_measured": [
+        [
+          582,
+          140,
+          464
+        ],
+        [
+          585,
+          134,
+          461
+        ],
+        [
+          588,
+          132,
+          460
+        ]
+      ],
+      "Guest_windup_measured": [
+        [
+          582,
+          353,
+          444
+        ],
+        [
+          585,
+          361,
+          442
+        ],
+        [
+          588,
+          364,
+          440
+        ]
+      ],
+      "Host_clasp_measured_and_inferred": [
+        {
+          "frame": 582,
+          "role": "Host",
+          "source_elbow_pixel": [
+            140,
+            464
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 582,
+          "role": "Guest",
+          "source_elbow_pixel": [
+            353,
+            444
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 583,
+          "role": "Host",
+          "source_elbow_pixel": [
+            137.55555555555554,
+            462.77777777777777
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 583,
+          "role": "Guest",
+          "source_elbow_pixel": [
+            356.3611111111111,
+            442.77777777777777
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 584,
+          "role": "Host",
+          "source_elbow_pixel": [
+            135.55555555555554,
+            461.77777777777777
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 584,
+          "role": "Guest",
+          "source_elbow_pixel": [
+            359.1111111111111,
+            441.77777777777777
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 585,
+          "role": "Host",
+          "source_elbow_pixel": [
+            134.0,
+            461.0
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 585,
+          "role": "Guest",
+          "source_elbow_pixel": [
+            361.25,
+            441.0
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 586,
+          "role": "Host",
+          "source_elbow_pixel": [
+            132.88888888888889,
+            460.44444444444446
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 586,
+          "role": "Guest",
+          "source_elbow_pixel": [
+            362.77777777777777,
+            440.44444444444446
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 587,
+          "role": "Host",
+          "source_elbow_pixel": [
+            132.22222222222223,
+            460.1111111111111
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 587,
+          "role": "Guest",
+          "source_elbow_pixel": [
+            363.69444444444446,
+            440.1111111111111
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 588,
+          "role": "Host",
+          "source_elbow_pixel": [
+            132,
+            460
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 588,
+          "role": "Guest",
+          "source_elbow_pixel": [
+            364,
+            440
+          ],
+          "source_status": "visible source elbow/cuff center; uncertainty4px",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 589,
+          "role": "Host",
+          "source_elbow_pixel": [
+            239,
+            480
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 589,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 590,
+          "role": "Host",
+          "source_elbow_pixel": [
+            239,
+            480
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 590,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 591,
+          "role": "Host",
+          "source_elbow_pixel": [
+            239,
+            480
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 591,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 592,
+          "role": "Host",
+          "source_elbow_pixel": [
+            246,
+            486
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 592,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 593,
+          "role": "Host",
+          "source_elbow_pixel": [
+            246,
+            486
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 593,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 594,
+          "role": "Host",
+          "source_elbow_pixel": [
+            246,
+            486
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 594,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 595,
+          "role": "Host",
+          "source_elbow_pixel": [
+            247,
+            488
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 595,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 596,
+          "role": "Host",
+          "source_elbow_pixel": [
+            247,
+            488
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 596,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 597,
+          "role": "Host",
+          "source_elbow_pixel": [
+            246.25925925925927,
+            488.74074074074076
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 597,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 598,
+          "role": "Host",
+          "source_elbow_pixel": [
+            246,
+            489
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 598,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 599,
+          "role": "Host",
+          "source_elbow_pixel": [
+            246,
+            494
+          ],
+          "source_status": "visible source center589/592/598/599;595\u2013597 inferred along partly visible forearm",
+          "retarget_residual_px": 0
+        },
+        {
+          "frame": 599,
+          "role": "Guest",
+          "source_elbow_pixel": null,
+          "source_status": "source-occluded Guest far elbow; bounded anatomical inference",
+          "retarget_residual_px": 0
+        }
+      ],
+      "Guest_clasp": "elbow occluded in source; bounded compact far-arm construction toward shared wrist, explicitly inference",
+      "Host_shoulder_view": "inside authored torso x\u221298..82: windup(\u221236,142),contact589(36,142),592(6,154),595(\u221218,160),settled599(\u221236,164); earlyjoint hidden, protraction is inference"
+    },
+    "proof": {
+      "all18_geometry_pass": true,
+      "fixed_bone_max_abs_error": 1.972582151665847e-05,
+      "all_world_joints_except_active_elbows_and_calibrated_Host_shoulder_exact": true,
+      "shared_palm_targets_soles_and_root_contacts_exact": true,
+      "Guest_shoulder_and_Host_settled_shoulder599_exact": true,
+      "free_arm_face_legs_hands_wrist_paths_arguments_exact": true,
+      "source_hold_groups_exact": [
+        [
+          589,
+          591
+        ],
+        [
+          592,
+          594
+        ],
+        [
+          595,
+          596
+        ]
+      ],
+      "nonfive_functions_AST_exact": true,
+      "S15_native_paths_exact": true,
+      "native2D_path_preflight": "PASS"
+    },
+    "limits": "No local render and no90percent claim. A bounded opt-in Host near-shoulder view removes the initialclasp20px residual without moving any elbow target or stretching bones. This burst-hidden shoulder protraction is anatomical inference, not measured data. SourcehiddenGuest elbows are likewise inference. Native visualQA remains pending.",
+    "native_gate_frames": [
+      582,
+      588,
+      589,
+      596,
+      599
+    ]
+  },
+  "runtime_dependency_note": "Adds edit.py and S02 test.py hashes to explicit closure; earlier unchanged images remain pinned by complete producer commit and path-invariance proof.",
+  "native_job_gates": [
+    {
+      "id": "s02-open-eyes-r6d",
+      "scene": "S02",
+      "frames": [
+        33,
+        34,
+        35
+      ],
+      "mode": "foreground"
+    },
+    {
+      "id": "s04-flat-mouth-r6d",
+      "scene": "S04",
+      "frames": [
+        64,
+        65,
+        66
+      ],
+      "mode": "foreground"
+    },
+    {
+      "id": "s05-shutter-clean-r6d-1",
+      "scene": "S05",
+      "frames": [
+        69,
+        70,
+        71,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "mode": "background"
+    },
+    {
+      "id": "s05-shutter-clean-r6d-2",
+      "scene": "S05",
+      "frames": [
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "mode": "background"
+    },
+    {
+      "id": "s15-camera-r6d",
+      "scene": "S15",
+      "frames": [
+        414,
+        423,
+        432
+      ],
+      "mode": "integrated"
+    },
+    {
+      "id": "s17-fixed-support-r6d",
+      "scene": "S17",
+      "frames": [
+        446,
+        461,
+        475
+      ],
+      "mode": "integrated"
+    },
+    {
+      "id": "s23-active-arm-r6d",
+      "scene": "S23",
+      "frames": [
+        582,
+        588,
+        589,
+        596,
+        599
+      ],
+      "mode": "integrated"
+    },
+    {
+      "id": "s23-active-matte-r6d",
+      "scene": "S23",
+      "frames": [
+        589,
+        596
+      ],
+      "mode": "matte"
+    }
+  ],
+  "release_status": "NOT_FINAL_NO_90_PERCENT_CLAIM"
+}

@@ -163,6 +163,9 @@ def face(mood,op,turn,blink,look,brow,green=False,profile=None):
         p('M-40 -8 Q-23 -4 -6 -3 Q18 -2 35 -9 Q44 -12 43 2 Q43 17 12 21 Q-20 24 -37 12 Q-43 6 -40 -8Z','33070f',4.5)
         p('M-34 -5 Q-7 3 35 -5 Q39 5 28 10 Q2 19 -23 10 Q-34 6 -34 -5Z',W)
         p('M-25 12 Q0 19 24 12',None,1.6,'9f8881')
+    elif viseme=='flat_closed':
+        # A held neutral closure: slight curvature, without a sad corner drop.
+        p('M-27 4 Q-3 0 27 4',None,4)
     elif viseme=='frown':
         p('M-35 8 Q-30 -8 -11 -9 Q5 -8 34 6 M-35 1 L-36 10 M34 1 L36 10',None,3.8)
         p('M-15 13 Q1 7 17 13',None,2)

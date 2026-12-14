@@ -118,7 +118,7 @@
         "three_quarter_dialogue": "figure.dialogue_head",
         "side": "figure.prof g=True"
       },
-      "known_open_issue": "S15 green sleeve-cap root cause corrected in native drawing source; actual R6A native visual verification pending.",
+      "known_open_issue": "Green sleeve caps verified on actual R6A F423; S15 corrected camera and new S23 active-arm family require new native sequence review.",
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "source": {
@@ -1094,6 +1094,30 @@
       "limitations": [
         "These are authored drawing shapes, not automatic phoneme recognition. Bind to actual production dialogue and inspect the speaking sequence."
       ]
+    },
+    {
+      "id": "viseme.flat_closed",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "selector": {
+        "ink.viseme": "flat_closed"
+      },
+      "entrypoints": [
+        "ink.face"
+      ],
+      "production_bindings": [
+        {
+          "scene": "S04",
+          "frames": [
+            64,
+            66
+          ]
+        }
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "Measured short neutral closed line; do not replace all emotional frowns. Actual native QA pending."
+      ]
     }
   ],
   "motion_index": "../motion_master/library_v02.json",
@@ -1103,7 +1127,8 @@
     "solver": "motion_master.action_templates.solve_pose",
     "remote_press": "stage.pair.remote",
     "highfive": "stage.pair.five",
-    "state_ownership": "Each parameter has one owner; object-local contact targets move with the actual evaluated object."
+    "state_ownership": "Each parameter has one owner; object-local contact targets move with the actual evaluated object.",
+    "held_world_remote": "stage.shutter.act with production.environment_s17_camera"
   },
   "evidence_policy": {
     "allowed_states": [
@@ -1169,6 +1194,48 @@
         413
       ],
       "notes": "Asymmetric hem and sleeve; fixed limb chains. Hidden shoe placement inferred, not measured."
+    },
+    {
+      "id": "arm.highfive.active_foreshortened.v03",
+      "entrypoint": "stage.pair.five",
+      "scene": "S23",
+      "frames": [
+        582,
+        599
+      ],
+      "status": "GEOMETRY_PASS",
+      "bone_lengths_art_units": [
+        181,
+        171
+      ],
+      "method": "Measured elbow projection plus bounded hidden depth and near-shoulder protraction; no reach clamp or bone stretch.",
+      "limits": "Hidden shoulder and Guest far elbow are anatomical inference; shared palms and soles unchanged. Actual native review remains open.",
+      "evidence": "../production/reviews/R6D_SCOPED_REPAIR.json"
+    },
+    {
+      "id": "pose.remote.standing_fixed_world.v01",
+      "entrypoint": "stage.shutter.act",
+      "scene": "S17",
+      "frames": [
+        446,
+        475
+      ],
+      "status": "GEOMETRY_PASS",
+      "method": "One held native2D mesh in a fixed world plane, two fixed real sole anchors and physical camera motion.",
+      "limits": "Source final feet are cropped; visible shoe contours and raised hand measured, offscreen sole centers inferred. Requires80mm shot view and nativeQA.",
+      "evidence": "../production/reviews/R6D_SCOPED_REPAIR.json"
+    },
+    {
+      "id": "head.host.dialogue_eye_exposure.v01",
+      "entrypoint": "test.close",
+      "scene": "S02",
+      "frames": [
+        12,
+        35
+      ],
+      "status": "CANDIDATE",
+      "method": "Source12..14half-open,15..32closed,33..35relaxedopen. Mouth follows actualproductionTTS.",
+      "limits": "New33..35native drawings pending; earlier21frames unchanged."
     }
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "schema": "dream-house.audio-probe/v1",
+  "id": "dream-house-final-audio-candidate-01",
+  "project": "dream-house",
+  "authorized": true,
+  "audio": {
+    "mode": "mix5_stem_remix",
+    "stems": {
+      "score": {
+        "path": "audio/score.wav",
+        "sha256": "17d43842acc20b9aa6f5a2e3fda93ad826d79e2773a4295f7c413c1d89132eb5"
+      },
+      "sfx": {
+        "path": "audio/sfx.wav",
+        "sha256": "031fc65fd7a6d6deeb5bb8f8d346cba25f71782a2f404ef208c9921595c655bf"
+      },
+      "voices": {
+        "path": "stage/mix5/Voices.wav",
+        "sha256": "6f61c7acb342671a18fcecb38b720910afbcd17a8e2e62b7bbca1277a3614968"
+      },
+      "foley": {
+        "path": "stage/mix5/Foley.wav",
+        "sha256": "debcb537cbcc0a124b5761c38b8f70626b05eda3b9af57b5caac5f45590128bf"
+      }
+    },
+    "reference_mix": {
+      "path": "stage/mix5/Stereo.wav",
+      "sha256": "5978e40c99e65cb81c2e97901e728a9500ba7800b8d5bfd7d483a04d2b03c3c5"
+    },
+    "foley_remove": [
+      {
+        "frame": 353,
+        "samples": 7104
+      },
+      {
+        "frame": 357,
+        "samples": 7104
+      }
+    ],
+    "foley_shift": [
+      {
+        "from_frame": 590,
+        "to_frame": 589,
+        "samples": 14304
+      }
+    ],
+    "sfx_gain_regions": []
+  }
+}

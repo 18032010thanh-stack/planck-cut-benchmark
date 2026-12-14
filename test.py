@@ -3,7 +3,10 @@ from figure import *
 import glob
 def close(f):
     t=f-12
-    actor(303+7*sin(f*.23),462+key(t,(0,-7),(7,0),(14,-9),(22,-3)),1.117,f,'cross','doubt' if t<3 else 'shut',mouth(t) if 3<=t<=14 else 0,turn=-.28,tilt=.08+.055*sin(t*.26),brow=2)
+    # The held closed-lid exposure ends at32; the source reopens relaxed lids
+    # at33–35. Keep the authored speech viseme and every body transform.
+    mood='doubt' if t<3 else 'smug' if f>=33 else 'shut'
+    actor(303+7*sin(f*.23),462+key(t,(0,-7),(7,0),(14,-9),(22,-3)),1.117,f,'cross',mood,mouth(t) if 3<=t<=14 else 0,turn=-.28,tilt=.08+.055*sin(t*.26),brow=2)
 def rear(f):
     x=74+2.3*(f-36);s=.755-.011*(f-36)
     actor(x,518+5.4*(f-36),s,f,'back','back',tilt=-.082,arms=[((-143,235),(-148,265),None,0),((137,181),(93,141),None,0)])

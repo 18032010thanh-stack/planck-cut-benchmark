@@ -29,7 +29,7 @@ def first(f):
    near_elbow=(-190,178) if 56<=f<=67 else (-176,206)
    arms=[(near_elbow,(wx,wy),kind,-.12 if 56<=f<=67 else .02),((122,281),(145,393),'hang',-.062)]
    saved_viseme=ink.viseme
-   ink.viseme='grin' if f<=59 or f>=67 else 'half_ah' if f<=63 else 'frown'
+   ink.viseme='grin' if f<=59 or f>=67 else 'half_ah' if f<=63 else 'flat_closed'
    actor(xx,yy,s,f,'idle','squint',action.say(f),turn=-.31,tilt=.075,arms=arms,head_scale=(1,1.065),breath_scale=0,face_profile='skeptical_close',hood_profile='open_fold')
    ink.viseme=saved_viseme
   else:
@@ -82,6 +82,9 @@ def stage(sc,k,start,end,skip=()):
   elif fr<=366:
    from warehouse import work
    work(fr,notes)
+  elif 446<=fr<=475:
+   from shutter import act
+   act(fr,notes)
   else:
    from pair import act
    act(fr,notes)

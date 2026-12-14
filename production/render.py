@@ -106,11 +106,15 @@ def object_snapshot(scene, actor):
 
 
 def source_dependencies(scene_id):
-    files = ['ink.py', 'figure.py', 'action.py', 'audio/jaw.json',
+    files = ['ink.py', 'figure.py', 'action.py', 'edit.py', 'audio/jaw.json',
              'stage/meshink.py', 'stage/build.py', 'stage/structure.py',
              'stage/mix5/jaw5.json', 'production/render.py', 'production/requirements.txt']
     if scene_id in ('S11', 'S12', 'S13'):
         files.append('stage/warehouse.py')
+    if scene_id == 'S02':
+        files.append('test.py')
+    if scene_id == 'S17':
+        files.append('stage/shutter.py')
     if int(scene_id[1:]) >= 14:
         files.append('stage/pair.py')
     # Runtime dependency closure only. Review evidence is not a drawing input.
@@ -178,6 +182,12 @@ def render_job():
         prepare_s10_car(scene, scene_id)
         from production.environment_s10_camera import prepare_s10_camera
         prepare_s10_camera(scene, scene_id)
+    if scene_id == 'S15':
+        from production.environment_s15_camera import prepare_s15_camera
+        prepare_s15_camera(scene, scene_id)
+    if scene_id == 'S17':
+        from production.environment_s17_camera import prepare_s17_camera
+        prepare_s17_camera(scene, scene_id)
     first, last = manifest[scene_id]['frames']
     if scene_id == 'S08':
         first = 141
@@ -232,6 +242,10 @@ def render_job():
     if scene_id == 'S10':
         deps['production/environment_s10_car.py'] = file_hash(ROOT / 'production/environment_s10_car.py')
         deps['production/environment_s10_camera.py'] = file_hash(ROOT / 'production/environment_s10_camera.py')
+    if scene_id == 'S15':
+        deps['production/environment_s15_camera.py'] = file_hash(ROOT / 'production/environment_s15_camera.py')
+    if scene_id == 'S17':
+        deps['production/environment_s17_camera.py'] = file_hash(ROOT / 'production/environment_s17_camera.py')
     if mode == 'matte':
         deps['production/semantic_matte.py'] = file_hash(ROOT / 'production/semantic_matte.py')
     if mode == 'background':
