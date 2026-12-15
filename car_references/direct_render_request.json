@@ -1,19 +1,47 @@
 {
-  "request_id": "v01_s22_actual_rim_and_outside_arm_497_498_r17_native1080",
+  "request_id": "v01_s23_remaining30_after_actual_three_r17_native1080",
   "stage": "final",
   "frame_count": 623,
   "frames": [
-    497,
-    498
+    501,
+    502,
+    503,
+    504,
+    505,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    531,
+    532,
+    533
   ],
   "width": 1080,
   "height": 1920,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 2,
+  "max_parallel": 10,
   "save_blend": true,
-  "chunk_size": 1,
-  "render_timeout_minutes": 40,
+  "chunk_size": 3,
+  "render_timeout_minutes": 50,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -21,30 +49,143 @@
   "chunks": [
     {
       "frames": [
-        497
+        501,
+        502,
+        503
       ],
-      "timeout_minutes": 40,
+      "timeout_minutes": 50,
       "frame_reservation_seconds": [
-        1000
+        850,
+        850,
+        850
       ]
     },
     {
       "frames": [
-        498
+        504,
+        505,
+        507
       ],
-      "timeout_minutes": 40,
+      "timeout_minutes": 50,
       "frame_reservation_seconds": [
-        1000
+        850,
+        850,
+        850
+      ]
+    },
+    {
+      "frames": [
+        508,
+        509,
+        510
+      ],
+      "timeout_minutes": 50,
+      "frame_reservation_seconds": [
+        850,
+        850,
+        850
+      ]
+    },
+    {
+      "frames": [
+        511,
+        512,
+        513
+      ],
+      "timeout_minutes": 50,
+      "frame_reservation_seconds": [
+        850,
+        850,
+        850
+      ]
+    },
+    {
+      "frames": [
+        514,
+        516,
+        517
+      ],
+      "timeout_minutes": 50,
+      "frame_reservation_seconds": [
+        850,
+        850,
+        850
+      ]
+    },
+    {
+      "frames": [
+        518,
+        519,
+        520
+      ],
+      "timeout_minutes": 50,
+      "frame_reservation_seconds": [
+        850,
+        850,
+        850
+      ]
+    },
+    {
+      "frames": [
+        521,
+        522,
+        523
+      ],
+      "timeout_minutes": 50,
+      "frame_reservation_seconds": [
+        850,
+        850,
+        850
+      ]
+    },
+    {
+      "frames": [
+        524,
+        525,
+        526
+      ],
+      "timeout_minutes": 50,
+      "frame_reservation_seconds": [
+        850,
+        850,
+        850
+      ]
+    },
+    {
+      "frames": [
+        527,
+        528,
+        529
+      ],
+      "timeout_minutes": 50,
+      "frame_reservation_seconds": [
+        850,
+        850,
+        850
+      ]
+    },
+    {
+      "frames": [
+        531,
+        532,
+        533
+      ],
+      "timeout_minutes": 50,
+      "frame_reservation_seconds": [
+        850,
+        850,
+        850
       ]
     }
   ],
   "character_activation": {
     "mode": "V01_CHARACTER_PRODUCTION",
-    "gate_file": "car_references/qa/stage2_native1080/LATE_SCOPES_ENVIRONMENT_GATE_R16.json",
-    "gate_id": "V01_LATE_SCOPES_NATIVE1080_AFTER_S08_R16_20261215"
+    "gate_file": "car_references/qa/stage2_native1080/S23_ENVIRONMENT_GATE_R17.json",
+    "gate_id": "V01_S23_CROP_REPAIR_ENVIRONMENT_R17"
   },
   "quality_scope": {
-    "purpose": "Two corrective native1080 frames; actual rim contact and physical exterior arm plane repaired. Preserve accepted494495496499. Actual images/densejoins notyetpassed.",
+    "purpose": "Remaining30 after actual corrected native1080 F506515530 review; preserve originalF500. Whole34densemotion and wholefilmQA remain pending.",
+    "review_file": "car_references/qa/stage2_native1080/S23_R17_THREE_ACTUAL_NATIVE1080_REVIEW.json",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
