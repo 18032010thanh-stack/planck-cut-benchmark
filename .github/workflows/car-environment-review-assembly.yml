@@ -1,0 +1,63 @@
+# Native review assembly only; source admission and scoped onset review grant no quality gate.
+name: Car Video 1 scoped environment review assembly
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/qa/environment_reuse_r03/BL_NATIVE_ENVIRONMENT_REVIEW_ADMISSION.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: car-environment-review-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  CAR_ENV_REVIEW_INTEGRATION_SHA256: 'b17963d0491a7b7a29539d17eed0fc5f325418e6374c76caf0d2a4f45c0e386d'
+jobs:
+  assemble_environment_review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate complete source-scoped integration before downloading
+        run: python3 car_references/infra/assemble_environment_review.py --integration car_references/qa/environment_reuse_r03/BL_NATIVE_ENVIRONMENT_REVIEW_ADMISSION.json --check-only
+      - name: Provide CPU media tools if the hosted image lacks them
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -hide_banner -version
+      - name: Verify original native artifacts and assemble the environment review
+        env:
+          CAR_ASSEMBLY_TOKEN: ${{ github.token }}
+        run: >-
+          python3 car_references/infra/assemble_environment_review.py
+          --integration car_references/qa/environment_reuse_r03/BL_NATIVE_ENVIRONMENT_REVIEW_ADMISSION.json
+          --work-dir "${{ runner.temp }}/car-environment-review"
+          --output car_environment_review
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-environment-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            car_environment_review/VIDEO_01_ENVIRONMENT_REVIEW_SILENT.mp4
+            car_environment_review/VIDEO_01_ENVIRONMENT_REVIEW.receipt.json
+            car_environment_review/VIDEO_01_ENVIRONMENT_REVIEW_CONTACT_SHEET.jpg
+            car_environment_review/ENVIRONMENT_REVIEW_ASSEMBLY_FAILED.json
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+      - name: Preserve the separate immutable proof bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-environment-review-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: car_environment_review/VIDEO_01_ENVIRONMENT_REVIEW_IMMUTABLE_RECEIPTS.zip
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 0

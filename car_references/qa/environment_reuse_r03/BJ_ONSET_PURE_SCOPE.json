@@ -1,0 +1,137 @@
+{
+  "schema": "BJ_ONSET_PURE_POSE_SCOPE_R01",
+  "base_commit": "82e59e39a840371be00d5d1b4a51cdb041f44a4d",
+  "target_commit": "1dc4b8d4e74e22ffdf5ea63e378411182ae2e9c7",
+  "path": "car_references/video01/door_fragments_r18.py",
+  "module_sha256": {
+    "BI": "9602f2c9ee873041d6e80f61c3e68c8f6563066f98a743efc85450076e8e9d75",
+    "BJ": "1c1d014264ce4bd0421694830605d874b31f1920fc0f256d2e81aa2f8bde5769"
+  },
+  "source_catalog_deltas": {
+    "car_references/CHECKPOINT.md": {
+      "BI": "e64938f72f522ce6766f815a12839c74953fe573a1cc9356ee4a76ea04d81e98",
+      "BJ": "548df5b93ae8875384838c8cbfa0dd3f28ce7a8696ee13e80e4e3d1e5b131441"
+    },
+    "car_references/auxiliary/kaggle_auth_probe.py": {
+      "BI": null,
+      "BJ": "8966229155e8cbd8976eaa6cb5088d8334d1776f67a0fbb68caa1cbe680e2df1"
+    },
+    "car_references/auxiliary/kaggle_probe_request.json": {
+      "BI": null,
+      "BJ": "a296b07798f3df5470c229c21fcfffc437817a3b6a13375d1f916f8b36795071"
+    },
+    "car_references/characters/owner_seated_r03.py": {
+      "BI": "40efe09006aa56a8e594427da53886596176fd1635572bd2654331ae400e1999",
+      "BJ": "3d37d48930d747319f45740bb497725ae235c5b84b0f69c7d93c7b913e468f11"
+    },
+    "car_references/characters/palette_native_warmstarts_r04.py": {
+      "BI": "33c5a03c25fcc89a2aab86d9e5f8410c5720ce6b70654a28dc3dadf525d29c82",
+      "BJ": "a5299dc3b88cb0d46cf0f50007e048925efbaf64120b97290966a6e17c285d8e"
+    },
+    "car_references/characters/seated_panel_articulation_r04.py": {
+      "BI": "24272c2b8bac5fc9b65419595c2160241abd5c788448c2afccface39f2214822",
+      "BJ": "62629329a0f15ff173b8b576d1fc5217aa871af6fb82817a6b2f3383efd4e44b"
+    },
+    "car_references/direct_render_request.json": {
+      "BI": "05aa6c55bd55ae5884e24eef069c240f944603048f56f4ba5579ee50f95db073",
+      "BJ": "78fe3ebe9a018cf6114fae875e8f9c4d1250b29a620528c507b590c712e9a326"
+    },
+    "car_references/finishing/captions_v01.py": {
+      "BI": null,
+      "BJ": "44afcce0d3d02994098647db0db4f4a2ac3cf836f566ff31954b1de23f3111ce"
+    },
+    "car_references/infra/render_job.py": {
+      "BI": "62d331f261ff437474b768e9b9d8b910837f479481fe660aa000647e4def5079",
+      "BJ": "3f11a581c305623f535802f89f073af2f1dc27cb85d43b502b62b708dcc918e8"
+    },
+    "car_references/spec/VIDEO_01_AUDIO_CAPTION_REGISTRY.json": {
+      "BI": "17cbf6a1c6b8cc95f35e9cb6ac5fd00e428ae1c11a1445b852330647d97f167d",
+      "BJ": "9f8f710f56a3197631402712f02fe7c3de61e54a7c0c56fae0d37aad190cb7d0"
+    },
+    "car_references/video01/door_fragments_r18.py": {
+      "BI": "9602f2c9ee873041d6e80f61c3e68c8f6563066f98a743efc85450076e8e9d75",
+      "BJ": "1c1d014264ce4bd0421694830605d874b31f1920fc0f256d2e81aa2f8bde5769"
+    }
+  },
+  "every_existing_fragment_function_AST_unchanged_with_pose_function_renamed": true,
+  "raw_integer_pose_change_frames_by_piece": {
+    "door_overhead": [
+      563,
+      564,
+      565,
+      566,
+      567,
+      570,
+      571,
+      572
+    ],
+    "door_panel": [
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      569
+    ]
+  },
+  "hidden_frame_563": {
+    "both_changed_pieces_hidden_by_unchanged_creation_gate": true,
+    "visibility_source": "car_references/video01/crash_debris.py",
+    "door_overhead_visible_from": 564,
+    "door_panel_visible_from": 564,
+    "gate_action": "all piece.children_recursive receive hide_render = not visible",
+    "no_frame_563_pixel_identity_rerender_claimed": true
+  },
+  "visible_integer_change_frames": [
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572
+  ],
+  "unchanged_selected_integer_frame_ranges": [
+    [
+      0,
+      563
+    ],
+    [
+      573,
+      622
+    ]
+  ],
+  "selected_unaffected_frame_count": 614,
+  "geometry_material_scale_camera_haze_and_floor_guard_modules_unchanged": true,
+  "raw_pose_exact_from_frame": 573,
+  "new_source_records_required_for": [
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572
+  ],
+  "new_canary_frames": [
+    565,
+    571
+  ],
+  "remaining_render_frames_if_canaries_pass": [
+    564,
+    566,
+    567,
+    568,
+    569,
+    570,
+    572
+  ],
+  "authored_motion_and_hidden_travel_still_inferred": true,
+  "external_visual_acceptance": false,
+  "environment_gate_pass": false
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "BJ_ORDINARY_DRIVER_BRANCH_EQUIVALENCE_R01",
+  "base_commit": "82e59e39a840371be00d5d1b4a51cdb041f44a4d",
+  "target_commit": "1dc4b8d4e74e22ffdf5ea63e378411182ae2e9c7",
+  "path": "car_references/infra/render_job.py",
+  "base_sha256": "62d331f261ff437474b768e9b9d8b910837f479481fe660aa000647e4def5079",
+  "target_sha256": "3f11a581c305623f535802f89f073af2f1dc27cb85d43b502b62b708dcc918e8",
+  "condition": "Every selected environment job has character_activation absent/false.",
+  "exactly_removed_additions": {
+    "caption_cache": 1,
+    "caption_record_none": 1,
+    "caption_finish_branch": 1,
+    "null_receipt_field": 1
+  },
+  "remaining_generated_driver_AST_identical": true,
+  "new_ordinary_receipt_field": {
+    "caption_overlay": null
+  },
+  "outer_launcher_scope": [
+    "With character_activation false, title output identity still compares the final native PNG SHA.",
+    "Caption verifier imports/calls execute only inside character_activation true.",
+    "Environment validation now also rejects non-null caption_overlay; this is a stricter rejection, not a renderer mutation.",
+    "Successful ordinary summary adds caption_overlay:null. Outer launcher AST is not claimed byte-identical."
+  ],
+  "no_native_execution_or_new_pixel_identity_claimed": true,
+  "environment_gate_pass": false
+}

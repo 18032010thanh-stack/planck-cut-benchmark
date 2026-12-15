@@ -1,4 +1,4 @@
-# CAR REFERENCES — BM current production checkpoint
+# CAR REFERENCES — BN current production checkpoint
 
 ## Current authorization and scope — 15 December2026, Asia/Bangkok
 
@@ -23,6 +23,8 @@ V02 now has an actually reviewed40-shot boundary registry covering1086frames, in
 Native dialogue finishing is prepared only for future verified actor_canary/actor_motion/final stages. Environment and method frames remain caption-free. Exact observable transitions for12 visually read cues were inspected; the hidden onset under money remains unknown and395 is only the first partially visible source frame. The existing licensed CarReferenceUI-Bold derivative avoids known Blender glyph fill defects. Native caption alpha uses the original native bill coverage; all source/code/font/input/output hashes stay linked. This does not certify auditory review.
 
 Gate remains **V01_ENV_OPEN**, whole-current-video QA rounds **0**, accepted final videos **0**. The full native environment integration is assembled only after actual source applicability is established. Next: bounded onset canaries/remaining affected frames, native623 environment assembly and actual image/motion/sequence review; then15 gated production actor stills including395 for caption/bill overlap, actor motion/full native1080 delivery. Preserve all valid recovered results. V02 has its exact1086-frame reference locally and is preparing vehicle/cabin registration and first canaries separately.
+
+BN assembles all623 native environment frames from16 strictly verified provenance groups. The exact F563–577 paired motion review resolves onset timing P1 and admits the seven BL replacements, BK565 and BJ571. Source fragment shape/edge/detail and actor occlusion remain residuals. Admission b17963d0491a7b7a29539d17eed0fc5f325418e6374c76caf0d2a4f45c0e386d passed strict check-only; assembly is a review artifact, not ENV_PASS. Separately, only failed method102 is recovered by selecting the actual existing common lookout paved ground, preserving geometry and contact tolerances. BM completed six technical image candidates116,136,273,410,425,500 and seven pre-render failures. Actual image review found buyer/seat occlusion at425 and hidden seller money410; these remain open. Two saturated palette targets need a bounded native display treatment; no numeric tolerance or target has changed. V02 has three actual Cloud native saved/reopened720x1280 canaries0,192,288; vehicle identity/camera/detail acceptance is still pending.
 
 ## Earlier checkpoints (historical, superseded where noted)
 

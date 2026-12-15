@@ -1,0 +1,303 @@
+{
+  "schema": "CAR_BL_ONSET_DENSE_NATIVE_VISUAL_REVIEW_R01",
+  "reviewer": "visual_review",
+  "decision": "ACCEPT_CORRECTED_ENVIRONMENT_ONSET_TIMING_FOR_NATIVE_SEQUENCE_ASSEMBLY_WITH_RECORDED_RESIDUALS",
+  "onset_P1_disposition": {
+    "issue": "Missing source-visible fragment onset at F564-F566 and delayed upper-right rail entry at F571",
+    "status": "RESOLVED_IN_ACTUAL_NATIVE_15_FRAME_REVIEW",
+    "closed_scope_only": true,
+    "does_not_close": [
+      "source-exact retained mesh appearance",
+      "S24 final actor occlusion/composition",
+      "full V01 environment QA",
+      "production ENV gate"
+    ]
+  },
+  "evidence": {
+    "video": "scratch/qa/onset_continuity/S24_SOURCE_NATIVE_ONSET_563_577_24FPS.mp4",
+    "video_sha256": "35055bb9ae298032299faf682668d29449eccdfc01bf804a473044cfd41c16d2",
+    "video_tool_source_ref": "sediment://file_0000000096fc820b9e71f9e342e5a5fb",
+    "source_native_frames_actually_seen": [
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      569,
+      570,
+      571,
+      572,
+      573,
+      574,
+      575,
+      576,
+      577
+    ],
+    "sample_fps": 24,
+    "frame_count": 15,
+    "duration_seconds": 0.625,
+    "view_pages": [
+      {
+        "frames": [
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570
+        ],
+        "next_cursor": "291c5298dbff9d1e751c4d47.8.0"
+      },
+      {
+        "frames": [
+          571,
+          572,
+          573,
+          574,
+          575,
+          576,
+          577
+        ],
+        "next_cursor": null
+      }
+    ],
+    "method": "Every adjacent source/native comparison frame was visually inspected via VideoTool. This is dense sequence inspection, not an audio review.",
+    "native_manifest": "scratch/qa/onset_continuity/manifest.json",
+    "frame_provenance": [
+      {
+        "frame": 563,
+        "png": "artifacts/ba/CAR_BA_F554_563_FRAMES/frame_000563.png",
+        "png_sha256": "c72567634c1b64a62cbd37e1c63fc61a3e01e9d0ad16b741e271071cd8330f52"
+      },
+      {
+        "frame": 564,
+        "png": "artifacts/bl/CAR_BL_F564_FRAME/frame_000564.png",
+        "png_sha256": "0c8a299db1398b9614a1965cac646857800cf31bb8c8abde71e9bd984f667e8d"
+      },
+      {
+        "frame": 565,
+        "png": "artifacts/bk/CAR_BK_F565_FRAME/frame_000565.png",
+        "png_sha256": "fec9ed9956fd16094cb3d8bbab35e0e732108eeb433b166b36e8b5cb0a4cf956"
+      },
+      {
+        "frame": 566,
+        "png": "artifacts/bl/CAR_BL_F566_FRAME/frame_000566.png",
+        "png_sha256": "1d09d23da888126a7d410cf802b5a70a624335064b382b597dc88189ff548fda"
+      },
+      {
+        "frame": 567,
+        "png": "artifacts/bl/CAR_BL_F567_FRAME/frame_000567.png",
+        "png_sha256": "1e4f1b98c93cf01eb9c76de574206015cb1977cf9b006c8ef32dda7d78d8ada7"
+      },
+      {
+        "frame": 568,
+        "png": "artifacts/bl/CAR_BL_F568_FRAME/frame_000568.png",
+        "png_sha256": "6888827ce8c6671eed4716a5b9d5ee8e8118a08be9bab5a816dbcbea2ccbcb29"
+      },
+      {
+        "frame": 569,
+        "png": "artifacts/bl/CAR_BL_F569_FRAME/frame_000569.png",
+        "png_sha256": "21fdbe8cbae384c739467d805b2f66ee3aac5ab9c6cd53b2747a2a959d1f8250"
+      },
+      {
+        "frame": 570,
+        "png": "artifacts/bl/CAR_BL_F570_FRAME/frame_000570.png",
+        "png_sha256": "57d62d01e64306042a3532f8291d42cffb124da4df7f7bd7cf7b32949b10dfd2"
+      },
+      {
+        "frame": 571,
+        "png": "artifacts/bj/CAR_BJ_F571_FRAME/frame_000571.png",
+        "png_sha256": "8ca36d010cb6045f70e7940b0ceda035dd862b77c42d0754b9f2491cd4f449e9"
+      },
+      {
+        "frame": 572,
+        "png": "artifacts/bl/CAR_BL_F572_FRAME/frame_000572.png",
+        "png_sha256": "3a89989c4dfc8f475095575766c21342225458042ff8e2943da0e0cb2da84308"
+      },
+      {
+        "frame": 573,
+        "png": "artifacts/bf/CAR_BF_572_573_FRAMES/frame_000573.png",
+        "png_sha256": "427deb3e21eb28e2eba76897fc49e76b699c698edc0ac096e4c707e9425fc212"
+      },
+      {
+        "frame": 574,
+        "png": "artifacts/ba/CAR_BA_574_583_FRAMES/frame_000574.png",
+        "png_sha256": "38d657754c9b71e670ea1816424d2f180e96a58573016f4bb55f3622efb486be"
+      },
+      {
+        "frame": 575,
+        "png": "artifacts/ba/CAR_BA_574_583_FRAMES/frame_000575.png",
+        "png_sha256": "8ab27cb4ef20c67ece6298e6bed60b0f70f2363d8eae4dd7771ac1122c3d0d33"
+      },
+      {
+        "frame": 576,
+        "png": "artifacts/ba/CAR_BA_574_583_FRAMES/frame_000576.png",
+        "png_sha256": "10e19a8ea2d69054a60501618cbb65d2a95e95c3141940de5530000e147eea16"
+      },
+      {
+        "frame": 577,
+        "png": "artifacts/bh/CAR_BH_577_580_FRAMES/frame_000577.png",
+        "png_sha256": "42ba61f4b5ff64686335f47eabcb7a47eb2c9f6fb887460c939832d57aae68b7"
+      }
+    ]
+  },
+  "candidate": {
+    "module": "car_references/video01/door_fragments_r18.py",
+    "sha256": "e98226a013bc86e0e3a9e0b70595af94e28dba0c6915f67962be8bedbd94b349",
+    "new_BL_frames": [
+      564,
+      566,
+      567,
+      568,
+      569,
+      570,
+      572
+    ],
+    "retained_canaries": {
+      "565": "BK",
+      "571": "BJ"
+    },
+    "native_quality": "720x1280, 32 samples, 24 fps; ordinary environment, no actor diagnostic",
+    "source_scope_proof": "scratch/pipeline_recovery/source_evidence/BL_ONSET_PURE_SCOPE.json"
+  },
+  "observations": [
+    {
+      "frames": [
+        563
+      ],
+      "observation": "Retained pre-onset native frame is continuous haze. Source has a small lower-right dark/red sliver absent in native; the visible identity is uncertain. It is outside the corrected main fragment onset and remains an explicit appearance residual.",
+      "disposition": "RETAINED_RESIDUAL"
+    },
+    {
+      "frames": [
+        564,
+        565
+      ],
+      "observation": "Upper-edge fragment and lower-left entry are now present at the source event. F565 lower piece has the intended shallow vertical extent and ends above the lower edge; the upper fragment is visible through dust. Source and retained native silhouettes/lighting differ.",
+      "disposition": "MISSING_ONSET_TIMING_FIXED_APPEARANCE_RESIDUAL"
+    },
+    {
+      "frames": [
+        566,
+        567
+      ],
+      "observation": "Lower panel crosses center-left, rotates toward an edge-on shape, then moves inside the source actor region. Its progression is consecutive; it does not disappear for an unexplained gap. The source actor hides much of this motion. Actual F566 receipt puts the whole conservative panel bounds at least 0.3455744702 m behind the prepared actor plane.",
+      "disposition": "ENVIRONMENT_MOTION_RETAIN_ACTOR_COMPOSITION_HOLDOUT"
+    },
+    {
+      "frames": [
+        568
+      ],
+      "observation": "Panel clears the visible region as in the source timing. Dust/background/title continue without a detected one-frame discontinuity.",
+      "disposition": "TIMING_RETAIN"
+    },
+    {
+      "frames": [
+        569,
+        570
+      ],
+      "observation": "Plate enters from above and rotates through successive angles. Its outline, angle and lettering remain different from the source plate.",
+      "disposition": "TIMING_RETAIN_P2_ASSET_APPEARANCE_RESIDUAL"
+    },
+    {
+      "frames": [
+        571,
+        572
+      ],
+      "observation": "Upper-right red rail enters at F571 and advances across F572. The former delayed/on-screen entry defect is resolved. Retained native piece remains darker and has a different contour from the source.",
+      "disposition": "LATE_ENTRY_FIXED_P2_APPEARANCE_RESIDUAL"
+    },
+    {
+      "frames": [
+        573,
+        574
+      ],
+      "observation": "The corrected interval joins retained F573 and F574 without a detected duplicate, freeze, spatial reset or dust jump. Plate continues downward; the next red panel crosses from the lower-right.",
+      "disposition": "JOIN_RETAIN_ACTOR_OCCLUSION_HOLDOUT"
+    },
+    {
+      "frames": [
+        575,
+        576,
+        577
+      ],
+      "observation": "Plate, red panel and descending wheel proceed consecutively. The F576 to F577 retained dust candidate join has no detected seam. Native red panel is visible in the actor-free environment while the source actor occludes substantial relevant area; final silhouette and exposure are not proven. The native wheel remains darker/crisper than the source.",
+      "disposition": "JOIN_RETAIN_ACTOR_OCCLUSION_HOLDOUT_P2_WHEEL_RESIDUAL"
+    }
+  ],
+  "joins_reviewed": [
+    [
+      563,
+      564
+    ],
+    [
+      564,
+      565,
+      566
+    ],
+    [
+      567,
+      568
+    ],
+    [
+      570,
+      571,
+      572,
+      573
+    ],
+    [
+      576,
+      577
+    ]
+  ],
+  "blocking_missing_onset_or_join_found": false,
+  "remaining_holdouts": [
+    {
+      "severity": "COMPOSITION_HOLDOUT",
+      "frames": [
+        566,
+        567,
+        574,
+        575,
+        576,
+        577
+      ],
+      "issue": "Final actor silhouette/occlusion and visible fragment exposure require actual actor integration; environment-only depth proof is insufficient.",
+      "support": "scratch/qa/BL566_NATIVE_FRAGMENT_ACTOR_DEPTH.json"
+    },
+    {
+      "severity": "P2",
+      "frames": [
+        563
+      ],
+      "issue": "Tiny source lower-right sliver not matched; identity uncertain and retained before correction interval."
+    },
+    {
+      "severity": "P2",
+      "frames": [
+        564,
+        565,
+        566,
+        569,
+        570,
+        571,
+        572,
+        573,
+        574,
+        575,
+        576,
+        577
+      ],
+      "issue": "Retained fragment/plate silhouette, color, lettering and exposed contour differ from source; native wheel darker/crisper through dust."
+    }
+  ],
+  "recommended_next_action": "Admit these verified ordinary frames to the native 623-frame environment diagnostic assembly. Preserve actor composition holdouts and perform actual image, motion/contact and complete-sequence review on that final assembly. No further fragment edits are proposed from this scoped review.",
+  "producer_receipt_quality_flags_modified": false,
+  "full_environment_pass": false,
+  "production_env_gate_changed": false,
+  "actor_visual_pass": false,
+  "whole_video_qa_rounds_added": 0
+}
