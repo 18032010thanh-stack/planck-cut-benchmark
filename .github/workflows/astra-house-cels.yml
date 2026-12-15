@@ -1,0 +1,84 @@
+name: Astra House | locked environments
+on:
+  push:
+    branches: [astra-house-cels-20261215]
+    paths: ['.github/workflows/astra-house-cels.yml','astra_house/**']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  packed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - id: 16680928445
+            shots: 'S01,S02,S03'
+            run_id: '49126024086'
+            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
+          - id: 16681610756
+            shots: 'S04,S05,S06'
+            run_id: '49126024086'
+            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
+          - id: 16680459801
+            shots: 'S07,S08'
+            run_id: '49126024086'
+            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
+          - id: 16681139749
+            shots: 'S09,S11,S12'
+            run_id: '49126809493'
+            sha: '3d59c8bc656662e94616040197357e49d3446b89'
+          - id: 16681219553
+            shots: 'S10'
+            run_id: '49126809493'
+            sha: '3d59c8bc656662e94616040197357e49d3446b89'
+          - id: 16681268839
+            shots: 'S13,S14,S15'
+            run_id: '49126809493'
+            sha: '3d59c8bc656662e94616040197357e49d3446b89'
+          - id: 16680698786
+            shots: 'S16,S17,S18'
+            run_id: '49126024086'
+            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
+          - id: 16681590623
+            shots: 'S19,S20,S21'
+            run_id: '49126024086'
+            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
+          - id: 16681635313
+            shots: 'S22,S23'
+            run_id: '49126024086'
+            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
+    steps:
+      - name: Verify immutable package before opening Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART: ${{ matrix.id }}
+          RUN_ID: ${{ matrix.run_id }}
+          REV: ${{ matrix.sha }}
+          SHOTS: ${{ matrix.shots }}
+        run: |
+          set -euo pipefail
+          ep="repos/$GITHUB_REPOSITORY/actions/artifacts/$ART"
+          gh api "$ep" > meta.json
+          jq -e '(.expired==false) and (.workflow_run.id|tostring==env.RUN_ID) and (.workflow_run.head_sha==env.REV)' meta.json
+          gh api "$ep/zip" > pack.zip
+          python - <<'PY'
+          import os, json, hashlib, zipfile, pathlib
+          z=zipfile.ZipFile('pack.zip')
+          records=json.loads(z.read('scene_receipt.json'))
+          if isinstance(records,dict):
+              print(list(records))
+              records=next(v for v in records.values() if isinstance(v,list) and v and isinstance(v[0],dict) and 'shot' in v[0])
+          for shot in os.environ['SHOTS'].split(','):
+              a,=[r for r in records if r['shot']==shot]
+              name='ASTRA_ENVIRONMENT_ONLY_'+shot+'.blend'
+              assert a['blend_name']==name and a['source_commit']=='36c87bd727e44c91f6d178616a97a6524497be0b'
+              assert z.namelist().count(name)==1
+              z.extract(name)
+              with open(name,'rb') as f: h=hashlib.file_digest(f,'sha256').hexdigest()
+              assert h==a['blend_sha256']
+              print('LOCK',shot,h,a['frame_range'])
+          PY
