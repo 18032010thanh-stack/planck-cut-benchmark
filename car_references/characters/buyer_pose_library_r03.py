@@ -13,6 +13,7 @@ from .buyer_source_placement_r03 import S21_PLACEMENT, SOURCE_TRACKS, SOURCE_TRA
 from . import buyer_pose_variants_r03 as variants
 from . import buyer_rear_departure_r03 as rear_departure
 from .native_candidate import _point
+from .driving_contact_art_r10 import driving_rows
 
 REVISION = "CAR_V01_BUYER_LIBRARY_R03_UNVALIDATED"
 SOURCE_SHA256 = "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92"
@@ -468,10 +469,10 @@ def _s22_state(frame):
         contacts = ({"wheel_hand_far": [83, 488], "wheel_hand_near": [100, 577]} if frame == 496 else
                     {"wheel_hand_far": [42, 488], "wheel_hand_near": [66, 575]} if frame == 497 else
                     {"wheel_hand_near": [28, 578]} if frame == 498 else {})
-        contact_groups = {k: "far_steering_arm" if k.endswith("far") else "near_steering_hand" for k in contacts}
+        contact_groups = {k: ("far_steering_hand" if frame == 496 else "far_steering_arm") if k.endswith("far") else "near_steering_hand" for k in contacts}
         contact_layers = {k: 4 if k.endswith("far") else 15 for k in contacts}
         data.update(frame=reference, range=[frame, frame],
-                    body=variants.s22_driving_body if frame == 496 else lambda: variants.s22_departure_body(frame),
+                    body=(lambda: driving_rows(variants.s22_driving_body())) if frame == 496 else lambda: variants.s22_departure_body(frame),
                     head=lambda: variants.s22_profile_head(reference),
                     face=lambda: variants.s22_profile_face(reference),
                     head_pivot=head["head_pivot"], eyes={"visible_near": head["eye_centre"]},
@@ -579,7 +580,8 @@ def get_pose_spec(shot_id, frame):
         "contact_landmarks_canvas": dict(data["contacts"]), "contact_groups": dict(data["contact_groups"]),
         "contact_layers": dict(data["contact_layers"]), "anatomy_landmarks_canvas": dict(data["joints"]),
         "depth_anchor": "driver_seat", "native_parent_anchor": "V01_E46_ROOT",
-        "contact_binding_status": ("NATIVE_S20_LEANING_WINDOW_ART_PLANE" if shot == "S20"
+        "contact_binding_status": ("NATIVE_F496_LAYERED_DRIVING_CONTACT_ART" if shot == "S22" and frame == 496
+                                   else "NATIVE_S20_LEANING_WINDOW_ART_PLANE" if shot == "S20"
                                    else "EXPLICIT_NATIVE_PLANE_CONTACTS" if data["contacts"] else "NO_VISIBLE_SURFACE_CONTACT"),
         "native_plane_contacts": [
             {"landmark": landmark, "group": data["contact_groups"][landmark],

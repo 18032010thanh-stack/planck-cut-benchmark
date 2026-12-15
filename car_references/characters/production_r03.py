@@ -56,6 +56,7 @@ def inspect_frame_coverage(frame,shot_id):
                          "NATIVE_KNEELING_GROUND_AND_TOOL_PLANES",
                          "NATIVE_SEATED_OUTLINE_AND_PANEL_CONTACTS",
                          "NATIVE_S20_LEANING_WINDOW_ART_PLANE",
+                         "NATIVE_F496_LAYERED_DRIVING_CONTACT_ART",
                          "EXPLICIT_NATIVE_PLANE_CONTACTS"}
             if binding not in supported:
                 issues.append("CONTACT_BINDING_MISSING_OR_UNRESOLVED")
@@ -150,6 +151,9 @@ def _prepare_native_binding(scene,spec):
     elif binding["kind"]=="NATIVE_SEATED_OUTLINE_AND_PANEL_CONTACTS":
         from .seated_actor_plane_r03 import prepare
         binding=prepare(scene,spec,placement)
+    elif binding["kind"]=="NATIVE_F496_LAYERED_DRIVING_CONTACT_ART":
+        from .driving_contact_art_r10 import prepare
+        binding=prepare(scene,spec,placement)
     elif binding["kind"]=="NATIVE_S20_LEANING_WINDOW_ART_PLANE":
         from .window_lean_art_r08 import prepare
         binding=prepare(scene,spec,placement)
@@ -186,6 +190,8 @@ def _prepare_native_binding(scene,spec):
     # constructing any curve, regardless of the body's depth policy.
     if spec.get("native_plane_contacts"):
         for item in spec["native_plane_contacts"]:
+            if item["landmark"] in binding.get("prepared_contact_landmarks", []):
+                continue
             canvas = _point(spec["contact_landmarks_canvas"][item["landmark"]],placement)
             surface = item.get("surface") or item.get("mesh_name")
             hit = _surface_hit(scene,surface,canvas)
@@ -265,6 +271,9 @@ def build_actors(scene,result,frame):
             contacts.append(bind(scene,drawing,spec,binding))
         elif binding["kind"]=="NATIVE_AIRBORNE_VERTICAL_ART_PLANE":
             from .vertical_actor_plane_r03 import bind
+            contacts.append(bind(scene,drawing,spec,binding))
+        if binding["kind"]=="NATIVE_F496_LAYERED_DRIVING_CONTACT_ART":
+            from .driving_contact_art_r10 import bind
             contacts.append(bind(scene,drawing,spec,binding))
         if binding["kind"]=="NATIVE_S20_LEANING_WINDOW_ART_PLANE":
             from .window_lean_art_r08 import bind

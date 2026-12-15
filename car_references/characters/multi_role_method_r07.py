@@ -112,6 +112,9 @@ def apply_scoped_method(scene,result,frame):
         elif binding["kind"]=="NATIVE_AIRBORNE_VERTICAL_ART_PLANE":
             from .vertical_actor_plane_r03 import bind
             contacts.append(bind(scene,drawing,spec,binding))
+        if binding["kind"]=="NATIVE_F496_LAYERED_DRIVING_CONTACT_ART":
+            from .driving_contact_art_r10 import bind
+            contacts.append(bind(scene,drawing,spec,binding))
         if binding["kind"]=="NATIVE_S20_LEANING_WINDOW_ART_PLANE":
             from .window_lean_art_r08 import bind
             contacts.append(bind(scene,drawing,spec,binding))

@@ -1,3 +1,7 @@
+## CA — F496 native layered driving actor
+
+Exact source-near hand/head/body preserved; far hook moved26.149canvaspx to actual steering rim using rigid source sections and bounded joints. The exact native helper checks51 fill/ink/joint meshes against the full car: no intersections or camera occlusions, two visible rim witnesses. This is2.5D art and does not claim a continuous hidden3D skeleton. Dispatch only496 for actual image/contact review; geometry success is not visual acceptance. ExistingS16 geometry/source admission is retained via reviewed F496-only branch compatibility. BZ248–271 and other immutable production work continue. Whole-film QA0; finals0/2.
+
 ## BZ — Native actor motion248–271
 
 BV verified24 native actor states248–271; dispatch their actual production beauty in six four-frame chunks. BU9–14 actual dense image/contact review retained; BW241 actual native color/guard recovery retained. BX partial production outputs remain preserved while newly identified palette failures are isolated. BY39 preflight and three color production canaries remain at their immutable commits. V02 native caller/phone is built and targeted environment/typography improvements proceed independently. Whole actor-film QA0, finals0/2.
