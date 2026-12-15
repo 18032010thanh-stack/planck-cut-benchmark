@@ -1,0 +1,4186 @@
+{
+  "schema": "V02_OPENING_NATIVE_GEOMETRY_PROBE_R01",
+  "probe_scope": "Actual native moving car, two licensed seats, phone/contact, driver/caller drawing, VFX and typography API only; full city/white-coupe camera composition needs GitHub image QA",
+  "actual_blender_version": "4.3.2",
+  "executor": "LOCAL_GEOMETRY_ONLY_UNPINNED_DEBIAN_BUILD",
+  "elapsed_seconds": 158.31598477200168,
+  "frames": [
+    {
+      "frame": 30,
+      "imported_assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "instance": "V02 pink sedan",
+          "mesh_objects": 22,
+          "uniform_scale": 0.17620636191439934,
+          "original_bounds": [
+            [
+              -12.903882026672363,
+              -5.672781944274902,
+              -3.668037176132202
+            ],
+            [
+              14.109898567199707,
+              5.672781944274902,
+              4.240867614746094
+            ]
+          ],
+          "sha256": "3a07ba2144901fd0a4c7fd3bab9c93c10963e85c543ccaeef57ed7361a529f63",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 driver Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 passenger Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "smartphone",
+          "instance": "V02 approach licensed phone",
+          "mesh_objects": 2,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.036294903606176376,
+              -0.0038954210467636585,
+              0.0
+            ],
+            [
+              0.036294903606176376,
+              0.006395420525223017,
+              0.15000000596046448
+            ]
+          ],
+          "sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+          "source_match_accepted": false
+        }
+      ],
+      "native_geometry": [
+        {
+          "adaptation": "MARK_II_NATIVE_WHEELS_AND_CABIN_R01",
+          "stock_wheels_and_seats_hidden": true,
+          "body_asset_preserved": true,
+          "cabin_created": true,
+          "accepted_visual_match": false
+        },
+        {
+          "construction": "DIRECT_NATIVE_MESH_API_R01",
+          "nominal_primitive_dimensions_and_subdivision_counts_preserved": true,
+          "licensed_imported_geometry_changed_by_constructor": false,
+          "native_visual_pass": false
+        }
+      ],
+      "native_action": {
+        "schema": "CAR_V02_NATIVE_VEHICLE_SCENE_R01",
+        "frame": 30,
+        "shot_id": "V02_S02",
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "vehicles": [
+          {
+            "role": "hero",
+            "asset_id": "mark_ii_jzx100",
+            "anchor": "V02 pink sedan",
+            "actual_licensed_meshes": 22,
+            "physical_pivot_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "attached_root_objects": [
+              "V02 pink sedan",
+              "V02 driver Recaro seat",
+              "V02 passenger Recaro seat",
+              "V02 front -1 tire",
+              "V02 front -1 outer rim",
+              "V02 front -1 inner rim",
+              "V02 front -1 brake rotor",
+              "V02 front -1 hub",
+              "V02 front -1 caliper",
+              "V02 front -1 sculpted spoke 0",
+              "V02 front -1 sculpted spoke 1",
+              "V02 front -1 sculpted spoke 2",
+              "V02 front -1 sculpted spoke 3",
+              "V02 front -1 sculpted spoke 4",
+              "V02 front -1 sculpted spoke 5",
+              "V02 front -1 sculpted spoke 6",
+              "V02 front -1 sculpted spoke 7",
+              "V02 front -1 sculpted spoke 8",
+              "V02 front -1 sculpted spoke 9",
+              "V02 front -1 lug 0",
+              "V02 front -1 lug 1",
+              "V02 front -1 lug 2",
+              "V02 front -1 lug 3",
+              "V02 front -1 lug 4",
+              "V02 front -1 rotor bore 0",
+              "V02 front -1 rotor bore 1",
+              "V02 front -1 rotor bore 2",
+              "V02 front -1 rotor bore 3",
+              "V02 front -1 rotor bore 4",
+              "V02 front -1 rotor bore 5",
+              "V02 front -1 rotor bore 6",
+              "V02 front -1 rotor bore 7",
+              "V02 front -1 rotor bore 8",
+              "V02 front -1 rotor bore 9",
+              "V02 front -1 rotor bore 10",
+              "V02 front -1 rotor bore 11",
+              "V02 front -1 rotor bore 12",
+              "V02 front -1 rotor bore 13",
+              "V02 front -1 rotor bore 14",
+              "V02 front -1 rotor bore 15",
+              "V02 front -1 rotor bore 16",
+              "V02 front -1 rotor bore 17",
+              "V02 front -1 rotor bore 18",
+              "V02 front -1 rotor bore 19",
+              "V02 rear -1 tire",
+              "V02 rear -1 outer rim",
+              "V02 rear -1 inner rim",
+              "V02 rear -1 brake rotor",
+              "V02 rear -1 hub",
+              "V02 rear -1 caliper",
+              "V02 rear -1 sculpted spoke 0",
+              "V02 rear -1 sculpted spoke 1",
+              "V02 rear -1 sculpted spoke 2",
+              "V02 rear -1 sculpted spoke 3",
+              "V02 rear -1 sculpted spoke 4",
+              "V02 rear -1 sculpted spoke 5",
+              "V02 rear -1 sculpted spoke 6",
+              "V02 rear -1 sculpted spoke 7",
+              "V02 rear -1 sculpted spoke 8",
+              "V02 rear -1 sculpted spoke 9",
+              "V02 rear -1 lug 0",
+              "V02 rear -1 lug 1",
+              "V02 rear -1 lug 2",
+              "V02 rear -1 lug 3",
+              "V02 rear -1 lug 4",
+              "V02 rear -1 rotor bore 0",
+              "V02 rear -1 rotor bore 1",
+              "V02 rear -1 rotor bore 2",
+              "V02 rear -1 rotor bore 3",
+              "V02 rear -1 rotor bore 4",
+              "V02 rear -1 rotor bore 5",
+              "V02 rear -1 rotor bore 6",
+              "V02 rear -1 rotor bore 7",
+              "V02 rear -1 rotor bore 8",
+              "V02 rear -1 rotor bore 9",
+              "V02 rear -1 rotor bore 10",
+              "V02 rear -1 rotor bore 11",
+              "V02 rear -1 rotor bore 12",
+              "V02 rear -1 rotor bore 13",
+              "V02 rear -1 rotor bore 14",
+              "V02 rear -1 rotor bore 15",
+              "V02 rear -1 rotor bore 16",
+              "V02 rear -1 rotor bore 17",
+              "V02 rear -1 rotor bore 18",
+              "V02 rear -1 rotor bore 19",
+              "V02 pink side skirt",
+              "V02 front 1 tire",
+              "V02 front 1 outer rim",
+              "V02 front 1 inner rim",
+              "V02 front 1 brake rotor",
+              "V02 front 1 hub",
+              "V02 front 1 caliper",
+              "V02 front 1 sculpted spoke 0",
+              "V02 front 1 sculpted spoke 1",
+              "V02 front 1 sculpted spoke 2",
+              "V02 front 1 sculpted spoke 3",
+              "V02 front 1 sculpted spoke 4",
+              "V02 front 1 sculpted spoke 5",
+              "V02 front 1 sculpted spoke 6",
+              "V02 front 1 sculpted spoke 7",
+              "V02 front 1 sculpted spoke 8",
+              "V02 front 1 sculpted spoke 9",
+              "V02 front 1 lug 0",
+              "V02 front 1 lug 1",
+              "V02 front 1 lug 2",
+              "V02 front 1 lug 3",
+              "V02 front 1 lug 4",
+              "V02 front 1 rotor bore 0",
+              "V02 front 1 rotor bore 1",
+              "V02 front 1 rotor bore 2",
+              "V02 front 1 rotor bore 3",
+              "V02 front 1 rotor bore 4",
+              "V02 front 1 rotor bore 5",
+              "V02 front 1 rotor bore 6",
+              "V02 front 1 rotor bore 7",
+              "V02 front 1 rotor bore 8",
+              "V02 front 1 rotor bore 9",
+              "V02 front 1 rotor bore 10",
+              "V02 front 1 rotor bore 11",
+              "V02 front 1 rotor bore 12",
+              "V02 front 1 rotor bore 13",
+              "V02 front 1 rotor bore 14",
+              "V02 front 1 rotor bore 15",
+              "V02 front 1 rotor bore 16",
+              "V02 front 1 rotor bore 17",
+              "V02 front 1 rotor bore 18",
+              "V02 front 1 rotor bore 19",
+              "V02 rear 1 tire",
+              "V02 rear 1 outer rim",
+              "V02 rear 1 inner rim",
+              "V02 rear 1 brake rotor",
+              "V02 rear 1 hub",
+              "V02 rear 1 caliper",
+              "V02 rear 1 sculpted spoke 0",
+              "V02 rear 1 sculpted spoke 1",
+              "V02 rear 1 sculpted spoke 2",
+              "V02 rear 1 sculpted spoke 3",
+              "V02 rear 1 sculpted spoke 4",
+              "V02 rear 1 sculpted spoke 5",
+              "V02 rear 1 sculpted spoke 6",
+              "V02 rear 1 sculpted spoke 7",
+              "V02 rear 1 sculpted spoke 8",
+              "V02 rear 1 sculpted spoke 9",
+              "V02 rear 1 lug 0",
+              "V02 rear 1 lug 1",
+              "V02 rear 1 lug 2",
+              "V02 rear 1 lug 3",
+              "V02 rear 1 lug 4",
+              "V02 rear 1 rotor bore 0",
+              "V02 rear 1 rotor bore 1",
+              "V02 rear 1 rotor bore 2",
+              "V02 rear 1 rotor bore 3",
+              "V02 rear 1 rotor bore 4",
+              "V02 rear 1 rotor bore 5",
+              "V02 rear 1 rotor bore 6",
+              "V02 rear 1 rotor bore 7",
+              "V02 rear 1 rotor bore 8",
+              "V02 rear 1 rotor bore 9",
+              "V02 rear 1 rotor bore 10",
+              "V02 rear 1 rotor bore 11",
+              "V02 rear 1 rotor bore 12",
+              "V02 rear 1 rotor bore 13",
+              "V02 rear 1 rotor bore 14",
+              "V02 rear 1 rotor bore 15",
+              "V02 rear 1 rotor bore 16",
+              "V02 rear 1 rotor bore 17",
+              "V02 rear 1 rotor bore 18",
+              "V02 rear 1 rotor bore 19",
+              "V02 pink side skirt.001",
+              "V02 dashboard upper shelf",
+              "V02 dashboard lower",
+              "V02 center console",
+              "V02 center stereo",
+              "V02 equalizer bar 0",
+              "V02 equalizer bar 1",
+              "V02 equalizer bar 2",
+              "V02 equalizer bar 3",
+              "V02 equalizer bar 4",
+              "V02 equalizer bar 5",
+              "V02 equalizer bar 6",
+              "V02 equalizer bar 7",
+              "V02 equalizer bar 8",
+              "V02 stereo knob",
+              "V02 stereo knob.001",
+              "V02 vent surround",
+              "V02 vent slat",
+              "V02 vent slat.001",
+              "V02 vent slat.002",
+              "V02 vent slat.003",
+              "V02 vent surround.001",
+              "V02 vent slat.004",
+              "V02 vent slat.005",
+              "V02 vent slat.006",
+              "V02 vent slat.007",
+              "V02 vent surround.002",
+              "V02 vent slat.008",
+              "V02 vent slat.009",
+              "V02 vent slat.010",
+              "V02 vent slat.011",
+              "V02 integrated instrument hood",
+              "V02 analog dial",
+              "V02 analog dial rim",
+              "V02 gauge tick",
+              "V02 gauge tick.001",
+              "V02 gauge tick.002",
+              "V02 gauge tick.003",
+              "V02 gauge tick.004",
+              "V02 gauge tick.005",
+              "V02 gauge tick.006",
+              "V02 gauge tick.007",
+              "V02 gauge tick.008",
+              "V02 gauge tick.009",
+              "V02 gauge tick.010",
+              "V02 gauge tick.011",
+              "V02 gauge tick.012",
+              "V02 gauge tick.013",
+              "V02 gauge tick.014",
+              "V02 gauge tick.015",
+              "V02 gauge tick.016",
+              "V02 gauge tick.017",
+              "V02 gauge tick.018",
+              "V02 gauge tick.019",
+              "V02 gauge tick.020",
+              "V02 gauge tick.021",
+              "V02 gauge tick.022",
+              "V02 gauge tick.023",
+              "V02 gauge tick.024",
+              "V02 gauge tick.025",
+              "V02 gauge tick.026",
+              "V02 gauge tick.027",
+              "V02 gauge tick.028",
+              "V02 gauge tick.029",
+              "V02 gauge tick.030",
+              "V02 gauge tick.031",
+              "V02 gauge tick.032",
+              "V02 gauge tick.033",
+              "V02 gauge tick.034",
+              "V02 gauge tick.035",
+              "V02 gauge tick.036",
+              "V02 gauge tick.037",
+              "V02 gauge tick.038",
+              "V02 gauge tick.039",
+              "V02 gauge tick.040",
+              "V02 authored gauge numeral",
+              "V02 authored gauge numeral.001",
+              "V02 authored gauge numeral.002",
+              "V02 authored gauge numeral.003",
+              "V02 authored gauge numeral.004",
+              "V02 authored gauge numeral.005",
+              "V02 authored gauge numeral.006",
+              "V02 authored gauge numeral.007",
+              "V02 authored gauge numeral.008",
+              "V02 authored gauge numeral.009",
+              "V02 native needle",
+              "V02 needle pivot",
+              "V02 analog dial.001",
+              "V02 analog dial rim.001",
+              "V02 gauge tick.041",
+              "V02 gauge tick.042",
+              "V02 gauge tick.043",
+              "V02 gauge tick.044",
+              "V02 gauge tick.045",
+              "V02 gauge tick.046",
+              "V02 gauge tick.047",
+              "V02 gauge tick.048",
+              "V02 gauge tick.049",
+              "V02 gauge tick.050",
+              "V02 gauge tick.051",
+              "V02 gauge tick.052",
+              "V02 gauge tick.053",
+              "V02 gauge tick.054",
+              "V02 gauge tick.055",
+              "V02 gauge tick.056",
+              "V02 gauge tick.057",
+              "V02 gauge tick.058",
+              "V02 gauge tick.059",
+              "V02 gauge tick.060",
+              "V02 gauge tick.061",
+              "V02 gauge tick.062",
+              "V02 gauge tick.063",
+              "V02 gauge tick.064",
+              "V02 gauge tick.065",
+              "V02 gauge tick.066",
+              "V02 gauge tick.067",
+              "V02 gauge tick.068",
+              "V02 gauge tick.069",
+              "V02 gauge tick.070",
+              "V02 gauge tick.071",
+              "V02 gauge tick.072",
+              "V02 gauge tick.073",
+              "V02 gauge tick.074",
+              "V02 gauge tick.075",
+              "V02 gauge tick.076",
+              "V02 gauge tick.077",
+              "V02 gauge tick.078",
+              "V02 gauge tick.079",
+              "V02 gauge tick.080",
+              "V02 gauge tick.081",
+              "V02 authored gauge numeral.010",
+              "V02 authored gauge numeral.011",
+              "V02 authored gauge numeral.012",
+              "V02 authored gauge numeral.013",
+              "V02 authored gauge numeral.014",
+              "V02 authored gauge numeral.015",
+              "V02 authored gauge numeral.016",
+              "V02 authored gauge numeral.017",
+              "V02 authored gauge numeral.018",
+              "V02 native needle.001",
+              "V02 needle pivot.001",
+              "V02 steering rim",
+              "V02 steering spoke",
+              "V02 steering spoke.001",
+              "V02 steering spoke.002",
+              "V02 steering hub",
+              "V02 steering emblem outer",
+              "V02 steering emblem horizontal",
+              "V02 steering emblem vertical",
+              "V02 shifter stalk",
+              "V02 shift knob",
+              "V02 pedal",
+              "V02 pedal.001",
+              "V02 pedal.002"
+            ],
+            "pose": {
+              "location_m": [
+                2.2,
+                -170.0,
+                0.0
+              ],
+              "yaw_degrees": 0.0
+            },
+            "native_wheel_hubs": [
+              {
+                "axle": "front",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "front",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              }
+            ],
+            "actual_seat_palette_overrides": [
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric_side",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric.001",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric_side.001",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              }
+            ],
+            "source_pose_is_authored_reconstruction": true
+          }
+        ],
+        "camera_follows_role": null,
+        "native_subframe_keys": [
+          29,
+          30,
+          31
+        ],
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_actor": {
+        "schema": "CAR_V02_COMPOSITE_ACTORS_R01",
+        "frame": 30,
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "required_roles": [
+          "passenger_red_hoodie",
+          "driver_anime"
+        ],
+        "constructed_roles": [
+          "passenger_red_hoodie",
+          "driver_anime"
+        ],
+        "actors": [
+          {
+            "role": "passenger_red_hoodie",
+            "schema": "CAR_V02_ROADSIDE_CALLER_NATIVE_R01",
+            "frame": 30,
+            "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+            "drawing_id": "v02_passenger_approach_entry_r01_30_toothy_grin",
+            "artwork_sha256": "adcdd8ad20fea4dab5a3321282a16cda94cd0f89a3dab432ed57830b65646f5c",
+            "native_curve_objects": 42,
+            "native_body_depth_m": 2.05058217048645,
+            "offscreen_support_world_m": [
+              1.7489590644836426,
+              2.338550567626953,
+              0.019999980926513672
+            ],
+            "support_inferred_not_visible_foot_qa": true,
+            "native_phone_surface_hits": [
+              {
+                "landmark": "phone_index_edge",
+                "canvas": [
+                  532.0,
+                  530.0
+                ],
+                "object": "body",
+                "polygon": 16874,
+                "point_world_m": [
+                  1.6632980108261108,
+                  2.2835910320281982,
+                  1.6314103603363037
+                ],
+                "camera_depth_m": 2.052168607711792,
+                "ray_distance_m": 2.156346694706285
+              },
+              {
+                "landmark": "phone_middle_edge",
+                "canvas": [
+                  531.0,
+                  536.0
+                ],
+                "object": "screen",
+                "polygon": 46,
+                "point_world_m": [
+                  1.6676913499832153,
+                  2.2909491062164307,
+                  1.6171941757202148
+                ],
+                "camera_depth_m": 2.045400619506836,
+                "ray_distance_m": 2.149396170958079
+              }
+            ],
+            "phone_is_offscreen_held_inference": false,
+            "actual_phone_yaw_degrees": 48.0,
+            "phone_hidden_width_is_inferred": true,
+            "phone_arbitrarily_hidden": false,
+            "source_projection_preserved": true,
+            "source_art_paths_changed": false,
+            "source_exposure": {
+              "start": 30,
+              "end": 30,
+              "canonical_frame": 30,
+              "mouth": "toothy_grin",
+              "eyes": "weighted_open",
+              "source_hold_observed": true
+            },
+            "native_visual_pass": false,
+            "native_motion_pass": false,
+            "whole_hand_collision_pass": false,
+            "final_pass": false
+          },
+          {
+            "role": "driver_anime",
+            "schema": "CAR_V02_EXTERIOR_STEERING_DRIVER_R01",
+            "frame": 30,
+            "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+            "drawing_id": "V02_DRIVER_WIDE_STEERING_NATIVE_R01",
+            "artwork_sha256": "e6a1a93a30275a77198975693e91b53d0f785daace7a0ad4a7309cae9ea8d06e",
+            "native_curve_objects": 63,
+            "recognizable_head_master": "v02_driver_phone_cup_r01.py:F126 head/face only",
+            "new_authored_action": "seated steering shirt, two forearms and actual rim-gripping hands",
+            "head_center_world_m": [
+              2.630000114440918,
+              -170.03500366210938,
+              1.1150000095367432
+            ],
+            "projected_head_center_uv": [
+              0.544101893901825,
+              0.5236042141914368,
+              174.24911499023438
+            ],
+            "native_steering_surface_witnesses": [
+              {
+                "landmark": "steering_grip_-1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 390,
+                "actual_surface_world_m": [
+                  2.4000000953674316,
+                  -169.52999877929688,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              },
+              {
+                "landmark": "steering_grip_1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 6,
+                "actual_surface_world_m": [
+                  2.7400002479553223,
+                  -169.52999877929688,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              }
+            ],
+            "physical_driver_seat": "V02 driver Recaro seat",
+            "native_glass_roof_body_occlusion_preserved": true,
+            "full_hidden_anatomy_claimed": false,
+            "native_visual_pass": false,
+            "native_motion_pass": false,
+            "whole_hand_collision_pass": false,
+            "final_pass": false
+          }
+        ],
+        "constructed_does_not_assert_visible_in_crop": true,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_effects": {
+        "schema": "V02_NATIVE_OPENING_EFFECTS_R01",
+        "frame": 30,
+        "shot_id": "V02_S02",
+        "native_arrival_ring": null,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false
+      },
+      "native_typography": {
+        "schema": "CAR_V02_NATIVE_TYPOGRAPHY_R01",
+        "frame": 30,
+        "plate_canvas": [
+          70,
+          121,
+          470,
+          206
+        ],
+        "objects": [
+          {
+            "object": "V02 header line 1",
+            "text": "THAT ONE FRIEND WHO",
+            "canvas_center": [
+              270,
+              145
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          },
+          {
+            "object": "V02 header line 2",
+            "text": "DRIVES LIKE WE RESPAWN:",
+            "canvas_center": [
+              270,
+              183
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          },
+          {
+            "object": "V02 dialogue outline",
+            "text": "can you drive me home?",
+            "canvas_center": [
+              270,
+              648
+            ],
+            "font": "Montserrat Bold",
+            "source": "NATIVE_EDITABLE_FONT"
+          },
+          {
+            "object": "V02 dialogue",
+            "text": "can you drive me home?",
+            "canvas_center": [
+              270,
+              648
+            ],
+            "font": "Montserrat Bold",
+            "source": "NATIVE_EDITABLE_FONT"
+          }
+        ],
+        "actual_source_text_manually_reviewed": true,
+        "native_visual_pass": false
+      },
+      "images_rendered": 0
+    },
+    {
+      "frame": 54,
+      "imported_assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "instance": "V02 pink sedan",
+          "mesh_objects": 22,
+          "uniform_scale": 0.17620636191439934,
+          "original_bounds": [
+            [
+              -12.903882026672363,
+              -5.672781944274902,
+              -3.668037176132202
+            ],
+            [
+              14.109898567199707,
+              5.672781944274902,
+              4.240867614746094
+            ]
+          ],
+          "sha256": "3a07ba2144901fd0a4c7fd3bab9c93c10963e85c543ccaeef57ed7361a529f63",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 driver Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 passenger Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "smartphone",
+          "instance": "V02 approach licensed phone",
+          "mesh_objects": 2,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.036294903606176376,
+              -0.0038954210467636585,
+              0.0
+            ],
+            [
+              0.036294903606176376,
+              0.006395420525223017,
+              0.15000000596046448
+            ]
+          ],
+          "sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+          "source_match_accepted": false
+        }
+      ],
+      "native_geometry": [
+        {
+          "adaptation": "MARK_II_NATIVE_WHEELS_AND_CABIN_R01",
+          "stock_wheels_and_seats_hidden": true,
+          "body_asset_preserved": true,
+          "cabin_created": true,
+          "accepted_visual_match": false
+        },
+        {
+          "construction": "DIRECT_NATIVE_MESH_API_R01",
+          "nominal_primitive_dimensions_and_subdivision_counts_preserved": true,
+          "licensed_imported_geometry_changed_by_constructor": false,
+          "native_visual_pass": false
+        }
+      ],
+      "native_action": {
+        "schema": "CAR_V02_NATIVE_VEHICLE_SCENE_R01",
+        "frame": 54,
+        "shot_id": "V02_S02",
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "vehicles": [
+          {
+            "role": "hero",
+            "asset_id": "mark_ii_jzx100",
+            "anchor": "V02 pink sedan",
+            "actual_licensed_meshes": 22,
+            "physical_pivot_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "attached_root_objects": [
+              "V02 pink sedan",
+              "V02 driver Recaro seat",
+              "V02 passenger Recaro seat",
+              "V02 front -1 tire",
+              "V02 front -1 outer rim",
+              "V02 front -1 inner rim",
+              "V02 front -1 brake rotor",
+              "V02 front -1 hub",
+              "V02 front -1 caliper",
+              "V02 front -1 sculpted spoke 0",
+              "V02 front -1 sculpted spoke 1",
+              "V02 front -1 sculpted spoke 2",
+              "V02 front -1 sculpted spoke 3",
+              "V02 front -1 sculpted spoke 4",
+              "V02 front -1 sculpted spoke 5",
+              "V02 front -1 sculpted spoke 6",
+              "V02 front -1 sculpted spoke 7",
+              "V02 front -1 sculpted spoke 8",
+              "V02 front -1 sculpted spoke 9",
+              "V02 front -1 lug 0",
+              "V02 front -1 lug 1",
+              "V02 front -1 lug 2",
+              "V02 front -1 lug 3",
+              "V02 front -1 lug 4",
+              "V02 front -1 rotor bore 0",
+              "V02 front -1 rotor bore 1",
+              "V02 front -1 rotor bore 2",
+              "V02 front -1 rotor bore 3",
+              "V02 front -1 rotor bore 4",
+              "V02 front -1 rotor bore 5",
+              "V02 front -1 rotor bore 6",
+              "V02 front -1 rotor bore 7",
+              "V02 front -1 rotor bore 8",
+              "V02 front -1 rotor bore 9",
+              "V02 front -1 rotor bore 10",
+              "V02 front -1 rotor bore 11",
+              "V02 front -1 rotor bore 12",
+              "V02 front -1 rotor bore 13",
+              "V02 front -1 rotor bore 14",
+              "V02 front -1 rotor bore 15",
+              "V02 front -1 rotor bore 16",
+              "V02 front -1 rotor bore 17",
+              "V02 front -1 rotor bore 18",
+              "V02 front -1 rotor bore 19",
+              "V02 rear -1 tire",
+              "V02 rear -1 outer rim",
+              "V02 rear -1 inner rim",
+              "V02 rear -1 brake rotor",
+              "V02 rear -1 hub",
+              "V02 rear -1 caliper",
+              "V02 rear -1 sculpted spoke 0",
+              "V02 rear -1 sculpted spoke 1",
+              "V02 rear -1 sculpted spoke 2",
+              "V02 rear -1 sculpted spoke 3",
+              "V02 rear -1 sculpted spoke 4",
+              "V02 rear -1 sculpted spoke 5",
+              "V02 rear -1 sculpted spoke 6",
+              "V02 rear -1 sculpted spoke 7",
+              "V02 rear -1 sculpted spoke 8",
+              "V02 rear -1 sculpted spoke 9",
+              "V02 rear -1 lug 0",
+              "V02 rear -1 lug 1",
+              "V02 rear -1 lug 2",
+              "V02 rear -1 lug 3",
+              "V02 rear -1 lug 4",
+              "V02 rear -1 rotor bore 0",
+              "V02 rear -1 rotor bore 1",
+              "V02 rear -1 rotor bore 2",
+              "V02 rear -1 rotor bore 3",
+              "V02 rear -1 rotor bore 4",
+              "V02 rear -1 rotor bore 5",
+              "V02 rear -1 rotor bore 6",
+              "V02 rear -1 rotor bore 7",
+              "V02 rear -1 rotor bore 8",
+              "V02 rear -1 rotor bore 9",
+              "V02 rear -1 rotor bore 10",
+              "V02 rear -1 rotor bore 11",
+              "V02 rear -1 rotor bore 12",
+              "V02 rear -1 rotor bore 13",
+              "V02 rear -1 rotor bore 14",
+              "V02 rear -1 rotor bore 15",
+              "V02 rear -1 rotor bore 16",
+              "V02 rear -1 rotor bore 17",
+              "V02 rear -1 rotor bore 18",
+              "V02 rear -1 rotor bore 19",
+              "V02 pink side skirt",
+              "V02 front 1 tire",
+              "V02 front 1 outer rim",
+              "V02 front 1 inner rim",
+              "V02 front 1 brake rotor",
+              "V02 front 1 hub",
+              "V02 front 1 caliper",
+              "V02 front 1 sculpted spoke 0",
+              "V02 front 1 sculpted spoke 1",
+              "V02 front 1 sculpted spoke 2",
+              "V02 front 1 sculpted spoke 3",
+              "V02 front 1 sculpted spoke 4",
+              "V02 front 1 sculpted spoke 5",
+              "V02 front 1 sculpted spoke 6",
+              "V02 front 1 sculpted spoke 7",
+              "V02 front 1 sculpted spoke 8",
+              "V02 front 1 sculpted spoke 9",
+              "V02 front 1 lug 0",
+              "V02 front 1 lug 1",
+              "V02 front 1 lug 2",
+              "V02 front 1 lug 3",
+              "V02 front 1 lug 4",
+              "V02 front 1 rotor bore 0",
+              "V02 front 1 rotor bore 1",
+              "V02 front 1 rotor bore 2",
+              "V02 front 1 rotor bore 3",
+              "V02 front 1 rotor bore 4",
+              "V02 front 1 rotor bore 5",
+              "V02 front 1 rotor bore 6",
+              "V02 front 1 rotor bore 7",
+              "V02 front 1 rotor bore 8",
+              "V02 front 1 rotor bore 9",
+              "V02 front 1 rotor bore 10",
+              "V02 front 1 rotor bore 11",
+              "V02 front 1 rotor bore 12",
+              "V02 front 1 rotor bore 13",
+              "V02 front 1 rotor bore 14",
+              "V02 front 1 rotor bore 15",
+              "V02 front 1 rotor bore 16",
+              "V02 front 1 rotor bore 17",
+              "V02 front 1 rotor bore 18",
+              "V02 front 1 rotor bore 19",
+              "V02 rear 1 tire",
+              "V02 rear 1 outer rim",
+              "V02 rear 1 inner rim",
+              "V02 rear 1 brake rotor",
+              "V02 rear 1 hub",
+              "V02 rear 1 caliper",
+              "V02 rear 1 sculpted spoke 0",
+              "V02 rear 1 sculpted spoke 1",
+              "V02 rear 1 sculpted spoke 2",
+              "V02 rear 1 sculpted spoke 3",
+              "V02 rear 1 sculpted spoke 4",
+              "V02 rear 1 sculpted spoke 5",
+              "V02 rear 1 sculpted spoke 6",
+              "V02 rear 1 sculpted spoke 7",
+              "V02 rear 1 sculpted spoke 8",
+              "V02 rear 1 sculpted spoke 9",
+              "V02 rear 1 lug 0",
+              "V02 rear 1 lug 1",
+              "V02 rear 1 lug 2",
+              "V02 rear 1 lug 3",
+              "V02 rear 1 lug 4",
+              "V02 rear 1 rotor bore 0",
+              "V02 rear 1 rotor bore 1",
+              "V02 rear 1 rotor bore 2",
+              "V02 rear 1 rotor bore 3",
+              "V02 rear 1 rotor bore 4",
+              "V02 rear 1 rotor bore 5",
+              "V02 rear 1 rotor bore 6",
+              "V02 rear 1 rotor bore 7",
+              "V02 rear 1 rotor bore 8",
+              "V02 rear 1 rotor bore 9",
+              "V02 rear 1 rotor bore 10",
+              "V02 rear 1 rotor bore 11",
+              "V02 rear 1 rotor bore 12",
+              "V02 rear 1 rotor bore 13",
+              "V02 rear 1 rotor bore 14",
+              "V02 rear 1 rotor bore 15",
+              "V02 rear 1 rotor bore 16",
+              "V02 rear 1 rotor bore 17",
+              "V02 rear 1 rotor bore 18",
+              "V02 rear 1 rotor bore 19",
+              "V02 pink side skirt.001",
+              "V02 dashboard upper shelf",
+              "V02 dashboard lower",
+              "V02 center console",
+              "V02 center stereo",
+              "V02 equalizer bar 0",
+              "V02 equalizer bar 1",
+              "V02 equalizer bar 2",
+              "V02 equalizer bar 3",
+              "V02 equalizer bar 4",
+              "V02 equalizer bar 5",
+              "V02 equalizer bar 6",
+              "V02 equalizer bar 7",
+              "V02 equalizer bar 8",
+              "V02 stereo knob",
+              "V02 stereo knob.001",
+              "V02 vent surround",
+              "V02 vent slat",
+              "V02 vent slat.001",
+              "V02 vent slat.002",
+              "V02 vent slat.003",
+              "V02 vent surround.001",
+              "V02 vent slat.004",
+              "V02 vent slat.005",
+              "V02 vent slat.006",
+              "V02 vent slat.007",
+              "V02 vent surround.002",
+              "V02 vent slat.008",
+              "V02 vent slat.009",
+              "V02 vent slat.010",
+              "V02 vent slat.011",
+              "V02 integrated instrument hood",
+              "V02 analog dial",
+              "V02 analog dial rim",
+              "V02 gauge tick",
+              "V02 gauge tick.001",
+              "V02 gauge tick.002",
+              "V02 gauge tick.003",
+              "V02 gauge tick.004",
+              "V02 gauge tick.005",
+              "V02 gauge tick.006",
+              "V02 gauge tick.007",
+              "V02 gauge tick.008",
+              "V02 gauge tick.009",
+              "V02 gauge tick.010",
+              "V02 gauge tick.011",
+              "V02 gauge tick.012",
+              "V02 gauge tick.013",
+              "V02 gauge tick.014",
+              "V02 gauge tick.015",
+              "V02 gauge tick.016",
+              "V02 gauge tick.017",
+              "V02 gauge tick.018",
+              "V02 gauge tick.019",
+              "V02 gauge tick.020",
+              "V02 gauge tick.021",
+              "V02 gauge tick.022",
+              "V02 gauge tick.023",
+              "V02 gauge tick.024",
+              "V02 gauge tick.025",
+              "V02 gauge tick.026",
+              "V02 gauge tick.027",
+              "V02 gauge tick.028",
+              "V02 gauge tick.029",
+              "V02 gauge tick.030",
+              "V02 gauge tick.031",
+              "V02 gauge tick.032",
+              "V02 gauge tick.033",
+              "V02 gauge tick.034",
+              "V02 gauge tick.035",
+              "V02 gauge tick.036",
+              "V02 gauge tick.037",
+              "V02 gauge tick.038",
+              "V02 gauge tick.039",
+              "V02 gauge tick.040",
+              "V02 authored gauge numeral",
+              "V02 authored gauge numeral.001",
+              "V02 authored gauge numeral.002",
+              "V02 authored gauge numeral.003",
+              "V02 authored gauge numeral.004",
+              "V02 authored gauge numeral.005",
+              "V02 authored gauge numeral.006",
+              "V02 authored gauge numeral.007",
+              "V02 authored gauge numeral.008",
+              "V02 authored gauge numeral.009",
+              "V02 native needle",
+              "V02 needle pivot",
+              "V02 analog dial.001",
+              "V02 analog dial rim.001",
+              "V02 gauge tick.041",
+              "V02 gauge tick.042",
+              "V02 gauge tick.043",
+              "V02 gauge tick.044",
+              "V02 gauge tick.045",
+              "V02 gauge tick.046",
+              "V02 gauge tick.047",
+              "V02 gauge tick.048",
+              "V02 gauge tick.049",
+              "V02 gauge tick.050",
+              "V02 gauge tick.051",
+              "V02 gauge tick.052",
+              "V02 gauge tick.053",
+              "V02 gauge tick.054",
+              "V02 gauge tick.055",
+              "V02 gauge tick.056",
+              "V02 gauge tick.057",
+              "V02 gauge tick.058",
+              "V02 gauge tick.059",
+              "V02 gauge tick.060",
+              "V02 gauge tick.061",
+              "V02 gauge tick.062",
+              "V02 gauge tick.063",
+              "V02 gauge tick.064",
+              "V02 gauge tick.065",
+              "V02 gauge tick.066",
+              "V02 gauge tick.067",
+              "V02 gauge tick.068",
+              "V02 gauge tick.069",
+              "V02 gauge tick.070",
+              "V02 gauge tick.071",
+              "V02 gauge tick.072",
+              "V02 gauge tick.073",
+              "V02 gauge tick.074",
+              "V02 gauge tick.075",
+              "V02 gauge tick.076",
+              "V02 gauge tick.077",
+              "V02 gauge tick.078",
+              "V02 gauge tick.079",
+              "V02 gauge tick.080",
+              "V02 gauge tick.081",
+              "V02 authored gauge numeral.010",
+              "V02 authored gauge numeral.011",
+              "V02 authored gauge numeral.012",
+              "V02 authored gauge numeral.013",
+              "V02 authored gauge numeral.014",
+              "V02 authored gauge numeral.015",
+              "V02 authored gauge numeral.016",
+              "V02 authored gauge numeral.017",
+              "V02 authored gauge numeral.018",
+              "V02 native needle.001",
+              "V02 needle pivot.001",
+              "V02 steering rim",
+              "V02 steering spoke",
+              "V02 steering spoke.001",
+              "V02 steering spoke.002",
+              "V02 steering hub",
+              "V02 steering emblem outer",
+              "V02 steering emblem horizontal",
+              "V02 steering emblem vertical",
+              "V02 shifter stalk",
+              "V02 shift knob",
+              "V02 pedal",
+              "V02 pedal.001",
+              "V02 pedal.002"
+            ],
+            "pose": {
+              "location_m": [
+                2.2,
+                -10.0,
+                0.0
+              ],
+              "yaw_degrees": 0.0
+            },
+            "native_wheel_hubs": [
+              {
+                "axle": "front",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "front",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              }
+            ],
+            "actual_seat_palette_overrides": [
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric_side",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric.001",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric_side.001",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              }
+            ],
+            "source_pose_is_authored_reconstruction": true
+          }
+        ],
+        "camera_follows_role": null,
+        "native_subframe_keys": [
+          53,
+          54,
+          55
+        ],
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_actor": {
+        "schema": "CAR_V02_COMPOSITE_ACTORS_R01",
+        "frame": 54,
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "required_roles": [
+          "passenger_red_hoodie",
+          "driver_anime"
+        ],
+        "constructed_roles": [
+          "passenger_red_hoodie",
+          "driver_anime"
+        ],
+        "actors": [
+          {
+            "role": "passenger_red_hoodie",
+            "schema": "CAR_V02_ROADSIDE_CALLER_NATIVE_R01",
+            "frame": 54,
+            "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+            "drawing_id": "v02_passenger_approach_entry_r01_49_quiet_smile",
+            "artwork_sha256": "9a5548857398b1dc07aafd87b3db4d45e08e0e7ca6d9e0a68bbf26fa4cebb011",
+            "native_curve_objects": 34,
+            "native_body_depth_m": 2.0505826473236084,
+            "offscreen_support_world_m": [
+              1.6493078470230103,
+              2.335463285446167,
+              0.019999980926513672
+            ],
+            "support_inferred_not_visible_foot_qa": true,
+            "native_phone_surface_hits": [],
+            "phone_is_offscreen_held_inference": true,
+            "actual_phone_yaw_degrees": 48.0,
+            "phone_hidden_width_is_inferred": true,
+            "phone_arbitrarily_hidden": false,
+            "source_projection_preserved": true,
+            "source_art_paths_changed": false,
+            "source_exposure": {
+              "start": 49,
+              "end": 67,
+              "canonical_frame": 49,
+              "mouth": "quiet_smile",
+              "eyes": "weighted_open",
+              "source_hold_observed": true
+            },
+            "native_visual_pass": false,
+            "native_motion_pass": false,
+            "whole_hand_collision_pass": false,
+            "final_pass": false
+          },
+          {
+            "role": "driver_anime",
+            "schema": "CAR_V02_EXTERIOR_STEERING_DRIVER_R01",
+            "frame": 54,
+            "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+            "drawing_id": "V02_DRIVER_WIDE_STEERING_NATIVE_R01",
+            "artwork_sha256": "2ec2a505a4c95b9a1932298e4b7405cea3e7312edabed4b33d5e869a314016ed",
+            "native_curve_objects": 63,
+            "recognizable_head_master": "v02_driver_phone_cup_r01.py:F126 head/face only",
+            "new_authored_action": "seated steering shirt, two forearms and actual rim-gripping hands",
+            "head_center_world_m": [
+              2.630000114440918,
+              -10.03499984741211,
+              1.1150000095367432
+            ],
+            "projected_head_center_uv": [
+              0.5069716572761536,
+              0.48492494225502014,
+              14.40492057800293
+            ],
+            "native_steering_surface_witnesses": [
+              {
+                "landmark": "steering_grip_-1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 390,
+                "actual_surface_world_m": [
+                  2.4000000953674316,
+                  -9.529999732971191,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              },
+              {
+                "landmark": "steering_grip_1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 6,
+                "actual_surface_world_m": [
+                  2.7400002479553223,
+                  -9.529999732971191,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              }
+            ],
+            "physical_driver_seat": "V02 driver Recaro seat",
+            "native_glass_roof_body_occlusion_preserved": true,
+            "full_hidden_anatomy_claimed": false,
+            "native_visual_pass": false,
+            "native_motion_pass": false,
+            "whole_hand_collision_pass": false,
+            "final_pass": false
+          }
+        ],
+        "constructed_does_not_assert_visible_in_crop": true,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_effects": {
+        "schema": "V02_NATIVE_OPENING_EFFECTS_R01",
+        "frame": 54,
+        "shot_id": "V02_S02",
+        "native_arrival_ring": {
+          "native_curve": "V02 native expanding arrival energy ring",
+          "curve_points": 257,
+          "source_observed_keyframes": [
+            49,
+            54,
+            57,
+            60,
+            63,
+            66,
+            67
+          ],
+          "authored_canvas_center": [
+            255,
+            460.0
+          ],
+          "authored_canvas_radii": [
+            440.0,
+            140.0
+          ],
+          "native_camera_oriented_effect": true,
+          "camera_depth_m": 6.0,
+          "native_emission_strength": 14.0,
+          "native_glare_threshold": 2.0,
+          "world_physics_recovery_claimed": false
+        },
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false
+      },
+      "native_typography": {
+        "schema": "CAR_V02_NATIVE_TYPOGRAPHY_R01",
+        "frame": 54,
+        "plate_canvas": [
+          70,
+          121,
+          470,
+          206
+        ],
+        "objects": [
+          {
+            "object": "V02 header line 1",
+            "text": "THAT ONE FRIEND WHO",
+            "canvas_center": [
+              270,
+              145
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          },
+          {
+            "object": "V02 header line 2",
+            "text": "DRIVES LIKE WE RESPAWN:",
+            "canvas_center": [
+              270,
+              183
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          }
+        ],
+        "actual_source_text_manually_reviewed": true,
+        "native_visual_pass": false
+      },
+      "images_rendered": 0
+    },
+    {
+      "frame": 67,
+      "imported_assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "instance": "V02 pink sedan",
+          "mesh_objects": 22,
+          "uniform_scale": 0.17620636191439934,
+          "original_bounds": [
+            [
+              -12.903882026672363,
+              -5.672781944274902,
+              -3.668037176132202
+            ],
+            [
+              14.109898567199707,
+              5.672781944274902,
+              4.240867614746094
+            ]
+          ],
+          "sha256": "3a07ba2144901fd0a4c7fd3bab9c93c10963e85c543ccaeef57ed7361a529f63",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 driver Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 passenger Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "smartphone",
+          "instance": "V02 approach licensed phone",
+          "mesh_objects": 2,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.036294903606176376,
+              -0.0038954210467636585,
+              0.0
+            ],
+            [
+              0.036294903606176376,
+              0.006395420525223017,
+              0.15000000596046448
+            ]
+          ],
+          "sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+          "source_match_accepted": false
+        }
+      ],
+      "native_geometry": [
+        {
+          "adaptation": "MARK_II_NATIVE_WHEELS_AND_CABIN_R01",
+          "stock_wheels_and_seats_hidden": true,
+          "body_asset_preserved": true,
+          "cabin_created": true,
+          "accepted_visual_match": false
+        },
+        {
+          "construction": "DIRECT_NATIVE_MESH_API_R01",
+          "nominal_primitive_dimensions_and_subdivision_counts_preserved": true,
+          "licensed_imported_geometry_changed_by_constructor": false,
+          "native_visual_pass": false
+        }
+      ],
+      "native_action": {
+        "schema": "CAR_V02_NATIVE_VEHICLE_SCENE_R01",
+        "frame": 67,
+        "shot_id": "V02_S02",
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "vehicles": [
+          {
+            "role": "hero",
+            "asset_id": "mark_ii_jzx100",
+            "anchor": "V02 pink sedan",
+            "actual_licensed_meshes": 22,
+            "physical_pivot_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "attached_root_objects": [
+              "V02 pink sedan",
+              "V02 driver Recaro seat",
+              "V02 passenger Recaro seat",
+              "V02 front -1 tire",
+              "V02 front -1 outer rim",
+              "V02 front -1 inner rim",
+              "V02 front -1 brake rotor",
+              "V02 front -1 hub",
+              "V02 front -1 caliper",
+              "V02 front -1 sculpted spoke 0",
+              "V02 front -1 sculpted spoke 1",
+              "V02 front -1 sculpted spoke 2",
+              "V02 front -1 sculpted spoke 3",
+              "V02 front -1 sculpted spoke 4",
+              "V02 front -1 sculpted spoke 5",
+              "V02 front -1 sculpted spoke 6",
+              "V02 front -1 sculpted spoke 7",
+              "V02 front -1 sculpted spoke 8",
+              "V02 front -1 sculpted spoke 9",
+              "V02 front -1 lug 0",
+              "V02 front -1 lug 1",
+              "V02 front -1 lug 2",
+              "V02 front -1 lug 3",
+              "V02 front -1 lug 4",
+              "V02 front -1 rotor bore 0",
+              "V02 front -1 rotor bore 1",
+              "V02 front -1 rotor bore 2",
+              "V02 front -1 rotor bore 3",
+              "V02 front -1 rotor bore 4",
+              "V02 front -1 rotor bore 5",
+              "V02 front -1 rotor bore 6",
+              "V02 front -1 rotor bore 7",
+              "V02 front -1 rotor bore 8",
+              "V02 front -1 rotor bore 9",
+              "V02 front -1 rotor bore 10",
+              "V02 front -1 rotor bore 11",
+              "V02 front -1 rotor bore 12",
+              "V02 front -1 rotor bore 13",
+              "V02 front -1 rotor bore 14",
+              "V02 front -1 rotor bore 15",
+              "V02 front -1 rotor bore 16",
+              "V02 front -1 rotor bore 17",
+              "V02 front -1 rotor bore 18",
+              "V02 front -1 rotor bore 19",
+              "V02 rear -1 tire",
+              "V02 rear -1 outer rim",
+              "V02 rear -1 inner rim",
+              "V02 rear -1 brake rotor",
+              "V02 rear -1 hub",
+              "V02 rear -1 caliper",
+              "V02 rear -1 sculpted spoke 0",
+              "V02 rear -1 sculpted spoke 1",
+              "V02 rear -1 sculpted spoke 2",
+              "V02 rear -1 sculpted spoke 3",
+              "V02 rear -1 sculpted spoke 4",
+              "V02 rear -1 sculpted spoke 5",
+              "V02 rear -1 sculpted spoke 6",
+              "V02 rear -1 sculpted spoke 7",
+              "V02 rear -1 sculpted spoke 8",
+              "V02 rear -1 sculpted spoke 9",
+              "V02 rear -1 lug 0",
+              "V02 rear -1 lug 1",
+              "V02 rear -1 lug 2",
+              "V02 rear -1 lug 3",
+              "V02 rear -1 lug 4",
+              "V02 rear -1 rotor bore 0",
+              "V02 rear -1 rotor bore 1",
+              "V02 rear -1 rotor bore 2",
+              "V02 rear -1 rotor bore 3",
+              "V02 rear -1 rotor bore 4",
+              "V02 rear -1 rotor bore 5",
+              "V02 rear -1 rotor bore 6",
+              "V02 rear -1 rotor bore 7",
+              "V02 rear -1 rotor bore 8",
+              "V02 rear -1 rotor bore 9",
+              "V02 rear -1 rotor bore 10",
+              "V02 rear -1 rotor bore 11",
+              "V02 rear -1 rotor bore 12",
+              "V02 rear -1 rotor bore 13",
+              "V02 rear -1 rotor bore 14",
+              "V02 rear -1 rotor bore 15",
+              "V02 rear -1 rotor bore 16",
+              "V02 rear -1 rotor bore 17",
+              "V02 rear -1 rotor bore 18",
+              "V02 rear -1 rotor bore 19",
+              "V02 pink side skirt",
+              "V02 front 1 tire",
+              "V02 front 1 outer rim",
+              "V02 front 1 inner rim",
+              "V02 front 1 brake rotor",
+              "V02 front 1 hub",
+              "V02 front 1 caliper",
+              "V02 front 1 sculpted spoke 0",
+              "V02 front 1 sculpted spoke 1",
+              "V02 front 1 sculpted spoke 2",
+              "V02 front 1 sculpted spoke 3",
+              "V02 front 1 sculpted spoke 4",
+              "V02 front 1 sculpted spoke 5",
+              "V02 front 1 sculpted spoke 6",
+              "V02 front 1 sculpted spoke 7",
+              "V02 front 1 sculpted spoke 8",
+              "V02 front 1 sculpted spoke 9",
+              "V02 front 1 lug 0",
+              "V02 front 1 lug 1",
+              "V02 front 1 lug 2",
+              "V02 front 1 lug 3",
+              "V02 front 1 lug 4",
+              "V02 front 1 rotor bore 0",
+              "V02 front 1 rotor bore 1",
+              "V02 front 1 rotor bore 2",
+              "V02 front 1 rotor bore 3",
+              "V02 front 1 rotor bore 4",
+              "V02 front 1 rotor bore 5",
+              "V02 front 1 rotor bore 6",
+              "V02 front 1 rotor bore 7",
+              "V02 front 1 rotor bore 8",
+              "V02 front 1 rotor bore 9",
+              "V02 front 1 rotor bore 10",
+              "V02 front 1 rotor bore 11",
+              "V02 front 1 rotor bore 12",
+              "V02 front 1 rotor bore 13",
+              "V02 front 1 rotor bore 14",
+              "V02 front 1 rotor bore 15",
+              "V02 front 1 rotor bore 16",
+              "V02 front 1 rotor bore 17",
+              "V02 front 1 rotor bore 18",
+              "V02 front 1 rotor bore 19",
+              "V02 rear 1 tire",
+              "V02 rear 1 outer rim",
+              "V02 rear 1 inner rim",
+              "V02 rear 1 brake rotor",
+              "V02 rear 1 hub",
+              "V02 rear 1 caliper",
+              "V02 rear 1 sculpted spoke 0",
+              "V02 rear 1 sculpted spoke 1",
+              "V02 rear 1 sculpted spoke 2",
+              "V02 rear 1 sculpted spoke 3",
+              "V02 rear 1 sculpted spoke 4",
+              "V02 rear 1 sculpted spoke 5",
+              "V02 rear 1 sculpted spoke 6",
+              "V02 rear 1 sculpted spoke 7",
+              "V02 rear 1 sculpted spoke 8",
+              "V02 rear 1 sculpted spoke 9",
+              "V02 rear 1 lug 0",
+              "V02 rear 1 lug 1",
+              "V02 rear 1 lug 2",
+              "V02 rear 1 lug 3",
+              "V02 rear 1 lug 4",
+              "V02 rear 1 rotor bore 0",
+              "V02 rear 1 rotor bore 1",
+              "V02 rear 1 rotor bore 2",
+              "V02 rear 1 rotor bore 3",
+              "V02 rear 1 rotor bore 4",
+              "V02 rear 1 rotor bore 5",
+              "V02 rear 1 rotor bore 6",
+              "V02 rear 1 rotor bore 7",
+              "V02 rear 1 rotor bore 8",
+              "V02 rear 1 rotor bore 9",
+              "V02 rear 1 rotor bore 10",
+              "V02 rear 1 rotor bore 11",
+              "V02 rear 1 rotor bore 12",
+              "V02 rear 1 rotor bore 13",
+              "V02 rear 1 rotor bore 14",
+              "V02 rear 1 rotor bore 15",
+              "V02 rear 1 rotor bore 16",
+              "V02 rear 1 rotor bore 17",
+              "V02 rear 1 rotor bore 18",
+              "V02 rear 1 rotor bore 19",
+              "V02 pink side skirt.001",
+              "V02 dashboard upper shelf",
+              "V02 dashboard lower",
+              "V02 center console",
+              "V02 center stereo",
+              "V02 equalizer bar 0",
+              "V02 equalizer bar 1",
+              "V02 equalizer bar 2",
+              "V02 equalizer bar 3",
+              "V02 equalizer bar 4",
+              "V02 equalizer bar 5",
+              "V02 equalizer bar 6",
+              "V02 equalizer bar 7",
+              "V02 equalizer bar 8",
+              "V02 stereo knob",
+              "V02 stereo knob.001",
+              "V02 vent surround",
+              "V02 vent slat",
+              "V02 vent slat.001",
+              "V02 vent slat.002",
+              "V02 vent slat.003",
+              "V02 vent surround.001",
+              "V02 vent slat.004",
+              "V02 vent slat.005",
+              "V02 vent slat.006",
+              "V02 vent slat.007",
+              "V02 vent surround.002",
+              "V02 vent slat.008",
+              "V02 vent slat.009",
+              "V02 vent slat.010",
+              "V02 vent slat.011",
+              "V02 integrated instrument hood",
+              "V02 analog dial",
+              "V02 analog dial rim",
+              "V02 gauge tick",
+              "V02 gauge tick.001",
+              "V02 gauge tick.002",
+              "V02 gauge tick.003",
+              "V02 gauge tick.004",
+              "V02 gauge tick.005",
+              "V02 gauge tick.006",
+              "V02 gauge tick.007",
+              "V02 gauge tick.008",
+              "V02 gauge tick.009",
+              "V02 gauge tick.010",
+              "V02 gauge tick.011",
+              "V02 gauge tick.012",
+              "V02 gauge tick.013",
+              "V02 gauge tick.014",
+              "V02 gauge tick.015",
+              "V02 gauge tick.016",
+              "V02 gauge tick.017",
+              "V02 gauge tick.018",
+              "V02 gauge tick.019",
+              "V02 gauge tick.020",
+              "V02 gauge tick.021",
+              "V02 gauge tick.022",
+              "V02 gauge tick.023",
+              "V02 gauge tick.024",
+              "V02 gauge tick.025",
+              "V02 gauge tick.026",
+              "V02 gauge tick.027",
+              "V02 gauge tick.028",
+              "V02 gauge tick.029",
+              "V02 gauge tick.030",
+              "V02 gauge tick.031",
+              "V02 gauge tick.032",
+              "V02 gauge tick.033",
+              "V02 gauge tick.034",
+              "V02 gauge tick.035",
+              "V02 gauge tick.036",
+              "V02 gauge tick.037",
+              "V02 gauge tick.038",
+              "V02 gauge tick.039",
+              "V02 gauge tick.040",
+              "V02 authored gauge numeral",
+              "V02 authored gauge numeral.001",
+              "V02 authored gauge numeral.002",
+              "V02 authored gauge numeral.003",
+              "V02 authored gauge numeral.004",
+              "V02 authored gauge numeral.005",
+              "V02 authored gauge numeral.006",
+              "V02 authored gauge numeral.007",
+              "V02 authored gauge numeral.008",
+              "V02 authored gauge numeral.009",
+              "V02 native needle",
+              "V02 needle pivot",
+              "V02 analog dial.001",
+              "V02 analog dial rim.001",
+              "V02 gauge tick.041",
+              "V02 gauge tick.042",
+              "V02 gauge tick.043",
+              "V02 gauge tick.044",
+              "V02 gauge tick.045",
+              "V02 gauge tick.046",
+              "V02 gauge tick.047",
+              "V02 gauge tick.048",
+              "V02 gauge tick.049",
+              "V02 gauge tick.050",
+              "V02 gauge tick.051",
+              "V02 gauge tick.052",
+              "V02 gauge tick.053",
+              "V02 gauge tick.054",
+              "V02 gauge tick.055",
+              "V02 gauge tick.056",
+              "V02 gauge tick.057",
+              "V02 gauge tick.058",
+              "V02 gauge tick.059",
+              "V02 gauge tick.060",
+              "V02 gauge tick.061",
+              "V02 gauge tick.062",
+              "V02 gauge tick.063",
+              "V02 gauge tick.064",
+              "V02 gauge tick.065",
+              "V02 gauge tick.066",
+              "V02 gauge tick.067",
+              "V02 gauge tick.068",
+              "V02 gauge tick.069",
+              "V02 gauge tick.070",
+              "V02 gauge tick.071",
+              "V02 gauge tick.072",
+              "V02 gauge tick.073",
+              "V02 gauge tick.074",
+              "V02 gauge tick.075",
+              "V02 gauge tick.076",
+              "V02 gauge tick.077",
+              "V02 gauge tick.078",
+              "V02 gauge tick.079",
+              "V02 gauge tick.080",
+              "V02 gauge tick.081",
+              "V02 authored gauge numeral.010",
+              "V02 authored gauge numeral.011",
+              "V02 authored gauge numeral.012",
+              "V02 authored gauge numeral.013",
+              "V02 authored gauge numeral.014",
+              "V02 authored gauge numeral.015",
+              "V02 authored gauge numeral.016",
+              "V02 authored gauge numeral.017",
+              "V02 authored gauge numeral.018",
+              "V02 native needle.001",
+              "V02 needle pivot.001",
+              "V02 steering rim",
+              "V02 steering spoke",
+              "V02 steering spoke.001",
+              "V02 steering spoke.002",
+              "V02 steering hub",
+              "V02 steering emblem outer",
+              "V02 steering emblem horizontal",
+              "V02 steering emblem vertical",
+              "V02 shifter stalk",
+              "V02 shift knob",
+              "V02 pedal",
+              "V02 pedal.001",
+              "V02 pedal.002"
+            ],
+            "pose": {
+              "location_m": [
+                3.3,
+                -2.1,
+                0.0
+              ],
+              "yaw_degrees": 42.0
+            },
+            "native_wheel_hubs": [
+              {
+                "axle": "front",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "front",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              }
+            ],
+            "actual_seat_palette_overrides": [
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric_side",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric.001",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric_side.001",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              }
+            ],
+            "source_pose_is_authored_reconstruction": true
+          }
+        ],
+        "camera_follows_role": null,
+        "native_subframe_keys": [
+          66,
+          67,
+          68
+        ],
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_actor": {
+        "schema": "CAR_V02_COMPOSITE_ACTORS_R01",
+        "frame": 67,
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "required_roles": [
+          "passenger_red_hoodie",
+          "driver_anime"
+        ],
+        "constructed_roles": [
+          "passenger_red_hoodie",
+          "driver_anime"
+        ],
+        "actors": [
+          {
+            "role": "passenger_red_hoodie",
+            "schema": "CAR_V02_ROADSIDE_CALLER_NATIVE_R01",
+            "frame": 67,
+            "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+            "drawing_id": "v02_passenger_approach_entry_r01_49_quiet_smile",
+            "artwork_sha256": "2e838291f6b813573268a5381dd8902f3f24a8fffeb6273d3adc1a5b6685a399",
+            "native_curve_objects": 34,
+            "native_body_depth_m": 2.0505824089050293,
+            "offscreen_support_world_m": [
+              1.581709384918213,
+              2.333369255065918,
+              0.019999980926513672
+            ],
+            "support_inferred_not_visible_foot_qa": true,
+            "native_phone_surface_hits": [],
+            "phone_is_offscreen_held_inference": true,
+            "actual_phone_yaw_degrees": 48.0,
+            "phone_hidden_width_is_inferred": true,
+            "phone_arbitrarily_hidden": false,
+            "source_projection_preserved": true,
+            "source_art_paths_changed": false,
+            "source_exposure": {
+              "start": 49,
+              "end": 67,
+              "canonical_frame": 49,
+              "mouth": "quiet_smile",
+              "eyes": "weighted_open",
+              "source_hold_observed": true
+            },
+            "native_visual_pass": false,
+            "native_motion_pass": false,
+            "whole_hand_collision_pass": false,
+            "final_pass": false
+          },
+          {
+            "role": "driver_anime",
+            "schema": "CAR_V02_EXTERIOR_STEERING_DRIVER_R01",
+            "frame": 67,
+            "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+            "drawing_id": "V02_DRIVER_WIDE_STEERING_NATIVE_R01",
+            "artwork_sha256": "2c301bc4b3e3bfda23c725a33b37e05c64a6cdc55e675f9fffe0c03f8559a331",
+            "native_curve_objects": 63,
+            "recognizable_head_master": "v02_driver_phone_cup_r01.py:F126 head/face only",
+            "new_authored_action": "seated steering shirt, two forearms and actual rim-gripping hands",
+            "head_center_world_m": [
+              3.6429717540740967,
+              -1.8382837772369385,
+              1.1150000095367432
+            ],
+            "projected_head_center_uv": [
+              0.20578929781913757,
+              0.42987027764320374,
+              6.247535705566406
+            ],
+            "native_steering_surface_witnesses": [
+              {
+                "landmark": "steering_grip_-1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 390,
+                "actual_surface_world_m": [
+                  3.1341373920440674,
+                  -1.6168957948684692,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              },
+              {
+                "landmark": "steering_grip_1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 6,
+                "actual_surface_world_m": [
+                  3.3868067264556885,
+                  -1.389391303062439,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              }
+            ],
+            "physical_driver_seat": "V02 driver Recaro seat",
+            "native_glass_roof_body_occlusion_preserved": true,
+            "full_hidden_anatomy_claimed": false,
+            "native_visual_pass": false,
+            "native_motion_pass": false,
+            "whole_hand_collision_pass": false,
+            "final_pass": false
+          }
+        ],
+        "constructed_does_not_assert_visible_in_crop": true,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_effects": {
+        "schema": "V02_NATIVE_OPENING_EFFECTS_R01",
+        "frame": 67,
+        "shot_id": "V02_S02",
+        "native_arrival_ring": {
+          "native_curve": "V02 native expanding arrival energy ring",
+          "curve_points": 257,
+          "source_observed_keyframes": [
+            49,
+            54,
+            57,
+            60,
+            63,
+            66,
+            67
+          ],
+          "authored_canvas_center": [
+            255,
+            1100.0
+          ],
+          "authored_canvas_radii": [
+            4600.0,
+            930.0
+          ],
+          "native_camera_oriented_effect": true,
+          "camera_depth_m": 6.0,
+          "native_emission_strength": 0.15,
+          "native_glare_threshold": 2.0,
+          "world_physics_recovery_claimed": false
+        },
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false
+      },
+      "native_typography": {
+        "schema": "CAR_V02_NATIVE_TYPOGRAPHY_R01",
+        "frame": 67,
+        "plate_canvas": [
+          70,
+          121,
+          470,
+          206
+        ],
+        "objects": [
+          {
+            "object": "V02 header line 1",
+            "text": "THAT ONE FRIEND WHO",
+            "canvas_center": [
+              270,
+              145
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          },
+          {
+            "object": "V02 header line 2",
+            "text": "DRIVES LIKE WE RESPAWN:",
+            "canvas_center": [
+              270,
+              183
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          }
+        ],
+        "actual_source_text_manually_reviewed": true,
+        "native_visual_pass": false
+      },
+      "images_rendered": 0
+    },
+    {
+      "frame": 68,
+      "imported_assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "instance": "V02 pink sedan",
+          "mesh_objects": 22,
+          "uniform_scale": 0.17620636191439934,
+          "original_bounds": [
+            [
+              -12.903882026672363,
+              -5.672781944274902,
+              -3.668037176132202
+            ],
+            [
+              14.109898567199707,
+              5.672781944274902,
+              4.240867614746094
+            ]
+          ],
+          "sha256": "3a07ba2144901fd0a4c7fd3bab9c93c10963e85c543ccaeef57ed7361a529f63",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 driver Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 passenger Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        }
+      ],
+      "native_geometry": [
+        {
+          "adaptation": "MARK_II_NATIVE_WHEELS_AND_CABIN_R01",
+          "stock_wheels_and_seats_hidden": true,
+          "body_asset_preserved": true,
+          "cabin_created": true,
+          "accepted_visual_match": false
+        },
+        {
+          "construction": "DIRECT_NATIVE_MESH_API_R01",
+          "nominal_primitive_dimensions_and_subdivision_counts_preserved": true,
+          "licensed_imported_geometry_changed_by_constructor": false,
+          "native_visual_pass": false
+        }
+      ],
+      "native_action": {
+        "schema": "CAR_V02_NATIVE_VEHICLE_SCENE_R01",
+        "frame": 68,
+        "shot_id": "V02_S03",
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "vehicles": [
+          {
+            "role": "hero",
+            "asset_id": "mark_ii_jzx100",
+            "anchor": "V02 pink sedan",
+            "actual_licensed_meshes": 22,
+            "physical_pivot_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "attached_root_objects": [
+              "V02 pink sedan",
+              "V02 driver Recaro seat",
+              "V02 passenger Recaro seat",
+              "V02 front -1 tire",
+              "V02 front -1 outer rim",
+              "V02 front -1 inner rim",
+              "V02 front -1 brake rotor",
+              "V02 front -1 hub",
+              "V02 front -1 caliper",
+              "V02 front -1 sculpted spoke 0",
+              "V02 front -1 sculpted spoke 1",
+              "V02 front -1 sculpted spoke 2",
+              "V02 front -1 sculpted spoke 3",
+              "V02 front -1 sculpted spoke 4",
+              "V02 front -1 sculpted spoke 5",
+              "V02 front -1 sculpted spoke 6",
+              "V02 front -1 sculpted spoke 7",
+              "V02 front -1 sculpted spoke 8",
+              "V02 front -1 sculpted spoke 9",
+              "V02 front -1 lug 0",
+              "V02 front -1 lug 1",
+              "V02 front -1 lug 2",
+              "V02 front -1 lug 3",
+              "V02 front -1 lug 4",
+              "V02 front -1 rotor bore 0",
+              "V02 front -1 rotor bore 1",
+              "V02 front -1 rotor bore 2",
+              "V02 front -1 rotor bore 3",
+              "V02 front -1 rotor bore 4",
+              "V02 front -1 rotor bore 5",
+              "V02 front -1 rotor bore 6",
+              "V02 front -1 rotor bore 7",
+              "V02 front -1 rotor bore 8",
+              "V02 front -1 rotor bore 9",
+              "V02 front -1 rotor bore 10",
+              "V02 front -1 rotor bore 11",
+              "V02 front -1 rotor bore 12",
+              "V02 front -1 rotor bore 13",
+              "V02 front -1 rotor bore 14",
+              "V02 front -1 rotor bore 15",
+              "V02 front -1 rotor bore 16",
+              "V02 front -1 rotor bore 17",
+              "V02 front -1 rotor bore 18",
+              "V02 front -1 rotor bore 19",
+              "V02 rear -1 tire",
+              "V02 rear -1 outer rim",
+              "V02 rear -1 inner rim",
+              "V02 rear -1 brake rotor",
+              "V02 rear -1 hub",
+              "V02 rear -1 caliper",
+              "V02 rear -1 sculpted spoke 0",
+              "V02 rear -1 sculpted spoke 1",
+              "V02 rear -1 sculpted spoke 2",
+              "V02 rear -1 sculpted spoke 3",
+              "V02 rear -1 sculpted spoke 4",
+              "V02 rear -1 sculpted spoke 5",
+              "V02 rear -1 sculpted spoke 6",
+              "V02 rear -1 sculpted spoke 7",
+              "V02 rear -1 sculpted spoke 8",
+              "V02 rear -1 sculpted spoke 9",
+              "V02 rear -1 lug 0",
+              "V02 rear -1 lug 1",
+              "V02 rear -1 lug 2",
+              "V02 rear -1 lug 3",
+              "V02 rear -1 lug 4",
+              "V02 rear -1 rotor bore 0",
+              "V02 rear -1 rotor bore 1",
+              "V02 rear -1 rotor bore 2",
+              "V02 rear -1 rotor bore 3",
+              "V02 rear -1 rotor bore 4",
+              "V02 rear -1 rotor bore 5",
+              "V02 rear -1 rotor bore 6",
+              "V02 rear -1 rotor bore 7",
+              "V02 rear -1 rotor bore 8",
+              "V02 rear -1 rotor bore 9",
+              "V02 rear -1 rotor bore 10",
+              "V02 rear -1 rotor bore 11",
+              "V02 rear -1 rotor bore 12",
+              "V02 rear -1 rotor bore 13",
+              "V02 rear -1 rotor bore 14",
+              "V02 rear -1 rotor bore 15",
+              "V02 rear -1 rotor bore 16",
+              "V02 rear -1 rotor bore 17",
+              "V02 rear -1 rotor bore 18",
+              "V02 rear -1 rotor bore 19",
+              "V02 pink side skirt",
+              "V02 front 1 tire",
+              "V02 front 1 outer rim",
+              "V02 front 1 inner rim",
+              "V02 front 1 brake rotor",
+              "V02 front 1 hub",
+              "V02 front 1 caliper",
+              "V02 front 1 sculpted spoke 0",
+              "V02 front 1 sculpted spoke 1",
+              "V02 front 1 sculpted spoke 2",
+              "V02 front 1 sculpted spoke 3",
+              "V02 front 1 sculpted spoke 4",
+              "V02 front 1 sculpted spoke 5",
+              "V02 front 1 sculpted spoke 6",
+              "V02 front 1 sculpted spoke 7",
+              "V02 front 1 sculpted spoke 8",
+              "V02 front 1 sculpted spoke 9",
+              "V02 front 1 lug 0",
+              "V02 front 1 lug 1",
+              "V02 front 1 lug 2",
+              "V02 front 1 lug 3",
+              "V02 front 1 lug 4",
+              "V02 front 1 rotor bore 0",
+              "V02 front 1 rotor bore 1",
+              "V02 front 1 rotor bore 2",
+              "V02 front 1 rotor bore 3",
+              "V02 front 1 rotor bore 4",
+              "V02 front 1 rotor bore 5",
+              "V02 front 1 rotor bore 6",
+              "V02 front 1 rotor bore 7",
+              "V02 front 1 rotor bore 8",
+              "V02 front 1 rotor bore 9",
+              "V02 front 1 rotor bore 10",
+              "V02 front 1 rotor bore 11",
+              "V02 front 1 rotor bore 12",
+              "V02 front 1 rotor bore 13",
+              "V02 front 1 rotor bore 14",
+              "V02 front 1 rotor bore 15",
+              "V02 front 1 rotor bore 16",
+              "V02 front 1 rotor bore 17",
+              "V02 front 1 rotor bore 18",
+              "V02 front 1 rotor bore 19",
+              "V02 rear 1 tire",
+              "V02 rear 1 outer rim",
+              "V02 rear 1 inner rim",
+              "V02 rear 1 brake rotor",
+              "V02 rear 1 hub",
+              "V02 rear 1 caliper",
+              "V02 rear 1 sculpted spoke 0",
+              "V02 rear 1 sculpted spoke 1",
+              "V02 rear 1 sculpted spoke 2",
+              "V02 rear 1 sculpted spoke 3",
+              "V02 rear 1 sculpted spoke 4",
+              "V02 rear 1 sculpted spoke 5",
+              "V02 rear 1 sculpted spoke 6",
+              "V02 rear 1 sculpted spoke 7",
+              "V02 rear 1 sculpted spoke 8",
+              "V02 rear 1 sculpted spoke 9",
+              "V02 rear 1 lug 0",
+              "V02 rear 1 lug 1",
+              "V02 rear 1 lug 2",
+              "V02 rear 1 lug 3",
+              "V02 rear 1 lug 4",
+              "V02 rear 1 rotor bore 0",
+              "V02 rear 1 rotor bore 1",
+              "V02 rear 1 rotor bore 2",
+              "V02 rear 1 rotor bore 3",
+              "V02 rear 1 rotor bore 4",
+              "V02 rear 1 rotor bore 5",
+              "V02 rear 1 rotor bore 6",
+              "V02 rear 1 rotor bore 7",
+              "V02 rear 1 rotor bore 8",
+              "V02 rear 1 rotor bore 9",
+              "V02 rear 1 rotor bore 10",
+              "V02 rear 1 rotor bore 11",
+              "V02 rear 1 rotor bore 12",
+              "V02 rear 1 rotor bore 13",
+              "V02 rear 1 rotor bore 14",
+              "V02 rear 1 rotor bore 15",
+              "V02 rear 1 rotor bore 16",
+              "V02 rear 1 rotor bore 17",
+              "V02 rear 1 rotor bore 18",
+              "V02 rear 1 rotor bore 19",
+              "V02 pink side skirt.001",
+              "V02 dashboard upper shelf",
+              "V02 dashboard lower",
+              "V02 center console",
+              "V02 center stereo",
+              "V02 equalizer bar 0",
+              "V02 equalizer bar 1",
+              "V02 equalizer bar 2",
+              "V02 equalizer bar 3",
+              "V02 equalizer bar 4",
+              "V02 equalizer bar 5",
+              "V02 equalizer bar 6",
+              "V02 equalizer bar 7",
+              "V02 equalizer bar 8",
+              "V02 stereo knob",
+              "V02 stereo knob.001",
+              "V02 vent surround",
+              "V02 vent slat",
+              "V02 vent slat.001",
+              "V02 vent slat.002",
+              "V02 vent slat.003",
+              "V02 vent surround.001",
+              "V02 vent slat.004",
+              "V02 vent slat.005",
+              "V02 vent slat.006",
+              "V02 vent slat.007",
+              "V02 vent surround.002",
+              "V02 vent slat.008",
+              "V02 vent slat.009",
+              "V02 vent slat.010",
+              "V02 vent slat.011",
+              "V02 integrated instrument hood",
+              "V02 analog dial",
+              "V02 analog dial rim",
+              "V02 gauge tick",
+              "V02 gauge tick.001",
+              "V02 gauge tick.002",
+              "V02 gauge tick.003",
+              "V02 gauge tick.004",
+              "V02 gauge tick.005",
+              "V02 gauge tick.006",
+              "V02 gauge tick.007",
+              "V02 gauge tick.008",
+              "V02 gauge tick.009",
+              "V02 gauge tick.010",
+              "V02 gauge tick.011",
+              "V02 gauge tick.012",
+              "V02 gauge tick.013",
+              "V02 gauge tick.014",
+              "V02 gauge tick.015",
+              "V02 gauge tick.016",
+              "V02 gauge tick.017",
+              "V02 gauge tick.018",
+              "V02 gauge tick.019",
+              "V02 gauge tick.020",
+              "V02 gauge tick.021",
+              "V02 gauge tick.022",
+              "V02 gauge tick.023",
+              "V02 gauge tick.024",
+              "V02 gauge tick.025",
+              "V02 gauge tick.026",
+              "V02 gauge tick.027",
+              "V02 gauge tick.028",
+              "V02 gauge tick.029",
+              "V02 gauge tick.030",
+              "V02 gauge tick.031",
+              "V02 gauge tick.032",
+              "V02 gauge tick.033",
+              "V02 gauge tick.034",
+              "V02 gauge tick.035",
+              "V02 gauge tick.036",
+              "V02 gauge tick.037",
+              "V02 gauge tick.038",
+              "V02 gauge tick.039",
+              "V02 gauge tick.040",
+              "V02 authored gauge numeral",
+              "V02 authored gauge numeral.001",
+              "V02 authored gauge numeral.002",
+              "V02 authored gauge numeral.003",
+              "V02 authored gauge numeral.004",
+              "V02 authored gauge numeral.005",
+              "V02 authored gauge numeral.006",
+              "V02 authored gauge numeral.007",
+              "V02 authored gauge numeral.008",
+              "V02 authored gauge numeral.009",
+              "V02 native needle",
+              "V02 needle pivot",
+              "V02 analog dial.001",
+              "V02 analog dial rim.001",
+              "V02 gauge tick.041",
+              "V02 gauge tick.042",
+              "V02 gauge tick.043",
+              "V02 gauge tick.044",
+              "V02 gauge tick.045",
+              "V02 gauge tick.046",
+              "V02 gauge tick.047",
+              "V02 gauge tick.048",
+              "V02 gauge tick.049",
+              "V02 gauge tick.050",
+              "V02 gauge tick.051",
+              "V02 gauge tick.052",
+              "V02 gauge tick.053",
+              "V02 gauge tick.054",
+              "V02 gauge tick.055",
+              "V02 gauge tick.056",
+              "V02 gauge tick.057",
+              "V02 gauge tick.058",
+              "V02 gauge tick.059",
+              "V02 gauge tick.060",
+              "V02 gauge tick.061",
+              "V02 gauge tick.062",
+              "V02 gauge tick.063",
+              "V02 gauge tick.064",
+              "V02 gauge tick.065",
+              "V02 gauge tick.066",
+              "V02 gauge tick.067",
+              "V02 gauge tick.068",
+              "V02 gauge tick.069",
+              "V02 gauge tick.070",
+              "V02 gauge tick.071",
+              "V02 gauge tick.072",
+              "V02 gauge tick.073",
+              "V02 gauge tick.074",
+              "V02 gauge tick.075",
+              "V02 gauge tick.076",
+              "V02 gauge tick.077",
+              "V02 gauge tick.078",
+              "V02 gauge tick.079",
+              "V02 gauge tick.080",
+              "V02 gauge tick.081",
+              "V02 authored gauge numeral.010",
+              "V02 authored gauge numeral.011",
+              "V02 authored gauge numeral.012",
+              "V02 authored gauge numeral.013",
+              "V02 authored gauge numeral.014",
+              "V02 authored gauge numeral.015",
+              "V02 authored gauge numeral.016",
+              "V02 authored gauge numeral.017",
+              "V02 authored gauge numeral.018",
+              "V02 native needle.001",
+              "V02 needle pivot.001",
+              "V02 steering rim",
+              "V02 steering spoke",
+              "V02 steering spoke.001",
+              "V02 steering spoke.002",
+              "V02 steering hub",
+              "V02 steering emblem outer",
+              "V02 steering emblem horizontal",
+              "V02 steering emblem vertical",
+              "V02 shifter stalk",
+              "V02 shift knob",
+              "V02 pedal",
+              "V02 pedal.001",
+              "V02 pedal.002"
+            ],
+            "pose": {
+              "location_m": [
+                -6.0,
+                -22.0,
+                0.0
+              ],
+              "yaw_degrees": -13.0
+            },
+            "native_wheel_hubs": [
+              {
+                "axle": "front",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "front",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              }
+            ],
+            "actual_seat_palette_overrides": [
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric_side",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric.001",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric_side.001",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              }
+            ],
+            "source_pose_is_authored_reconstruction": true
+          }
+        ],
+        "camera_follows_role": null,
+        "native_subframe_keys": [
+          67,
+          68,
+          69
+        ],
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_actor": {
+        "schema": "CAR_V02_COMPOSITE_ACTORS_R01",
+        "frame": 68,
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "required_roles": [
+          "driver_anime"
+        ],
+        "constructed_roles": [
+          "driver_anime"
+        ],
+        "actors": [
+          {
+            "role": "driver_anime",
+            "schema": "CAR_V02_EXTERIOR_STEERING_DRIVER_R01",
+            "frame": 68,
+            "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+            "drawing_id": "V02_DRIVER_WIDE_STEERING_NATIVE_R01",
+            "artwork_sha256": "356cdd92355957558ce9dc890b873f861b638f7ca6a296b85337ee93e9d90f80",
+            "native_curve_objects": 63,
+            "recognizable_head_master": "v02_driver_phone_cup_r01.py:F126 head/face only",
+            "new_authored_action": "seated steering shirt, two forearms and actual rim-gripping hands",
+            "head_center_world_m": [
+              -5.588894367218018,
+              -22.13083267211914,
+              1.1150000095367432
+            ],
+            "projected_head_center_uv": [
+              0.7340598702430725,
+              0.5174518823623657,
+              25.93573570251465
+            ],
+            "native_steering_surface_witnesses": [
+              {
+                "landmark": "steering_grip_-1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 390,
+                "actual_surface_world_m": [
+                  -5.699398994445801,
+                  -21.5870361328125,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              },
+              {
+                "landmark": "steering_grip_1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 6,
+                "actual_surface_world_m": [
+                  -5.3681135177612305,
+                  -21.66352081298828,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              }
+            ],
+            "physical_driver_seat": "V02 driver Recaro seat",
+            "native_glass_roof_body_occlusion_preserved": true,
+            "full_hidden_anatomy_claimed": false,
+            "native_visual_pass": false,
+            "native_motion_pass": false,
+            "whole_hand_collision_pass": false,
+            "final_pass": false
+          }
+        ],
+        "constructed_does_not_assert_visible_in_crop": true,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_effects": {
+        "schema": "V02_NATIVE_OPENING_EFFECTS_R01",
+        "frame": 68,
+        "shot_id": "V02_S03",
+        "native_arrival_ring": null,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false
+      },
+      "native_typography": {
+        "schema": "CAR_V02_NATIVE_TYPOGRAPHY_R01",
+        "frame": 68,
+        "plate_canvas": [
+          70,
+          121,
+          470,
+          206
+        ],
+        "objects": [
+          {
+            "object": "V02 header line 1",
+            "text": "THAT ONE FRIEND WHO",
+            "canvas_center": [
+              270,
+              145
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          },
+          {
+            "object": "V02 header line 2",
+            "text": "DRIVES LIKE WE RESPAWN:",
+            "canvas_center": [
+              270,
+              183
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          }
+        ],
+        "actual_source_text_manually_reviewed": true,
+        "native_visual_pass": false
+      },
+      "images_rendered": 0
+    },
+    {
+      "frame": 75,
+      "imported_assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "instance": "V02 pink sedan",
+          "mesh_objects": 22,
+          "uniform_scale": 0.17620636191439934,
+          "original_bounds": [
+            [
+              -12.903882026672363,
+              -5.672781944274902,
+              -3.668037176132202
+            ],
+            [
+              14.109898567199707,
+              5.672781944274902,
+              4.240867614746094
+            ]
+          ],
+          "sha256": "3a07ba2144901fd0a4c7fd3bab9c93c10963e85c543ccaeef57ed7361a529f63",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 driver Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 passenger Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        }
+      ],
+      "native_geometry": [
+        {
+          "adaptation": "MARK_II_NATIVE_WHEELS_AND_CABIN_R01",
+          "stock_wheels_and_seats_hidden": true,
+          "body_asset_preserved": true,
+          "cabin_created": true,
+          "accepted_visual_match": false
+        },
+        {
+          "construction": "DIRECT_NATIVE_MESH_API_R01",
+          "nominal_primitive_dimensions_and_subdivision_counts_preserved": true,
+          "licensed_imported_geometry_changed_by_constructor": false,
+          "native_visual_pass": false
+        }
+      ],
+      "native_action": {
+        "schema": "CAR_V02_NATIVE_VEHICLE_SCENE_R01",
+        "frame": 75,
+        "shot_id": "V02_S03",
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "vehicles": [
+          {
+            "role": "hero",
+            "asset_id": "mark_ii_jzx100",
+            "anchor": "V02 pink sedan",
+            "actual_licensed_meshes": 22,
+            "physical_pivot_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "attached_root_objects": [
+              "V02 pink sedan",
+              "V02 driver Recaro seat",
+              "V02 passenger Recaro seat",
+              "V02 front -1 tire",
+              "V02 front -1 outer rim",
+              "V02 front -1 inner rim",
+              "V02 front -1 brake rotor",
+              "V02 front -1 hub",
+              "V02 front -1 caliper",
+              "V02 front -1 sculpted spoke 0",
+              "V02 front -1 sculpted spoke 1",
+              "V02 front -1 sculpted spoke 2",
+              "V02 front -1 sculpted spoke 3",
+              "V02 front -1 sculpted spoke 4",
+              "V02 front -1 sculpted spoke 5",
+              "V02 front -1 sculpted spoke 6",
+              "V02 front -1 sculpted spoke 7",
+              "V02 front -1 sculpted spoke 8",
+              "V02 front -1 sculpted spoke 9",
+              "V02 front -1 lug 0",
+              "V02 front -1 lug 1",
+              "V02 front -1 lug 2",
+              "V02 front -1 lug 3",
+              "V02 front -1 lug 4",
+              "V02 front -1 rotor bore 0",
+              "V02 front -1 rotor bore 1",
+              "V02 front -1 rotor bore 2",
+              "V02 front -1 rotor bore 3",
+              "V02 front -1 rotor bore 4",
+              "V02 front -1 rotor bore 5",
+              "V02 front -1 rotor bore 6",
+              "V02 front -1 rotor bore 7",
+              "V02 front -1 rotor bore 8",
+              "V02 front -1 rotor bore 9",
+              "V02 front -1 rotor bore 10",
+              "V02 front -1 rotor bore 11",
+              "V02 front -1 rotor bore 12",
+              "V02 front -1 rotor bore 13",
+              "V02 front -1 rotor bore 14",
+              "V02 front -1 rotor bore 15",
+              "V02 front -1 rotor bore 16",
+              "V02 front -1 rotor bore 17",
+              "V02 front -1 rotor bore 18",
+              "V02 front -1 rotor bore 19",
+              "V02 rear -1 tire",
+              "V02 rear -1 outer rim",
+              "V02 rear -1 inner rim",
+              "V02 rear -1 brake rotor",
+              "V02 rear -1 hub",
+              "V02 rear -1 caliper",
+              "V02 rear -1 sculpted spoke 0",
+              "V02 rear -1 sculpted spoke 1",
+              "V02 rear -1 sculpted spoke 2",
+              "V02 rear -1 sculpted spoke 3",
+              "V02 rear -1 sculpted spoke 4",
+              "V02 rear -1 sculpted spoke 5",
+              "V02 rear -1 sculpted spoke 6",
+              "V02 rear -1 sculpted spoke 7",
+              "V02 rear -1 sculpted spoke 8",
+              "V02 rear -1 sculpted spoke 9",
+              "V02 rear -1 lug 0",
+              "V02 rear -1 lug 1",
+              "V02 rear -1 lug 2",
+              "V02 rear -1 lug 3",
+              "V02 rear -1 lug 4",
+              "V02 rear -1 rotor bore 0",
+              "V02 rear -1 rotor bore 1",
+              "V02 rear -1 rotor bore 2",
+              "V02 rear -1 rotor bore 3",
+              "V02 rear -1 rotor bore 4",
+              "V02 rear -1 rotor bore 5",
+              "V02 rear -1 rotor bore 6",
+              "V02 rear -1 rotor bore 7",
+              "V02 rear -1 rotor bore 8",
+              "V02 rear -1 rotor bore 9",
+              "V02 rear -1 rotor bore 10",
+              "V02 rear -1 rotor bore 11",
+              "V02 rear -1 rotor bore 12",
+              "V02 rear -1 rotor bore 13",
+              "V02 rear -1 rotor bore 14",
+              "V02 rear -1 rotor bore 15",
+              "V02 rear -1 rotor bore 16",
+              "V02 rear -1 rotor bore 17",
+              "V02 rear -1 rotor bore 18",
+              "V02 rear -1 rotor bore 19",
+              "V02 pink side skirt",
+              "V02 front 1 tire",
+              "V02 front 1 outer rim",
+              "V02 front 1 inner rim",
+              "V02 front 1 brake rotor",
+              "V02 front 1 hub",
+              "V02 front 1 caliper",
+              "V02 front 1 sculpted spoke 0",
+              "V02 front 1 sculpted spoke 1",
+              "V02 front 1 sculpted spoke 2",
+              "V02 front 1 sculpted spoke 3",
+              "V02 front 1 sculpted spoke 4",
+              "V02 front 1 sculpted spoke 5",
+              "V02 front 1 sculpted spoke 6",
+              "V02 front 1 sculpted spoke 7",
+              "V02 front 1 sculpted spoke 8",
+              "V02 front 1 sculpted spoke 9",
+              "V02 front 1 lug 0",
+              "V02 front 1 lug 1",
+              "V02 front 1 lug 2",
+              "V02 front 1 lug 3",
+              "V02 front 1 lug 4",
+              "V02 front 1 rotor bore 0",
+              "V02 front 1 rotor bore 1",
+              "V02 front 1 rotor bore 2",
+              "V02 front 1 rotor bore 3",
+              "V02 front 1 rotor bore 4",
+              "V02 front 1 rotor bore 5",
+              "V02 front 1 rotor bore 6",
+              "V02 front 1 rotor bore 7",
+              "V02 front 1 rotor bore 8",
+              "V02 front 1 rotor bore 9",
+              "V02 front 1 rotor bore 10",
+              "V02 front 1 rotor bore 11",
+              "V02 front 1 rotor bore 12",
+              "V02 front 1 rotor bore 13",
+              "V02 front 1 rotor bore 14",
+              "V02 front 1 rotor bore 15",
+              "V02 front 1 rotor bore 16",
+              "V02 front 1 rotor bore 17",
+              "V02 front 1 rotor bore 18",
+              "V02 front 1 rotor bore 19",
+              "V02 rear 1 tire",
+              "V02 rear 1 outer rim",
+              "V02 rear 1 inner rim",
+              "V02 rear 1 brake rotor",
+              "V02 rear 1 hub",
+              "V02 rear 1 caliper",
+              "V02 rear 1 sculpted spoke 0",
+              "V02 rear 1 sculpted spoke 1",
+              "V02 rear 1 sculpted spoke 2",
+              "V02 rear 1 sculpted spoke 3",
+              "V02 rear 1 sculpted spoke 4",
+              "V02 rear 1 sculpted spoke 5",
+              "V02 rear 1 sculpted spoke 6",
+              "V02 rear 1 sculpted spoke 7",
+              "V02 rear 1 sculpted spoke 8",
+              "V02 rear 1 sculpted spoke 9",
+              "V02 rear 1 lug 0",
+              "V02 rear 1 lug 1",
+              "V02 rear 1 lug 2",
+              "V02 rear 1 lug 3",
+              "V02 rear 1 lug 4",
+              "V02 rear 1 rotor bore 0",
+              "V02 rear 1 rotor bore 1",
+              "V02 rear 1 rotor bore 2",
+              "V02 rear 1 rotor bore 3",
+              "V02 rear 1 rotor bore 4",
+              "V02 rear 1 rotor bore 5",
+              "V02 rear 1 rotor bore 6",
+              "V02 rear 1 rotor bore 7",
+              "V02 rear 1 rotor bore 8",
+              "V02 rear 1 rotor bore 9",
+              "V02 rear 1 rotor bore 10",
+              "V02 rear 1 rotor bore 11",
+              "V02 rear 1 rotor bore 12",
+              "V02 rear 1 rotor bore 13",
+              "V02 rear 1 rotor bore 14",
+              "V02 rear 1 rotor bore 15",
+              "V02 rear 1 rotor bore 16",
+              "V02 rear 1 rotor bore 17",
+              "V02 rear 1 rotor bore 18",
+              "V02 rear 1 rotor bore 19",
+              "V02 pink side skirt.001",
+              "V02 dashboard upper shelf",
+              "V02 dashboard lower",
+              "V02 center console",
+              "V02 center stereo",
+              "V02 equalizer bar 0",
+              "V02 equalizer bar 1",
+              "V02 equalizer bar 2",
+              "V02 equalizer bar 3",
+              "V02 equalizer bar 4",
+              "V02 equalizer bar 5",
+              "V02 equalizer bar 6",
+              "V02 equalizer bar 7",
+              "V02 equalizer bar 8",
+              "V02 stereo knob",
+              "V02 stereo knob.001",
+              "V02 vent surround",
+              "V02 vent slat",
+              "V02 vent slat.001",
+              "V02 vent slat.002",
+              "V02 vent slat.003",
+              "V02 vent surround.001",
+              "V02 vent slat.004",
+              "V02 vent slat.005",
+              "V02 vent slat.006",
+              "V02 vent slat.007",
+              "V02 vent surround.002",
+              "V02 vent slat.008",
+              "V02 vent slat.009",
+              "V02 vent slat.010",
+              "V02 vent slat.011",
+              "V02 integrated instrument hood",
+              "V02 analog dial",
+              "V02 analog dial rim",
+              "V02 gauge tick",
+              "V02 gauge tick.001",
+              "V02 gauge tick.002",
+              "V02 gauge tick.003",
+              "V02 gauge tick.004",
+              "V02 gauge tick.005",
+              "V02 gauge tick.006",
+              "V02 gauge tick.007",
+              "V02 gauge tick.008",
+              "V02 gauge tick.009",
+              "V02 gauge tick.010",
+              "V02 gauge tick.011",
+              "V02 gauge tick.012",
+              "V02 gauge tick.013",
+              "V02 gauge tick.014",
+              "V02 gauge tick.015",
+              "V02 gauge tick.016",
+              "V02 gauge tick.017",
+              "V02 gauge tick.018",
+              "V02 gauge tick.019",
+              "V02 gauge tick.020",
+              "V02 gauge tick.021",
+              "V02 gauge tick.022",
+              "V02 gauge tick.023",
+              "V02 gauge tick.024",
+              "V02 gauge tick.025",
+              "V02 gauge tick.026",
+              "V02 gauge tick.027",
+              "V02 gauge tick.028",
+              "V02 gauge tick.029",
+              "V02 gauge tick.030",
+              "V02 gauge tick.031",
+              "V02 gauge tick.032",
+              "V02 gauge tick.033",
+              "V02 gauge tick.034",
+              "V02 gauge tick.035",
+              "V02 gauge tick.036",
+              "V02 gauge tick.037",
+              "V02 gauge tick.038",
+              "V02 gauge tick.039",
+              "V02 gauge tick.040",
+              "V02 authored gauge numeral",
+              "V02 authored gauge numeral.001",
+              "V02 authored gauge numeral.002",
+              "V02 authored gauge numeral.003",
+              "V02 authored gauge numeral.004",
+              "V02 authored gauge numeral.005",
+              "V02 authored gauge numeral.006",
+              "V02 authored gauge numeral.007",
+              "V02 authored gauge numeral.008",
+              "V02 authored gauge numeral.009",
+              "V02 native needle",
+              "V02 needle pivot",
+              "V02 analog dial.001",
+              "V02 analog dial rim.001",
+              "V02 gauge tick.041",
+              "V02 gauge tick.042",
+              "V02 gauge tick.043",
+              "V02 gauge tick.044",
+              "V02 gauge tick.045",
+              "V02 gauge tick.046",
+              "V02 gauge tick.047",
+              "V02 gauge tick.048",
+              "V02 gauge tick.049",
+              "V02 gauge tick.050",
+              "V02 gauge tick.051",
+              "V02 gauge tick.052",
+              "V02 gauge tick.053",
+              "V02 gauge tick.054",
+              "V02 gauge tick.055",
+              "V02 gauge tick.056",
+              "V02 gauge tick.057",
+              "V02 gauge tick.058",
+              "V02 gauge tick.059",
+              "V02 gauge tick.060",
+              "V02 gauge tick.061",
+              "V02 gauge tick.062",
+              "V02 gauge tick.063",
+              "V02 gauge tick.064",
+              "V02 gauge tick.065",
+              "V02 gauge tick.066",
+              "V02 gauge tick.067",
+              "V02 gauge tick.068",
+              "V02 gauge tick.069",
+              "V02 gauge tick.070",
+              "V02 gauge tick.071",
+              "V02 gauge tick.072",
+              "V02 gauge tick.073",
+              "V02 gauge tick.074",
+              "V02 gauge tick.075",
+              "V02 gauge tick.076",
+              "V02 gauge tick.077",
+              "V02 gauge tick.078",
+              "V02 gauge tick.079",
+              "V02 gauge tick.080",
+              "V02 gauge tick.081",
+              "V02 authored gauge numeral.010",
+              "V02 authored gauge numeral.011",
+              "V02 authored gauge numeral.012",
+              "V02 authored gauge numeral.013",
+              "V02 authored gauge numeral.014",
+              "V02 authored gauge numeral.015",
+              "V02 authored gauge numeral.016",
+              "V02 authored gauge numeral.017",
+              "V02 authored gauge numeral.018",
+              "V02 native needle.001",
+              "V02 needle pivot.001",
+              "V02 steering rim",
+              "V02 steering spoke",
+              "V02 steering spoke.001",
+              "V02 steering spoke.002",
+              "V02 steering hub",
+              "V02 steering emblem outer",
+              "V02 steering emblem horizontal",
+              "V02 steering emblem vertical",
+              "V02 shifter stalk",
+              "V02 shift knob",
+              "V02 pedal",
+              "V02 pedal.001",
+              "V02 pedal.002"
+            ],
+            "pose": {
+              "location_m": [
+                -2.9,
+                -0.8000000000000003,
+                0.0
+              ],
+              "yaw_degrees": 2.0
+            },
+            "native_wheel_hubs": [
+              {
+                "axle": "front",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "front",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              }
+            ],
+            "actual_seat_palette_overrides": [
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric_side",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric.001",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric_side.001",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              }
+            ],
+            "source_pose_is_authored_reconstruction": true
+          }
+        ],
+        "camera_follows_role": null,
+        "native_subframe_keys": [
+          74,
+          75,
+          76
+        ],
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_actor": {
+        "schema": "CAR_V02_COMPOSITE_ACTORS_R01",
+        "frame": 75,
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "required_roles": [
+          "driver_anime"
+        ],
+        "constructed_roles": [
+          "driver_anime"
+        ],
+        "actors": [
+          {
+            "role": "driver_anime",
+            "schema": "CAR_V02_EXTERIOR_STEERING_DRIVER_R01",
+            "frame": 75,
+            "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+            "drawing_id": "V02_DRIVER_WIDE_STEERING_NATIVE_R01",
+            "artwork_sha256": "4bb0cf0b9e25459e15405b50ef81ed46e2b5738c175cbfda51dfad0f7ebdca0e",
+            "native_curve_objects": 63,
+            "recognizable_head_master": "v02_driver_phone_cup_r01.py:F126 head/face only",
+            "new_authored_action": "seated steering shirt, two forearms and actual rim-gripping hands",
+            "head_center_world_m": [
+              -2.469040632247925,
+              -0.8199719190597534,
+              1.1150000095367432
+            ],
+            "projected_head_center_uv": [
+              0.8464681506156921,
+              0.625493049621582,
+              4.6254658699035645
+            ],
+            "native_steering_surface_witnesses": [
+              {
+                "landmark": "steering_grip_-1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 390,
+                "actual_surface_world_m": [
+                  -2.716524600982666,
+                  -0.32330644130706787,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              },
+              {
+                "landmark": "steering_grip_1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 6,
+                "actual_surface_world_m": [
+                  -2.3767318725585938,
+                  -0.3114405870437622,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              }
+            ],
+            "physical_driver_seat": "V02 driver Recaro seat",
+            "native_glass_roof_body_occlusion_preserved": true,
+            "full_hidden_anatomy_claimed": false,
+            "native_visual_pass": false,
+            "native_motion_pass": false,
+            "whole_hand_collision_pass": false,
+            "final_pass": false
+          }
+        ],
+        "constructed_does_not_assert_visible_in_crop": true,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_effects": {
+        "schema": "V02_NATIVE_OPENING_EFFECTS_R01",
+        "frame": 75,
+        "shot_id": "V02_S03",
+        "native_arrival_ring": null,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false
+      },
+      "native_typography": {
+        "schema": "CAR_V02_NATIVE_TYPOGRAPHY_R01",
+        "frame": 75,
+        "plate_canvas": [
+          70,
+          121,
+          470,
+          206
+        ],
+        "objects": [
+          {
+            "object": "V02 header line 1",
+            "text": "THAT ONE FRIEND WHO",
+            "canvas_center": [
+              270,
+              145
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          },
+          {
+            "object": "V02 header line 2",
+            "text": "DRIVES LIKE WE RESPAWN:",
+            "canvas_center": [
+              270,
+              183
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          }
+        ],
+        "actual_source_text_manually_reviewed": true,
+        "native_visual_pass": false
+      },
+      "images_rendered": 0
+    },
+    {
+      "frame": 82,
+      "imported_assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "instance": "V02 pink sedan",
+          "mesh_objects": 22,
+          "uniform_scale": 0.17620636191439934,
+          "original_bounds": [
+            [
+              -12.903882026672363,
+              -5.672781944274902,
+              -3.668037176132202
+            ],
+            [
+              14.109898567199707,
+              5.672781944274902,
+              4.240867614746094
+            ]
+          ],
+          "sha256": "3a07ba2144901fd0a4c7fd3bab9c93c10963e85c543ccaeef57ed7361a529f63",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 driver Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "recaro_seat",
+          "instance": "V02 passenger Recaro seat",
+          "mesh_objects": 5,
+          "uniform_scale": 1.0,
+          "original_bounds": [
+            [
+              -0.4096696376800537,
+              -0.29473671317100525,
+              0.0008593411184847355
+            ],
+            [
+              0.37850844860076904,
+              0.29473674297332764,
+              0.8315280079841614
+            ]
+          ],
+          "sha256": "1af739a4a7e918169cd4b346bb3522ee26c07c0bcac8aa8d1279f60838bf6592",
+          "source_match_accepted": false
+        }
+      ],
+      "native_geometry": [
+        {
+          "adaptation": "MARK_II_NATIVE_WHEELS_AND_CABIN_R01",
+          "stock_wheels_and_seats_hidden": true,
+          "body_asset_preserved": true,
+          "cabin_created": true,
+          "accepted_visual_match": false
+        },
+        {
+          "construction": "DIRECT_NATIVE_MESH_API_R01",
+          "nominal_primitive_dimensions_and_subdivision_counts_preserved": true,
+          "licensed_imported_geometry_changed_by_constructor": false,
+          "native_visual_pass": false
+        }
+      ],
+      "native_action": {
+        "schema": "CAR_V02_NATIVE_VEHICLE_SCENE_R01",
+        "frame": 82,
+        "shot_id": "V02_S03",
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "vehicles": [
+          {
+            "role": "hero",
+            "asset_id": "mark_ii_jzx100",
+            "anchor": "V02 pink sedan",
+            "actual_licensed_meshes": 22,
+            "physical_pivot_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "attached_root_objects": [
+              "V02 pink sedan",
+              "V02 driver Recaro seat",
+              "V02 passenger Recaro seat",
+              "V02 front -1 tire",
+              "V02 front -1 outer rim",
+              "V02 front -1 inner rim",
+              "V02 front -1 brake rotor",
+              "V02 front -1 hub",
+              "V02 front -1 caliper",
+              "V02 front -1 sculpted spoke 0",
+              "V02 front -1 sculpted spoke 1",
+              "V02 front -1 sculpted spoke 2",
+              "V02 front -1 sculpted spoke 3",
+              "V02 front -1 sculpted spoke 4",
+              "V02 front -1 sculpted spoke 5",
+              "V02 front -1 sculpted spoke 6",
+              "V02 front -1 sculpted spoke 7",
+              "V02 front -1 sculpted spoke 8",
+              "V02 front -1 sculpted spoke 9",
+              "V02 front -1 lug 0",
+              "V02 front -1 lug 1",
+              "V02 front -1 lug 2",
+              "V02 front -1 lug 3",
+              "V02 front -1 lug 4",
+              "V02 front -1 rotor bore 0",
+              "V02 front -1 rotor bore 1",
+              "V02 front -1 rotor bore 2",
+              "V02 front -1 rotor bore 3",
+              "V02 front -1 rotor bore 4",
+              "V02 front -1 rotor bore 5",
+              "V02 front -1 rotor bore 6",
+              "V02 front -1 rotor bore 7",
+              "V02 front -1 rotor bore 8",
+              "V02 front -1 rotor bore 9",
+              "V02 front -1 rotor bore 10",
+              "V02 front -1 rotor bore 11",
+              "V02 front -1 rotor bore 12",
+              "V02 front -1 rotor bore 13",
+              "V02 front -1 rotor bore 14",
+              "V02 front -1 rotor bore 15",
+              "V02 front -1 rotor bore 16",
+              "V02 front -1 rotor bore 17",
+              "V02 front -1 rotor bore 18",
+              "V02 front -1 rotor bore 19",
+              "V02 rear -1 tire",
+              "V02 rear -1 outer rim",
+              "V02 rear -1 inner rim",
+              "V02 rear -1 brake rotor",
+              "V02 rear -1 hub",
+              "V02 rear -1 caliper",
+              "V02 rear -1 sculpted spoke 0",
+              "V02 rear -1 sculpted spoke 1",
+              "V02 rear -1 sculpted spoke 2",
+              "V02 rear -1 sculpted spoke 3",
+              "V02 rear -1 sculpted spoke 4",
+              "V02 rear -1 sculpted spoke 5",
+              "V02 rear -1 sculpted spoke 6",
+              "V02 rear -1 sculpted spoke 7",
+              "V02 rear -1 sculpted spoke 8",
+              "V02 rear -1 sculpted spoke 9",
+              "V02 rear -1 lug 0",
+              "V02 rear -1 lug 1",
+              "V02 rear -1 lug 2",
+              "V02 rear -1 lug 3",
+              "V02 rear -1 lug 4",
+              "V02 rear -1 rotor bore 0",
+              "V02 rear -1 rotor bore 1",
+              "V02 rear -1 rotor bore 2",
+              "V02 rear -1 rotor bore 3",
+              "V02 rear -1 rotor bore 4",
+              "V02 rear -1 rotor bore 5",
+              "V02 rear -1 rotor bore 6",
+              "V02 rear -1 rotor bore 7",
+              "V02 rear -1 rotor bore 8",
+              "V02 rear -1 rotor bore 9",
+              "V02 rear -1 rotor bore 10",
+              "V02 rear -1 rotor bore 11",
+              "V02 rear -1 rotor bore 12",
+              "V02 rear -1 rotor bore 13",
+              "V02 rear -1 rotor bore 14",
+              "V02 rear -1 rotor bore 15",
+              "V02 rear -1 rotor bore 16",
+              "V02 rear -1 rotor bore 17",
+              "V02 rear -1 rotor bore 18",
+              "V02 rear -1 rotor bore 19",
+              "V02 pink side skirt",
+              "V02 front 1 tire",
+              "V02 front 1 outer rim",
+              "V02 front 1 inner rim",
+              "V02 front 1 brake rotor",
+              "V02 front 1 hub",
+              "V02 front 1 caliper",
+              "V02 front 1 sculpted spoke 0",
+              "V02 front 1 sculpted spoke 1",
+              "V02 front 1 sculpted spoke 2",
+              "V02 front 1 sculpted spoke 3",
+              "V02 front 1 sculpted spoke 4",
+              "V02 front 1 sculpted spoke 5",
+              "V02 front 1 sculpted spoke 6",
+              "V02 front 1 sculpted spoke 7",
+              "V02 front 1 sculpted spoke 8",
+              "V02 front 1 sculpted spoke 9",
+              "V02 front 1 lug 0",
+              "V02 front 1 lug 1",
+              "V02 front 1 lug 2",
+              "V02 front 1 lug 3",
+              "V02 front 1 lug 4",
+              "V02 front 1 rotor bore 0",
+              "V02 front 1 rotor bore 1",
+              "V02 front 1 rotor bore 2",
+              "V02 front 1 rotor bore 3",
+              "V02 front 1 rotor bore 4",
+              "V02 front 1 rotor bore 5",
+              "V02 front 1 rotor bore 6",
+              "V02 front 1 rotor bore 7",
+              "V02 front 1 rotor bore 8",
+              "V02 front 1 rotor bore 9",
+              "V02 front 1 rotor bore 10",
+              "V02 front 1 rotor bore 11",
+              "V02 front 1 rotor bore 12",
+              "V02 front 1 rotor bore 13",
+              "V02 front 1 rotor bore 14",
+              "V02 front 1 rotor bore 15",
+              "V02 front 1 rotor bore 16",
+              "V02 front 1 rotor bore 17",
+              "V02 front 1 rotor bore 18",
+              "V02 front 1 rotor bore 19",
+              "V02 rear 1 tire",
+              "V02 rear 1 outer rim",
+              "V02 rear 1 inner rim",
+              "V02 rear 1 brake rotor",
+              "V02 rear 1 hub",
+              "V02 rear 1 caliper",
+              "V02 rear 1 sculpted spoke 0",
+              "V02 rear 1 sculpted spoke 1",
+              "V02 rear 1 sculpted spoke 2",
+              "V02 rear 1 sculpted spoke 3",
+              "V02 rear 1 sculpted spoke 4",
+              "V02 rear 1 sculpted spoke 5",
+              "V02 rear 1 sculpted spoke 6",
+              "V02 rear 1 sculpted spoke 7",
+              "V02 rear 1 sculpted spoke 8",
+              "V02 rear 1 sculpted spoke 9",
+              "V02 rear 1 lug 0",
+              "V02 rear 1 lug 1",
+              "V02 rear 1 lug 2",
+              "V02 rear 1 lug 3",
+              "V02 rear 1 lug 4",
+              "V02 rear 1 rotor bore 0",
+              "V02 rear 1 rotor bore 1",
+              "V02 rear 1 rotor bore 2",
+              "V02 rear 1 rotor bore 3",
+              "V02 rear 1 rotor bore 4",
+              "V02 rear 1 rotor bore 5",
+              "V02 rear 1 rotor bore 6",
+              "V02 rear 1 rotor bore 7",
+              "V02 rear 1 rotor bore 8",
+              "V02 rear 1 rotor bore 9",
+              "V02 rear 1 rotor bore 10",
+              "V02 rear 1 rotor bore 11",
+              "V02 rear 1 rotor bore 12",
+              "V02 rear 1 rotor bore 13",
+              "V02 rear 1 rotor bore 14",
+              "V02 rear 1 rotor bore 15",
+              "V02 rear 1 rotor bore 16",
+              "V02 rear 1 rotor bore 17",
+              "V02 rear 1 rotor bore 18",
+              "V02 rear 1 rotor bore 19",
+              "V02 pink side skirt.001",
+              "V02 dashboard upper shelf",
+              "V02 dashboard lower",
+              "V02 center console",
+              "V02 center stereo",
+              "V02 equalizer bar 0",
+              "V02 equalizer bar 1",
+              "V02 equalizer bar 2",
+              "V02 equalizer bar 3",
+              "V02 equalizer bar 4",
+              "V02 equalizer bar 5",
+              "V02 equalizer bar 6",
+              "V02 equalizer bar 7",
+              "V02 equalizer bar 8",
+              "V02 stereo knob",
+              "V02 stereo knob.001",
+              "V02 vent surround",
+              "V02 vent slat",
+              "V02 vent slat.001",
+              "V02 vent slat.002",
+              "V02 vent slat.003",
+              "V02 vent surround.001",
+              "V02 vent slat.004",
+              "V02 vent slat.005",
+              "V02 vent slat.006",
+              "V02 vent slat.007",
+              "V02 vent surround.002",
+              "V02 vent slat.008",
+              "V02 vent slat.009",
+              "V02 vent slat.010",
+              "V02 vent slat.011",
+              "V02 integrated instrument hood",
+              "V02 analog dial",
+              "V02 analog dial rim",
+              "V02 gauge tick",
+              "V02 gauge tick.001",
+              "V02 gauge tick.002",
+              "V02 gauge tick.003",
+              "V02 gauge tick.004",
+              "V02 gauge tick.005",
+              "V02 gauge tick.006",
+              "V02 gauge tick.007",
+              "V02 gauge tick.008",
+              "V02 gauge tick.009",
+              "V02 gauge tick.010",
+              "V02 gauge tick.011",
+              "V02 gauge tick.012",
+              "V02 gauge tick.013",
+              "V02 gauge tick.014",
+              "V02 gauge tick.015",
+              "V02 gauge tick.016",
+              "V02 gauge tick.017",
+              "V02 gauge tick.018",
+              "V02 gauge tick.019",
+              "V02 gauge tick.020",
+              "V02 gauge tick.021",
+              "V02 gauge tick.022",
+              "V02 gauge tick.023",
+              "V02 gauge tick.024",
+              "V02 gauge tick.025",
+              "V02 gauge tick.026",
+              "V02 gauge tick.027",
+              "V02 gauge tick.028",
+              "V02 gauge tick.029",
+              "V02 gauge tick.030",
+              "V02 gauge tick.031",
+              "V02 gauge tick.032",
+              "V02 gauge tick.033",
+              "V02 gauge tick.034",
+              "V02 gauge tick.035",
+              "V02 gauge tick.036",
+              "V02 gauge tick.037",
+              "V02 gauge tick.038",
+              "V02 gauge tick.039",
+              "V02 gauge tick.040",
+              "V02 authored gauge numeral",
+              "V02 authored gauge numeral.001",
+              "V02 authored gauge numeral.002",
+              "V02 authored gauge numeral.003",
+              "V02 authored gauge numeral.004",
+              "V02 authored gauge numeral.005",
+              "V02 authored gauge numeral.006",
+              "V02 authored gauge numeral.007",
+              "V02 authored gauge numeral.008",
+              "V02 authored gauge numeral.009",
+              "V02 native needle",
+              "V02 needle pivot",
+              "V02 analog dial.001",
+              "V02 analog dial rim.001",
+              "V02 gauge tick.041",
+              "V02 gauge tick.042",
+              "V02 gauge tick.043",
+              "V02 gauge tick.044",
+              "V02 gauge tick.045",
+              "V02 gauge tick.046",
+              "V02 gauge tick.047",
+              "V02 gauge tick.048",
+              "V02 gauge tick.049",
+              "V02 gauge tick.050",
+              "V02 gauge tick.051",
+              "V02 gauge tick.052",
+              "V02 gauge tick.053",
+              "V02 gauge tick.054",
+              "V02 gauge tick.055",
+              "V02 gauge tick.056",
+              "V02 gauge tick.057",
+              "V02 gauge tick.058",
+              "V02 gauge tick.059",
+              "V02 gauge tick.060",
+              "V02 gauge tick.061",
+              "V02 gauge tick.062",
+              "V02 gauge tick.063",
+              "V02 gauge tick.064",
+              "V02 gauge tick.065",
+              "V02 gauge tick.066",
+              "V02 gauge tick.067",
+              "V02 gauge tick.068",
+              "V02 gauge tick.069",
+              "V02 gauge tick.070",
+              "V02 gauge tick.071",
+              "V02 gauge tick.072",
+              "V02 gauge tick.073",
+              "V02 gauge tick.074",
+              "V02 gauge tick.075",
+              "V02 gauge tick.076",
+              "V02 gauge tick.077",
+              "V02 gauge tick.078",
+              "V02 gauge tick.079",
+              "V02 gauge tick.080",
+              "V02 gauge tick.081",
+              "V02 authored gauge numeral.010",
+              "V02 authored gauge numeral.011",
+              "V02 authored gauge numeral.012",
+              "V02 authored gauge numeral.013",
+              "V02 authored gauge numeral.014",
+              "V02 authored gauge numeral.015",
+              "V02 authored gauge numeral.016",
+              "V02 authored gauge numeral.017",
+              "V02 authored gauge numeral.018",
+              "V02 native needle.001",
+              "V02 needle pivot.001",
+              "V02 steering rim",
+              "V02 steering spoke",
+              "V02 steering spoke.001",
+              "V02 steering spoke.002",
+              "V02 steering hub",
+              "V02 steering emblem outer",
+              "V02 steering emblem horizontal",
+              "V02 steering emblem vertical",
+              "V02 shifter stalk",
+              "V02 shift knob",
+              "V02 pedal",
+              "V02 pedal.001",
+              "V02 pedal.002"
+            ],
+            "pose": {
+              "location_m": [
+                -2.85,
+                -0.45,
+                0.0
+              ],
+              "yaw_degrees": 0.0
+            },
+            "native_wheel_hubs": [
+              {
+                "axle": "front",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": -1,
+                "hub_before_vehicle_motion_m": [
+                  -0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "front",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  1.43,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              },
+              {
+                "axle": "rear",
+                "side": 1,
+                "hub_before_vehicle_motion_m": [
+                  0.83,
+                  -1.265,
+                  0.324
+                ],
+                "native_components": 41,
+                "caliper_does_not_spin": true
+              }
+            ],
+            "actual_seat_palette_overrides": [
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 driver Recaro seat",
+                "actual_material": "fabric_side",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric.001",
+                "base_material": "fabric",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              },
+              {
+                "instance": "V02 passenger Recaro seat",
+                "actual_material": "fabric_side.001",
+                "base_material": "fabric_side",
+                "color": [
+                  0.45,
+                  0.003,
+                  0.16,
+                  1
+                ]
+              }
+            ],
+            "source_pose_is_authored_reconstruction": true
+          }
+        ],
+        "camera_follows_role": null,
+        "native_subframe_keys": [
+          81,
+          82,
+          83
+        ],
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_actor": {
+        "schema": "CAR_V02_COMPOSITE_ACTORS_R01",
+        "frame": 82,
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "required_roles": [
+          "driver_anime"
+        ],
+        "constructed_roles": [
+          "driver_anime"
+        ],
+        "actors": [
+          {
+            "role": "driver_anime",
+            "schema": "CAR_V02_EXTERIOR_STEERING_DRIVER_R01",
+            "frame": 82,
+            "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+            "drawing_id": "V02_DRIVER_WIDE_STEERING_NATIVE_R01",
+            "artwork_sha256": "429bd3b76ba8953f1dd2ce07b86c5cc16c8139820f288ac8ddae21cf163b7034",
+            "native_curve_objects": 63,
+            "recognizable_head_master": "v02_driver_phone_cup_r01.py:F126 head/face only",
+            "new_authored_action": "seated steering shirt, two forearms and actual rim-gripping hands",
+            "head_center_world_m": [
+              -2.419999837875366,
+              -0.48499998450279236,
+              1.1150000095367432
+            ],
+            "projected_head_center_uv": [
+              0.8571481704711914,
+              0.6357587575912476,
+              4.29050350189209
+            ],
+            "native_steering_surface_witnesses": [
+              {
+                "landmark": "steering_grip_-1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 390,
+                "actual_surface_world_m": [
+                  -2.6500000953674316,
+                  0.02000001072883606,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              },
+              {
+                "landmark": "steering_grip_1",
+                "actual_object": "V02 steering rim",
+                "actual_vertex": 6,
+                "actual_surface_world_m": [
+                  -2.309999942779541,
+                  0.02000001072883606,
+                  0.9100000262260437
+                ],
+                "native_hand_curves": 2,
+                "wrist_is_layered_2d_continuation": true
+              }
+            ],
+            "physical_driver_seat": "V02 driver Recaro seat",
+            "native_glass_roof_body_occlusion_preserved": true,
+            "full_hidden_anatomy_claimed": false,
+            "native_visual_pass": false,
+            "native_motion_pass": false,
+            "whole_hand_collision_pass": false,
+            "final_pass": false
+          }
+        ],
+        "constructed_does_not_assert_visible_in_crop": true,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "native_effects": {
+        "schema": "V02_NATIVE_OPENING_EFFECTS_R01",
+        "frame": 82,
+        "shot_id": "V02_S03",
+        "native_arrival_ring": null,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false
+      },
+      "native_typography": {
+        "schema": "CAR_V02_NATIVE_TYPOGRAPHY_R01",
+        "frame": 82,
+        "plate_canvas": [
+          70,
+          121,
+          470,
+          206
+        ],
+        "objects": [
+          {
+            "object": "V02 header line 1",
+            "text": "THAT ONE FRIEND WHO",
+            "canvas_center": [
+              270,
+              145
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          },
+          {
+            "object": "V02 header line 2",
+            "text": "DRIVES LIKE WE RESPAWN:",
+            "canvas_center": [
+              270,
+              183
+            ],
+            "font": "Luckiest Guy Regular",
+            "source": "NATIVE_EDITABLE_FONT"
+          }
+        ],
+        "actual_source_text_manually_reviewed": true,
+        "native_visual_pass": false
+      },
+      "images_rendered": 0
+    }
+  ],
+  "images_rendered": 0,
+  "native_visual_pass": false,
+  "native_motion_pass": false
+}

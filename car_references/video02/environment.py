@@ -330,7 +330,10 @@ def build_scene(context):
         links.new(mix.outputs[0],nodes['World Output'].inputs['Surface'])
     imported = [_import_asset(bpy, context['root'], context['assets'][item['asset_id']], item) for item in layout['assets']]
     if layout.get('native_geometry'):
-        from canary_geometry import apply_native_geometry
+        if layout.get('native_mesh_construction'):
+            from native_mesh_construction_r01 import apply_native_geometry
+        else:
+            from canary_geometry import apply_native_geometry
         bpy.context.view_layer.update()
         scene['v02_native_geometry_receipts_json'] = json.dumps(apply_native_geometry(layout['native_geometry']), sort_keys=True)
     for item in layout.get('primitives', []):
@@ -377,6 +380,9 @@ def build_scene(context):
     scene['v02_input_hashes_json'] = json.dumps(context['input_sha256'], sort_keys=True)
     scene['v02_visual_review_complete'] = False
     scene['v02_final_video_pass'] = False
+    if layout.get('native_route_world'):
+        from native_route_world_r01 import build_route_world
+        build_route_world(scene,context)
     if layout.get('native_vehicle_scene'):
         from native_vehicle_scene_r01 import prepare_vehicle_scene
         prepare_vehicle_scene(scene,context)
@@ -423,8 +429,20 @@ def build_scene(context):
         from native_vehicle_action_r01 import build_vehicle_action
         build_vehicle_action(scene,context)
         scene['v02_scene_status']='NATIVE_VEHICLE_ACTION_CANARY_UNREVIEWED'
+    if layout.get('native_exterior_actors'):
+        import sys
+        sys.path.insert(0,context['root'])
+        from native_exterior_actors_r01 import build_exterior_actors
+        build_exterior_actors(scene,context)
+        scene['v02_scene_status']='NATIVE_EXTERIOR_ACTORS_CANARY_UNREVIEWED'
+    if layout.get('native_opening_effects'):
+        from native_opening_effects_r01 import build_opening_effects
+        build_opening_effects(scene,context)
     if layout.get('native_typography'):
-        from native_typography_r01 import build_typography
+        if layout['native_typography'].get('outline_registration')=='R02':
+            from native_typography_registration_r02 import build_typography
+        else:
+            from native_typography_r01 import build_typography
         scene['v02_native_typography_receipt_json']=json.dumps(build_typography(scene,context),sort_keys=True)
     if layout.get('native_cabin_acting'):
         from native_cabin_acting_r01 import build_cabin_acting
