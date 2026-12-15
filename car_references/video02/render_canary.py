@@ -65,10 +65,11 @@ def main(argv=None):
             relative='car_references/video02/'+name
             context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_entry_cabin_action'):
-        relative='car_references/video02/native_entry_cabin_r03.py'
+        relative=('car_references/video02/native_entry_cabin_r04.py' if context['layout'].get('native_entry_cabin_revision')=='R04' else 'car_references/video02/native_entry_cabin_r03.py')
         context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_pedal_action'):
-        for name in ['native_pedal_action_r01.py','art/artwork_r01.py',
+        module='native_pedal_action_r02.py' if context['layout'].get('native_pedal_revision')=='R02' else 'native_pedal_action_r01.py'
+        for name in [module,'art/artwork_r01.py',
                      'art/v02_driver_pedal_r01.py','art/V02_DRIVER_PEDAL_TRACKS_R01.json']:
             relative='car_references/video02/'+name
             context['input_sha256'][relative]=sha256_file(args.project_root/relative)
@@ -82,7 +83,7 @@ def main(argv=None):
         relative='car_references/video02/native_route_world_r01.py'
         context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_vehicle_scene'):
-        for name in ['native_vehicle_scene_r01.py','native_vehicle_action_r01.py']:
+        for name in ['native_vehicle_scene_r01.py','native_vehicle_action_r01.py','native_camera_typography_lock_r01.py']:
             relative='car_references/video02/'+name
             context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_exterior_actors'):

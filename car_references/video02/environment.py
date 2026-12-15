@@ -414,7 +414,10 @@ def build_scene(context):
         import sys
         sys.path.insert(0,context['root'])
         if layout.get('native_entry_cabin_action'):
-            from native_entry_cabin_r03 import build_passenger_entry_r03 as build_passenger_entry
+            if layout.get('native_entry_cabin_revision')=='R04':
+                from native_entry_cabin_r04 import build_passenger_entry_r04 as build_passenger_entry
+            else:
+                from native_entry_cabin_r03 import build_passenger_entry_r03 as build_passenger_entry
         else:
             from native_passenger_entry_r02 import build_passenger_entry
         build_passenger_entry(scene,context)
@@ -422,7 +425,10 @@ def build_scene(context):
     if layout.get('native_pedal_action'):
         import sys
         sys.path.insert(0,context['root'])
-        from native_pedal_action_r01 import build_pedal_action
+        if layout.get('native_pedal_revision')=='R02':
+            from native_pedal_action_r02 import build_pedal_action
+        else:
+            from native_pedal_action_r01 import build_pedal_action
         build_pedal_action(scene,context)
         scene['v02_scene_status']='INTEGRATED_PEDAL_ACTION_CANARY_UNREVIEWED'
     if layout.get('native_vehicle_action'):
@@ -448,4 +454,7 @@ def build_scene(context):
         from native_cabin_acting_r01 import build_cabin_acting
         build_cabin_acting(scene, context)
         scene['v02_scene_status']='NATIVE_CABIN_ACTING_CANARY_UNREVIEWED'
+    if layout.get('native_vehicle_scene'):
+        from native_camera_typography_lock_r01 import lock_camera_typography
+        lock_camera_typography(scene,context)
     return scene, imported
