@@ -42,6 +42,31 @@ class DisplaySplitTests(unittest.TestCase):
             with self.subTest(frame=frame, result=result), self.assertRaises(ValueError):
                 split.build_method_under_standard(None, result, frame, None)
 
+    def test_disconnected_glass_bounds_do_not_imply_a_foreground_surface(self):
+        actor = dict(left=.4, right=.6, bottom=.4, top=.6, near=4., far=5.)
+        left = dict(left=.1, right=.2, bottom=.4, top=.6, near=2., far=3.)
+        right = dict(left=.8, right=.9, bottom=.4, top=.6, near=2., far=3.)
+        combined = dict(left=.1, right=.9, bottom=.4, top=.6, near=2., far=3.)
+        self.assertTrue(split.unsupported_can_occlude(combined, actor))
+        for triangle in (left, right):
+            self.assertEqual(split.triangle_separation(triangle, actor), 'OUTSIDE_ACTOR_SCREEN_ENVELOPE')
+        actual_foreground = dict(left=.45, right=.55, bottom=.45, top=.55, near=2., far=3.)
+        self.assertIsNone(split.triangle_separation(actual_foreground, actor))
+
+    def test_projection_margins_remain_conservative_at_screen_and_depth_contact(self):
+        actor = dict(left=.4, right=.6, bottom=.4, top=.6, near=4., far=5.)
+        touching = dict(left=.395, right=.395, bottom=.45, top=.55, near=2., far=3.)
+        self.assertIsNone(split.triangle_separation(touching, actor))
+        close_depth = dict(left=.45, right=.55, bottom=.45, top=.55, near=5.000001, far=6.)
+        self.assertIsNone(split.triangle_separation(close_depth, actor))
+        proven_behind = dict(close_depth, near=5.001)
+        self.assertEqual(split.triangle_separation(proven_behind, actor), 'STRICTLY_BEHIND_ACTOR_ENVELOPE')
+
+    def test_empty_or_nonfinite_projection_cannot_be_admitted(self):
+        for points in ([], [(float('nan'), 0, 2)], [(0, 0, float('inf'))]):
+            with self.subTest(points=points), self.assertRaisesRegex(RuntimeError, 'No transmission contract'):
+                split._projection_bounds(points)
+
 
 if __name__ == '__main__':
     unittest.main()

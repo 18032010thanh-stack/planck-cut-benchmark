@@ -218,6 +218,188 @@ def unsupported_can_occlude(bounds, actor_bounds):
         and bounds['top'] + margin >= actor_bounds['bottom'] and bounds['bottom'] - margin <= actor_bounds['top'])
 
 
+def _projection_bounds(points):
+    """Bounds of a positive-depth convex envelope, including its interior."""
+    if not points or any(not math.isfinite(v) for point in points for v in point):
+        raise RuntimeError('No transmission contract for empty/non-finite projected geometry')
+    return {'left': min(p[0] for p in points), 'right': max(p[0] for p in points),
+            'bottom': min(p[1] for p in points), 'top': max(p[1] for p in points),
+            'near': min(p[2] for p in points), 'far': max(p[2] for p in points)}
+
+
+def _projection_geometry_guard(obj):
+    # A viewport tessellation is not evidence for a render-only modifier,
+    # displacement, particle or instance. These cases remain unadmitted.
+    if (any(mod.show_render or mod.show_viewport for mod in obj.modifiers)
+            or obj.particle_systems or obj.instance_type != 'NONE'):
+        raise RuntimeError('No transmission contract for modified/instanced geometry: ' + obj.name)
+    for slot in obj.material_slots:
+        material = slot.material
+        if material and material.use_nodes and any(
+                node.bl_idname == 'ShaderNodeOutputMaterial'
+                and (node.inputs['Displacement'].is_linked or node.inputs['Volume'].is_linked)
+                for node in material.node_tree.nodes):
+            raise RuntimeError('No transmission contract for displaced/volume geometry: ' + obj.name)
+
+
+def actor_projection_envelope(scene, actors):
+    """Conservative native surface support; never a viewport sample grid.
+
+    A Bezier lies inside its control hull at every tessellation resolution.
+    Adding a cube of the round stroke radius to every control point bounds
+    the entire swept stroke. This also avoids projecting empty corners of
+    an oblique object's local bounding box. Only the simple, unmodified
+    native curve/mesh geometry proved below is admitted.
+    """
+    import bpy
+    from itertools import product
+    from mathutils import Vector
+    from bpy_extras.object_utils import world_to_camera_view
+    if (scene.camera.data.type not in {'PERSP', 'ORTHO'} or scene.camera.data.dof.use_dof
+            or scene.render.use_motion_blur):
+        raise RuntimeError('No transmission contract for non-pinhole or motion-blurred projection')
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    for instance in depsgraph.object_instances:
+        if not instance.is_instance:
+            continue
+        # Blender exposes a curve/font's own tessellated mesh as an instance.
+        # It is the same native object only when all original identities and
+        # the transform agree; actual duplicated/collection instances fail.
+        parent = instance.parent
+        if (parent is None or instance.instance_object is None
+                or instance.object.original != parent.original
+                or instance.instance_object.original != parent.original
+                or instance.matrix_world != parent.matrix_world
+                or parent.original.instance_type != 'NONE'):
+            raise RuntimeError('No transmission contract for dependency-graph instances')
+    points, rows = [], []
+    for obj in actors:
+        _projection_geometry_guard(obj)
+        evaluated = obj.evaluated_get(depsgraph)
+        local = []
+        if obj.type == 'CURVE':
+            curve = evaluated.data
+            if (curve.bevel_mode != 'ROUND' or curve.bevel_object or curve.taper_object
+                    or curve.offset != 0 or curve.extrude != 0 or curve.shape_keys
+                    or curve.bevel_factor_start != 0 or curve.bevel_factor_end != 1
+                    or not curve.splines or any(spline.type != 'BEZIER' for spline in curve.splines)):
+                raise RuntimeError('No transmission contract for unproved curve profile: ' + obj.name)
+            radii = [point.radius for spline in curve.splines for point in spline.bezier_points]
+            if not radii or min(radii) < 0 or len(set(radii)) != 1:
+                raise RuntimeError('No transmission contract for varying curve radius: ' + obj.name)
+            radius = curve.bevel_depth * radii[0]
+            for spline in curve.splines:
+                for point in spline.bezier_points:
+                    for control in (point.co, point.handle_left, point.handle_right):
+                        local.extend(control + Vector(delta) for delta in product((-radius, radius), repeat=3))
+            method = 'BEZIER_CONTROL_HULL_PLUS_ROUND_BEVEL_CUBE'
+        elif obj.type == 'MESH':
+            mesh = evaluated.to_mesh()
+            try:
+                local = [vertex.co.copy() for vertex in mesh.vertices]
+            finally:
+                evaluated.to_mesh_clear()
+            method = 'UNMODIFIED_EVALUATED_MESH_VERTEX_HULL'
+        else:
+            raise RuntimeError('No transmission contract for actor geometry type: ' + obj.type)
+        projected = [tuple(world_to_camera_view(scene, scene.camera, evaluated.matrix_world @ point)) for point in local]
+        bounds = _projection_bounds(projected)
+        if bounds['near'] <= scene.camera.data.clip_start + 1e-5:
+            raise RuntimeError('No transmission contract for actor crossing the camera near plane: ' + obj.name)
+        points.extend(projected)
+        rows.append({'object': obj.name, 'method': method, 'control_envelope_points': len(projected),
+                     'projected_envelope_sha256': canonical(projected), 'bounds': bounds})
+    return _projection_bounds(points), rows
+
+
+def triangle_separation(bounds, actor_bounds):
+    """A sufficient continuous separation proof, with the original .01 UV margin."""
+    if bounds['near'] > actor_bounds['far'] + 1e-5:
+        return 'STRICTLY_BEHIND_ACTOR_ENVELOPE'
+    margin = .01
+    if (bounds['right'] + margin < actor_bounds['left'] or bounds['left'] - margin > actor_bounds['right']
+            or bounds['top'] + margin < actor_bounds['bottom'] or bounds['bottom'] - margin > actor_bounds['top']):
+        return 'OUTSIDE_ACTOR_SCREEN_ENVELOPE'
+    return None
+
+
+def unsupported_triangle_proof(scene, obj, material_indices, actor_bounds):
+    """Every unsupported material triangle must be behind or outside the actor.
+
+    Positive camera depth makes perspective projection of a triangle a
+    convex triangle; its screen and depth extrema occur at vertices. No
+    finite ray sampling, object-name exception, or transparency assumption
+    is used. An unresolved envelope intersection remains a rejection.
+    """
+    import bpy
+    from bpy_extras.object_utils import world_to_camera_view
+    _projection_geometry_guard(obj)
+    if obj.type != 'MESH':
+        raise RuntimeError('No transmission contract for unsupported non-mesh material: ' + obj.name)
+    evaluated = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    mesh = evaluated.to_mesh()
+    try:
+        mesh.calc_loop_triangles()
+        points = [tuple(world_to_camera_view(scene, scene.camera, evaluated.matrix_world @ vertex.co))
+                  for vertex in mesh.vertices]
+        counts = {'STRICTLY_BEHIND_ACTOR_ENVELOPE': 0, 'OUTSIDE_ACTOR_SCREEN_ENVELOPE': 0}
+        selected, witnesses = [], []
+        for triangle in mesh.loop_triangles:
+            if triangle.material_index not in material_indices:
+                continue
+            vertices = [points[index] for index in triangle.vertices]
+            bounds = _projection_bounds(vertices)
+            selected.append([triangle.index, triangle.material_index, vertices])
+            separation = None if bounds['near'] <= scene.camera.data.clip_start + 1e-5 else triangle_separation(bounds, actor_bounds)
+            if separation is None:
+                witnesses.append({'triangle_index': triangle.index, 'material_index': triangle.material_index,
+                                  'projected_vertices': vertices, 'bounds': bounds})
+            else:
+                counts[separation] += 1
+        return {'method': 'ALL_UNSUPPORTED_RENDER_TRIANGLES_VS_CONSERVATIVE_ACTOR_ENVELOPE',
+                'selected_triangles': len(selected), 'selected_projected_geometry_sha256': canonical(selected),
+                'screen_margin': .01, 'depth_margin': 1e-5, 'separation_counts': counts,
+                'unresolved_triangles': len(witnesses), 'first_unresolved_triangles': witnesses[:8],
+                'proven_no_foreground_overlap': not witnesses}
+    finally:
+        evaluated.to_mesh_clear()
+
+
+def transmission_preflight(scene, actors, environment_objects, evidence_path=None):
+    """Read-only bounded admission; persist failed proofs as well as successful ones."""
+    report = {'schema': 'CAR_NATIVE_DISPLAY_SPLIT_OCCLUSION_PROOF_R01', 'module_sha256': sha(__file__),
+              'frame': scene.frame_current, 'transmission_supported': False, 'status': 'IN_PROGRESS',
+              'unsupported_materials': []}
+    classifications = {}
+    try:
+        bounds, actor_rows = actor_projection_envelope(scene, actors)
+        report.update(actor_bounds=bounds, actor_envelopes=actor_rows,
+                      static_projection={'camera_type': scene.camera.data.type, 'dof': False, 'motion_blur': False})
+        for obj in environment_objects:
+            flags = [opaque_material(slot.material) for slot in obj.material_slots]
+            bad = {index for index, opaque in enumerate(flags) if not opaque}
+            if obj.type in {'VOLUME', 'CURVES', 'POINTCLOUD'}:
+                bad = set(range(max(1, len(flags))))
+            classifications[obj.name] = flags
+            if bad:
+                row = {'object': obj.name, 'material_indices': sorted(bad),
+                       'materials': [slot.material.name if slot.material else None for slot in obj.material_slots],
+                       'coarse_projected_bounds': projected_bounds(scene, [obj], bad)}
+                report['unsupported_materials'].append(row)
+                proof = unsupported_triangle_proof(scene, obj, bad, bounds)
+                row.update(proof=proof, could_occlude_actor=not proof['proven_no_foreground_overlap'])
+                if row['could_occlude_actor']:
+                    raise RuntimeError('No transmission contract for potential foreground material: ' + obj.name)
+        report['status'] = 'ALL_UNSUPPORTED_SURFACES_PROVED_OUTSIDE_OR_BEHIND_ACTOR'
+        return classifications, report
+    except Exception as error:
+        report.update(status='REJECTED_BEFORE_NATIVE_BEAUTY', error=str(error))
+        raise
+    finally:
+        if evidence_path is not None:
+            Path(evidence_path).write_text(json.dumps(report, indent=2) + '\n')
+
+
 def read_native_png(path):
     """Read native PNG's unassociated encoded channels, never premultiply twice."""
     import bpy
@@ -305,24 +487,13 @@ def render_native_split(scene, frame, png, output, snapshot):
     environment = directory / 'environment_agx.png'
     actor = directory / 'actor_standard_rgba.png'
     render_seconds = []
-    actor_bounds = projected_bounds(scene, actors)
     environment_objects = [obj for obj in scene.objects if obj not in actors and obj.type in RENDERABLE and not obj.hide_render]
-    unsupported = []
-    classifications = {}
-    for obj in environment_objects:
-        flags = [opaque_material(slot.material) for slot in obj.material_slots]
-        bad = {index for index, opaque in enumerate(flags) if not opaque}
-        if obj.type in {'VOLUME', 'CURVES', 'POINTCLOUD'}:
-            bad = set(range(max(1, len(flags))))
-        if bad:
-            bounds = projected_bounds(scene, [obj], bad)
-            row = {'object': obj.name, 'material_indices': sorted(bad), 'projected_bounds': bounds,
-                   'could_occlude_actor': unsupported_can_occlude(bounds, actor_bounds)}
-            unsupported.append(row)
-            if row['could_occlude_actor']:
-                raise RuntimeError('No transmission contract for potential foreground material: ' + obj.name)
-        classifications[obj.name] = flags
     (directory / 'state.before.json').write_text(json.dumps(before, indent=2) + '\n')
+    preflight_path = directory / 'preflight.json'
+    classifications, preflight = transmission_preflight(scene, actors, environment_objects, preflight_path)
+    if native_state(scene) != before:
+        raise RuntimeError('Read-only transmission preflight changed native scene state')
+    unsupported = preflight['unsupported_materials']
     holdout_slots = 0
     after = None
     try:
@@ -434,6 +605,8 @@ def render_native_split(scene, frame, png, output, snapshot):
         'actor_non_camera_ray_flags_preserved': True, 'camera_geometry_dof_motion_unchanged': True,
         'native_opaque_holdout_material_slots': holdout_slots,
         'unsupported_background_materials': unsupported, 'transmission_supported': False,
+        'occlusion_preflight_file': str(preflight_path.relative_to(output)),
+        'occlusion_preflight_sha256': sha(preflight_path),
         'foreground_unsupported_materials_rejected': True,
         'alpha_representation': 'PNG_UNASSOCIATED_STRAIGHT_CHANNELS',
         'composition_space': 'DISPLAY_LINEAR_SRGB_STANDARD_OVER',

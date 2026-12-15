@@ -1,10 +1,10 @@
 {
-  "request_id": "v01_bq_native_cash_and_window_depth",
+  "request_id": "v01_br_proved_native_display_occlusion",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    410,
-    425
+    226,
+    285
   ],
   "width": 720,
   "height": 1280,
@@ -21,38 +21,38 @@
   "chunks": [
     {
       "frames": [
-        410
+        226
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        800
+        950
       ]
     },
     {
       "frames": [
-        425
+        285
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        800
+        950
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Recover actual S19 cash visibility and S20 leaning buyer from proper native actor depth; preserve source projection and all scene props.",
+    "purpose": "Retry only the two actual BP native scenes with a conservative all-surface foreground material proof.",
     "production_actors": false,
     "method_diagnostic_frames": [
-      410,
-      425
+      226,
+      285
     ],
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "F410: body behind actual native cash, fixed cash and bound hand, wrist metric continuity still pending. F425: original editable source curves on a native outside-window plane, actual1.5mm forearm witness, full car intersection and visible head/arm occlusion checks; no car/camera/seat change. Both are method stills only.",
+  "scope_note": "Same palette targets and .75/255 tolerance, exact saved/reopened scene, unchanged driver, native AgX environment/Standard actor passes. Replace false-positive aggregate boxes with conservative Bezier control hull and all unsupported-material triangles; unresolved foreground, DOF, motion, displacement and instancing still reject. Diagnostic stills only.",
   "character_method_diagnostic_frames": [
-    410,
-    425
+    226,
+    285
   ]
 }

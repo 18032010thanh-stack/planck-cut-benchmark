@@ -1,3 +1,13 @@
+# CAR REFERENCES — BR current production checkpoint
+
+## BR exact native material retries
+
+BQ410 and425 completed successfully in run49515828563; actual image review is underway. BR retries only226 and285 with the frozen strict foreground-material proof (module62daf9d2). Original BP scenes prove all2135/79026 unsupported triangles behind or outside the conservative native actor envelope; no native image pass is inferred from geometry. Palette, .75/255 tolerance, transmission restrictions, source contours and production gates are unchanged.
+
+V01 environment full-sequence technical and visual evidence continues; S16 continuous native hold,496 wrist and opening10–14 contacts are independent remaining work. V02 licensed F82/rim candidates are being refined in parallel. Whole actor-film QA rounds0, accepted finals0/2, audio NOT_LISTENED.
+
+## Preserved BQ checkpoint
+
 # CAR REFERENCES — BQ current production checkpoint
 
 ## BQ native cash and leaning-window recovery
