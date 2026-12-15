@@ -69,7 +69,8 @@ _UPPER_FINGER_FOLD = {
 _PALM_CONTACT = {0: [195.2, 485.], 6: [178.5, 486.8], 9: [170.5, 490.], 14: [157.8, 494.]}
 # Pressure-pad markers within the unchanged source palm contour, witnessed
 # against the evaluated licensed steering rim. These do not move the art.
-# F10–14 still need a separate native pose repair; the exact-ray guard remains.
+# F10–14 use the separately declared wrist registration below. The exact-ray
+# and native plane-clearance guards remain unchanged.
 _NATIVE_PALM_PAD_CANVAS = {
     5: [180.4833333333, 487.0], 6: [176.9, 487.5],
     7: [173.8333333333, 488.8666666667],
@@ -80,6 +81,18 @@ _ARM_JOINTS = {
     6: {"wrist": [192., 489.], "elbow": [270., 521.], "shoulder": [345., 509.]},
     9: {"wrist": [187., 490.], "elbow": [270., 526.], "shoulder": [346., 518.]},
     14: {"wrist": [178., 497.], "elbow": [270., 536.], "shoulder": [344., 530.]},
+}
+# Bounded native registration of the unchanged late palm contour. This is
+# a unit-scale wrist rotation, not a recovered 3D skeleton or source match
+# claim. The wrist, sleeve, cuff, head and earlier F0–9 art stay fixed. Each
+# pressure pad lies inside the original palm, away from the wrist, and the
+# rotated pad must still hit the actual evaluated steering rim.
+_LATE_WRIST_REGISTRATION = {
+    10: {"rotation_degrees": -10.5, "source_pressure_pad_canvas": [163.9, 483.7]},
+    11: {"rotation_degrees": -10.5, "source_pressure_pad_canvas": [162.0, 486.8]},
+    12: {"rotation_degrees": -10.5, "source_pressure_pad_canvas": [159.9, 489.5]},
+    13: {"rotation_degrees": -10.5, "source_pressure_pad_canvas": [158.2, 492.7]},
+    14: {"rotation_degrees": -9.0, "source_pressure_pad_canvas": [156.1, 494.9]},
 }
 
 
@@ -96,6 +109,24 @@ def _interval(keys, frame):
 def _point_at(keys, frame):
     lo, hi, t = _interval(keys, frame)
     return [(1.-t)*keys[lo][i]+t*keys[hi][i] for i in (0, 1)]
+
+
+def _late_wrist_registration(frame):
+    configuration = _LATE_WRIST_REGISTRATION.get(frame)
+    if configuration is None:
+        return None
+    wrist = _point_at({key: joints["wrist"] for key, joints in _ARM_JOINTS.items()}, frame)
+    transform = {"scale": 1., "rotation_degrees": configuration["rotation_degrees"],
+                 "translation_canvas": [0., 0.], "pivot_canvas": wrist}
+    source_pad = list(configuration["source_pressure_pad_canvas"])
+    return {"schema": "CAR_S01_LATE_WRIST_REGISTRATION_R09", "frame": frame,
+            "kind": "UNIT_SCALE_SOURCE_PALM_ROTATION_ABOUT_FIXED_SOURCE_WRIST",
+            "transform": transform, "source_pressure_pad_canvas": source_pad,
+            "registered_pressure_pad_canvas": _point(source_pad, transform),
+            "affected_group": "steering_grip_palm", "source_contour_controls_reauthored": False,
+            "source_palm_scale": 1., "wrist_sleeve_cuff_or_head_moved": False,
+            "source_3d_anatomy_recovered": False, "native_contact_binding_checked": False,
+            "whole_hand_clearance_pass": False, "native_visual_pass": False, "native_motion_pass": False}
 
 
 def _path_at(keys, frame):
@@ -158,6 +189,11 @@ def drawing_at(frame):
                 f"L {right:.6f} {bottom:.6f} C {x:.6f} {bottom+.3:.6f} {left:.6f} {bottom-.1:.6f} {left:.6f} {y:.6f} Z")
         rows.append(shape("S01 same-grip wrapped fingertip "+str(index+1), path, "skin", 2,
                           "steering_grip_wrapped_fingers", .5))
+    registration = _late_wrist_registration(frame)
+    if registration is not None:
+        for row in rows:
+            if row["group"] == registration["affected_group"]:
+                row["path"] = transform_path(row["path"], **registration["transform"])
     return rows+retained
 
 
@@ -176,6 +212,11 @@ def get_pose_spec(shot_id, frame):
     body_pivot = _point([340., 518.], placement)
     contacts = {"single_grip_palm_rim_border": list(_NATIVE_PALM_PAD_CANVAS.get(
         frame, _point_at(_PALM_CONTACT, frame)))}
+    registration = _late_wrist_registration(frame)
+    evidence = receipt_at(frame)
+    if registration is not None:
+        contacts["single_grip_palm_rim_border"] = registration["registered_pressure_pad_canvas"]
+        evidence["native_wrist_registration"] = registration
     groups = {"single_grip_palm_rim_border": "steering_grip_palm"}
     layers = {"single_grip_palm_rim_border": 9}
     if wrapped_fingers_at(frame):
@@ -205,7 +246,7 @@ def get_pose_spec(shot_id, frame):
         "source_visible_hand_count": 1, "wrapped_finger_fragment_count": len(wrapped_fingers_at(frame)),
         "source_head_component_placement": placement, "measured_placement": identity,
         "source_component_curves_already_in_frame_canvas": True,
-        "placement_evidence": receipt_at(frame), "source_sha256": SOURCE_SHA256,
+        "placement_evidence": evidence, "source_sha256": SOURCE_SHA256,
         "depth_anchor": "driver_seat", "native_parent_anchor": "V01_E46_ROOT",
         "native_dependencies": ["driver_seat", "steering_wheel", "driver_window", "roof", "dashboard", "door_sill"],
         "support_status": "ONE_VISIBLE_SEATED_STEERING_ARM_SINGLE_GRIP_PALM_AND_WRAPPED_FINGERS_NATIVE_RIM_AND_WRIST_VALIDATION_PENDING",

@@ -1,22 +1,20 @@
 {
-  "request_id": "v01_bt_production_s20_all_pose_families",
+  "request_id": "v01_bu_production_opening_f009_014_contact_canary",
   "stage": "actor_canary",
   "frame_count": 623,
   "frames": [
-    423,
-    424,
-    425,
-    435,
-    439,
-    452,
-    454,
-    455
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 8,
+  "max_parallel": 6,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 35,
@@ -32,7 +30,7 @@
   "chunks": [
     {
       "frames": [
-        423
+        9
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -41,7 +39,7 @@
     },
     {
       "frames": [
-        424
+        10
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -50,7 +48,7 @@
     },
     {
       "frames": [
-        425
+        11
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -59,7 +57,7 @@
     },
     {
       "frames": [
-        435
+        12
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -68,7 +66,7 @@
     },
     {
       "frames": [
-        439
+        13
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -77,25 +75,7 @@
     },
     {
       "frames": [
-        452
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        454
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        455
+        14
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -104,12 +84,12 @@
     }
   ],
   "quality_scope": {
-    "purpose": "First genuine gated production actor canaries for every S20 source pose family, with actual dialogue caption integration.",
+    "purpose": "Native production canaries of preserved F9 and late F10–14 wrist-anchored source hand registration, with actual captions. No whole-grasp, full3D anatomy or final quality claim.",
     "production_actors": true,
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": true,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "Actual native early resting/held resting/free pointing poses from preserved source curves. Real evaluated car geometry and protected visibility checks; no pressure claim on free gestures. F425434 source specs preserved exactly. These are production canaries, not a complete film or completed motion QA."
+  "scope_note": "F0–9 source specs and all nonpalm curves unchanged. F10–14 rotates only the source palm and crease around its fixed wrist with unit scale. Original contact guards retained. Hidden layer depth discrepancy and conservative rim-edge overlaps remain documented for actual image/motion review."
 }
