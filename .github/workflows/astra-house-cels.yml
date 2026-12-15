@@ -1,4 +1,4 @@
-name: Astra House | native plates
+name: Astra House | cel exposures
 on:
   push:
     branches: [astra-house-cels-20261215]
@@ -10,39 +10,6 @@ jobs:
   packed:
     runs-on: ubuntu-24.04
     timeout-minutes: 50
-    strategy:
-      fail-fast: false
-      max-parallel: 5
-      matrix:
-        include:
-          - id: 16680928445
-            shots: 'S02'
-            run_id: '49126024086'
-            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
-          - id: 16681610756
-            shots: 'S04,S06'
-            run_id: '49126024086'
-            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
-          - id: 16680459801
-            shots: 'S08'
-            run_id: '49126024086'
-            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
-          - id: 16681139749
-            shots: 'S09,S11,S12'
-            run_id: '49126809493'
-            sha: '3d59c8bc656662e94616040197357e49d3446b89'
-          - id: 16681268839
-            shots: 'S13,S14,S15'
-            run_id: '49126809493'
-            sha: '3d59c8bc656662e94616040197357e49d3446b89'
-          - id: 16680698786
-            shots: 'S16'
-            run_id: '49126024086'
-            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
-          - id: 16681635313
-            shots: 'S23'
-            run_id: '49126024086'
-            sha: 'f72d58b41b488ca65a0e52c6a41c58d8cd27474c'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -54,88 +21,68 @@ jobs:
           key: dreamhouse-blender-4.3.2-4da1c956-linux-x64
       - run: sudo apt-get update -qq && sudo apt-get install -y libegl1 libopengl0
       - run: bash infra/setup_blender.sh
-      - name: Verify immutable package before opening Blender
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ART: ${{ matrix.id }}
-          RUN_ID: ${{ matrix.run_id }}
-          REV: ${{ matrix.sha }}
-          SHOTS: ${{ matrix.shots }}
-        run: |
-          set -euo pipefail
-          ep="repos/$GITHUB_REPOSITORY/actions/artifacts/$ART"
-          gh api "$ep" > meta.json
-          jq -e '(.expired==false) and (.workflow_run.id|tostring==env.RUN_ID) and (.workflow_run.head_sha==env.REV)' meta.json
-          gh api "$ep/zip" > pack.zip
+      - run: |
+          sudo apt-get install -y ffmpeg libcairo2 >/dev/null
+          pip install -q cairosvg==2.7.1 Pillow
+          python astra_ink/cels.py
+          mkdir delivery
           python - <<'PY'
-          import os, json, hashlib, zipfile, pathlib
-          z=zipfile.ZipFile('pack.zip')
-          records=json.loads(z.read('scene_receipt.json'))
-          if isinstance(records,dict):
-              print(list(records))
-              records=next(v for v in records.values() if isinstance(v,list) and v and isinstance(v[0],dict) and 'shot' in v[0])
-          for shot in os.environ['SHOTS'].split(','):
-              a,=[r for r in records if r['shot']==shot]
-              name='ASTRA_ENVIRONMENT_ONLY_'+shot+'.blend'
-              assert a['blend_name']==name and a['source_commit']=='36c87bd727e44c91f6d178616a97a6524497be0b'
-              assert z.namelist().count(name)==1
-              z.extract(name)
-              with open(name,'rb') as f: h=hashlib.file_digest(f,'sha256').hexdigest()
-              assert h==a['blend_sha256']=={"S09":"212b67628c92a11a861ba2962ebc2c55f1b7240d5548ead23f3f19786aad7e01","S11":"013772cfe598dd1c0d1bbab45e5f45890d844350cba0cd98b852e790bbe93d92","S12":"08f9133c59917087bb07398a4eb233984bc7adeab8110ffdd2893d7f57d0e1a8","S10":"a5344fbd0ddf7f7ba85a0765a1c3264c3bba559cb889ba8278fe7abc2a4282d5","S19":"ffac7272ad4eeb3c3945cf862bb64b1f2aa87c8a31b9ed5938f20a92d959feb5","S20":"9d442431b54297135635033de923cd1d125123fdb18acccab11171d684b0ac9b","S21":"20247e2b80b0e112ba06deb79c1087f7d2b41d4186a00ca34b83d9beb42a3251","S04":"3a7b0bfd88e748d3f0b2364c6dd71aa101f4fddb0e53e8294f180045ebc44305","S05":"1c994977f0a2c04e27e217acdecfb9a2d7200243486f99703604d84157f187d5","S06":"77338a5d04b56a30d640e7a597f593139a29df49372bc9c18663e6ab79c6251d","S07":"4a2e611fb2e4bff153a8bd0a8264175f93e350dacd34445d5b79fa616f484ffe","S08":"f05b2f0f9170c583bb13ecc0a44aa84f856ed6b1c51a7d06c19e74b6a8cd6788","S13":"f5d46bd4621ed832f9bce151e6248a5c7354ab0304699e181feaa773b7addf41","S14":"95239e9ccc4bf0ed43dcc687b2053d446e760615e60b7f62e34479539e480398","S15":"63e1996bfe4fab8cab28bfdb1e8a3bdbe0a868995866afb04dde290c81a36b0e","S01":"c8b0f67dd96decbf16d703f35b260dbab4ba1b307155ba55fe0fd68e3244847a","S02":"1def125936c5b15918bd922068c4d1d86f2c7c67b78a49ec1150de1c26648dbf","S03":"de7a306e9ee89a9631cfed45179be920a2b43dc74ab54ec8a984d83344bc7a61","S16":"cb11730468296fab56bd8a14ca2d25539cc6a53d503a1efed2fe4224e4bcd428","S17":"a96895321417144ba9b676d05733ec62006cbe9db1e4ef36f00c0226ba6dd3cb","S18":"d574e4feb429006a50b25360a68c0a241b5666c33885506b80e413c6d245f304","S22":"bdc4e8d8a28dc2df7b5e03badf5d6883330a0871bbe661b7924d682662eca230","S23":"c02cf6301c365f99877c17fec6ad026144ea28629aa1277002688d65958f2a7d"}[shot]
-              print('LOCK',shot,h,a['frame_range'])
+          from pathlib import Path
+          import cairosvg,hashlib,shutil
+          from PIL import Image, ImageChops
+          seen={}
+          for v in sorted(Path("vectors").glob("*.svg")):
+              b=v.read_bytes()
+              key=hashlib.sha256(b).digest()
+              file=Path('delivery')/v.with_suffix('.png').name
+              if key in seen: shutil.copyfile(seen[key],file)
+              else:
+                  cairosvg.svg2png(bytestring=b,write_to=str(file))
+                  seen[key]=file
+          for i in range(186,193):
+              a,b=[Image.open(f'delivery/{c}{i:04}.png').getchannel('A') for c in 'FM']
+              assert not ImageChops.difference(a,b).getbbox()
           PY
-      - name: Render isolated native plates
-        env:
-          SHOTS: ${{ matrix.shots }}
-        run: |
-          set -euo pipefail
-          mkdir -p plates
-          cat > owner.crt <<'END'
-          -----BEGIN CERTIFICATE-----
-          MIID6jCCAlKgAwIBAgIUe6AcicalrWTGcDkNdSeyBy4WHbowDQYJKoZIhvcNAQEL
-          BQAwFTETMBEGA1UEAwwKQXN0cmFIb3VzZTAeFw0yNjEyMTUxMDA1MzVaFw0yNzA0
-          MTQxMDA1MzVaMBUxEzARBgNVBAMMCkFzdHJhSG91c2UwggGiMA0GCSqGSIb3DQEB
-          AQUAA4IBjwAwggGKAoIBgQDMJkuYhY7y8Bz8VHC55YwCyxsUULncSgiuQBuGyd9D
-          2o6wXuEeYfCbLQqSFt9dw6E0XMklDK30UTZ3Rv2ZxB4wFZT26iNSudz1KTKfSMWX
-          bupU8demBqXQgawT3WzhHT+yveZ2OXY9OoQE89ipEPsI2aznmwYdp8bLbfu5kpbk
-          n6XJarflXEfvbyLFr4VQOpFGTmHGTjAluodGMXMNFVY3v2H3NlSSdG0ViYeHUZpT
-          8KZewgkzh4z8WIQsyYzJWDKSvmWKtzowAQAUmyCZ42nBm57z2wYVBdiN2jIcvBHi
-          jS6BOMkhkbnaLkCiiHc+8LMU1T8Lzg2i5oSC93LD5iMBa6gr4/sLgrlJwNEeLdET
-          3I/NrvS/DjFATJbU90b8kk2jhZHWMkJUIDeR0Lt1cBY33+08lVxoWZHwirsn6Wum
-          R7RToOVjJmdkGNsqIzyHLkFu2QalQyoQbF/RaCjfVhPH10LKqbN2C7piJRGo6e6/
-          9njVaHj0Kpj3uUwatCqyikkCAwEAAaMyMDAwHQYDVR0OBBYEFAgH8rzoVxpd0uK6
-          Dy8eNemHSFS3MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBAAT6
-          LKElGZa4A22ODCS1wkr0MjLmRF2GClt7oDBt2uxbzebEmjJbvPP05gUOtCHftm2/
-          UF/SnaoBTBaUdRGTtqwxOBSVyeMJb7D6zpioxyPH5ZdAxgN9LSHvG16YGKR/lZCq
-          4Pz81XEPNQXFPIqQlaROLaqn4aMWPc+0MzUHFwYAcV+JmU6cNYTwPySMdVPN6x0D
-          agLr/2THKNtXt/vjzCULVeYVxMtmKQ4NSeI8yy57mFhOBDYNR55F3gFL0b/VHf7I
-          3KGWtKoGT/yYkxPMme/AxxEhKMwTIalJFEf1s6VsyIrh47GrHjZDVxals9aoxXOS
-          JvzM7IsYlm1gAp/6+HcfuuiFewb/9braDSOHFILalZXqMKbWajjZTCYurR5vi+TZ
-          bmm7NHWM/Rg6Xq+OWSF0cRy55ztdmjnnPvrnXYs2ue2iwt4P2YClO0006pD6XTh3
-          p1MSOEoCzdve7+zJ7v8cBXBeORS0925PQ6D6nl9139nbsRVPdtRQgkncnamFGA==
-          -----END CERTIFICATE-----
-          END
-          cat > plates.py <<'PY'
-          import bpy,os
-          targets={"S02":[17],"S04":[57],"S06":[100],"S08":[167],"S09":[190],"S11":[249,251,253,256],"S12":[263,283,304],"S13":[336,352,357],"S14":[395],"S15":[421],"S16":[439],"S23":[588,599]}
-          for shot in os.environ['SHOTS'].split(','):
-              bpy.ops.wm.open_mainfile(filepath=os.path.abspath('ASTRA_ENVIRONMENT_ONLY_'+shot+'.blend'),use_scripts=False)
-              sc=bpy.context.scene
-              assert sc.camera and sc.render.resolution_percentage==100 and sc.cycles.samples==32
-              assert not any(k in ob for ob in sc.objects for k in ('art_actor_id','art_film_state','authored_curve'))
-              for f in targets[shot]:
-                  assert sc.frame_start<=f<=sc.frame_end
-                  sc.frame_set(f)
-                  sc.render.filepath=os.path.abspath('plates/F%04d.png'%f)
-                  bpy.ops.render.render(write_still=True)
+          cat > edit.py <<'PY'
+          import bpy,os,pathlib
+          s=bpy.context.scene
+          s.render.fps=24
+          s.render.resolution_x=1080
+          s.render.resolution_y=1920
+          s.render.resolution_percentage=100
+          s.view_settings.view_transform='Standard'
+          e=s.sequence_editor_create()
+          e.sequences.new_effect('Paper','COLOR',channel=1,frame_start=1,frame_end=600).color=(.45,.49,.51)
+          for a,b in [(12,35),(141,199),(249,262)]:
+              clip=e.sequences.new_image('Astra '+str(a),os.path.abspath('delivery/F%04d.png'%a),channel=2,frame_start=a)
+              for i in range(a+1,b+1): clip.elements.append('F%04d.png'%i)
+              clip.frame_final_duration=b-a+1
+              clip.blend_type='ALPHA_OVER'
+          s.frame_start=1;s.frame_end=599
+          bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('delivery/Astra.blend'),relative_remap=True)
+          s.render.resolution_percentage=50
+          s.render.image_settings.file_format='PNG'
+          for f in [*range(12,36),*range(141,200),*range(249,263)]:
+              s.frame_set(f)
+              s.render.filepath=os.path.abspath('review/%04d.png'%f)
+              bpy.ops.render.render(write_still=True)
           PY
-          blender -b -t 4 --python-exit-code 1 -P plates.py > native.log || { tail -30 native.log; exit 1; }
-          tar cf - plates | openssl cms -encrypt -binary -aes256 -outform DER -out plates.cms owner.crt
-          sudo apt-get install -y imagemagick >/dev/null
-          montage plates/*.png -tile x1 -geometry 162x288+0+0 -quality 80 preview.jpg
-          openssl cms -encrypt -binary -aes256 -outform DER -in preview.jpg owner.crt | base64 -w 4000 | sed 's/^/SEALED /'
+          mkdir review
+          blender -b --factory-startup --python-exit-code 1 -P edit.py > edit.log || { tail -30 edit.log; exit 1; }
+          ffmpeg -loglevel error -framerate 24 -pattern_type glob -i 'review/*.png' -pix_fmt yuv420p -crf 16 delivery/motion.mp4
+          python - <<'PY'
+          from PIL import Image
+          import io,base64
+          for row,fs in enumerate([[12,17,24,25],[161,185,192,194],[249,251,253,256]]):
+              im=Image.new('RGB',(4*180,320))
+              for i,f in enumerate(fs): im.paste(Image.open('review/%04d.png'%f).resize((180,320)),(i*180,0))
+              stream=io.BytesIO()
+              im.save(stream,'JPEG',quality=88)
+              b=base64.b64encode(stream.getvalue()).decode()
+              for i in range(0,len(b),3000):print('REVIEW%d '%row+b[i:i+3000])
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: native-${{ matrix.id }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: plates.cms
+          name: astra-cels-${{ github.run_id }}
+          path: delivery
           retention-days: 30
