@@ -1,3 +1,7 @@
+## CC — First broad native actor beauty wave
+
+Dispatch205 actualBV-passed actor states in41 five-frame chunks with16parallel runners,300s/frame reservation and600s setup headroom inside35min. Each selected state retains its original build record/hash, including successes preserved inside failed jobs. Exclude active/reviewedopening9–14, BZ248–271, allS16, S20seam interval423–455, F496 and split39intervals. This is newbeauty from verifiedbuilds, not inferred image acceptance. CB color/ink canaries and19 failedstatebuild preflight, CA496, BZ24 continue at immutable commits. Full actor-film QA0; finals0/2.
+
 ## CB color recovery scope addition
 
 Explicit split eligibility now covers93 source states: original39, S10fourteen204–217 and S16all40. Existing successfulBX images are retained; strict per-frame foreground geometry still gates each new split. Dispatch native-build/occlusion preflight only19 confirmed failed states and five representative color beauty canaries alongsideS20435/439. The23 core split/calibration/occlusion/state/composition functions are unchanged. Environment and S16 contact geometry remain intact; no color tolerance is relaxed.
