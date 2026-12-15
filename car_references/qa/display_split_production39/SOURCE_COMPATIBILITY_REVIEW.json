@@ -1,0 +1,23 @@
+{
+  "schema": "CAR_ENVIRONMENT_SOURCE_COMPATIBILITY_REVIEW_PRODUCTION_SPLIT_39",
+  "reviewed_changes": {
+    "car_references/infra/render_job.py": {
+      "before": "c0585fc7b006e049ec6241376254b4fe8fc862c9aa3b9028ea4217512589f087",
+      "after": "29ea003382452be8a35fc7f031ea79d08b579d4a2fc3079286b35a8269c1bfa0"
+    },
+    "car_references/infra/display_split_verification.py": {
+      "before": null,
+      "after": "1802b66043fcb05535b86f8a42afa719f2972ec4b0ae020fba34a5cff2317b02"
+    }
+  },
+  "review_basis": "Root read concrete driver and wrapper diffs; delegated AST comparison confirms ordinary environment render branch unchanged with no character activation/method/split. New host verifier reads existing artifacts and returns None outside split scope. No environment builder, asset, camera, light or motion source changed.",
+  "test_evidence": {
+    "path": "car_references/qa/display_split_production39/TEST_RESULT.json",
+    "sha256": "b66fdb42c23122643bdbc95df2b9e384250ffe7efa65fdc97c07715881edfba3"
+  },
+  "source_scope_changed": "Only39 production actor frames and their exact three method stills gain color split and host evidence checks.",
+  "native_environment_pixels_rerendered_for_this_review": false,
+  "prior_actual_environment_reviews_reused_for_unchanged_scope": true,
+  "new_actor_image_or_motion_pass_granted": false,
+  "full_video_QA_rounds_added": 0
+}

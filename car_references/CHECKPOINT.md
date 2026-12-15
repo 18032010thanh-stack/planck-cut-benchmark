@@ -1,3 +1,7 @@
+## BY — Gated production color split and39 native build checks
+
+BW241 recovered successfully on GitHub. Native two-pass display integration now has an explicit39-frame production scope with unchanged actual geometry/color math and strict host checks. The ordinary environment source binding is refreshed from concrete source-scope review; no base environment render or QA is repeated. Three genuine production canaries and a separate all39 build/occlusion preflight are dispatched. S16 BX40-frame motion remains running at its own immutable source; its existing reviewed contact admission remains valid with the documented environment-compatible host change. Whole-film QA0, finals0/2.
+
 ## BX — S16 R07 full40 native production motion
 
 Actual BS image comparisons support R07 production admission over293–332. The new explicit production gate consumes the existing genuine ENV_PASS, pinned image/geometry evidence and unchanged source/limits; method diagnostics remain separate and the historical R05 path remains intact. Render all40 new production frames in ten4-frame chunks for dense motion QA; no40-frame motion or whole-film pass is asserted before review.

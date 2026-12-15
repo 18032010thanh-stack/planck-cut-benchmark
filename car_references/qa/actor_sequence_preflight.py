@@ -129,7 +129,19 @@ def native_worker(config_path):
                     s24.apply(scene, result, frame, request)
                 bpy.context.view_layer.update()
                 result['character_activation'] = dict(activation)
-                actor_record = build_actors(scene, result, frame)
+                from car_references.characters import display_split_r01 as split
+                split_preflight = None
+                if frame in split.PRODUCTION_FRAMES:
+                    actor_record = split.build_production_under_standard(scene, result, frame, build_actors)
+                    declaration = json.loads(scene[split.PROPERTY])
+                    actors = [scene.objects[name] for name in declaration['actor_objects']]
+                    environment_objects = [obj for obj in scene.objects
+                        if obj not in actors and obj.type in split.RENDERABLE and not obj.hide_render]
+                    (output/'split_preflight').mkdir(parents=True, exist_ok=True)
+                    _, split_preflight = split.transmission_preflight(scene, actors, environment_objects,
+                        output/'split_preflight'/f'{frame:06d}.json')
+                else:
+                    actor_record = build_actors(scene, result, frame)
                 verify_frame_actor_record(actor_record, activation, frame)
                 actor_record = json.loads(json.dumps(actor_record, allow_nan=False))
                 # The shared ordinary S24 contract requires a saved request.
@@ -149,6 +161,7 @@ def native_worker(config_path):
                 record['components'].append({'shot_override': override,
                                              'shot_id': result['shot_id'],
                                              'native_actor_build': actor_record,
+                                             'native_display_split_preflight': split_preflight,
                                              'actual_save_reopen': True,
                                              'temporary_native_scene_sha256': saved_hash,
                                              'temporary_native_scene_bytes': saved_bytes,

@@ -948,7 +948,13 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         if request['stage'] not in ACTOR_STAGES or result.get('pose_diagnostic_only'):
             raise RuntimeError('Production actors require their own verified stage and environment')
         result['character_activation'] = dict(config['character_activation'])
-        actor_receipt = build_actors(scene, result, frame)
+        from car_references.characters.display_split_r01 import PRODUCTION_FRAMES, build_production_under_standard
+        if frame in PRODUCTION_FRAMES:
+            if transition or shot_override is not None or request.get('save_blend') is not True:
+                raise RuntimeError('Production display split requires its standalone actual saved/reopened frame')
+            actor_receipt = build_production_under_standard(scene, result, frame, build_actors)
+        else:
+            actor_receipt = build_actors(scene, result, frame)
         verify_frame_actor_record(actor_receipt, config['character_activation'], frame)
         scene['quality_gate'] = 'ACTOR_RENDER_PENDING_ACTUAL_IMAGE_MOTION_AND_FULL_FILM_QA'
     if frame in request.get('character_method_diagnostic_frames', []):
@@ -1379,13 +1385,16 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     display_split_record = None
     try:
         if metadata.get('character_display_split'):
-            if (frame not in request.get('character_method_diagnostic_frames', [])
+            method_split = frame in request.get('character_method_diagnostic_frames', []) and not config.get('character_activation')
+            production_split = bool(config.get('character_activation'))
+            if (not (method_split or production_split)
                     or transition or shot_override is not None or paint_probe is not None
                     or currency_record is not None or currency_white_setup is not None
                     or (occlusion_setup and occlusion_setup.get('enabled'))):
-                raise RuntimeError('Native actor display split is restricted to its standalone method stills')
+                raise RuntimeError('Native actor display split requires its standalone method or gated production scope')
             from car_references.characters.display_split_r01 import render_native_split
-            display_split_record = render_native_split(scene, frame, png, output, blend_record)
+            display_split_record = render_native_split(scene, frame, png, output, blend_record,
+                                                        activation=config.get('character_activation'))
         else:
             bpy.ops.render.render(write_still=True)
     except Exception:
@@ -1934,12 +1943,18 @@ def main() -> None:
                                                   plan['character_activation'], frame)
                 elif actor_receipt is not None or record.get('caption_overlay') is not None:
                     raise ValueError('Environment receipt unexpectedly contains production actors or dialogue')
+                from car_references.infra.display_split_verification import verify_artifacts as verify_display_split
+                split_summary = verify_display_split(record, output, plan=plan, frame=frame,
+                    run_id=os.environ.get('GITHUB_RUN_ID'), run_attempt=os.environ.get('GITHUB_RUN_ATTEMPT'))
+                if split_summary is not None:
+                    receipt.setdefault('character_display_split_files', []).append(split_summary)
                 # A frame enters the valid set only after all native inputs
                 # and finishing evidence have passed identity/PNG checks.
                 receipt["frames"].append({"frame_zero_based": frame, "file": path.name, **info,
                                           "render_seconds": record["render_seconds"], "samples": record["samples"],
                                           "fps": record["fps"], "shot": record["shot"],
                                           "character_production": actor_receipt,
+                                          "character_display_split_native": split_summary,
                                           "actor_stage_processed": bool(actor_receipt),
                                           "actor_content_included": bool(actor_receipt and actor_receipt.get('actors')),
                                           "caption_overlay": caption_summary,

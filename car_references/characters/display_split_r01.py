@@ -1,10 +1,12 @@
-"""Two native display passes for the exact F226/F241/F285 method stills.
+"""Two native display passes with separate method and gated production scope.
 
 The source palette and its .75/255 numeric tolerance are unchanged. Actors
 are constructed under a temporary Standard view; the saved source scene
 retains AgX. The environment pass changes only actor camera-ray visibility.
 The actor pass uses the same camera/geometry with native opaque holdouts.
-This is not a transmission contract or production actor activation.
+The production builder retains its existing environment gate. This module
+cannot create that gate, activate an environment job, or accept visual QA.
+No transmission contract is supplied.
 """
 from __future__ import annotations
 import hashlib
@@ -18,6 +20,12 @@ import zlib
 
 FRAMES = frozenset((226, 241, 285))
 SHOTS = {226: 'V01_S11', 241: 'V01_S12', 285: 'V01_S15'}
+PRODUCTION_SHOTS = {frame: shot for shot, start, end in (
+    ('V01_S11', 219, 232), ('V01_S12', 234, 246), ('V01_S15', 279, 290))
+    for frame in range(start, end + 1)}
+PRODUCTION_FRAMES = frozenset(PRODUCTION_SHOTS)
+METHOD_SCOPE = 'EXACT_METHOD_STILL'
+PRODUCTION_SCOPE = 'VERIFIED_GATE_PRODUCTION_ACTOR'
 PROPERTY = 'car_character_native_display_split_r01'
 SCHEMA = 'CAR_CHARACTER_NATIVE_DISPLAY_SPLIT_R01'
 RAY_FLAGS = ('visible_camera', 'visible_diffuse', 'visible_glossy',
@@ -51,7 +59,8 @@ STANDARD = {'view_transform': 'Standard', 'look': 'None', 'exposure': 0.0,
             'gamma': 1.0, 'use_curve_mapping': False, 'display_device': 'sRGB'}
 FINISHING = ('Saved AgX scene requires display_split_r01 native AgX environment '
     'with actor camera visibility disabled, then native Standard actor with actual opaque scene holdouts; '
-    'compose unassociated PNG alpha in display-linear sRGB, then existing title/finishing. Method only.')
+    'compose unassociated PNG alpha in display-linear sRGB, then existing title/dialogue finishing. '
+    'Method or verified-gate production scope is declared separately; no visual acceptance is implied.')
 
 
 def build_method_under_standard(scene, result, frame, builder):
@@ -60,6 +69,48 @@ def build_method_under_standard(scene, result, frame, builder):
         raise ValueError('Display split is limited to the exact F226/S11, F241/S12 and F285/S15 method stills')
     if result.get('character_activation') or result.get('character_production'):
         raise ValueError('Display split cannot activate production actors')
+    return _build_under_standard(scene, result, frame, builder, METHOD_SCOPE)
+
+
+def production_activation(activation):
+    """Require the concrete identity already verified by the existing host gate."""
+    from car_references.infra.character_activation import MODE, REFERENCE_SHA256
+    if (not isinstance(activation, dict) or activation.get('mode') != MODE
+            or activation.get('environment_gate') != 'PASS' or not activation.get('environment_gate_id')
+            or activation.get('reference_sha256') != REFERENCE_SHA256
+            or len(activation.get('environment_gate_sha256', '')) != 64
+            or not activation.get('environment_gate_file')
+            or not isinstance(activation.get('validated_environment_dependencies'), int)
+            or activation['validated_environment_dependencies'] <= 0
+            or activation.get('acceptance_origin') != 'RECORDED_ACTUAL_REVIEW_NOT_INFERRED_FROM_RENDER_SUCCESS'):
+        raise ValueError('Production display split requires the existing verified environment activation identity')
+    return dict(activation)
+
+
+def build_production_under_standard(scene, result, frame, builder):
+    """Wrap only the original gated builder for the 39 source-visible frames."""
+    if frame not in PRODUCTION_FRAMES or result.get('shot_id') != PRODUCTION_SHOTS[frame]:
+        raise ValueError('Production display split is outside its 39 source-visible frames/shots')
+    production_activation(result.get('character_activation'))
+    if result.get('pose_diagnostic_only') or result.get('character_method_canary'):
+        raise ValueError('A diagnostic actor cannot enter production display split')
+    _build_under_standard(scene, result, frame, builder, PRODUCTION_SCOPE)
+    return result['character_production']
+
+
+def _actor_gate_id(obj):
+    """Use the original native actor root tag; do not invent per-curve gates."""
+    current = obj
+    while current is not None:
+        if current.get('character_activation_gate_id'):
+            return current['character_activation_gate_id']
+        current = current.parent
+    return None
+
+
+def _build_under_standard(scene, result, frame, builder, scope):
+    production = scope == PRODUCTION_SCOPE
+    activation = production_activation(result.get('character_activation')) if production else None
     original = view_state(scene)
     if (original['view_transform'] != 'AgX' or original['display_device'] != 'sRGB'
             or original['exposure'] != 0.0 or original['gamma'] != 1.0 or original['use_curve_mapping']):
@@ -70,12 +121,25 @@ def build_method_under_standard(scene, result, frame, builder):
         builder(scene, result, frame)
     finally:
         set_view(scene, original)
-    if view_state(scene) != original or result.get('pose_diagnostic_only') is not True:
-        raise RuntimeError('Temporary actor view did not restore the diagnostic AgX scene')
+    if view_state(scene) != original:
+        raise RuntimeError('Temporary actor view did not restore the original AgX scene')
     actors = [obj for obj in scene.objects if obj.name not in existing and obj.type in RENDERABLE]
-    if not actors or any(obj.get('pose_diagnostic_only') is not True or obj.get('actor_content_included') is not True for obj in actors):
-        raise RuntimeError('Every new rendered object must be an explicitly labelled diagnostic actor')
-    receipts = result['character_method_canary']['actors']
+    if not actors or any(obj.get('actor_content_included') is not True for obj in actors):
+        raise RuntimeError('Every new rendered object must be an explicitly labelled native actor')
+    if production:
+        from car_references.infra.character_activation import verify_frame_actor_record
+        actor_record = result.get('character_production')
+        verify_frame_actor_record(actor_record, activation, frame)
+        if (result.get('pose_diagnostic_only') or scene.get('pose_diagnostic_only')
+                or any(obj.get('pose_diagnostic_only') or _actor_gate_id(obj) != activation['environment_gate_id'] for obj in actors)):
+            raise RuntimeError('Production native objects do not belong to their verified actor root')
+        receipts = actor_record['actors']
+        if any(row.get('environment_gate_id') != activation['environment_gate_id'] or row.get('pose_diagnostic_only') for row in receipts):
+            raise RuntimeError('Production actor palette receipt belongs to a different scope or gate')
+    else:
+        if result.get('pose_diagnostic_only') is not True or any(obj.get('pose_diagnostic_only') is not True for obj in actors):
+            raise RuntimeError('Method native actors lost their explicit diagnostic labels')
+        receipts = result['character_method_canary']['actors']
     from .palette_inverse_solver_r03 import TOLERANCE_8BIT
     if TOLERANCE_8BIT != .75:
         raise RuntimeError('The source palette numeric tolerance changed')
@@ -89,13 +153,14 @@ def build_method_under_standard(scene, result, frame, builder):
             raise RuntimeError('Standard native palette roundtrip did not meet the original .75/255 bound')
         palette.append({'actor_id': actor['actor_id'], 'signature': calibration['signature'],
                         'colors': calibration['colors'], 'maximum_permitted_channel_error_8bit': .75})
-    declaration = {'schema': SCHEMA, 'frame': frame, 'shot_id': SHOTS[frame],
+    declaration = {'schema': SCHEMA, 'frame': frame, 'shot_id': result['shot_id'],
+        'scope': scope, 'consumed_environment_activation': activation,
         'module_sha256': sha(__file__), 'actor_objects': sorted(obj.name for obj in actors),
         'environment_view': original, 'actor_view': dict(STANDARD),
         'temporary_build_view_restored': True, 'original_palette_targets_unchanged': True,
-        'native_palette_roundtrips': palette, 'pose_diagnostic_only': True,
+        'native_palette_roundtrips': palette, 'pose_diagnostic_only': not production,
         'snapshot_finishing': FINISHING,
-        'production_actors': False, 'environment_gate_pass': False, 'final_video_pass': False,
+        'production_actors': production, 'environment_gate_pass': False, 'final_video_pass': False,
         'transmission_supported': False, 'full_sequence_pass': False}
     scene[PROPERTY] = json.dumps(declaration, sort_keys=True)
     scene['native_snapshot_finishing'] = FINISHING
@@ -516,16 +581,32 @@ def write_display_png(path, values, depth='8', mode='RGB'):
     Path(path).write_bytes(encoded)
 
 
-def render_native_split(scene, frame, png, output, snapshot):
+def render_native_split(scene, frame, png, output, snapshot, activation=None):
     """Produce two native passes, restore exact state, then compose their pixels."""
     import bpy
     import numpy as np
     declaration = json.loads(scene.get(PROPERTY, '{}'))
-    if (frame not in FRAMES or declaration.get('schema') != SCHEMA or declaration.get('frame') != frame
-            or declaration.get('module_sha256') != sha(__file__) or declaration.get('pose_diagnostic_only') is not True
-            or declaration.get('production_actors') is not False or scene.get('pose_diagnostic_only') is not True
-            or scene.get('car_reference_stage') != 'env_canary' or scene.frame_current != frame):
-        raise ValueError('Native display split lacks its exact method-only declaration')
+    if (declaration.get('schema') != SCHEMA or declaration.get('frame') != frame
+            or declaration.get('module_sha256') != sha(__file__) or scene.frame_current != frame):
+        raise ValueError('Native display split lacks its exact frame/source declaration')
+    production = declaration.get('scope') == PRODUCTION_SCOPE
+    if production:
+        from car_references.infra.character_activation import ACTOR_STAGES, verify_frame_actor_record
+        activation = production_activation(activation)
+        if (os.environ.get('GITHUB_ACTIONS') != 'true' or frame not in PRODUCTION_FRAMES
+                or declaration.get('shot_id') != PRODUCTION_SHOTS[frame]
+                or declaration.get('consumed_environment_activation') != activation
+                or declaration.get('production_actors') is not True
+                or declaration.get('pose_diagnostic_only') is not False or scene.get('pose_diagnostic_only')
+                or scene.get('car_reference_stage') not in ACTOR_STAGES):
+            raise ValueError('Production split differs from the verified frame/stage/activation scope')
+        verify_frame_actor_record(json.loads(scene.get('character_production_json', '{}')), activation, frame)
+    elif (declaration.get('scope') != METHOD_SCOPE or frame not in FRAMES
+            or declaration.get('shot_id') != SHOTS[frame] or activation is not None
+            or declaration.get('consumed_environment_activation') is not None
+            or declaration.get('production_actors') is not False or declaration.get('pose_diagnostic_only') is not True
+            or scene.get('pose_diagnostic_only') is not True or scene.get('car_reference_stage') != 'env_canary'):
+        raise ValueError('Method split differs from its explicit diagnostic frame/stage scope')
     if (not snapshot or snapshot.get('status') not in {'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF',
             'PACKED_AND_BUNDLED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'}):
         raise ValueError('Both passes require the actual original saved/reopened scene')
@@ -533,8 +614,13 @@ def render_native_split(scene, frame, png, output, snapshot):
     if not saved.is_file() or sha(saved) != snapshot['sha256'] or Path(bpy.data.filepath).resolve() != saved.resolve():
         raise ValueError('Original saved scene identity differs before two-pass rendering')
     actors = [scene.objects.get(name) for name in declaration['actor_objects']]
-    if not actors or any(obj is None or obj.get('pose_diagnostic_only') is not True for obj in actors):
+    if not actors or any(obj is None or obj.get('actor_content_included') is not True for obj in actors):
         raise ValueError('Reopened native actors differ from the declared set')
+    if production:
+        if any(obj.get('pose_diagnostic_only') or _actor_gate_id(obj) != activation['environment_gate_id'] for obj in actors):
+            raise ValueError('Reopened production actor root differs from its original verified gate')
+    elif any(obj.get('pose_diagnostic_only') is not True for obj in actors):
+        raise ValueError('Reopened method actors lost their diagnostic labels')
     before = native_state(scene)
     if before['view'] != declaration['environment_view'] or scene.render.engine != 'CYCLES':
         raise ValueError('Native environment display/cycles state changed')
@@ -647,10 +733,16 @@ def render_native_split(scene, frame, png, output, snapshot):
     env_pixels, actor_pixels = read_native_png(environment), read_native_png(actor)
     values = display_linear_over(env_pixels, actor_pixels)
     write_display_png(png, values, before['render']['depth'], before['render']['mode'])
+    # Preserve the actual native composite before the driver applies fade,
+    # title and dialogue. Its file must remain independently inspectable.
+    composite = directory / 'composite_before_finishing.png'
+    composite.write_bytes(Path(png).read_bytes())
     alpha = actor_pixels[..., 3]
     if not (alpha > .5).any() or not (alpha == 0).any():
         raise RuntimeError('Native actor pass lacks visible content or transparent holdout coverage')
-    result = {'schema': SCHEMA, 'frame': frame, 'pose_diagnostic_only': True,
+    result = {'schema': SCHEMA, 'frame': frame, 'scope': declaration['scope'],
+        'production_actors': production, 'pose_diagnostic_only': not production,
+        'consumed_environment_activation': activation,
         'original_saved_scene': snapshot['file'], 'original_saved_scene_sha256': snapshot['sha256'],
         'original_saved_scene_preserved': True, 'state_before_sha256': canonical(before),
         'state_after_sha256': canonical(after), 'runtime_state_restored_exactly': True,
@@ -673,6 +765,8 @@ def render_native_split(scene, frame, png, output, snapshot):
         'actor_alpha_partial_pixels': int(np.count_nonzero((alpha > 0) & (alpha < 1))),
         'composite_seconds': round(time.monotonic() - started, 6),
         'composite_file': str(Path(png).relative_to(output)), 'composite_sha256': sha(png),
+        'retained_composite_file': str(composite.relative_to(output)),
+        'retained_composite_sha256': sha(composite), 'retained_composite_bytes': composite.stat().st_size,
         'reference_pixels_or_ai_generated_images_used': False,
         'execution_environment': 'GITHUB_ACTIONS_BLENDER' if os.environ.get('GITHUB_ACTIONS') == 'true' else 'CLOUD_BLENDER_NATIVE_TEST',
         'visual_pass': False, 'motion_pass': False, 'contact_pass': False,
