@@ -24,11 +24,21 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 6
       matrix:
         include:
-          - id: passenger-156-r02
-            frames: "156"
+          - id: passenger-150-153-r04
+            frames: "150,151,152,153"
+          - id: passenger-154-158-r04
+            frames: "154,155,157,158"
+          - id: passenger-159-162-r04
+            frames: "159,160,161,162"
+          - id: passenger-163-166-r04
+            frames: "163,164,165,166"
+          - id: passenger-167-170-r04
+            frames: "167,168,169,170"
+          - id: passenger-171-174-r04
+            frames: "171,172,173,174"
     steps:
       - name: Bootstrap the pinned Noble render container
         run: |
