@@ -1,0 +1,42 @@
+{
+  "schema": "CAR_STAGE2_SCOPED_SOURCE_REUSE_REVIEW_V1",
+  "baseline_commit": "396e1e640dbf40ccea302f57766978c3b4cf02e9",
+  "reviewed_frame_ranges": [
+    [
+      0,
+      94
+    ],
+    [
+      202,
+      217
+    ]
+  ],
+  "changed_dependencies": {
+    "car_references/infra/character_activation.py": {
+      "accepted_sha256": "e5643e7568b8947058fc89d8968b096ba1951bc79189520291d133c12fc4b8d7",
+      "current_sha256": "9e5014d9aebddda86031f1e36d7fdec1f0f2bb518af5fa6a5d42bcd97f0fa7c7"
+    },
+    "car_references/video01/departure_source_registration_r15.py": {
+      "accepted_sha256": null,
+      "current_sha256": "a8be493b32ed30f505d7091477536ce7d6f950a3885d9e50c21bfc32d8991012"
+    },
+    "car_references/video01/departure_trajectory_r13.py": {
+      "accepted_sha256": "5738d448eea09964d63e41ba0627713f5b79b65c24921d8477b0b912c5a444bf",
+      "current_sha256": "80e06c075f5ac7ef52e8fafcea89c3bc7a2fbc60efaa6270d74aecc2de9c51af"
+    }
+  },
+  "source_effect": "The environment branch calls departure launch only for shot22 and departure vehicle/camera/tire/smoke for shot23. Frames0-94 and202-217 execute neither branch. The sole infra change is a stricter explicit reviewed-range guard; no render configuration or scene effect.",
+  "prior_actual_review_evidence": [
+    "BU_OPENING_F009_014_DENSE_REVIEW.json: all6 native/source frames and5 joins accepted, wrist/rim contact",
+    "CB_CD_SELECTED_ACTUAL_NATIVE_REVIEW_R01.json: F68 and73 native/source stills accepted with recorded P2",
+    "CJ_PHONE_CG_TERMINAL_ACTUAL_NATIVE_REVIEW_R01.json:74-75 native phone join accepted",
+    "CP_CQ_ACTUAL_IMAGE_REVIEW.json: all14native S10 frames204-217 actually reviewed; 202-203 intentional actor absence retained"
+  ],
+  "actual_root_views": [
+    "source opening0.0..2.5s at2fps from original upload",
+    "native/source full-frame68 and73 previously viewed"
+  ],
+  "accepted_scope": "Existing source and environment reuse. New1080 image/motion QA follows render; no unviewed whole-actor acceptance.",
+  "native1080_QA_pass": false,
+  "full_film_QA_pass": false
+}
