@@ -1,0 +1,66 @@
+name: Car Video 1 native1080 selected actor assembly
+on:
+  workflow_dispatch:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/qa/native1080_assembly_dispatch.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: car-native1080-assembly-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  CAR_NATIVE1080_SELECTION_REQUEST_SHA256: 'd718f3fd0ba23deb511dc495fe3da9a9fd6aa6cb8b91285315f3014ac86bb52f'
+jobs:
+  assemble_selected_native1080:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate the bounded original producer selection
+        run: python3 car_references/qa/prepare_native1080_selection.py --request car_references/qa/native1080_selection_request.json --check-only
+      - name: Provide CPU media tools if needed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Verify exact producers and assemble original native1080 frames
+        env:
+          CAR_ASSEMBLY_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 car_references/qa/prepare_native1080_selection.py \
+            --request car_references/qa/native1080_selection_request.json \
+            --work "${{ runner.temp }}/car-native1080-selection" \
+            --output car_native1080_delivery 2>&1 | tee native1080_assembly.log
+      - name: Preserve native review and exact frame provenance
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-v01-native1080-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            car_native1080_delivery/*.mp4
+            car_native1080_delivery/NATIVE1080_FRAME_PROVENANCE.json
+            car_native1080_delivery/ASSEMBLY_RECEIPT.json
+            native1080_assembly.log
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+      - name: Preserve the original producer record bundle separately
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-v01-native1080-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: car_native1080_delivery/ORIGINAL_NATIVE1080_PRODUCER_RECEIPTS.zip
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 0
+
