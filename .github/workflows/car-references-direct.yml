@@ -19,8 +19,8 @@ env:
   CAR_OPENVDB_PYTHON: /usr/bin/python3
   CAR_CONTAINER_IMAGE: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
-  CAR_DIRECT_REQUEST_SHA256: '603b03e3d02963db7c03d4ea4e024ece97900c63d8a2447b05e4bec3bb88323b'
-  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000496-000496","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}'
+  CAR_DIRECT_REQUEST_SHA256: '9dfabfd197a8ce2543e1f80b3b343cbfd232c070d94c7f18d6808a54d583954e'
+  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000204-000204","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000210-000210","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000298-000298","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000321-000321","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000326-000326","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-005-000435-000435","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-006-000439-000439","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}'
 
 jobs:
   render:
@@ -33,8 +33,8 @@ jobs:
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
       fail-fast: false
-      max-parallel: 1
-      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000496-000496","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}') }}
+      max-parallel: 7
+      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000204-000204","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000210-000210","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000298-000298","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000321-000321","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000326-000326","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-005-000435-000435","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-006-000439-000439","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}') }}
     steps:
       - name: Start the render job deadline clock
         run: echo "CAR_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"

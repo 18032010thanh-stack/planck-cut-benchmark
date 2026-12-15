@@ -13,13 +13,29 @@ def activation():
 
 
 class ProductionScopeTests(unittest.TestCase):
-    def test_exact_39_visible_frames_exclude_dips_and_other_shots(self):
-        self.assertEqual(split.PRODUCTION_FRAMES, frozenset(range(219,233))|frozenset(range(234,247))|frozenset(range(279,291)))
-        self.assertEqual(len(split.PRODUCTION_FRAMES),39)
+    def test_exact_visible_frames_exclude_dips_and_other_shots(self):
+        self.assertEqual(split.PRODUCTION_FRAMES, frozenset(range(204,218))|frozenset(range(219,233))|frozenset(range(234,247))|frozenset(range(279,291))|frozenset(range(293,333)))
+        self.assertEqual(len(split.PRODUCTION_FRAMES),93)
         self.assertEqual(split.FRAMES,frozenset((226,241,285)))
-        for frame in (218,233,247,278,291,309):
-            with self.subTest(frame=frame),self.assertRaisesRegex(ValueError,'39 source-visible'):
+        for frame in (203,218,233,247,278,291,292,333,334,388):
+            with self.subTest(frame=frame),self.assertRaisesRegex(ValueError,'explicit source-visible'):
                 split.build_production_under_standard(None,{'shot_id':'V01_S11','character_activation':activation()},frame,None)
+
+    def test_added_frames_keep_exact_shot_and_method_boundaries(self):
+        for frame in tuple(range(204,218)) + tuple(range(293,333)):
+            expected = 'V01_S10' if frame <= 217 else 'V01_S16'
+            with self.subTest(frame=frame):
+                self.assertEqual(split.PRODUCTION_SHOTS[frame],expected)
+                with self.assertRaisesRegex(ValueError,'explicit source-visible'):
+                    split.build_production_under_standard(None,{'shot_id':'V01_S11','character_activation':activation()},frame,None)
+                with self.assertRaisesRegex(ValueError,'exact F226'):
+                    split.build_method_under_standard(None,{'shot_id':expected},frame,None)
+
+    def test_added_frames_keep_verified_gate_and_diagnostic_rejections(self):
+        for frame,shot in ((204,'V01_S10'),(217,'V01_S10'),(293,'V01_S16'),(309,'V01_S16'),(332,'V01_S16')):
+            for changes in ({'character_activation':None},{'pose_diagnostic_only':True}):
+                with self.subTest(frame=frame,changes=changes),self.assertRaises(ValueError):
+                    split.build_production_under_standard(None,{'shot_id':shot,'character_activation':activation(),**changes},frame,None)
 
     def test_production_builder_failure_restores_original_agx(self):
         original=dict(split.STANDARD,view_transform='AgX',look='AgX - Medium High Contrast')

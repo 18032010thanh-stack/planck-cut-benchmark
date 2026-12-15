@@ -1,3 +1,11 @@
+## CB color recovery scope addition
+
+Explicit split eligibility now covers93 source states: original39, S10fourteen204–217 and S16all40. Existing successfulBX images are retained; strict per-frame foreground geometry still gates each new split. Dispatch native-build/occlusion preflight only19 confirmed failed states and five representative color beauty canaries alongsideS20435/439. The23 core split/calibration/occlusion/state/composition functions are unchanged. Environment and S16 contact geometry remain intact; no color tolerance is relaxed.
+
+## CB — S20 two-family elbow contour canaries
+
+ActualBT eight-frame review retains full head/arm depth and finds a duplicated elbow ink loop in pointing poses. Change only435/439 forearm outline to the original open inner fold; retain all skin paths, hands, depth and environment. Dispatch actual native images before wider exposure adoption. CA496 and BZ248–271 remain independent immutable work. NewBV native-build contact misses and palette failures are isolated; passing records preserved. V02 native opening candidate has editable text and improved smoke/hood; city placement remains open. Whole-film QA0, finals0/2.
+
 ## CA — F496 native layered driving actor
 
 Exact source-near hand/head/body preserved; far hook moved26.149canvaspx to actual steering rim using rigid source sections and bounded joints. The exact native helper checks51 fill/ink/joint meshes against the full car: no intersections or camera occlusions, two visible rim witnesses. This is2.5D art and does not claim a continuous hidden3D skeleton. Dispatch only496 for actual image/contact review; geometry success is not visual acceptance. ExistingS16 geometry/source admission is retained via reviewed F496-only branch compatibility. BZ248–271 and other immutable production work continue. Whole-film QA0; finals0/2.

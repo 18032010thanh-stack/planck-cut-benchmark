@@ -21,8 +21,12 @@ import zlib
 FRAMES = frozenset((226, 241, 285))
 SHOTS = {226: 'V01_S11', 241: 'V01_S12', 285: 'V01_S15'}
 PRODUCTION_SHOTS = {frame: shot for shot, start, end in (
-    ('V01_S11', 219, 232), ('V01_S12', 234, 246), ('V01_S15', 279, 290))
+    ('V01_S10', 204, 217), ('V01_S11', 219, 232),
+    ('V01_S12', 234, 246), ('V01_S15', 279, 290), ('V01_S16', 293, 332))
     for frame in range(start, end + 1)}
+# S16 eligibility is explicit for its complete shot. Recovery requests keep
+# every earlier valid beauty and select only missing/unrendered frames;
+# every requested frame still needs its own native strict occlusion proof.
 PRODUCTION_FRAMES = frozenset(PRODUCTION_SHOTS)
 METHOD_SCOPE = 'EXACT_METHOD_STILL'
 PRODUCTION_SCOPE = 'VERIFIED_GATE_PRODUCTION_ACTOR'
@@ -88,9 +92,9 @@ def production_activation(activation):
 
 
 def build_production_under_standard(scene, result, frame, builder):
-    """Wrap only the original gated builder for the 39 source-visible frames."""
+    """Wrap the original gated builder only for the explicit frame/shot scope."""
     if frame not in PRODUCTION_FRAMES or result.get('shot_id') != PRODUCTION_SHOTS[frame]:
-        raise ValueError('Production display split is outside its 39 source-visible frames/shots')
+        raise ValueError('Production display split is outside its explicit source-visible frame/shot scope')
     production_activation(result.get('character_activation'))
     if result.get('pose_diagnostic_only') or result.get('character_method_canary'):
         raise ValueError('A diagnostic actor cannot enter production display split')

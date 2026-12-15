@@ -1,15 +1,21 @@
 {
-  "request_id": "v01_ca_source_preserving_f496_native_canary",
+  "request_id": "v01_cb_native_color_recovery_and_elbow_canaries",
   "stage": "actor_canary",
   "frame_count": 623,
   "frames": [
-    496
+    204,
+    210,
+    298,
+    321,
+    326,
+    435,
+    439
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 1,
+  "max_parallel": 7,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 35,
@@ -25,7 +31,61 @@
   "chunks": [
     {
       "frames": [
-        496
+        204
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        950
+      ]
+    },
+    {
+      "frames": [
+        210
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        950
+      ]
+    },
+    {
+      "frames": [
+        298
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        950
+      ]
+    },
+    {
+      "frames": [
+        321
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        950
+      ]
+    },
+    {
+      "frames": [
+        326
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        950
+      ]
+    },
+    {
+      "frames": [
+        435
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        950
+      ]
+    },
+    {
+      "frames": [
+        439
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -34,10 +94,10 @@
     }
   ],
   "quality_scope": {
-    "purpose": "Actual F496 native source-preserving layered driving actor canary following whole-car geometry proof.",
+    "purpose": "Actual production source-color recovery in S10 and S16, plus two S20 elbow-contour representatives; each image remains pending actual visual review.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "Keep near hand, head and body source projections; move far hooked grip26.149canvaspixels onto genuine native rim with bounded rigid sections. Actual image/contact appearance awaits this production canary. No full3D anatomy claim."
+  "scope_note": "S10 and S16 use original source palette under native Standard actors and native AgX environment with strict per-frame foreground geometry. Existing successful BX pixels are retained. S20435/439 change only duplicated inner-elbow ink, preserving original skin and depth."
 }

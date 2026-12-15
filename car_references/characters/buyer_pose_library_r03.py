@@ -372,6 +372,31 @@ def _s20_mouth(frame):
     return "open"
 
 
+def _s20_open_elbow_ink_r10(rows, frame):
+    """Two explicit source canaries: keep skin, remove the closed elbow loop.
+
+    The upper arm already supplies the outside elbow contour. The second
+    closed forearm outline drew a parallel loop inside it. Retain only its
+    original inward-facing fold segment; all skin/control paths stay exact.
+    Wider exposure activation waits for the actual435/439 image review.
+    """
+    folds = {
+        435: ("S20 initial down point forearm", "M 242 522 L 258 529 L 282 548 L 309 568"),
+        439: ("S20 buyer connected pointing forearm", "M 256 521 L 270 527 L 289 550 L 310 568"),
+    }
+    if frame not in folds:
+        raise ValueError("S20 open elbow ink is scoped to source435/439 canaries")
+    label, path = folds[frame]
+    matches = [r for r in rows if r["name"] == label]
+    if len(matches) != 1 or matches[0]["group"] != "gesture_forearm" or matches[0]["stroke"]:
+        raise ValueError("S20 open ink lost its original forearm fill")
+    original = matches[0]
+    result = [dict(r, outline_width=0.) if r is original else r for r in rows]
+    result.append(stroke("S20 source open inner elbow fold R10", path,
+                         original["layer"], original["group"], original["outline_width"]))
+    return result
+
+
 def _s20_state(frame):
     data = dict(_CANONICAL["S20"])
     mouth = _s20_mouth(frame)
@@ -403,6 +428,9 @@ def _s20_state(frame):
         body = lambda: variants.s20_turn_point_body(final=True)
         joints = {"gesture_shoulder": [273, 512], "gesture_elbow": [303, 571],
                   "gesture_wrist": [245, 542], "index_tip": [197, 546]}
+    if frame in (435, 439):
+        original_body = body
+        body = lambda: _s20_open_elbow_ink_r10(original_body(), frame)
     data.update(frame=reference, range=interval, track=track, body=body,
                 joints=joints, expression=mouth)
     if reference in variants._S20_HEAD_PATHS:
