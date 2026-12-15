@@ -10,8 +10,8 @@
   "shot_id": "V01_S16",
   "actor_id": "owner",
   "drawing_id": "owner_s16_rear_seated_touch",
-  "environment_gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215",
-  "environment_gate_sha256": "5f34ea2e1c367a6bc14bcc3549137839f02343c226efa45366b03a5740f3e3ed",
+  "environment_gate_id": "V01_S16_REUSE_NATIVE1080_STAGE2_20261215",
+  "environment_gate_sha256": "c750e7cf64011e9f2fb4fc12f37f07e60c76c993667692bcd4bf5c781743bd69",
   "contact_recipe_sha256": "3b2b771696d3baafa75c3839659c42564af120cdd25b32448a3923ee92e5162a",
   "evidence_sha256": {
     "car_references/qa/s16_r07_admission/BS_S16_ACTUAL_NATIVE_CANARY_REVIEW.json": "6e773202098afdf65767ff0cc9e733832f9b2cdf558c1833ba3e595ed2b7c570",
@@ -59,6 +59,12 @@
       "path": "car_references/qa/native_optical_cp/SOURCE_COMPATIBILITY_REVIEW.json",
       "sha256": "f7df51bd3dd9259e84ed189e7447211ddfe1685f78c1da3000f16b35607b67cf",
       "previous_gate_file_sha256": "5efbf69744fc64e0cfa5493cb3707c0d752c4615640f67cdbfdbfb5d039937b9"
+    },
+    {
+      "path": "car_references/qa/stage2_native1080/S16_SOURCE_SCOPE_REVIEW.json",
+      "sha256": "5b6b00f0e42241c1f5f97a9172c61418814c7688fc51f9571868c07d1df14cf4",
+      "previous_gate_file_sha256": "5f34ea2e1c367a6bc14bcc3549137839f02343c226efa45366b03a5740f3e3ed",
+      "scope": "S16 unchanged source reused at native1080; new gate explicitly restricts production to293332."
     }
   ]
 }
