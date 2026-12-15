@@ -1,0 +1,308 @@
+{
+  "schema": "CAR_V02_PASSENGER_S07_OBSERVED_EXPOSURES_R01",
+  "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+  "shot": "V02_S07",
+  "frames": [
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174
+  ],
+  "fps": 24,
+  "canvas": [
+    540,
+    960
+  ],
+  "source_observation": "All25 source frames viewed in four dense boards. Separate body changes at156 and165; no invented interpolation between observed held drawings.",
+  "exposures": [
+    {
+      "start": 150,
+      "end": 154,
+      "canonical_frame": 150,
+      "eyes_and_brows": "weighted",
+      "mouth": "speech_small"
+    },
+    {
+      "start": 155,
+      "end": 155,
+      "canonical_frame": 150,
+      "eyes_and_brows": "weighted",
+      "mouth": "clenched"
+    },
+    {
+      "start": 156,
+      "end": 156,
+      "canonical_frame": 156,
+      "eyes_and_brows": "straight",
+      "mouth": "clenched"
+    },
+    {
+      "start": 157,
+      "end": 158,
+      "canonical_frame": 156,
+      "eyes_and_brows": "blink",
+      "mouth": "clenched"
+    },
+    {
+      "start": 159,
+      "end": 161,
+      "canonical_frame": 156,
+      "eyes_and_brows": "worried",
+      "mouth": "speech_wide"
+    },
+    {
+      "start": 162,
+      "end": 164,
+      "canonical_frame": 156,
+      "eyes_and_brows": "worried",
+      "mouth": "quiet"
+    },
+    {
+      "start": 165,
+      "end": 171,
+      "canonical_frame": 165,
+      "eyes_and_brows": "worried",
+      "mouth": "speech_round"
+    },
+    {
+      "start": 172,
+      "end": 174,
+      "canonical_frame": 165,
+      "eyes_and_brows": "worried",
+      "mouth": "clenched"
+    }
+  ],
+  "head_settled_similarity": {
+    "scale": 0.959739,
+    "rotation_degrees": -0.687284,
+    "translation_canvas": [
+      -4.883313,
+      -8.361724
+    ],
+    "pivot_canvas": [
+      280.0,
+      400.0
+    ]
+  },
+  "family_descriptions": {
+    "150": "Three-quarter passenger reaches beyond right crop; no visible strap grip is asserted.",
+    "156": "Frontal passenger pulls the separate native strap high across chest.",
+    "165": "Frontal head remains the same drawing with measured uniform placement; near forearm and hand settle into a lower strap grip."
+  },
+  "grip_contacts": {
+    "150": {},
+    "156": {
+      "strap_thumb_candidate": [
+        406.0,
+        617.0
+      ],
+      "strap_index_candidate": [
+        446.0,
+        627.0
+      ],
+      "strap_middle_candidate": [
+        448.0,
+        646.0
+      ],
+      "near_wrist": [
+        389.0,
+        639.0
+      ]
+    },
+    "165": {
+      "strap_thumb_candidate": [
+        377.0,
+        662.0
+      ],
+      "strap_index_candidate": [
+        408.0,
+        680.0
+      ],
+      "strap_middle_candidate": [
+        412.0,
+        705.0
+      ],
+      "near_wrist": [
+        353.0,
+        687.0
+      ]
+    }
+  },
+  "source_pixel_contact_observations": {
+    "156": {
+      "strap_thumb_candidate": [
+        215,
+        162,
+        140
+      ],
+      "strap_index_candidate": [
+        212,
+        162,
+        140
+      ],
+      "strap_middle_candidate": [
+        217,
+        162,
+        139
+      ]
+    },
+    "165": {
+      "strap_thumb_candidate": [
+        216,
+        166,
+        145
+      ],
+      "strap_index_candidate": [
+        216,
+        161,
+        140
+      ],
+      "strap_middle_candidate": [
+        216,
+        164,
+        137
+      ]
+    },
+    "scope": "Private coordinate QA verifies visible skin at selected markers; it does not prove native surface hits."
+  },
+  "native_webbing_registration": {
+    "150": {
+      "visible_grip": false,
+      "source_visible_grip_contacts": [],
+      "state": "REACH_BEYOND_RIGHT_CROP",
+      "observed_visible_band_polygon_canvas": null,
+      "no_arbitrary_visibility_hide": true
+    },
+    "156": {
+      "visible_grip": true,
+      "state": "HIGH_GRIP",
+      "observed_visible_band_polygon_canvas": [
+        [
+          349.0,
+          451.0
+        ],
+        [
+          367.0,
+          451.0
+        ],
+        [
+          440.0,
+          599.0
+        ],
+        [
+          410.0,
+          612.0
+        ]
+      ],
+      "hidden_under_grip_centreline_canvas": [
+        [
+          420.0,
+          610.0
+        ],
+        [
+          428.0,
+          648.0
+        ],
+        [
+          436.0,
+          682.0
+        ]
+      ],
+      "lower_visible_continuation_canvas": [
+        [
+          433.0,
+          687.0
+        ],
+        [
+          444.0,
+          730.0
+        ]
+      ],
+      "approximate_band_width_canvas": 36.0,
+      "width_under_fingers_is_inferred_native_geometry": true,
+      "physical_ribbon_depth_and_twist_require_native_contact_fit": true
+    },
+    "165": {
+      "visible_grip": true,
+      "state": "LOW_GRIP",
+      "observed_visible_band_polygon_canvas": [
+        [
+          349.0,
+          461.0
+        ],
+        [
+          367.0,
+          455.0
+        ],
+        [
+          417.0,
+          651.0
+        ],
+        [
+          377.0,
+          656.0
+        ]
+      ],
+      "hidden_under_grip_centreline_canvas": [
+        [
+          396.0,
+          659.0
+        ],
+        [
+          398.0,
+          692.0
+        ],
+        [
+          402.0,
+          723.0
+        ]
+      ],
+      "lower_visible_continuation_canvas": [
+        [
+          406.0,
+          731.0
+        ],
+        [
+          438.0,
+          790.0
+        ]
+      ],
+      "approximate_band_width_canvas": 36.0,
+      "width_under_fingers_is_inferred_native_geometry": true,
+      "physical_ribbon_depth_and_twist_require_native_contact_fit": true
+    }
+  },
+  "native_acceptance": {
+    "visual_pass": false,
+    "contact_pass": false,
+    "motion_pass": false
+  },
+  "source_pixels_are_private_QA_only": true,
+  "no_full_hidden_anatomy": true,
+  "source_sample_frames_by_family": {
+    "156": 161,
+    "165": 174
+  },
+  "lower_face_hold_note": "Jaw contour changes with observed speech: early clenched/blink/quiet expose the neck strip, wide speech extends the chin; settled clenched shortens relative to settled round speech. Settled mouth drawings have their own source registration after upper-face similarity."
+}
