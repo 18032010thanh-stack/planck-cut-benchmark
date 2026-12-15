@@ -80,6 +80,7 @@ def get_pose_spec(frame):
           'head_pivot':[60.,575.],'body_pivot':[60.,740.],
           'palette':PALETTE,'measured_placement':placement,
           'placement_evidence':{'kind':'ALL_SOURCE_FRAMES_UNIFORM_BODY_REGISTRATION_TWO_OBSERVED_POSES',
+             'frame':frame,'canonical_frame':canonical,
              'record':'car_references/characters/S23_SOURCE_PLACEMENT_R03.json',
              'body_boundary_p95_canvas':row['boundary_distance_p95_canvas'],
              'independent_hair_centroid_error_canvas':row['independent_hair_centroid_error_canvas']},

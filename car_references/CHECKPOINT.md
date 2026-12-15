@@ -1,4 +1,4 @@
-# CAR REFERENCES — BL current production checkpoint
+# CAR REFERENCES — BM current production checkpoint
 
 ## Current authorization and scope — 15 December2026, Asia/Bangkok
 
@@ -13,6 +13,12 @@ BJ run49502353971 completed all four canaries. Method293 recovered exact-color c
 BK requests only ordinary565 after a bounded rigid orientation/depth correction. No geometry, scale, material, camera, volume or floor guard is changed. Relative toBJ, actual poses change only564–567; all568–622 outputs, including accepted571, are byte-identical. The lower clipped native silhouette now predicts the source shallow shard; this remains a candidate until its actual native image is reviewed. If565 is accepted, only remaining564,566–570,572 require the new onset sequence. Original573+ trajectories and all other successful work stay intact.
 
 BK run49504536946 returned actual565 and resolved the two bounded silhouette/depth failures sufficiently for motion review. The lower shard now ends above the bottom crop; the upper corner is visible through dust. Contour/edge/detail differences remain recorded. BL renders only564,566,567,568,569,570,572; reuseBK565 andBJ571, then inspect all15frames563–577. The onset P1 stays open until that actual motion review. Independent multi-role native method stills are being prepared with explicit diagnostic exclusions; the production gate is unchanged.
+
+BM adds13 independent native method stills in12 shots, covering18 actually observed actor instances. They use existing authored drawings, native diagnostic construction, and the exact current production contact-binding body. The new entry carries a reviewed-frame allowlist, retained native PNG/run provenance and all261 current environment hashes. Actual camera and pre-existing object transforms must stay unchanged. All outputs remain pose_diagnostic_only=true/character_method_pass=false; existing final and motion assembly exclusions are unchanged, as is the whole production ENV gate.29 focused source/scope/exclusion checks passed. Independent review caught and resolved a contact-loop variable collision and missing exact-frame metadata in the S23 source track before dispatch. No native support/contact/visual pass is inferred.
+
+The private Kaggle CV probe completed on a real TeslaT4 (two available, one used). Synthetic Sobel/warp numeric results matched CPU exactly; transfer-inclusive operation medians were4.062ms versus36.789ms CPU at4x360x640, and7.653ms versus72.938ms at2x720x1280. These exclude queue/startup/file transfers and are not end-to-end production speed evidence. No source media was uploaded. GPU capability is available for useful auxiliary CV tasks; Blender remains on GitHub/Cloud.
+
+V02 now has an actually reviewed40-shot boundary registry covering1086frames, including the missed586–589 whip transition. A licensed ToyotaMarkII body and cabin shell plus a licensed white BMW candidate are physically recovered and native geometry/camera canaries are in preparation/execution. Their shapes and details are not yet accepted; the opening-car generation remains unresolved. Two source-visible roles are confirmed, not a third inferred character.
 
 Native dialogue finishing is prepared only for future verified actor_canary/actor_motion/final stages. Environment and method frames remain caption-free. Exact observable transitions for12 visually read cues were inspected; the hidden onset under money remains unknown and395 is only the first partially visible source frame. The existing licensed CarReferenceUI-Bold derivative avoids known Blender glyph fill defects. Native caption alpha uses the original native bill coverage; all source/code/font/input/output hashes stay linked. This does not certify auditory review.
 

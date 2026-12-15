@@ -23,7 +23,8 @@ from .contact_planes_r02 import bind_group_to_contact_plane
 # method stills, never proof that the intervening animation has passed.
 S16_METHOD_FRAMES = frozenset((293, 309, 317, 332))
 S24_METHOD_FRAMES = frozenset((534, 546, 558, 573, 576, 622))
-ALLOWED_FRAMES = {116, *S16_METHOD_FRAMES, *S24_METHOD_FRAMES}
+from .multi_role_method_r07 import FRAMES as MULTI_ROLE_METHOD_FRAMES
+ALLOWED_FRAMES = {116, *S16_METHOD_FRAMES, *S24_METHOD_FRAMES, *MULTI_ROLE_METHOD_FRAMES}
 
 
 def _s16_method_spec(frame):
@@ -168,6 +169,9 @@ def apply_method_canary(scene, result, frame):
     if int(frame) != frame or int(frame) not in ALLOWED_FRAMES:
         raise ValueError("Method proof requires an explicitly admitted source frame")
     frame = int(frame)
+    if frame in MULTI_ROLE_METHOD_FRAMES:
+        from .multi_role_method_r07 import apply_scoped_method
+        return apply_scoped_method(scene, result, frame)
     if int(result.get("frame", frame)) != frame:
         raise ValueError("Actor and environment source frame disagree")
     import bpy

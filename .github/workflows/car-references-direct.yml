@@ -19,8 +19,8 @@ env:
   CAR_OPENVDB_PYTHON: /usr/bin/python3
   CAR_CONTAINER_IMAGE: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
-  CAR_DIRECT_REQUEST_SHA256: 'a13036bad7ca9d0a9c9b12a3534ead8fed475fdc13bfbcc13bfafbd50caad2e0'
-  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000564-000564","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000566-000566","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000567-000567","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000568-000568","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000569-000569","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-005-000570-000570","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-006-000572-000572","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}'
+  CAR_DIRECT_REQUEST_SHA256: 'e265a83657fffe14fb3bcb58cc68119107affe3c7c97b2b1f6160ecad8f3fb90'
+  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000006-000006","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000102-000102","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000116-000116","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000136-000136","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000226-000226","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-005-000241-000241","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-006-000273-000273","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-007-000285-000285","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-008-000395-000395","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-009-000410-000410","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-010-000425-000425","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-011-000496-000496","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-012-000500-000500","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}'
 
 jobs:
   render:
@@ -33,8 +33,8 @@ jobs:
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
       fail-fast: false
-      max-parallel: 7
-      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000564-000564","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000566-000566","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000567-000567","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000568-000568","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000569-000569","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-005-000570-000570","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-006-000572-000572","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}') }}
+      max-parallel: 8
+      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000006-000006","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000102-000102","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000116-000116","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000136-000136","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000226-000226","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-005-000241-000241","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-006-000273-000273","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-007-000285-000285","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-008-000395-000395","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-009-000410-000410","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-010-000425-000425","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-011-000496-000496","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-012-000500-000500","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}') }}
     steps:
       - name: Start the render job deadline clock
         run: echo "CAR_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
