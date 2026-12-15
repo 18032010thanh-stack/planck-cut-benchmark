@@ -106,20 +106,22 @@ def original_production_scope(module_bytes, expected_sha):
     return {'module_sha256':expected_sha,'contract':'EXPLICIT_GATED_PRODUCTION_SPLIT','shots':shots}
 
 
-def verify_original_plan(path,group,root=ROOT):
+def verify_original_plan(path,group,root=ROOT,*,profile=None,allowed_stages=None):
     from car_references.infra.character_activation import verify_assembly_actor_mode
+    profile=PROFILE if profile is None else profile
+    allowed_stages=('actor_canary','actor_motion') if allowed_stages is None else allowed_stages
     require(sha(path)==group['plan_file_sha256'],'Original producer plan file changed')
     plan=read(path);identity=dict(plan);pid=identity.pop('plan_id',None)
     require(canonical(identity)==pid==group['plan_id'] and plan['git_sha']==group['git_sha'],'Original immutable plan/source identity mismatch')
     require(canonical(plan['source_hashes'])==group['source_catalog_sha256'],'Original producer source catalog changed')
     request=plan['request']
-    require(request.get('stage') in ('actor_canary','actor_motion') and request.get('frame_count')==623
+    require(request.get('stage') in allowed_stages and request.get('frame_count')==623
             and request.get('save_blend')is True and not request.get('preflight_only')
             and not request.get('audit_mode') and not request.get('native_shot_overrides')
             and not any(v for k,v in request.items() if k.endswith('_diagnostic_frames'))
             and not set(group['selected_frames']).intersection(request.get('component_probe_frames',[])),
-            'Only genuine saved actor canary/motion production may enter this review')
-    require(set(group['selected_frames']).issubset(request['frames']) and all(request.get(k)==v for k,v in PROFILE.items()),
+            'Only the explicitly admitted saved actor production stages may enter this review')
+    require(set(group['selected_frames']).issubset(request['frames']) and all(request.get(k)==v for k,v in profile.items()),
             'Selected frames or native review profile differ from the original plan')
     require(plan.get('builder_module')=='car_references.video01.environment','Unexpected original native builder')
     activation=verify_assembly_actor_mode(plan)
@@ -136,6 +138,17 @@ def verify_original_plan(path,group,root=ROOT):
     reviews=gate.get('qa_rounds',[])
     require(len(reviews)==3 and {r.get('scope')for r in reviews}=={'image','motion_contact','complete_sequence'}
             and all(r.get('status')=='PASS' and r.get('evidence')for r in reviews),'Original gate lacks recorded review scopes')
+    ranges=gate.get('reviewed_frame_ranges')
+    if ranges is not None:
+        require(isinstance(ranges,list) and bool(ranges),'Original scoped gate has no reviewed ranges')
+        admitted=set();previous_end=-1
+        for bounds in ranges:
+            require(isinstance(bounds,list) and len(bounds)==2 and all(type(f)is int for f in bounds)
+                    and 0<=bounds[0]<=bounds[1]<623 and bounds[0]>previous_end,
+                    'Original environment review ranges are invalid or overlap')
+            admitted.update(range(bounds[0],bounds[1]+1));previous_end=bounds[1]
+        require(set(request['frames']).issubset(admitted),
+                'Original producer request exceeds its recorded environment review scope')
     deps=gate.get('environment_source_hashes',{})
     require(len(deps)==activation['validated_environment_dependencies'] and all(catalog.get(k)==v for k,v in deps.items()),
             'Producer environment dependencies do not match its own accepted gate')
@@ -153,12 +166,13 @@ def unique(rows,key,label):
     return result
 
 
-def verify_selected_job(plan,group,job,selected,receipts_dir,frames_dir,scope,activation,plan_path):
+def verify_selected_job(plan,group,job,selected,receipts_dir,frames_dir,scope,activation,plan_path,*,profile=None):
     """Check actual selected bytes without converting a failed job to success."""
     from car_references.infra.assemble_github_v01 import BLENDER_ARCHIVE,BLENDER_BINARY
     from car_references.infra.character_activation import verify_assembly_frame_actor
     from car_references.infra.recover_partial_outputs import png_info
     from car_references.infra.display_split_verification import verify_downloaded
+    profile=PROFILE if profile is None else profile
     receipts_dir=Path(receipts_dir);frames_dir=Path(frames_dir)
     data={n:read(receipts_dir/n)for n in RECEIPTS}
     receipt,runtime,binding,direct,driver,assets=(data[n]for n in ('job_receipt.json','noble_runtime.json','noble_runtime_binding.json','direct_plan.json','driver_config.json','asset_preparation.json'))
@@ -216,7 +230,7 @@ def verify_selected_job(plan,group,job,selected,receipts_dir,frames_dir,scope,ac
         require(record.get('file')==summary.get('file')==f'frame_{frame:06d}.png','Selected native filename changed')
         for key in ('sha256','bytes','width','height','samples','fps'):
             require(key in record and record[key]==summary.get(key),'Selected native record/summary mismatch: '+key)
-        require(record['fps']==24 and all(record[k]==v for k,v in PROFILE.items()),'Selected frame has a different native review profile')
+        require(record['fps']==24 and all(record[k]==v for k,v in profile.items()),'Selected frame has a different native review profile')
         source=record.get('source',{})
         require(source.get('git_sha')==plan['git_sha'] and source.get('plan_id')==plan['plan_id']
                 and str(source.get('run_id'))==str(group['run_id']) and str(source.get('run_attempt'))==str(group['run_attempt'])
@@ -296,6 +310,11 @@ def validate_manifest(manifest,root=ROOT):
             and manifest.get('final_video_pass')is False and manifest.get('full_video_qa_rounds')==0,
             'Actor review manifest is incomplete or makes an unsupported delivery/quality claim')
     expected_frames=selected_timeline(manifest)
+    return validate_producer_sources(manifest,expected_frames,root)
+
+
+def validate_producer_sources(manifest,expected_frames,root=ROOT):
+    """Shared immutable producer/artifact pins; caller binds profile and scope."""
     require(re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',manifest.get('repository',''))is not None,'Invalid repository')
     groups=unique(manifest.get('source_groups'),'id','original producer source groups')
     rows=manifest.get('frame_sources')
@@ -454,3 +473,4 @@ if __name__=='__main__':
     else:
         require(args.work is not None and args.output is not None,'Work and output directories are required')
         print(json.dumps(assemble(args.integration,args.work,args.output),indent=2))
+
