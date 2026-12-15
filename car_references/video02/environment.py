@@ -74,8 +74,9 @@ def inspect_inputs(root, request_path, frame):
         errors.append(f'Frame {frame} is not in this canary request')
     if request.get('dispatchable') is not True:
         errors.append('Request remains preparation-only (dispatchable is false)')
-    if (request.get('width'), request.get('height'), request.get('samples'), request.get('threads')) != (720, 1280, 32, 4):
-        errors.append('Initial V02 canaries require 720x1280, 32 samples and four CPU threads')
+    render_profile=(request.get('width'),request.get('height'),request.get('samples'),request.get('threads'))
+    if render_profile not in ((720,1280,32,4),(1080,1920,32,4)):
+        errors.append('Native V02 profiles require720x1280 or1080x1920,32samples and4threads')
 
     documents = {}
     for key, schema in [('shot_registry', 'CAR_VIDEO_02_SHOTS_R01'), ('asset_manifest', 'CAR_VIDEO_02_ASSET_MANIFEST_R01'), ('layouts', 'CAR_VIDEO_02_CANARY_LAYOUTS_R01')]:
