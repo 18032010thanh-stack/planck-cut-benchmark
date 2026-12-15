@@ -1,0 +1,138 @@
+{
+  "schema": "CAR_NATIVE_UNREFRACTED_TINT_TRANSPORT_INDEPENDENT_FIXTURE_R02",
+  "status": "PASS",
+  "alpha_helper_sha256": "2b42edacdb2534a60144b6e2fd7c17678681e6d43e367b6f8877ff75a24d7c3a",
+  "core_geometry_candidate_sha256": "6c781ddba3382471f4a7e72948a5e46c0fd62a53e5c3a599608e5e355f599f75",
+  "independent_direct_native_standard_reference_sha256": "850c12dcfc702fc793b0fbb10afd259ab59b90dbd7f4d88687092401734f4fd5",
+  "maximum_encoded8bit_channel_error_vs_full_native_standard": 1.0,
+  "independent_full_reference_and_black_base_transport_raw_native_samples": true,
+  "mixed_view_original_environment_denoising_retained_transparent_contributions_raw": true,
+  "scalar_opacity_plus_strong_tinted_Fresnel_sheet_tested": true,
+  "standard_layers": {
+    "schema": "CAR_NATIVE_UNREFRACTED_TRANSPORT_THREE_PASS_FIXTURE_R02",
+    "native_scene_renders": 3,
+    "passes": [
+      {
+        "kind": "ENVIRONMENT_AGX_ACTOR_CAMERA_INVISIBLE",
+        "file": "environment_original.png",
+        "sha256": "ef61b17aa6defb859332c7dfc5c35e6f064ec3eda778b430ea7b97f44e83b115",
+        "bytes": 5711,
+        "render_seconds": 24.45128,
+        "cycles_denoising": false,
+        "actor_non_camera_flags_preserved": true
+      },
+      {
+        "kind": "ENVIRONMENT_AGX_ACTOR_CAMERA_BLACK",
+        "file": "environment_actor_black.png",
+        "sha256": "fd1769ed57a56f6981bd2ec1b5514cbf0ab21af435673c19d7e3c6fe779fa225",
+        "bytes": 7522,
+        "render_seconds": 18.485817,
+        "cycles_denoising": false,
+        "actor_non_camera_flags_preserved": true
+      },
+      {
+        "kind": "ACTOR_STANDARD_NATIVE_UNREFRACTED_TRANSPORT",
+        "file": "actor_standard_transport.png",
+        "sha256": "fa083bf1adef892995577ddbfbfbc5f40b282f15aa370e0fd12dbb37f28f5d6c",
+        "bytes": 4380,
+        "render_seconds": 8.545745,
+        "cycles_denoising": false,
+        "actor_non_camera_flags_preserved": true
+      }
+    ],
+    "render_seconds": 51.482842,
+    "native_state_restored_exactly": true,
+    "state_before_sha256": "1292d1c5e8233fead1ad1b7393d172c6353a8228e33c444cf6e973834238d479",
+    "state_after_sha256": "1292d1c5e8233fead1ad1b7393d172c6353a8228e33c444cf6e973834238d479",
+    "alpha_metrics": {
+      "maximum_native_actor_alpha": 0.9662622809410095,
+      "minimum_native_actor_alpha": 0.0,
+      "actor_visible_pixels": 2447,
+      "actor_partial_pixels": 2447,
+      "maximum_native_additive_linear_radiance": 0.4000222980976105,
+      "zero_actor_coverage_environment_channels_preserved": true,
+      "native_rendered_channels_only": true,
+      "colored_background_complement_approximated": false,
+      "native_original_background_and_reflections_in_black_base": true
+    },
+    "composition_space": "DISPLAY_LINEAR_NATIVE_BLACK_BASE_PLUS_EMISSION_TRANSPORT_R02",
+    "composite_sha256": "e3e30807789e259a00e833c07602f730a29d9754f5034775f581362c38150e3b",
+    "denoising_policy": "ORIGINAL_OPAQUE_ENVIRONMENT_RETAINED_NATIVE_TRANSPARENT_CONTRIBUTIONS_UNDENOISED",
+    "original_environment_denoising_preserved": true,
+    "actor_non_camera_ray_flags_preserved_in_every_pass": true,
+    "composite_seconds": 0.021952,
+    "refraction_supported": false,
+    "unrefracted_tinted_thin_sheet_supported": true,
+    "visual_pass": false
+  },
+  "agx_environment_standard_actor_layers": {
+    "schema": "CAR_NATIVE_UNREFRACTED_TRANSPORT_THREE_PASS_FIXTURE_R02",
+    "native_scene_renders": 3,
+    "passes": [
+      {
+        "kind": "ENVIRONMENT_AGX_ACTOR_CAMERA_INVISIBLE",
+        "file": "environment_original.png",
+        "sha256": "b8f58b9c6fe9a6958d55f26d57519a4a6e1656992839ab89133d2e1417033f1d",
+        "bytes": 15145,
+        "render_seconds": 18.610823,
+        "cycles_denoising": true,
+        "actor_non_camera_flags_preserved": true
+      },
+      {
+        "kind": "ENVIRONMENT_AGX_ACTOR_CAMERA_BLACK",
+        "file": "environment_actor_black.png",
+        "sha256": "ee21fca4ddd6f3e16b31e33b280b60f02a503f46c971b7c5674a029a72b59c3e",
+        "bytes": 7530,
+        "render_seconds": 8.443243,
+        "cycles_denoising": false,
+        "actor_non_camera_flags_preserved": true
+      },
+      {
+        "kind": "ACTOR_STANDARD_NATIVE_UNREFRACTED_TRANSPORT",
+        "file": "actor_standard_transport.png",
+        "sha256": "da08c0fa5f26418ff1babbc614f1781b636cf123b4da2759d3b151612e8bea86",
+        "bytes": 4380,
+        "render_seconds": 10.245203,
+        "cycles_denoising": false,
+        "actor_non_camera_flags_preserved": true
+      }
+    ],
+    "render_seconds": 37.299269,
+    "native_state_restored_exactly": true,
+    "state_before_sha256": "0a1a70e350e76b7b87c5bf10620152c910bbe4f19948026d618feecdc3a06f5f",
+    "state_after_sha256": "0a1a70e350e76b7b87c5bf10620152c910bbe4f19948026d618feecdc3a06f5f",
+    "alpha_metrics": {
+      "maximum_native_actor_alpha": 0.9662622809410095,
+      "minimum_native_actor_alpha": 0.0,
+      "actor_visible_pixels": 2447,
+      "actor_partial_pixels": 2447,
+      "maximum_native_additive_linear_radiance": 0.4087629020214081,
+      "zero_actor_coverage_environment_channels_preserved": true,
+      "native_rendered_channels_only": true,
+      "colored_background_complement_approximated": false,
+      "native_original_background_and_reflections_in_black_base": true
+    },
+    "composition_space": "DISPLAY_LINEAR_NATIVE_BLACK_BASE_PLUS_EMISSION_TRANSPORT_R02",
+    "composite_sha256": "6ebfbd2072f8e089349d1d0d89de8d4c46e6df0d3039799e0212fce3471b5122",
+    "denoising_policy": "ORIGINAL_OPAQUE_ENVIRONMENT_RETAINED_NATIVE_TRANSPARENT_CONTRIBUTIONS_UNDENOISED",
+    "original_environment_denoising_preserved": true,
+    "actor_non_camera_ray_flags_preserved_in_every_pass": true,
+    "composite_seconds": 0.006291,
+    "refraction_supported": false,
+    "unrefracted_tinted_thin_sheet_supported": true,
+    "visual_pass": false
+  },
+  "fixture_samples_per_pixel": 4096,
+  "production_profile_changed": false,
+  "actual_native_scene_render_count": 7,
+  "original_saved_scene_unchanged": true,
+  "shared_mesh_material_slots_and_polygon_indices_restored": true,
+  "unsupported_optics_rejected": [
+    "true_principled_transmission",
+    "linked_alpha"
+  ],
+  "source_scene_or_video_used": false,
+  "github_identity_spoofed": false,
+  "production_activated": false,
+  "production_image_or_motion_pass": false
+}

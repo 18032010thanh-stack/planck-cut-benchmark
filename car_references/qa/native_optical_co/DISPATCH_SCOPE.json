@@ -1,0 +1,92 @@
+{
+  "schema": "CAR_CO_NATIVE_OPTICAL_RECOVERY_DISPATCH_R01",
+  "environment_activation": {
+    "mode": "V01_CHARACTER_PRODUCTION",
+    "environment_gate": "PASS",
+    "environment_gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215",
+    "environment_gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",
+    "environment_gate_sha256": "5efbf69744fc64e0cfa5493cb3707c0d752c4615640f67cdbfdbfb5d039937b9",
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "validated_environment_dependencies": 231,
+    "acceptance_origin": "RECORDED_ACTUAL_REVIEW_NOT_INFERRED_FROM_RENDER_SUCCESS"
+  },
+  "native_canary_or_missing_recovery_frames": [
+    204,
+    453,
+    454,
+    456,
+    466,
+    474,
+    475,
+    482,
+    489
+  ],
+  "native_build_only_frames": [
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489
+  ],
+  "S10_method": "S10_NATIVE_UNREFRACTED_THIN_SHEET_THREE_PASS_R02",
+  "S10_three_actual_renders_counted": true,
+  "S10_production_profile_samples": 32,
+  "S10_source_palette_tolerance_8bit": 0.75,
+  "S10_native_fixture": {
+    "convergence_samples": 4096,
+    "independent_full_Standard_max_encoded8bit_error": 1.0,
+    "separate32sample_stress_fixture_max_error": 7.0,
+    "separate32sample_stress_fixture_pass": false,
+    "reason": "Independent native Monte Carlo paths differ at material/coverage edges. High-sample convergence supports the bounded method; actual32sample canary image and contact review remain mandatory.",
+    "production_samples_changed": false,
+    "fixture_not_actual_production_QA": true
+  },
+  "S22_scope": [
+    475,
+    489
+  ],
+  "S22_material_contract_or_tolerances_relaxed": false,
+  "S21_only_actual_actor_canaries": [
+    456,
+    466,
+    474
+  ],
+  "S20_corrected_terminal_frames": [
+    453,
+    454
+  ],
+  "source_modules": {
+    "car_references/characters/display_alpha_layers_r01.py": "5d3313d826515092273d259d03fd94f1bb711ad5246687f49b49a6ca00d12b89",
+    "car_references/characters/display_alpha_verification_r01.py": "5be3bf9a8edb75d12029c022bae88ee3c3a02377602f3f40077f349b41ad3b0e",
+    "car_references/characters/display_split_r01.py": "6c781ddba3382471f4a7e72948a5e46c0fd62a53e5c3a599608e5e355f599f75",
+    "car_references/infra/display_split_verification.py": "fc3b6440bf80e361a087bc2a94122688eab1522971c0af06c11f83ae6da7ce17",
+    "car_references/qa/actor_sequence_preflight.py": "b08cdf0ceb4ffcda2fe3977ce78b82f6aa7f68206ce0fbca8d1caa230760a4e0",
+    "car_references/characters/buyer_pose_library_r03.py": "a292fbfae12cdca3a9a1c0d3bd4f92cb5310efe533293d7913a39cb6363052ce"
+  },
+  "actual_film_image_or_motion_pass": false,
+  "native1080_final_pass": false
+}

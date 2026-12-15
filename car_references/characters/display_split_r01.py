@@ -33,6 +33,7 @@ PRODUCTION_SHOTS = {frame: shot for shot, start, end in (
 PRODUCTION_FRAMES = frozenset(PRODUCTION_SHOTS)
 METHOD_SCOPE = 'EXACT_METHOD_STILL'
 PRODUCTION_SCOPE = 'VERIFIED_GATE_PRODUCTION_ACTOR'
+SCALAR_ALPHA_FRAMES = frozenset(range(204,218))
 PROPERTY = 'car_character_native_display_split_r01'
 SCHEMA = 'CAR_CHARACTER_NATIVE_DISPLAY_SPLIT_R01'
 RAY_FLAGS = ('visible_camera', 'visible_diffuse', 'visible_glossy',
@@ -169,8 +170,15 @@ def _build_under_standard(scene, result, frame, builder, scope):
         'snapshot_finishing': FINISHING,
         'production_actors': production, 'environment_gate_pass': False, 'final_video_pass': False,
         'transmission_supported': False, 'full_sequence_pass': False}
+    finishing = FINISHING
+    if production and frame in SCALAR_ALPHA_FRAMES:
+        from . import display_alpha_layers_r01 as alpha
+        declaration.update(native_optical_method=alpha.METHOD, transmission_supported=True,
+                           native_alpha_layer_helper_sha256=sha(alpha.__file__),
+                           snapshot_finishing=alpha.FINISHING)
+        finishing = alpha.FINISHING
     scene[PROPERTY] = json.dumps(declaration, sort_keys=True)
-    scene['native_snapshot_finishing'] = FINISHING
+    scene['native_snapshot_finishing'] = finishing
     result['character_display_split'] = declaration
     return declaration
 
@@ -454,6 +462,11 @@ def unsupported_triangle_proof(scene, obj, material_indices, actor_bounds, actor
     """
     import bpy
     from bpy_extras.object_utils import world_to_camera_view
+    if 475 <= scene.frame_current <= 489:
+        import sys
+        from .display_alpha_layers_r01 import unsupported_triangle_proof as native_projection
+        return native_projection(scene, obj, material_indices, actor_bounds,
+                                 sys.modules[__name__], actor_rows)
     _projection_geometry_guard(obj)
     if obj.type != 'MESH':
         raise RuntimeError('No transmission contract for unsupported non-mesh material: ' + obj.name)
@@ -633,6 +646,11 @@ def render_native_split(scene, frame, png, output, snapshot, activation=None):
         raise ValueError('Native environment display/cycles state changed')
     directory = Path(output) / 'receipts' / 'display_split' / ('F%06d' % frame)
     directory.mkdir(parents=True, exist_ok=True)
+    if production and frame in SCALAR_ALPHA_FRAMES:
+        import sys
+        from . import display_alpha_layers_r01 as alpha
+        return alpha.render_production(scene, frame, png, output, snapshot, activation,
+                                       declaration, sys.modules[__name__])
     original_data_materials = {}
     original_slots = {}
     temporary_materials = []

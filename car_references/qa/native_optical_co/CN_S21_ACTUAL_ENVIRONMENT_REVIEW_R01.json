@@ -1,0 +1,47 @@
+{
+  "schema": "CN_S21_REVISED_CAMERA_CASH_ACTUAL_ENVIRONMENT_REVIEW_R01",
+  "producer_commit": "fa6eb7376c383d3b0b55d8ab0a7b0c6fb764a0d4",
+  "run_id": 49539794239,
+  "frames": [
+    {
+      "frame": 456,
+      "actual_image": "/workspace/scratch/964a75db0043/artifacts/cn/CAR_CN_F456_FRAME/frame_000456.png",
+      "sha256": "a1a6cf03fbdf97f8c871d0e74d5e012b8b25a0ec3bbc7aa75432e1eb0a1c41e8",
+      "record_hash_verified": true,
+      "actual_native_full_image_viewed": true,
+      "source_full_frame_viewed_at_seconds": 19.0
+    },
+    {
+      "frame": 466,
+      "actual_image": "/workspace/scratch/964a75db0043/scratch/root_v01/cn_actual/16879489345/frame_000466.png",
+      "sha256": "92bfb4a8b7f6e4da15abf36fc3480bf62cafde61b3417b4e64c6394e99195b41",
+      "record_hash_verified": true,
+      "actual_native_full_image_viewed": true,
+      "source_full_frame_viewed_at_seconds": 19.416666666666668
+    },
+    {
+      "frame": 474,
+      "actual_image": "/workspace/scratch/964a75db0043/scratch/root_v01/cn_actual/16880727618/frame_000474.png",
+      "sha256": "c20dac7c37780edfb251b06b5983f8dbd5d30185efa3d186ae4cdb9e36271acb",
+      "record_hash_verified": true,
+      "actual_native_full_image_viewed": true,
+      "source_full_frame_viewed_at_seconds": 19.75
+    }
+  ],
+  "scope": "Only actual S21 revised environment camera/window/steering-rim/cash registration at456466474; source actors are not present in these environment plates.",
+  "observations": [
+    "Window lower sill remains near the source650 canvas-pixel line and leaves the observed buyer/seller and extended forearm region available.",
+    "Steering rim remains on the source right side and the cash rectangle is registered at the source hand/cash region. The actual character contact proof is separate.",
+    "Three actual environment plates are continuous: same camera, native geometry, daylight and cash placement; no missing asset, blank frame or gross obstruction visible."
+  ],
+  "retained_P2": [
+    "Native roof/visor and facade material pattern differ from the source. Source has illustrated-character occlusion that is intentionally absent in these environment-only plates.",
+    "Small source camera/pose motion is not represented by this static environment-canary comparison; dense actor sequence review remains required."
+  ],
+  "decision": "ACCEPT_BOUNDED_REVISED_ENVIRONMENT_FOR_S21_NATIVE_ACTOR_CANARIES",
+  "environment_gate_addendum_may_be_scoped_to_this_review": true,
+  "native_actor_pass": false,
+  "whole_S21_motion_pass": false,
+  "full_video_QA_pass": false,
+  "final_pass": false
+}

@@ -144,8 +144,13 @@ def native_worker(config_path):
                     environment_objects = [obj for obj in scene.objects
                         if obj not in actors and obj.type in split.RENDERABLE and not obj.hide_render]
                     (output/'split_preflight').mkdir(parents=True, exist_ok=True)
-                    _, split_preflight = split.transmission_preflight(scene, actors, environment_objects,
-                        output/'split_preflight'/f'{frame:06d}.json')
+                    if frame in split.SCALAR_ALPHA_FRAMES:
+                        from car_references.characters import display_alpha_layers_r01 as alpha
+                        _, split_preflight = alpha.preflight(scene, actors, environment_objects, split,
+                            output/'split_preflight'/f'{frame:06d}.json')
+                    else:
+                        _, split_preflight = split.transmission_preflight(scene, actors, environment_objects,
+                            output/'split_preflight'/f'{frame:06d}.json')
                 else:
                     actor_record = build_actors(scene, result, frame)
                 verify_frame_actor_record(actor_record, activation, frame)

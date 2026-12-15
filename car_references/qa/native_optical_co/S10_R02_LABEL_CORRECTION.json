@@ -1,0 +1,54 @@
+[
+  {
+    "path": "scratch/pipeline_recovery/s10_alpha_production_candidate/car_references/characters/display_alpha_layers_r01.py",
+    "before_sha256": "2b42edacdb2534a60144b6e2fd7c17678681e6d43e367b6f8877ff75a24d7c3a",
+    "after_sha256": "5d3313d826515092273d259d03fd94f1bb711ad5246687f49b49a6ca00d12b89",
+    "changes": [
+      [
+        "\"\"\"Native complementary scalar-alpha layers for explicit S10 production.\n\nOnly direct constant Principled opacity with zero refraction is supported.\nEvery other unsupported foreground still requires a complete geometric\nseparation proof. Original camera, source art, palette tolerance and saved\nscene remain unchanged. Actual image/motion acceptance is separate.\n\"\"\"",
+        "\"\"\"Three native passes for explicit S10 unrefracted thin-sheet transport.\n\nSupported surfaces are original constant Principled opacity, constant\nTransparent BSDF tint and bounded native Fresnel reflection/tint graphs.\nRefraction, volumes and unresolved unsupported foreground remain rejected.\nOriginal camera, art, palette tolerance and saved scene stay unchanged.\nActual image and motion acceptance are separate from this optical method.\n\"\"\""
+      ],
+      [
+        "Native complementary layers require one enabled original view layer",
+        "Native transport layers require one enabled original view layer"
+      ],
+      [
+        "retain raw native samples for both complementary contributions.",
+        "retain raw native samples for both additive contributions."
+      ],
+      [
+        "Native scalar-alpha holdouts cannot replace displaced material geometry: ",
+        "Native transport holdouts cannot replace displaced material geometry: "
+      ],
+      [
+        "Native scalar-alpha composite lacks the required actor/environment coverage",
+        "Native transport composite lacks the required actor/environment coverage"
+      ]
+    ],
+    "only_documentation_comments_and_error_labels": true
+  },
+  {
+    "path": "scratch/pipeline_recovery/s10_alpha_production_candidate/car_references/characters/display_alpha_verification_r01.py",
+    "before_sha256": "5eb8b8a6870a3fab0ad7e98ecbc8b891084813dc44e86180be176203407ab71f",
+    "after_sha256": "5be3bf9a8edb75d12029c022bae88ee3c3a02377602f3f40077f349b41ad3b0e",
+    "changes": [
+      [
+        "Four-pass alpha identity/source/frame admission differs",
+        "Three-pass transport identity/source/frame admission differs"
+      ],
+      [
+        "Four-pass alpha state/opacity/denoising contract differs",
+        "Three-pass transport state/opacity/denoising contract differs"
+      ],
+      [
+        "Native four-pass retained composite differs",
+        "Native three-pass retained composite differs"
+      ],
+      [
+        "Native scalar-alpha material/geometry preflight identity differs",
+        "Native transport material/geometry preflight identity differs"
+      ]
+    ],
+    "only_documentation_comments_and_error_labels": true
+  }
+]

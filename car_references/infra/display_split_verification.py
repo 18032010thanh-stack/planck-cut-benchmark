@@ -73,7 +73,14 @@ def evidence_path(receipt_dir, relative, frame):
     return resolved
 
 
-def verify_pass_files(split, receipt_dir, *, frame, width, height, scope, activation, module_sha256):
+def verify_pass_files(split, receipt_dir, *, frame, width, height, scope, activation, module_sha256, helper_sha256=None):
+    if 204 <= frame <= 217 and scope == 'VERIFIED_GATE_PRODUCTION_ACTOR':
+        from car_references.characters.display_alpha_verification_r01 import verify
+        return verify(split, receipt_dir, frame=frame, width=width, height=height,
+                      scope=scope, activation=activation, module_sha256=module_sha256,
+                      helper_sha256=helper_sha256)
+    if split.get('native_optical_method') or helper_sha256 is not None:
+        raise ValueError('Native scalar-alpha layers leaked outside explicit S10 scope')
     from car_references.characters.display_split_r01 import PRODUCTION_SCOPE
     production = scope == PRODUCTION_SCOPE
     if (split.get('schema') != SCHEMA or split.get('frame') != frame or split.get('scope') != scope
@@ -223,7 +230,8 @@ def verify_record(record, *, receipt_dir, plan, frame, final_png, run_id, run_at
             or declaration.get('temporary_build_view_restored') is not True
             or declaration.get('original_palette_targets_unchanged') is not True or declaration.get('actor_view') != STANDARD
             or declaration.get('environment_gate_pass') is not False or declaration.get('final_video_pass') is not False
-            or declaration.get('transmission_supported') is not False or declaration.get('full_sequence_pass') is not False):
+            or declaration.get('transmission_supported') is not (production and 204 <= frame <= 217)
+            or declaration.get('full_sequence_pass') is not False):
         raise ValueError('Native split source/view/activation declaration differs from its immutable plan')
     if (record.get('frame_zero_based') != frame or record.get('blender_frame') != frame or record.get('shot') != shot
             or (record.get('width'), record.get('height'), record.get('samples'), record.get('engine'), record.get('device')) !=
@@ -258,8 +266,18 @@ def verify_record(record, *, receipt_dir, plan, frame, final_png, run_id, run_at
             raise ValueError('Original Standard palette/target/tolerance binding failed')
     if split != metadata.get('character_display_split_native'):
         raise ValueError('Native split receipt aliases differ')
+    helper_sha256 = None
+    if production and 204 <= frame <= 217:
+        helper = 'car_references/characters/display_alpha_layers_r01.py'
+        helper_sha256 = plan['source_hashes'].get(helper)
+        if (not helper_sha256 or declaration.get('native_optical_method') != 'S10_NATIVE_UNREFRACTED_THIN_SHEET_THREE_PASS_R02'
+                or declaration.get('native_alpha_layer_helper_sha256') != helper_sha256
+                or split.get('native_alpha_layer_helper_sha256') != helper_sha256):
+            raise ValueError('S10 native alpha helper is not bound to its immutable source plan')
+    elif declaration.get('native_optical_method') or declaration.get('native_alpha_layer_helper_sha256'):
+        raise ValueError('Native alpha declaration leaked outside explicit S10 scope')
     checked = verify_pass_files(split, receipt_dir, frame=frame, width=request['width'], height=request['height'],
-        scope=scope, activation=activation, module_sha256=declaration['module_sha256'])
+        scope=scope, activation=activation, module_sha256=declaration['module_sha256'], helper_sha256=helper_sha256)
     before = read(evidence_path(receipt_dir, split['state_before_file'], frame))
     if (before['view'] != declaration['environment_view'] or before['view']['view_transform'] != 'AgX'
             or before['render']['samples'] != request['samples'] or before['render']['engine'] != 'CYCLES'

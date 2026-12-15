@@ -9,7 +9,7 @@
   ],
   "fps": 24,
   "blocking_issues": [],
-  "decision": "Accept the retained native623 environment base for production actor integration, with recorded bounded reconstruction differences. No whole-film final acceptance is implied.",
+  "decision": "Retain the actually reviewed native623 baseline and CE phone correction. Accept the source-bounded S21 camera/cash revision from actual456/466/474 plates for native actor canaries; S21 dense actor motion and revised full-film QA remain open. The native623 manifest remains historical baseline evidence.",
   "native_frame_manifest_sha256": "fbc3a868ab0c5ecfa3cd74d806eb459141fe0847bc5eb5a5c898158bf0162be1",
   "native_frame_manifest_file": "car_references/qa/ce_phone_accepted_environment/ACCEPTED_NATIVE623_ENVIRONMENT_FRAME_SELECTION_CE.json",
   "native_video_sha256": "b269087a29a97a4fdb8db0d29f0ccc112d95a27097206d0fdb4f298d0bc05e12",
@@ -32,8 +32,13 @@
         {
           "file": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
           "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339"
+        },
+        {
+          "file": "car_references/qa/native_optical_co/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "4b0282b0512a2faaf71a9e4e762c6042b28708dc0255d22e18af5599bf2d1a66"
         }
-      ]
+      ],
+      "current_scoped_S21_revision_limits": "Historical baseline review retained; actual revised456/466/474 plates accepted for native actor canaries. Dense S21 actor motion and whole-film revision review remain open."
     },
     {
       "scope": "motion_contact",
@@ -67,8 +72,13 @@
         {
           "file": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
           "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339"
+        },
+        {
+          "file": "car_references/qa/native_optical_co/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "4b0282b0512a2faaf71a9e4e762c6042b28708dc0255d22e18af5599bf2d1a66"
         }
-      ]
+      ],
+      "current_scoped_S21_revision_limits": "Historical baseline review retained; actual revised456/466/474 plates accepted for native actor canaries. Dense S21 actor motion and whole-film revision review remain open."
     },
     {
       "scope": "complete_sequence",
@@ -90,8 +100,13 @@
         {
           "file": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
           "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339"
+        },
+        {
+          "file": "car_references/qa/native_optical_co/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "4b0282b0512a2faaf71a9e4e762c6042b28708dc0255d22e18af5599bf2d1a66"
         }
-      ]
+      ],
+      "current_scoped_S21_revision_limits": "Historical baseline review retained; actual revised456/466/474 plates accepted for native actor canaries. Dense S21 actor motion and whole-film revision review remain open."
     }
   ],
   "environment_source_hashes": {
@@ -110,7 +125,7 @@
     "car_references/infra/direct_plan.py": "01ad4d78a3e506bf1c2dd774e3442c2a1ceebf8f6c3f64e0b9ec44fa91a262cd",
     "car_references/infra/dirty_winding_persistence.py": "a86771059cd584ffddb63ecc74a7bc0c08819527d54ed1a6a27b0b3738874b91",
     "car_references/infra/display_fade.py": "062eef76cc6bf1e417432e05777c5ea1a632e96746d26a3cee4e19d5efe7195c",
-    "car_references/infra/display_split_verification.py": "1802b66043fcb05535b86f8a42afa719f2972ec4b0ae020fba34a5cff2317b02",
+    "car_references/infra/display_split_verification.py": "fc3b6440bf80e361a087bc2a94122688eab1522971c0af06c11f83ae6da7ce17",
     "car_references/infra/finish_v01_private_audio.py": "d9a725c8ca26990612572e19e23608f4cd7e4259c0f3e20425b163d35c939c75",
     "car_references/infra/fit_display_color.py": "c426a269335328245b1f78dd034575e29894fe0cdf7e0183dd806858c672c232",
     "car_references/infra/foreground_wheel_bridge_diagnostic_r19.py": "56702f0e28f192a63b976079d68f1e2e3b627ce89b45f3ef272f0078584cc7b2",
@@ -157,6 +172,7 @@
     "car_references/video01/bridge_motion_refinement.py": "88ee84bb8439536b78af8d6e79ccab70522f3a066d258b755c06cefc2d1ef8da",
     "car_references/video01/bridge_refinement.py": "842aa69cf50cb6602e11c431a46d37966296482d8c0d7f59d749f9250275bfb2",
     "car_references/video01/cabin_camera_r13.py": "a9544b2ca5b7dc390a7f64f3aab90c6326ef4b94a5bb62b93aadda5b50e80684",
+    "car_references/video01/cabin_close_registration_r14.py": "703ff375cdbcb72f59db8d1f6bbcfa1538fb65d457ed9e8ecede75284f12dc94",
     "car_references/video01/cabin_housing_visibility_refinement.py": "1914dadfb6d629fd34d633765314b4f94296a5499b88656d707f14d4409cb1db",
     "car_references/video01/cabin_inner_trim_refinement.py": "d0145db8a8c5c757589c35faefa84a878dd3ae6b76e0db4f3b0b659f959a48d8",
     "car_references/video01/cabin_overhead_refinement.py": "d05c07a87755730ee7f705457ad7fccf3e6f66bdecb707be34d76254ab503016",
@@ -226,7 +242,7 @@
     "car_references/video01/dirty_state_material_refinement.py": "87762f8555ba02e510f6380c83784ebaba3f4a1077a350b30d9ffa0f3068a4b7",
     "car_references/video01/door_fragments_r18.py": "e98226a013bc86e0e3a9e0b70595af94e28dba0c6915f67962be8bedbd94b349",
     "car_references/video01/door_rail_fracture_r20.py": "89c5716e07f699aa32cb30288cd01a0b21a9d018c704dc121e8867e2e9f14240",
-    "car_references/video01/environment.py": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b",
+    "car_references/video01/environment.py": "3a4c40f4a2ef48c42ab8f58d32270ffc1e775c590e575f0d168c23f8ef913a28",
     "car_references/video01/fog_diffuser_r13.py": "3975c88ff7f13552eb39614cce3c76abacf2cb5f0f142714cd380ea201a29b02",
     "car_references/video01/foreground_wheel_bridge_r19.py": "7df9af7c5cb2df7c26e77a30d11cc08132b5fee3d03ee9e08a57da5d29e3224f",
     "car_references/video01/foreground_wheel_contact_r16.py": "88e808e87a04d4e19a5d0753f2e3cec564084ead9c4202daee276b7c2443261d",
@@ -290,7 +306,7 @@
     "car_references/video01/rear_glass_tint_r13.py": "bc1e489a0274a4aceaddce58a2a0eafd4408fad84f9c3cbd760ee42030b4f3d3",
     "car_references/video01/rear_lamp_diffusers_r13.py": "9e389a94d4cb3af7c417ee4f77bf81b99959ca7ee85a9f3ae5c60f4879de402c",
     "car_references/video01/rear_lamp_surface_r13.py": "47ca6f57820e8a9c9252dab939e1229709bf3cea040a9fb279d99d4a221811f3",
-    "car_references/video01/remaining_hand_props.py": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc",
+    "car_references/video01/remaining_hand_props.py": "ccd4f009e0fc40761e1d2a19134e463b10c1d7f1057f504419c6ad64558fc28b",
     "car_references/video01/repair_contacts.py": "b9f75563c65df9336252148aba946dc9873e9ed12137b8275f0738f48b4fcf6f",
     "car_references/video01/repair_state_refinement.py": "668c35910af553af8586a51bbbe48612cd1a6302d1a316a023ac5922db275140",
     "car_references/video01/s24_atmosphere_r19.py": "a35f48b8f81364c3676ca9847440f05a29c0254b792761821ee8ceaa9b864ec4",
@@ -482,6 +498,16 @@
       "scope": "CE phone73\u201376",
       "issue": "Native case color shifts from darker brown73 to muted gray-bronze74/75 and brighter gold76 more visibly than the source. The case logo/specular detail is also more explicit. This is a remaining appearance difference at the small on-screen prop scale; it does not undo the corrected silhouette hold.",
       "severity": "P2"
+    },
+    {
+      "scope": "CN S21 camera/cash revision",
+      "severity": "P2",
+      "issue": "Native roof/visor and facade material pattern differ from the source. Source has illustrated-character occlusion that is intentionally absent in these environment-only plates."
+    },
+    {
+      "scope": "CN S21 camera/cash revision",
+      "severity": "P2",
+      "issue": "Small source camera/pose motion is not represented by this static environment-canary comparison; dense actor sequence review remains required."
     }
   ],
   "actual_visual_coverage": {
@@ -506,6 +532,11 @@
       "path": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
       "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339",
       "previous_gate_file_sha256": "13937982706059640b51a6503d39846181b8054aecf568371467e276bdc80293"
+    },
+    {
+      "path": "car_references/qa/native_optical_co/SOURCE_COMPATIBILITY_REVIEW.json",
+      "sha256": "4b0282b0512a2faaf71a9e4e762c6042b28708dc0255d22e18af5599bf2d1a66",
+      "previous_gate_file_sha256": "405bfcbde65e3bc4936f45ebcb8c68f1eb844a9ea8351074872803da500e29ae"
     }
   ],
   "base_native_frame_manifest_file": "car_references/qa/environment_base_bn/NATIVE623_FRAME_PROVENANCE.json",
@@ -515,5 +546,29 @@
     74,
     75
   ],
-  "current_selection_encoded_full_video": false
+  "current_selection_encoded_full_video": false,
+  "scoped_environment_source_revisions": [
+    {
+      "id": "CN_S21_R14",
+      "changed_frame_range": [
+        456,
+        474
+      ],
+      "actual_ENV_images_reviewed": [
+        456,
+        466,
+        474
+      ],
+      "all_other604_frames_source_equivalent": true,
+      "standalone_all19_new_ENV_images_exist": false,
+      "dense_actor_sequence_review_complete": false,
+      "review_file": "car_references/qa/native_optical_co/CN_S21_ACTUAL_ENVIRONMENT_REVIEW_R01.json",
+      "review_sha256": "d2c73763c0c86c2ac4a57f7a6c3d77106e2e1552d7d6307e32c2315de6ea3d45",
+      "admission": "BOUNDED_ENVIRONMENT_RECIPE_ACCEPTANCE_FOR_ACTOR_CANARIES",
+      "source_compatibility_review_file": "car_references/qa/native_optical_co/SOURCE_COMPATIBILITY_REVIEW.json",
+      "source_compatibility_review_sha256": "4b0282b0512a2faaf71a9e4e762c6042b28708dc0255d22e18af5599bf2d1a66"
+    }
+  ],
+  "native_frame_manifest_is_retained_baseline_with_explicit_scoped_revisions": true,
+  "current_source_all623_standalone_ENV_PNGs_exist": false
 }

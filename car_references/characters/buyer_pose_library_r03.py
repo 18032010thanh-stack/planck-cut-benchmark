@@ -65,6 +65,30 @@ _SUPPORTED_RIM_PRESSURE_PADS_R13 = {405: {'wheel_hand_near': [331.5, 626.0], 'wh
  498: {'wheel_hand_near': [20.0, 556.0]}}
 
 
+# S21 source-interior pressure witnesses under the R14 rigid roof/window/rim
+# camera fit. Source contours and2mm clearance stay unchanged. These are
+# separately verified complete native arm planes, not fingertip landmarks.
+_S21_CLOSE_CABIN_PRESSURE_PADS_R14 = {456: [509.0, 860.0],
+ 457: [511.0, 859.0],
+ 458: [511.5, 860.5],
+ 459: [513.0, 860.5],
+ 460: [513.0, 862.0],
+ 461: [514.0, 862.0],
+ 462: [515.0, 862.0],
+ 463: [515.0, 863.5],
+ 464: [516.0, 863.5],
+ 465: [516.5, 864.0],
+ 466: [517.5, 864.0],
+ 467: [518.0, 864.5],
+ 468: [519.0, 864.5],
+ 469: [519.0, 865.0],
+ 470: [519.0, 865.0],
+ 471: [519.0, 865.0],
+ 472: [519.0, 865.0],
+ 473: [519.0, 865.0],
+ 474: [519.0, 865.0]}
+
+
 def _line(name, path, color, layer, group="head", width=1.0):
     row = stroke(name, path, layer, group, width)
     row["color"] = color
@@ -682,4 +706,17 @@ def get_pose_spec(shot_id, frame):
             "source_artwork_placement_and_native_prop_unchanged": True,
             "full_hand_surface_contact_claimed": False,
             "native_visual_or_motion_pass": False}
+    if shot == "S21":
+        pad=list(_S21_CLOSE_CABIN_PRESSURE_PADS_R14[frame])
+        spec["contact_landmarks_canvas"]["wheel_hand_near_visible"]=pad
+        for contact in spec["native_plane_contacts"]:
+            contact["provenance"]="S21_R14_SOURCE_SKIN_INTERIOR_COMPLETE_ARM_PLANE_UNDER_SOURCE_GUIDED_CABIN_CAMERA"
+        spec["s21_native_pressure_evidence_r14"]={
+            "frame":frame,"source_sha256":SOURCE_SHA256,
+            "camera_revision":"V01_S21_SOURCE_RIM_WINDOW_CAMERA_AND_CASH_R14",
+            "source_artwork_and_placement_unchanged":True,
+            "native_car_geometry_and_contact_clearance_unchanged":True,
+            "source_pressure_marker_canvas":pad,
+            "full_hand_surface_contact_or_metric_anatomy_claimed":False,
+            "native_visual_pass":False,"native_motion_pass":False}
     return spec

@@ -1,0 +1,81 @@
+{
+  "schema": "CAR_CO_SCOPED_S21_ENVIRONMENT_AND_NATIVE_HOST_COMPATIBILITY_R01",
+  "previous_gate_file_sha256": "405bfcbde65e3bc4936f45ebcb8c68f1eb844a9ea8351074872803da500e29ae",
+  "dependency_count_before": 230,
+  "dependency_count_after": 231,
+  "changed_environment_dependencies": {
+    "car_references/infra/display_split_verification.py": {
+      "before": "1802b66043fcb05535b86f8a42afa719f2972ec4b0ae020fba34a5cff2317b02",
+      "after": "fc3b6440bf80e361a087bc2a94122688eab1522971c0af06c11f83ae6da7ce17"
+    },
+    "car_references/video01/cabin_close_registration_r14.py": {
+      "before": null,
+      "after": "703ff375cdbcb72f59db8d1f6bbcfa1538fb65d457ed9e8ecede75284f12dc94"
+    },
+    "car_references/video01/environment.py": {
+      "before": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b",
+      "after": "3a4c40f4a2ef48c42ab8f58d32270ffc1e775c590e575f0d168c23f8ef913a28"
+    },
+    "car_references/video01/remaining_hand_props.py": {
+      "before": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc",
+      "after": "ccd4f009e0fc40761e1d2a19134e463b10c1d7f1057f504419c6ad64558fc28b"
+    }
+  },
+  "image_affecting_environment_range": [
+    456,
+    474
+  ],
+  "all_other604_ordinary_environment_states_unchanged": true,
+  "actual_revised_environment_frames_reviewed": [
+    456,
+    466,
+    474
+  ],
+  "actual_review": {
+    "file": "car_references/qa/native_optical_co/CN_S21_ACTUAL_ENVIRONMENT_REVIEW_R01.json",
+    "sha256": "d2c73763c0c86c2ac4a57f7a6c3d77106e2e1552d7d6307e32c2315de6ea3d45"
+  },
+  "source_scope_evidence": {
+    "file": "car_references/qa/s21_environment_cn/S21_ENVIRONMENT_CANDIDATE_HANDOFF_R14.json",
+    "sha256": "741c0661b431a7c9148bb7ac195b9f777dd2a0f972a669bff9001356ffd8a59f"
+  },
+  "bounded_decision": "ACCEPT_BOUNDED_REVISED_ENVIRONMENT_FOR_S21_NATIVE_ACTOR_CANARIES",
+  "remaining_changed_environment_frames_without_new_standalone_ENV_PNG": [
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473
+  ],
+  "retained_native623_manifest_is_baseline_evidence_not_all_current_revised_S21_pixels": true,
+  "new_full623_environment_video_encoded_or_reviewed": false,
+  "new_S21_dense_motion_or_actor_contact_pass": false,
+  "host_verifier_change": {
+    "changed_functions": [
+      "verify_pass_files",
+      "verify_record"
+    ],
+    "all_other_function_ASTs_identical": true,
+    "purpose": "Bind three actual native S10 passes and helper SHA to immutable producer plan; preserve original scene, palette and final finishing chain.",
+    "ordinary_environment_records_take_unchanged_expected_scope_none_return": true,
+    "no_scene_builder_geometry_material_camera_or_beauty_render_call_changed": true,
+    "legacy_negative_and_native_three_pass_host_tests": 23
+  },
+  "image_or_motion_acceptance_from_build_success": false,
+  "full_film_or_final_acceptance_granted": false,
+  "retained_P2": [
+    "Native roof/visor and facade material pattern differ from the source. Source has illustrated-character occlusion that is intentionally absent in these environment-only plates.",
+    "Small source camera/pose motion is not represented by this static environment-canary comparison; dense actor sequence review remains required."
+  ]
+}

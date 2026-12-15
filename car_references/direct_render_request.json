@@ -1,17 +1,23 @@
 {
-  "request_id": "v01_cn_source_registered_s21_environment_three_canaries",
-  "stage": "env_canary",
+  "request_id": "v01_co_native_optical_and_reviewed_s21_canaries",
+  "stage": "actor_canary",
   "frame_count": 623,
   "frames": [
+    204,
+    453,
+    454,
     456,
     466,
-    474
+    474,
+    475,
+    482,
+    489
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 3,
+  "max_parallel": 9,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 35,
@@ -20,6 +26,33 @@
     "ubuntu-24.04"
   ],
   "chunks": [
+    {
+      "frames": [
+        204
+      ],
+      "timeout_minutes": 55,
+      "frame_reservation_seconds": [
+        1200
+      ]
+    },
+    {
+      "frames": [
+        453
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        454
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
     {
       "frames": [
         456
@@ -46,13 +79,45 @@
       "frame_reservation_seconds": [
         650
       ]
+    },
+    {
+      "frames": [
+        475
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        482
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        489
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
     }
   ],
   "quality_scope": {
-    "purpose": "Actual native S21 environment comparison for source wheel/window/header framing and rigid held cash under the same licensed car geometry. Actor and gate admission remain pending.",
+    "purpose": "One native S10 three-pass optical canary; three S22 strict projection recoveries; three S21 actor canaries after actual ENV review; two missing corrected S20 exposures.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "Exact camera and rigid cash changes456\u2013474 only. Preserve all other604 environment states. Manual header/window pin residual18.0434canvas px remains explicit; cash original projected corners preserved within0.173px. Original ENV gate is intentionally not rebound before actual review. No actor or contact pass from these images."
+  "scope_note": "Preserve every earlier valid producer and original failed-job status. S10 targets/tolerance0.75 unchanged; only constant alpha and original unrefracted native tinted Fresnel sheets supported. S22 keeps two passes and rejects actual foreground unsupported materials; only continuous near-clip/beam proof replaces the false negative-depth projection. S21 source contours/native car/contact clearance unchanged. S20 453 missing and454 obsolete ink are explicitly recovered.",
+  "character_activation": {
+    "mode": "V01_CHARACTER_PRODUCTION",
+    "gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",
+    "gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215"
+  }
 }
