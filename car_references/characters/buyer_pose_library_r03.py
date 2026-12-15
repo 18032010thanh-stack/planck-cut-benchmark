@@ -213,9 +213,10 @@ def s21_body_and_gesture():
         s("S21 buyer free gesture forearm", "M 158 648 L 183 622 L 229 600 L 249 582 L 262 586 L 274 610 L 258 629 L 223 645 L 179 658 Z", "buyer_skin", 7, "gesture_forearm", 3.0),
         s("S21 buyer upward pointing hand", "M 231 597 L 242 584 L 243 571 L 251 562 L 259 567 L 267 579 L 298 536 L 309 532 L 318 541 L 297 573 L 283 590 L 294 600 L 301 612 L 298 626 L 291 633 L 280 636 L 267 631 L 259 620 L 241 628 Z", "buyer_skin_lit", 9, "gesture_hand", 2.7),
         _line("S21 buyer folded fingers", "M 269 603 C 280 600 286 595 285 590 M 268 615 C 280 614 292 606 292 602 M 274 625 C 283 625 296 618 297 614", "ink", 10, "gesture_hand", 1.5),
-        s("S21 buyer continuous foreshortened steering arm", "M -18 659 L 14 690 L 134 803 L 252 844 L 365 865 L 436 860 L 475 847 L 499 825 L 528 815 L 542 836 L 551 868 L 548 950 L 488 934 L 390 912 L 246 900 L 101 887 L 21 842 L -11 809 Z", "buyer_skin", 13, "near_steering_arm", 4.0),
+        s("S21 buyer continuous foreshortened steering arm", "M -18 659 L 14 690 L 134 803 L 252 844 L 365 865 L 436 860 L 475 847 L 499 825 L 528 815 L 542 836 L 522 854 L 503 847 L 503 853 L 520 860 L 548 858 L 551 868 L 548 950 L 488 934 L 390 912 L 246 900 L 101 887 L 21 842 L -11 809 Z", "buyer_skin", 13, "near_steering_arm", 4.0),
         s("S21 buyer steering arm light plane", "M -10 672 L 12 700 L 130 811 L 250 853 L 366 873 L 436 868 L 480 853 L 489 861 L 440 880 L 365 885 L 246 865 L 122 822 L 3 715 Z", "buyer_skin_lit", 14, "near_steering_arm"),
-        _line("S21 buyer visible wheel gripping thumb crease", "M 503 850 L 518 857 L 535 848", "ink", 15, "near_steering_arm", 2.1),
+        # The source F466/F474 thumb gap is an exterior notch in the arm fill.
+        # Its border replaces the former internal V crease.
     ]
 
 
@@ -725,7 +726,9 @@ def get_pose_spec(shot_id, frame):
         spec["s21_native_pressure_evidence_r14"]={
             "frame":frame,"source_sha256":SOURCE_SHA256,
             "camera_revision":"V01_S21_SOURCE_RIM_WINDOW_CAMERA_AND_CASH_R14",
-            "source_artwork_and_placement_unchanged":True,
+            "source_artwork_and_placement_unchanged":False,
+            "source_placement_and_pressure_markers_unchanged":True,
+            "source_hand_outline_revision":"S21_EXTERIOR_THUMB_GAP_R15_PENDING_NATIVE_IMAGE_REVIEW",
             "native_car_geometry_and_contact_clearance_unchanged":True,
             "source_pressure_marker_canvas":pad,
             "full_hand_surface_contact_or_metric_anatomy_claimed":False,

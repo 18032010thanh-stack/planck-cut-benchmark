@@ -1,0 +1,223 @@
+{
+  "schema": "CAR_V01_S21_BOUNDED_THUMB_OUTLINE_CANDIDATE_R15",
+  "status": "SOURCE_REPAIR_READY_FOR_NATIVE_CANARIES",
+  "source_file": "car_references/characters/buyer_pose_library_r03.py",
+  "base_sha256": "56ef927e60b2b13855f98c4f90880f82260777bc050ca6f041fb35c4db59d9e7",
+  "candidate_sha256": "d55ee18d532263da4ee98b6e6285e54b3186513f5bc6a964c8748890231ffeee",
+  "patch_sha256": "3918b4afaf47fdb51e9379d18fdd0f98da8970bab1428dabfcbedc9c0001137b",
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "scope_frames": [
+    456,
+    474
+  ],
+  "actual_source_still_frames_viewed": [
+    466,
+    474
+  ],
+  "actual_native_still_frames_viewed": [
+    474
+  ],
+  "defect": "Existing native F474 has an internal V within a broad solid wedge. Source F466/F474 has an external thumb/rim opening.",
+  "change": "Cut the external notch into the existing continuous arm contour and remove the internal V stroke. All other contour points, palette, layer/group and outline width stay exact.",
+  "preserved": [
+    "All19 source pressure pads",
+    "2mm native contact clearance",
+    "Current S21 camera and car geometry",
+    "Current source placement",
+    "Other S21 body/head/face rows",
+    "All S19/S20/S22/S23 factory outputs"
+  ],
+  "validation": {
+    "isolated_patch_apply": true,
+    "pose_contract_frames_checked": 141,
+    "unchanged_contact_contracts_all_frames": true,
+    "changed_edges_sampled_inside_original_fill": true,
+    "external_gap_points_outside_new_fill": true,
+    "all19_pad_checks": [
+      {
+        "frame": 456,
+        "pad_canvas": [
+          509.0,
+          860.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 4.1882478577972435
+      },
+      {
+        "frame": 457,
+        "pad_canvas": [
+          511.0,
+          859.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 2.5020701488139374
+      },
+      {
+        "frame": 458,
+        "pad_canvas": [
+          511.5,
+          860.5
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 3.698712393898864
+      },
+      {
+        "frame": 459,
+        "pad_canvas": [
+          513.0,
+          860.5
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 3.127587686017421
+      },
+      {
+        "frame": 460,
+        "pad_canvas": [
+          513.0,
+          862.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 4.5146048337294955
+      },
+      {
+        "frame": 461,
+        "pad_canvas": [
+          514.0,
+          862.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 4.1338550284752005
+      },
+      {
+        "frame": 462,
+        "pad_canvas": [
+          515.0,
+          862.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 3.753105223220906
+      },
+      {
+        "frame": 463,
+        "pad_canvas": [
+          515.0,
+          863.5
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 5.14012237093298
+      },
+      {
+        "frame": 464,
+        "pad_canvas": [
+          516.0,
+          863.5
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 4.759372565678685
+      },
+      {
+        "frame": 465,
+        "pad_canvas": [
+          516.5,
+          864.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 5.031336712288895
+      },
+      {
+        "frame": 466,
+        "pad_canvas": [
+          517.5,
+          864.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 4.650586907034602
+      },
+      {
+        "frame": 467,
+        "pad_canvas": [
+          518.0,
+          864.5
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 4.922551053644812
+      },
+      {
+        "frame": 468,
+        "pad_canvas": [
+          519.0,
+          864.5
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 4.6097722286464435
+      },
+      {
+        "frame": 469,
+        "pad_canvas": [
+          519.0,
+          865.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 5.0990195135927845
+      },
+      {
+        "frame": 470,
+        "pad_canvas": [
+          519.0,
+          865.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 5.0990195135927845
+      },
+      {
+        "frame": 471,
+        "pad_canvas": [
+          519.0,
+          865.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 5.0990195135927845
+      },
+      {
+        "frame": 472,
+        "pad_canvas": [
+          519.0,
+          865.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 5.0990195135927845
+      },
+      {
+        "frame": 473,
+        "pad_canvas": [
+          519.0,
+          865.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 5.0990195135927845
+      },
+      {
+        "frame": 474,
+        "pad_canvas": [
+          519.0,
+          865.0
+        ],
+        "inside_repaired_skin": true,
+        "minimum_margin_canvas_px": 5.0990195135927845
+      }
+    ],
+    "minimum_pad_margin_canvas_px": 2.5020701488139374
+  },
+  "native_canary_frames": [
+    456,
+    466,
+    474
+  ],
+  "native1080_canary_preferred": true,
+  "native_geometry_recomputed": false,
+  "new_native_render_executed": false,
+  "new_native_visual_pass": false,
+  "motion_pass": false,
+  "final_video_pass": false,
+  "next_review": "Inspect actual native thumb/rim opening and unbroken forearm at456/466/474, then dense19-frame shot including adjacent cuts. Prior native contact evidence does not certify this revised image."
+}

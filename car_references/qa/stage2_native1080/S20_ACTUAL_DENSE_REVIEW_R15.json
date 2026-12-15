@@ -1,0 +1,128 @@
+{
+  "schema": "CAR_V01_S20_ACTUAL_DENSE_NATIVE_SOURCE_REVIEW_R15",
+  "status": "READY_FOR_NATIVE1080_SHOT_RENDER_WITH_RETAINED_RESIDUALS",
+  "shot_id": "V01_S20",
+  "frames": [
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455
+  ],
+  "selected_frame_count": 33,
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_review_media": {
+    "run_id": "49549813303",
+    "git_sha": "440b23671a233cb0e7571cf5ba987cb986816a88",
+    "artifact_id": 16884715470,
+    "zip_bytes": 714632,
+    "zip_sha256": "5935fb46fea1f93c3325e5216778a43d77e03cef2a63289c0653cef96a3946cc",
+    "video_sha256": "ed2aade0f195af234717c89e82ca47a83abdb5d4a334f0853783cfe34967c65c",
+    "frame_provenance_sha256": "c0ebf9f882477df9de4cc6b542b0b170b13142912927984afc938346f288387a",
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration_seconds": 1.375,
+    "has_audio": false,
+    "zip_crc_checked": true,
+    "media_and_provenance_receipt_hashes_checked": true
+  },
+  "actual_view_scope": {
+    "method": "Video Understanding dense timestamped frames at24fps, every page to next_cursor null",
+    "native_window_seconds": [
+      0,
+      1.375
+    ],
+    "source_window_seconds": [
+      17.625,
+      19.0
+    ],
+    "all33_native_and_source_frames_viewed": true,
+    "display_short_side_px": 540,
+    "audio_listened": false,
+    "adjacent_shots_reviewed": false,
+    "native1080_pixels_reviewed": false,
+    "original_raw33_png_bytes_reverified_locally": false,
+    "raw_png_provenance_basis": "Immutable prior native assembly receipt and per-frame provenance; no new download or reopen of the full raw PNG archives."
+  },
+  "observed": {
+    "rest_to_initial_down_point_change_frame": 435,
+    "held_down_point_change_frame": 437,
+    "terminal_turn_change_frames": [
+      452,
+      454
+    ],
+    "caption_switch_frame": 445,
+    "caption_texts": [
+      "gang just blessed me",
+      "with the whip!"
+    ],
+    "timing_matches_source_body_exposures": true,
+    "buyer_face_and_glasses_visible_entire_shot": true,
+    "continuous_near_elbow_wrist_and_pointing_hand": true,
+    "no_new_closed_transverse_elbow_seam": true,
+    "no_detected_actor_disappearance_or_single_frame_pose_break": true,
+    "owner_foreground_and_cash_fragment_remain_visible": true,
+    "car_and_cabin_occlusion_do_not_hide_required_dialogue_gesture": true
+  },
+  "retained_residuals": [
+    {
+      "priority": "P2",
+      "finding": "Native near hand is broader and less tapered than the source, particularly terminal F454-455. Gesture direction and connectivity remain legible."
+    },
+    {
+      "priority": "P2",
+      "finding": "Owner-side cash is a smaller white fragment than the source, particularly terminal frames; cash is present."
+    },
+    {
+      "priority": "P2",
+      "finding": "Far arm at terminal F454-455 is thinner than source. It stays connected and visible."
+    },
+    {
+      "priority": "FINAL_STYLE_REVIEW",
+      "finding": "Native cap surface and car reflections/road registration differ from source. This bounded actor-motion review does not approve exact material/style or whole-film framing."
+    }
+  ],
+  "recommendation": {
+    "native1080_shot_render_allowed_by_this_bounded_visual_review": true,
+    "preserve_current_source_exposures_and_contacts": true,
+    "render_frames": [
+      423,
+      455
+    ],
+    "no_additional720_still_loop_required_for_reviewed_actor_defects": true,
+    "required_after_render": "Review actual1080 shot and adjacent S19/S21 cuts; include original audio and whole623 film QA."
+  },
+  "shot_actor_readability_review": "ACCEPT_FOR_PRODUCTION_RENDER_WITH_DECLARED_RESIDUALS",
+  "full_video_qa_rounds": 0,
+  "final_video_pass": false,
+  "native1080_visual_pass": false
+}
