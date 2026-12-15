@@ -1,0 +1,160 @@
+"""Render one independent native V02 canary, or report preparation blockers.
+
+Outside Blender:
+  python car_references/video02/render_canary.py --project-root . --frame 0 --preflight-only
+Inside Blender:
+  blender -b --factory-startup -t 4 --python car_references/video02/render_canary.py -- \
+    --project-root . --frame 0 --out work/v02/000000
+
+An actual render requires an explicit placed scene.  Source registration and
+visual review remain pending until the resulting native image is inspected.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+import time
+import traceback
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from environment import FRAME_COUNT, FPS, SOURCE_SHA256, inspect_inputs, sha256_file, build_scene
+
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--project-root', type=Path, required=True)
+    parser.add_argument('--request', default='car_references/video02/canary_request.json')
+    parser.add_argument('--frame', type=int, required=True)
+    parser.add_argument('--out', type=Path)
+    parser.add_argument('--preflight-only', action='store_true')
+    parser.add_argument('--executor-label', choices=['cloud_blender_cpu', 'github_actions_cpu'])
+    args = parser.parse_args(argv)
+    started = time.monotonic()
+    context = inspect_inputs(args.project_root, args.request, args.frame)
+    for name in ['environment.py', 'render_canary.py', 'canary_geometry.py', 'asset_adaptations_r04.py',
+                 'native_actors_r01.py', 'native_curve_geometry_r01.py', 'native_typography_r01.py']:
+        path = Path(__file__).resolve().parent / name
+        context['input_sha256']['car_references/video02/' + name] = sha256_file(path)
+    if context['layout'].get('native_opening_caller'):
+        for name in ['artwork_r01.py', 'v02_passenger_opening_r01.py',
+                     'v02_passenger_opening_r02.py','V02_PASSENGER_OPENING_TRACKS_R02.json']:
+            relative = 'car_references/video02/art/' + name
+            context['input_sha256'][relative] = sha256_file(args.project_root / relative)
+    if context['layout'].get('native_typography'):
+        for name in ['LuckiestGuy-Regular.ttf','LuckiestGuy-LICENSE.txt','Montserrat_700Bold.ttf','Montserrat-OFL.txt']:
+            relative='car_references/video02/fonts/'+name
+            context['input_sha256'][relative]=sha256_file(args.project_root/relative)
+    summary = {key: context[key] for key in ['schema', 'ready_to_render', 'frame', 'blockers', 'input_sha256', 'visual_review_complete', 'final_video_pass']}
+    if args.preflight_only:
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0 if context['ready_to_render'] else 2
+    if not context['ready_to_render']:
+        raise ValueError('V02 canary is not yet configured: ' + '; '.join(context['blockers']))
+    if args.out is None:
+        raise ValueError('--out is required for an actual native canary render')
+    if args.executor_label is None:
+        raise ValueError('--executor-label must identify the actual native execution environment')
+    if args.executor_label == 'github_actions_cpu' and os.environ.get('GITHUB_ACTIONS') != 'true':
+        raise ValueError('GitHub Actions execution cannot be claimed outside its actual runner')
+    import bpy
+    output = args.out.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    blend_path = output / f'frame_{args.frame:06d}.blend'
+    png_path = output / f'frame_{args.frame:06d}.png'
+    receipt_path = output / 'frame_record.json'
+    if any(path.exists() for path in [blend_path, png_path, receipt_path]):
+        raise FileExistsError('Use a fresh canary output directory; previous evidence is preserved')
+    receipt = {
+        'schema': 'CAR_VIDEO_02_NATIVE_CANARY_RECEIPT_R01',
+        'status': 'STARTED', 'video': 'V02', 'source_sha256': SOURCE_SHA256,
+        'source_frame_count': FRAME_COUNT, 'frame': args.frame, 'fps': FPS,
+        'purpose': 'V02_ENVIRONMENT_CANARY', 'input_sha256': context['input_sha256'],
+        'shot_id': context['shot'].get('id'), 'blender_version': bpy.app.version_string,
+        'blender_build_hash': bpy.app.build_hash.decode('ascii'),
+        'execution_environment': args.executor_label.upper(),
+        'github_actions_run_id': os.environ.get('GITHUB_RUN_ID') if args.executor_label == 'github_actions_cpu' else None,
+        'source_registration_reviewed': context['layout'].get('source_registration_reviewed') is True,
+        'missing_layers': context['request'].get('missing_layers_for_environment_canary', []),
+        'visual_review_complete': False, 'motion_contact_review_complete': False,
+        'complete_sequence_review_complete': False, 'environment_gate_pass': False,
+        'production_actors': False, 'final_video_pass': False,
+    }
+    # Preserve the exact current code/configuration bytes before construction.
+    # Asset payloads remain separately pinned; copies are not substituted for
+    # source records. Later camera revisions cannot erase this candidate's input.
+    for relative, digest in context['input_sha256'].items():
+        if '/assets/' in relative:
+            continue
+        original = args.project_root.resolve() / relative
+        if sha256_file(original) != digest:
+            raise ValueError('Input changed between preflight and native scene construction: ' + relative)
+        snapshot = output / 'source_snapshot' / relative
+        snapshot.parent.mkdir(parents=True, exist_ok=True)
+        snapshot.write_bytes(original.read_bytes())
+    write_json(receipt_path, receipt)
+    try:
+        scene, imported = build_scene(context)
+        receipt['imported_assets'] = imported
+        if scene.get('v02_native_actor_receipt_json'):
+            receipt['purpose'] = 'V02_INTEGRATED_OPENING_CALLER_CANARY'
+            receipt['native_actor'] = json.loads(scene['v02_native_actor_receipt_json'])
+            receipt['actor_content_included'] = True
+            receipt['missing_layers'] = [x for x in receipt['missing_layers'] if x not in ('actors','production actors')]
+        receipt['native_geometry_adaptations'] = json.loads(scene.get('v02_native_geometry_receipts_json', '[]'))
+        if scene.get('v02_native_typography_receipt_json'):
+            receipt['native_typography']=json.loads(scene['v02_native_typography_receipt_json'])
+            receipt['missing_layers']=[x for x in receipt['missing_layers'] if x not in ('title','dialogue','title and dialogue','title and dialogue overlays')]
+        scene.render.filepath = str(png_path)
+        bpy.ops.file.pack_all()
+        bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
+        blend_sha = sha256_file(blend_path)
+        bpy.ops.wm.open_mainfile(filepath=str(blend_path))
+        reopened = bpy.context.scene
+        if reopened.get('v02_source_sha256') != SOURCE_SHA256 or reopened.frame_current != args.frame:
+            raise ValueError('Actual reopened canary scene lost its V02 frame/source binding')
+        if (reopened.render.resolution_x, reopened.render.resolution_y, reopened.render.resolution_percentage,
+            reopened.cycles.samples, reopened.render.threads, reopened.render.engine) != (720, 1280, 100, 32, 4, 'CYCLES'):
+            raise ValueError('Actual reopened canary scene changed its controlled rendering profile')
+        if json.loads(reopened['v02_input_hashes_json']) != context['input_sha256']:
+            raise ValueError('Actual reopened scene lost its input hash binding')
+        receipt['build_save_reopen_seconds'] = round(time.monotonic() - started, 6)
+        receipt['actual_individual_scene_save_reopen'] = True
+        receipt['blend'] = {'file': blend_path.name, 'sha256': blend_sha, 'bytes': blend_path.stat().st_size}
+        receipt['render_profile'] = {'width': 720, 'height': 1280, 'samples': 32, 'threads': 4, 'engine': 'CYCLES', 'device': reopened.cycles.device,
+                                     'denoiser': reopened.cycles.denoiser, 'seed': reopened.cycles.seed, 'adaptive_threshold': reopened.cycles.adaptive_threshold}
+        render_start = time.monotonic()
+        bpy.ops.render.render(write_still=True)
+        receipt['render_seconds'] = round(time.monotonic() - render_start, 6)
+        actual_image = bpy.data.images.load(str(png_path), check_existing=False)
+        dimensions = list(actual_image.size)
+        bpy.data.images.remove(actual_image)
+        if dimensions != [720, 1280]:
+            raise ValueError('Actual decoded native PNG has unexpected dimensions')
+        receipt['png'] = {'file': png_path.name, 'sha256': sha256_file(png_path), 'bytes': png_path.stat().st_size,
+                          'width': dimensions[0], 'height': dimensions[1], 'source': 'ACTUAL_BLENDER_NATIVE_RENDER'}
+        receipt['status'] = 'NATIVE_CANARY_RENDERED_UNREVIEWED'
+        receipt['technical_render_complete'] = True
+    except Exception as exc:
+        receipt['status'] = 'FAILED_CANARY_EVIDENCE_PRESERVED'
+        receipt['technical_render_complete'] = False
+        receipt['error'] = {'type': type(exc).__name__, 'message': str(exc)}
+        receipt['traceback'] = traceback.format_exc()
+        raise
+    finally:
+        receipt['total_seconds'] = round(time.monotonic() - started, 6)
+        write_json(receipt_path, receipt)
+    print(json.dumps({'status': receipt['status'], 'frame': args.frame, 'receipt': str(receipt_path),
+                      'png': str(png_path), 'total_seconds': receipt['total_seconds']}, indent=2))
+    return 0
+
+
+if __name__ == '__main__':
+    args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    raise SystemExit(main(args))

@@ -1,0 +1,1093 @@
+{
+  "schema": "CAR_VIDEO_02_SHOTS_R01",
+  "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+  "fps": 24,
+  "frame_count": 1086,
+  "width": 1080,
+  "height": 1920,
+  "boundary_convention": "zero-based inclusive; timestamps frame/24",
+  "status": "OBSERVED_BOUNDARIES_FOR_NATIVE_IMPLEMENTATION_NOT_FILM_QA",
+  "review_scope": "All52 initial numeric cut candidates visually checked on both adjacent source frames; false positives rejected. Additional F585\u2013593 dense view identified the missed whip transition. Interior exposure/motion remains to be registered densely where needed.",
+  "false_cut_candidates_reviewed": [
+    90,
+    341,
+    344,
+    353,
+    354,
+    376,
+    377,
+    378,
+    551,
+    557,
+    672,
+    923,
+    931,
+    967
+  ],
+  "transitions": [
+    {
+      "id": "V02_T24_25",
+      "kind": "HORIZONTAL_WHIP_BLUR",
+      "frame_start": 586,
+      "frame_end": 589,
+      "last_clear_outgoing": 585,
+      "last_outgoing_identity": 588,
+      "first_incoming_identity": 589,
+      "first_clear_incoming": 590,
+      "title_remains_sharp": true,
+      "source_pixels_as_production_texture": false,
+      "native_transition_pass": false
+    }
+  ],
+  "model_identity_limits": {
+    "main_car": "Toyota MarkII JZX100 inferred from visible badges/silhouette; asset fit still pending",
+    "opening_car": "white BMW coupe; exact generation unconfirmed; do not force a candidate identity",
+    "locomotive": "rounded-nose black diesel with orange/yellow bands; exact model unconfirmed"
+  },
+  "whole_video_qa_rounds": 0,
+  "environment_gate_pass": false,
+  "shots": [
+    {
+      "id": "V02_S01",
+      "frame_start": 0,
+      "frame_end": 29,
+      "environment_family": "industrial_opening",
+      "camera_description": "Front three-quarter white coupe with open hood",
+      "action": "Red hoodie passenger asks for a ride beside smoking engine bay.",
+      "roles": [
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "white_opening_coupe",
+        "engine_smoke"
+      ],
+      "cut_evidence": {
+        "before_frame": null,
+        "after_frame": 0,
+        "reviewed": true,
+        "method": "Opening frame inspected by pipeline agent"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S02",
+      "frame_start": 30,
+      "frame_end": 67,
+      "environment_family": "industrial_opening",
+      "camera_description": "Wider roadside view across the intersection and steel bridge",
+      "action": "Pink sedan drifts in behind the white car and passenger.",
+      "roles": [
+        "passenger_red_hoodie",
+        "driver_anime"
+      ],
+      "props": [
+        "white_opening_coupe",
+        "pink_sedan",
+        "tire_smoke"
+      ],
+      "cut_evidence": {
+        "before_frame": 29,
+        "after_frame": 30,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S03",
+      "frame_start": 68,
+      "frame_end": 82,
+      "environment_family": "industrial_opening",
+      "camera_description": "Very low view beside white car front fender",
+      "action": "Pink sedan approaches and stops beside the white car.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "white_opening_coupe",
+        "pink_sedan",
+        "tire_smoke"
+      ],
+      "cut_evidence": {
+        "before_frame": 67,
+        "after_frame": 68,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S04",
+      "frame_start": 83,
+      "frame_end": 101,
+      "environment_family": "pink_cabin",
+      "camera_description": "Passenger-side seat view toward entry aperture",
+      "action": "Red hoodie passenger climbs into the magenta bucket seat; F90 is a drawing/pose change within this shot.",
+      "roles": [
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "pink_sedan",
+        "magenta_bucket_seat",
+        "door_aperture"
+      ],
+      "cut_evidence": {
+        "before_frame": 82,
+        "after_frame": 83,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S05",
+      "frame_start": 102,
+      "frame_end": 126,
+      "environment_family": "pink_cabin",
+      "camera_description": "Front three-quarter view of right-hand driver",
+      "action": "Anime driver holds smartphone and drinks from a cup, then lowers the cup.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "steering_wheel",
+        "phone",
+        "drink_cup",
+        "magenta_bucket_seat"
+      ],
+      "cut_evidence": {
+        "before_frame": 101,
+        "after_frame": 102,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S06",
+      "frame_start": 127,
+      "frame_end": 149,
+      "environment_family": "pink_cabin",
+      "camera_description": "Close dashboard, right-hand steering and footwell",
+      "action": "Analog gauge needle rises and shoe operates a pedal.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "analog_cluster",
+        "steering_wheel",
+        "pedals"
+      ],
+      "cut_evidence": {
+        "before_frame": 126,
+        "after_frame": 127,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S07",
+      "frame_start": 150,
+      "frame_end": 174,
+      "environment_family": "pink_cabin",
+      "camera_description": "Passenger seated three-quarter close-up",
+      "action": "Passenger is thrown sideways by acceleration; expression and bracing arms change.",
+      "roles": [
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "magenta_bucket_seat",
+        "cabin"
+      ],
+      "cut_evidence": {
+        "before_frame": 149,
+        "after_frame": 150,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S08",
+      "frame_start": 175,
+      "frame_end": 193,
+      "environment_family": "urban_billboard",
+      "camera_description": "Low side close-up of rear wheel and pink body",
+      "action": "Rear wheel spins and tire smoke grows as the car accelerates.",
+      "roles": [],
+      "props": [
+        "pink_sedan",
+        "rear_wheel",
+        "tire_smoke"
+      ],
+      "cut_evidence": {
+        "before_frame": 174,
+        "after_frame": 175,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S09",
+      "frame_start": 194,
+      "frame_end": 204,
+      "environment_family": "urban_billboard",
+      "camera_description": "Exterior front three-quarter view across street",
+      "action": "Pink sedan rotates across skid marks in front of the Rotate Rings billboard.",
+      "roles": [
+        "driver_anime",
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "pink_sedan",
+        "billboard",
+        "skid_marks",
+        "tire_smoke"
+      ],
+      "cut_evidence": {
+        "before_frame": 193,
+        "after_frame": 194,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S10",
+      "frame_start": 205,
+      "frame_end": 216,
+      "environment_family": "pink_cabin",
+      "camera_description": "Frontal cabin view behind steering wheel",
+      "action": "Driver stays focused on cup and phone while passenger tumbles rearward, with legs briefly raised.",
+      "roles": [
+        "driver_anime",
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "steering_wheel",
+        "phone",
+        "drink_cup",
+        "magenta_bucket_seats"
+      ],
+      "cut_evidence": {
+        "before_frame": 204,
+        "after_frame": 205,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S11",
+      "frame_start": 217,
+      "frame_end": 228,
+      "environment_family": "urban_billboard",
+      "camera_description": "Exterior three-quarter skid view",
+      "action": "Pink sedan slides past the billboard and exits camera-right.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "pink_sedan",
+        "billboard",
+        "skid_marks",
+        "tire_smoke"
+      ],
+      "cut_evidence": {
+        "before_frame": 216,
+        "after_frame": 217,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S12",
+      "frame_start": 229,
+      "frame_end": 284,
+      "environment_family": "pink_cabin",
+      "camera_description": "Driver POV with tall smartphone in front of Toyota steering",
+      "action": "Native ring-game screen and finger input while the road rushes past.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "phone",
+        "native_ring_game",
+        "steering_wheel",
+        "analog_cluster"
+      ],
+      "cut_evidence": {
+        "before_frame": 228,
+        "after_frame": 229,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S13",
+      "frame_start": 285,
+      "frame_end": 298,
+      "environment_family": "pink_cabin",
+      "camera_description": "High view over driver shoulder",
+      "action": "Driver reclines with phone and drink while steering/dashboard remain visible.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "phone",
+        "drink_cup",
+        "steering_wheel",
+        "magenta_bucket_seat"
+      ],
+      "cut_evidence": {
+        "before_frame": 284,
+        "after_frame": 285,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S14",
+      "frame_start": 299,
+      "frame_end": 318,
+      "environment_family": "pink_cabin",
+      "camera_description": "Rear passenger between the two seatbacks",
+      "action": "Passenger grips a seatback and warns the driver to watch the road.",
+      "roles": [
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "magenta_bucket_seats",
+        "rear_bench"
+      ],
+      "cut_evidence": {
+        "before_frame": 298,
+        "after_frame": 299,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S15",
+      "frame_start": 319,
+      "frame_end": 337,
+      "environment_family": "pink_cabin",
+      "camera_description": "Frontal driver view behind wheel, passenger behind",
+      "action": "Driver smiles then closes eyes while holding phone and cup; passenger remains worried.",
+      "roles": [
+        "driver_anime",
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "phone",
+        "drink_cup",
+        "steering_wheel",
+        "magenta_bucket_seats"
+      ],
+      "cut_evidence": {
+        "before_frame": 318,
+        "after_frame": 319,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S16",
+      "frame_start": 338,
+      "frame_end": 351,
+      "environment_family": "urban_palm_road",
+      "camera_description": "Rear tracking view of pink sedan",
+      "action": "Hero car accelerates toward three other racing cars along a palm-lined road.",
+      "roles": [
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "pink_sedan",
+        "race_car_orange",
+        "race_car_magenta",
+        "race_car_silver_blue"
+      ],
+      "cut_evidence": {
+        "before_frame": 337,
+        "after_frame": 338,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S17",
+      "frame_start": 352,
+      "frame_end": 379,
+      "environment_family": "urban_palm_road",
+      "camera_description": "Low lateral tracking view of three adjacent sports cars",
+      "action": "Orange coupe, magenta roadster and silver-blue coupe race side by side.",
+      "roles": [],
+      "props": [
+        "race_car_orange",
+        "race_car_magenta",
+        "race_car_silver_blue"
+      ],
+      "cut_evidence": {
+        "before_frame": 351,
+        "after_frame": 352,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S18",
+      "frame_start": 380,
+      "frame_end": 400,
+      "environment_family": "urban_palm_road",
+      "camera_description": "High overhead road view",
+      "action": "Pink hero passes the cluster of three racing cars.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "pink_sedan",
+        "race_car_orange",
+        "race_car_magenta",
+        "race_car_silver_blue"
+      ],
+      "cut_evidence": {
+        "before_frame": 379,
+        "after_frame": 380,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S19",
+      "frame_start": 401,
+      "frame_end": 441,
+      "environment_family": "pink_cabin",
+      "camera_description": "Close red hoodie passenger leaning between seats",
+      "action": "Passenger speaks with changing facial expressions while holding a seatback.",
+      "roles": [
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "magenta_bucket_seats",
+        "phone"
+      ],
+      "cut_evidence": {
+        "before_frame": 400,
+        "after_frame": 401,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S20",
+      "frame_start": 442,
+      "frame_end": 471,
+      "environment_family": "urban_palm_road",
+      "camera_description": "Exterior road-level approach beside red semi-truck",
+      "action": "Pink sedan squeezes beside the large moving truck and trailer; smoke follows.",
+      "roles": [],
+      "props": [
+        "red_semi_tractor",
+        "red_box_trailer",
+        "pink_sedan",
+        "tire_smoke"
+      ],
+      "cut_evidence": {
+        "before_frame": 441,
+        "after_frame": 442,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S21",
+      "frame_start": 472,
+      "frame_end": 526,
+      "environment_family": "urban_palm_road",
+      "camera_description": "Road-level front approach becoming an underbody view",
+      "action": "Truck approaches and overturns across the road; exact collision/rotation trajectory needs dense motion registration.",
+      "roles": [],
+      "props": [
+        "red_semi_tractor",
+        "red_box_trailer",
+        "pink_sedan"
+      ],
+      "cut_evidence": {
+        "before_frame": 471,
+        "after_frame": 472,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S22",
+      "frame_start": 527,
+      "frame_end": 545,
+      "environment_family": "urban_palm_road",
+      "camera_description": "Elevated rear view of three racing cars and overturning truck",
+      "action": "The trailer sweeps across the road into the three-car cluster.",
+      "roles": [],
+      "props": [
+        "red_semi_tractor",
+        "red_box_trailer",
+        "race_car_orange",
+        "race_car_magenta",
+        "race_car_silver_blue"
+      ],
+      "cut_evidence": {
+        "before_frame": 526,
+        "after_frame": 527,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S23",
+      "frame_start": 546,
+      "frame_end": 567,
+      "environment_family": "urban_palm_road",
+      "camera_description": "Low frontal tracking view of pink sedan",
+      "action": "Hero leaves a large orange fireball and dark smoke behind.",
+      "roles": [
+        "driver_anime",
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "pink_sedan",
+        "native_explosion",
+        "smoke"
+      ],
+      "cut_evidence": {
+        "before_frame": 545,
+        "after_frame": 546,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S24",
+      "frame_start": 568,
+      "frame_end": 588,
+      "environment_family": "urban_palm_road",
+      "camera_description": "Close rear view through the sedan rear window",
+      "action": "Passenger is visible between magenta seatbacks. Horizontal whip blur starts F586; outgoing scene remains through F588.",
+      "roles": [
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "pink_sedan",
+        "magenta_bucket_seats"
+      ],
+      "cut_evidence": {
+        "before_frame": 567,
+        "after_frame": 568,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S25",
+      "frame_start": 589,
+      "frame_end": 635,
+      "environment_family": "pink_cabin_desert",
+      "camera_description": "Driver POV with phone, dashboard and desert road",
+      "action": "Incoming cabin is blurred at F589, clean at F590. Driver plays the ring game while passing traffic.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "phone",
+        "native_ring_game",
+        "steering_wheel",
+        "analog_cluster",
+        "passing_traffic"
+      ],
+      "cut_evidence": {
+        "before_frame": 588,
+        "after_frame": 589,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S26",
+      "frame_start": 636,
+      "frame_end": 697,
+      "environment_family": "desert_railway",
+      "camera_description": "Moving side view across industrial desert and railway",
+      "action": "Power pylons, tracks, low structures and road traffic sweep past; blue passing vehicle at F672 is not a cut.",
+      "roles": [],
+      "props": [
+        "power_pylons",
+        "railway",
+        "industrial_hangars",
+        "passing_blue_vehicle",
+        "diesel_train"
+      ],
+      "cut_evidence": {
+        "before_frame": 635,
+        "after_frame": 636,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S27",
+      "frame_start": 698,
+      "frame_end": 738,
+      "environment_family": "pink_exterior_desert",
+      "camera_description": "Side tracking at rear passenger window",
+      "action": "Red hoodie passenger looks toward the approaching train and changes to a worried expression.",
+      "roles": [
+        "passenger_red_hoodie",
+        "driver_anime"
+      ],
+      "props": [
+        "pink_sedan",
+        "magenta_bucket_seats",
+        "utility_poles"
+      ],
+      "cut_evidence": {
+        "before_frame": 697,
+        "after_frame": 698,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S28",
+      "frame_start": 739,
+      "frame_end": 771,
+      "environment_family": "desert_railway",
+      "camera_description": "Tracking view beside approaching locomotive",
+      "action": "Rounded black diesel locomotive with orange/yellow stripes pulls silver coaches along tracks.",
+      "roles": [],
+      "props": [
+        "diesel_locomotive",
+        "silver_passenger_coaches",
+        "railway",
+        "power_pylons"
+      ],
+      "cut_evidence": {
+        "before_frame": 738,
+        "after_frame": 739,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S29",
+      "frame_start": 772,
+      "frame_end": 799,
+      "environment_family": "desert_road",
+      "camera_description": "Low rear three-quarter tracking view of pink sedan",
+      "action": "Hero drives rapidly toward the crossing over coarse road/ground.",
+      "roles": [
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "pink_sedan",
+        "utility_poles"
+      ],
+      "cut_evidence": {
+        "before_frame": 771,
+        "after_frame": 772,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S30",
+      "frame_start": 800,
+      "frame_end": 828,
+      "environment_family": "pink_cabin_desert",
+      "camera_description": "Side view of reclining anime driver",
+      "action": "Driver types on phone with both hands; hair streams upward/backward and legs are reclined.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "phone",
+        "magenta_bucket_seat",
+        "steering_wheel"
+      ],
+      "cut_evidence": {
+        "before_frame": 799,
+        "after_frame": 800,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S31",
+      "frame_start": 829,
+      "frame_end": 855,
+      "environment_family": "desert_railway",
+      "camera_description": "Wide view across crossing approach",
+      "action": "Train approaches through the pylons toward the crossing.",
+      "roles": [],
+      "props": [
+        "diesel_locomotive",
+        "silver_passenger_coaches",
+        "railway",
+        "power_pylons"
+      ],
+      "cut_evidence": {
+        "before_frame": 828,
+        "after_frame": 829,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S32",
+      "frame_start": 856,
+      "frame_end": 870,
+      "environment_family": "pink_cabin_desert",
+      "camera_description": "Rear passenger framed between front seatbacks",
+      "action": "Passenger braces with both hands and clenches teeth; cup is visible below.",
+      "roles": [
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "magenta_bucket_seats",
+        "drink_cup"
+      ],
+      "cut_evidence": {
+        "before_frame": 855,
+        "after_frame": 856,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S33",
+      "frame_start": 871,
+      "frame_end": 895,
+      "environment_family": "desert_railway",
+      "camera_description": "Wide-angle forward view from locomotive nose",
+      "action": "Pink car jumps/crosses ahead of the locomotive at the road crossing.",
+      "roles": [],
+      "props": [
+        "diesel_locomotive",
+        "pink_sedan",
+        "railway_crossing",
+        "power_pylons"
+      ],
+      "cut_evidence": {
+        "before_frame": 870,
+        "after_frame": 871,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S34",
+      "frame_start": 896,
+      "frame_end": 921,
+      "environment_family": "desert_railway",
+      "camera_description": "Low stationary view toward the road crossing",
+      "action": "Pink sedan races across the foreground, then silver train coaches pass behind.",
+      "roles": [],
+      "props": [
+        "pink_sedan",
+        "silver_passenger_coaches",
+        "railway_crossing"
+      ],
+      "cut_evidence": {
+        "before_frame": 895,
+        "after_frame": 896,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S35",
+      "frame_start": 922,
+      "frame_end": 940,
+      "environment_family": "town_road",
+      "camera_description": "Frontal close view through tilted windshield",
+      "action": "Driver remains on the phone while the rear passenger lurches between seatbacks as the car turns.",
+      "roles": [
+        "driver_anime",
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "pink_sedan",
+        "phone",
+        "magenta_bucket_seats"
+      ],
+      "cut_evidence": {
+        "before_frame": 921,
+        "after_frame": 922,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S36",
+      "frame_start": 941,
+      "frame_end": 965,
+      "environment_family": "town_road",
+      "camera_description": "Very low road-center view toward town intersection",
+      "action": "Pink sedan slides into view; red hoodie passenger is thrown up/out of the cabin.",
+      "roles": [
+        "driver_anime",
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "pink_sedan",
+        "town_buildings",
+        "utility_lines"
+      ],
+      "cut_evidence": {
+        "before_frame": 940,
+        "after_frame": 941,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S37",
+      "frame_start": 966,
+      "frame_end": 994,
+      "environment_family": "town_road",
+      "camera_description": "Street-side three-quarter view following the car",
+      "action": "Passenger rotates above the moving car while it passes houses; this is a real camera cut, unlike F967 motion.",
+      "roles": [
+        "driver_anime",
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "pink_sedan",
+        "houses",
+        "tree"
+      ],
+      "cut_evidence": {
+        "before_frame": 965,
+        "after_frame": 966,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S38",
+      "frame_start": 995,
+      "frame_end": 1013,
+      "environment_family": "pink_cabin_town",
+      "camera_description": "Reclined driver POV over phone and center console",
+      "action": "Phone shows game completion; shoes rest on dashboard, with animated Rotate Rings graphic.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "phone",
+        "native_ring_game_success",
+        "dashboard",
+        "native_game_logo"
+      ],
+      "cut_evidence": {
+        "before_frame": 994,
+        "after_frame": 995,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S39",
+      "frame_start": 1014,
+      "frame_end": 1061,
+      "environment_family": "pink_cabin_town",
+      "camera_description": "Side close-up of anime driver in magenta seat",
+      "action": "Driver celebrates, lowers phone and looks around with a question; bilingual captions and game logo/icon change.",
+      "roles": [
+        "driver_anime"
+      ],
+      "props": [
+        "phone",
+        "magenta_bucket_seat",
+        "native_game_logo"
+      ],
+      "cut_evidence": {
+        "before_frame": 1013,
+        "after_frame": 1014,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    },
+    {
+      "id": "V02_S40",
+      "frame_start": 1062,
+      "frame_end": 1085,
+      "environment_family": "town_road",
+      "camera_description": "Exterior side view of parked/moving-off pink sedan and tree",
+      "action": "Red hoodie passenger hangs upside down from the tree beside the pink car.",
+      "roles": [
+        "passenger_red_hoodie"
+      ],
+      "props": [
+        "pink_sedan",
+        "tree",
+        "houses"
+      ],
+      "cut_evidence": {
+        "before_frame": 1061,
+        "after_frame": 1062,
+        "reviewed": true,
+        "method": "Actual adjacent frames through VideoTool"
+      },
+      "camera_registration_status": "PENDING_NATIVE_CANARY",
+      "role_exposure_status": "ROLE_PRESENCE_OBSERVED_NOT_EVERY_FRAME_ARTWORK_ACCEPTANCE",
+      "native_visual_pass": false,
+      "native_motion_pass": false
+    }
+  ]
+}

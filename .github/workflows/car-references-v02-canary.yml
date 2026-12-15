@@ -1,0 +1,143 @@
+name: Car V02 native opening motion
+
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/video02/canary_dispatch.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: car-v02-native-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    container:
+      image: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - id: opening-00
+            frames: "0,1,2"
+          - id: opening-01
+            frames: "3,4,5"
+          - id: opening-02
+            frames: "6,7,9"
+          - id: opening-03
+            frames: "10,11,12"
+          - id: opening-04
+            frames: "13,14,15"
+          - id: opening-05
+            frames: "16,17,18"
+          - id: opening-06
+            frames: "19,20,21"
+          - id: opening-07
+            frames: "22,23,24"
+          - id: opening-08
+            frames: "25,26,27"
+          - id: opening-09
+            frames: "28,29"
+    steps:
+      - name: Bootstrap the pinned Noble render container
+        run: |
+          set -euo pipefail
+          test "${GITHUB_ACTIONS:-}" = true
+          test "$(id -u)" = 0
+          test -f /.dockerenv
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          test "$VERSION_CODENAME" = noble
+          test "$(dpkg --print-architecture)" = amd64
+          test -f /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          car_noble_sources=$(mktemp /tmp/car-noble-bootstrap.XXXXXX.sources)
+          trap 'rm -f -- "$car_noble_sources"' EXIT
+          # The minimal image has no CA bundle yet. These public HTTP archive
+          # indexes/packages retain mandatory Ubuntu GPG signature checks.
+          # Existing setup_dependencies then uses its unchanged HTTPS sources.
+          cat > "$car_noble_sources" <<'SOURCES'
+          Types: deb
+          URIs: http://archive.ubuntu.com/ubuntu
+          Suites: noble noble-updates
+          Components: main universe
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+          Types: deb
+          URIs: http://security.ubuntu.com/ubuntu
+          Suites: noble-security
+          Components: main universe
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          SOURCES
+          car_apt_options=(-o "Dir::Etc::sourcelist=$car_noble_sources" -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
+          apt-get "${car_apt_options[@]}" update -qq
+          apt-get "${car_apt_options[@]}" install -y --no-install-recommends \
+            ca-certificates curl git sudo python3 python-is-python3 nodejs xz-utils zstd \
+            libx11-6 libxext6 libxxf86vm1 libxfixes3 libxi6 libxrender1 \
+            libxrandr2 libxcursor1 libxinerama1 libsm6 libice6 libxkbcommon0 \
+            libwayland-client0 libwayland-cursor0 libdecor-0-0 \
+            libfontconfig1 libfreetype6 libglib2.0-0t64 libdbus-1-3 \
+            libegl-mesa0 libgl1-mesa-dri libglx-mesa0 libgl1 libgomp1
+          /usr/bin/python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
+          node --version
+          git --version
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Trust only the explicit checked-out repository for the root container
+        run: |
+          set -euo pipefail
+          test "$PWD" = "$GITHUB_WORKSPACE"
+          test -d "$GITHUB_WORKSPACE/.git"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: /github/home/.cache/dreamhouse/blender-4.3.2-linux-x64
+          key: car-refs-blender-4.3.2-4da1c956-noble-github-home-v2
+      - run: bash car_references/infra/setup_blender.sh
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: car_references/video02/assets
+          key: car-v02-native-assets-${{ hashFiles('car_references/video02/asset_manifest.json') }}
+      - name: Prepare licensed native inputs and render explicit source exposures
+        env:
+          V02_FRAME_LIST: ${{ matrix.frames }}
+          V02_CHUNK_ID: ${{ matrix.id }}
+        run: python car_references/video02/run_canary_chunk.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-v02-native-images-${{ github.run_id }}-${{ matrix.id }}
+          path: v02_output/**/frame_*.png
+          if-no-files-found: warn
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-v02-native-records-${{ github.run_id }}-${{ matrix.id }}
+          path: |
+            v02_output/**/*.json
+            v02_output/**/*.log
+            v02_output/**/source_snapshot
+          if-no-files-found: warn
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-v02-native-key-scenes-${{ github.run_id }}-${{ matrix.id }}
+          path: |
+            v02_output/F000007/*.blend
+            v02_output/F000029/*.blend
+          if-no-files-found: ignore
+          retention-days: 90
