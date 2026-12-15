@@ -21,10 +21,21 @@ jobs:
           key: dreamhouse-blender-4.3.2-4da1c956-linux-x64
       - run: sudo apt-get update -qq && sudo apt-get install -y libegl1 libopengl0
       - run: bash infra/setup_blender.sh
-      - run: |
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           sudo apt-get install -y ffmpeg libcairo2 >/dev/null
           pip install -q cairosvg==2.7.1 Pillow
           python astra_ink/cels.py
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/16671879948/zip > prev.zip
+          echo "60ed1bd5669e7988661d8c84c1b01c6b87a2c29d5c793c4c97281276b5d7e259  prev.zip" | sha256sum -c -
+          python - <<'PY'
+          import zipfile,json
+          z=zipfile.ZipFile('prev.zip')
+          print('CONTENT', [n for n in z.namelist() if n.endswith(('.mp4','delivery_receipt.json','0155.png'))][:25])
+          r=json.loads(z.read('delivery_receipt.json'))['variants']['V2']
+          print('PICTURE',str(r['picture_master'])[:420],list(r.keys()))
+          PY
           mkdir delivery
           python - <<'PY'
           from pathlib import Path
@@ -53,7 +64,7 @@ jobs:
           s.view_settings.view_transform='Standard'
           e=s.sequence_editor_create()
           e.sequences.new_effect('Paper','COLOR',channel=1,frame_start=1,frame_end=600).color=(.45,.49,.51)
-          for a,b in [(249,262)]:
+          for a,b in [(1,599)]:
               clip=e.sequences.new_image('Astra '+str(a),os.path.abspath('delivery/F%04d.png'%a),channel=2,frame_start=a)
               for i in range(a+1,b+1): clip.elements.append('F%04d.png'%i)
               clip.frame_final_duration=b-a+1
@@ -62,7 +73,7 @@ jobs:
           bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('delivery/Astra.blend'),relative_remap=True)
           s.render.resolution_percentage=50
           s.render.image_settings.file_format='PNG'
-          for f in range(249,263):
+          for f in range(1,600):
               s.frame_set(f)
               s.render.filepath=os.path.abspath('review/%04d.png'%f)
               bpy.ops.render.render(write_still=True)
@@ -70,10 +81,11 @@ jobs:
           mkdir review
           blender -b --factory-startup --python-exit-code 1 -P edit.py > edit.log || { tail -30 edit.log; exit 1; }
           ffmpeg -loglevel error -framerate 24 -pattern_type glob -i 'review/*.png' -pix_fmt yuv420p -crf 16 delivery/motion.mp4
+          cp -r vectors delivery/
           python - <<'PY'
           from PIL import Image
           import io,base64
-          for row,fs in enumerate([[249,251,253,256],[250,251,252,253],[251,252,253,254]]):
+          for row,fs in enumerate([[7,45,57,100],[263,283,304,352],[395,421,439,588],[336,515,589,599]]):
               im=Image.new('RGB',(4*180,320))
               for i,f in enumerate(fs): im.paste(Image.open('review/%04d.png'%f).resize((180,320)),(i*180,0))
               stream=io.BytesIO()
@@ -83,6 +95,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: astra-kneel-${{ github.run_id }}
+          name: astra-cels-${{ github.run_id }}
           path: delivery
           retention-days: 30
