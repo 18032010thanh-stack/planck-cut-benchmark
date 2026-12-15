@@ -90,7 +90,7 @@ def prepare_railway(scene, context):
             if index == 0:
                 continue
             rows.append(clone_native_instance(scene, context, 'V02 rail prototype', 'V02 native rail segment %03d' % index,
-                                             [rail_x, y, 0], 0, 1))
+                                             [rail_x, y, cfg.get('track_origin_z_m', 0)], 0, 1))
     if cfg.get('crossing'):
         asphalt = material('V02 crossing asphalt', (.11, .105, .095), roughness=.9)
         cube('V02 actual crossing road', (0, 0, .018), (440, 12, .035), asphalt)
