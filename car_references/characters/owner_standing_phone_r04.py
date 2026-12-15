@@ -18,7 +18,7 @@ SOURCE_SHA256="f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92"
 # Actual source skin pixels that also strike the unchanged native prop.
 # Original outer-finger landmarks miss at these exact source exposures.
 # This changes pressure witnesses only; it does not move or redraw the hand.
-_SUPPORTED_CONTACT_PADS_R11 = {70: [270.25, 529.5], 72: [273.25, 533.0], 73: [276.75, 534.5], 76: [296.5, 541.0]}
+_SUPPORTED_CONTACT_PADS_R11 = {70: [270.25, 529.5], 72: [273.25, 533.0], 73: [276.75, 534.5], 74: [274.75, 533.5], 75: [274.75, 533.5], 76: [296.5, 541.0]}
 
 AVAILABLE_CANONICAL_FRAMES=[73,78,84,92,93]
 _BODIES={73:standing_phone_body73,78:body78,84:body84,92:body92,93:body93}

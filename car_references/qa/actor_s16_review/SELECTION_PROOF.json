@@ -1,0 +1,57 @@
+{
+  "schema": "CAR_S16_NATIVE40_SELECTION_PREPARATION_R01",
+  "producer_frame_counts": {
+    "BX": 21,
+    "CB": 3,
+    "CD": 16
+  },
+  "exact_native_record_selection_count": 40,
+  "original_failed_jobs_retained": [
+    {
+      "group": "BX",
+      "job_id": "v01-001-000297-000300",
+      "selected_frames": [
+        297
+      ],
+      "policy": "KEEP_FAILED_JOB_VALIDATE_ONLY_SELECTED_NATIVE_ACTOR_FRAMES"
+    },
+    {
+      "group": "BX",
+      "job_id": "v01-002-000301-000304",
+      "selected_frames": [
+        301,
+        302
+      ],
+      "policy": "KEEP_FAILED_JOB_VALIDATE_ONLY_SELECTED_NATIVE_ACTOR_FRAMES"
+    },
+    {
+      "group": "BX",
+      "job_id": "v01-003-000305-000308",
+      "selected_frames": [
+        305
+      ],
+      "policy": "KEEP_FAILED_JOB_VALIDATE_ONLY_SELECTED_NATIVE_ACTOR_FRAMES"
+    },
+    {
+      "group": "BX",
+      "job_id": "v01-008-000325-000328",
+      "selected_frames": [
+        325
+      ],
+      "policy": "KEEP_FAILED_JOB_VALIDATE_ONLY_SELECTED_NATIVE_ACTOR_FRAMES"
+    }
+  ],
+  "coverage_ledger_sha256": "08463865bb2593ff91f3d87333ce1523ee2eeeb9d2b81a0bce4f756fe64d6b56",
+  "original_source_plans": {
+    "BX": "0d52e5835ff1f7bd2f0cbbf6d5d621308b1a56992e08b8a9a9ecaa3cb5080dc3",
+    "CB": "546c571a496f1255aa0da47fbfd51b1e7ac96fc5ce74f89a2849bb7df81410a5",
+    "CD": "de1d35ca958ffa960688307e79c623de07c1611bf2d0c9047abc48620329c379"
+  },
+  "integration_sha256": "85b08201829a25c4cbc9a3d21ca4e1599645cfbbcf9aeef90540fbd853bf30fd",
+  "selected_artifact_archive_bytes": 207652683,
+  "selected_artifact_count": 33,
+  "local_bulk_png_download_required": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "complete623_sequence": false
+}

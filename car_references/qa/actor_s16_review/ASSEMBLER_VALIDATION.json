@@ -1,0 +1,70 @@
+{
+  "schema": "CAR_NATIVE_ACTOR_ASSEMBLER_TARGETED_HOST_VALIDATION_R01",
+  "status": "PASS",
+  "assembler_sha256": "907a46a19b27749edd3f1595711c8e2444ba8bf3775181bd5d44d8af09498ed6",
+  "integration_sha256": "85b08201829a25c4cbc9a3d21ca4e1599645cfbbcf9aeef90540fbd853bf30fd",
+  "cases": [
+    {
+      "case": "BX_original_plan_gate_scope",
+      "result": "PASS",
+      "plan_sha256": "0d52e5835ff1f7bd2f0cbbf6d5d621308b1a56992e08b8a9a9ecaa3cb5080dc3"
+    },
+    {
+      "case": "CB_original_plan_gate_scope",
+      "result": "PASS",
+      "plan_sha256": "546c571a496f1255aa0da47fbfd51b1e7ac96fc5ce74f89a2849bb7df81410a5"
+    },
+    {
+      "case": "CD_original_plan_gate_scope",
+      "result": "PASS",
+      "plan_sha256": "de1d35ca958ffa960688307e79c623de07c1611bf2d0c9047abc48620329c379"
+    },
+    {
+      "case": "actual_BX297_partial_job_valid_native_png",
+      "result": "PASS",
+      "native_png_sha256": "521edce1b321821f64a9f4b62b4f17b52ea4042afa11c2aad7429c2244ca3b50",
+      "original_job_remains_failed": true
+    },
+    {
+      "case": "actual_png_missing",
+      "result": "CORRECTLY_REJECTED",
+      "reason": "Actual selected native PNG is unavailable"
+    },
+    {
+      "case": "wrong_actual_native_png_same_profile",
+      "result": "CORRECTLY_REJECTED",
+      "reason": "Actual selected native PNG size/hash/profile mismatch"
+    },
+    {
+      "case": "failed_job_without_explicit_partial_admission",
+      "result": "CORRECTLY_REJECTED",
+      "reason": "Partial actor recovery must preserve the exact original failed job and selected scope"
+    },
+    {
+      "case": "original_module_hash_mismatch",
+      "result": "CORRECTLY_REJECTED",
+      "reason": "Original display module bytes differ from the producer plan"
+    },
+    {
+      "case": "missing_last_S16_frame",
+      "result": "CORRECTLY_REJECTED",
+      "reason": "Exactly the declared consecutive native timeline is required; no gaps or substitutions"
+    },
+    {
+      "case": "shot_clip_relabelled_full623",
+      "result": "CORRECTLY_REJECTED",
+      "reason": "Exactly the declared consecutive native timeline is required; no gaps or substitutions"
+    },
+    {
+      "case": "different_shot_range_not_authorized",
+      "result": "CORRECTLY_REJECTED",
+      "reason": "Only the explicit consecutive40-frame S16 diagnostic clip is supported"
+    }
+  ],
+  "native_beauty_rendered_by_test": false,
+  "original_failed_job_relabelled": false,
+  "all40_native_downloads_still_checked_by_github_assembly": true,
+  "visual_pass": false,
+  "motion_pass": false,
+  "full623_actor_pass": false
+}
