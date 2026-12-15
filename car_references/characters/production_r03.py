@@ -331,6 +331,9 @@ def build_actors(scene,result,frame):
                 "cash_behind_hand_camera_depth_m":_depth(scene,point)-_depth(scene,hand),
                 "surface_triangle_verified":False,"contact_pass":False})
         receipt["contact_bindings"] = contacts
+        if spec.get("post_binding_source_layers")=="S22_F497_F498_F496_OUTSIDE_BODY_LAYERS_R17":
+            from .s22_departure_layers_r17 import bind
+            contacts.append(bind(scene,drawing,spec))
         if binding.get("held_cash_actor_depth"):
             receipt["held_cash_actor_depth"] = binding["held_cash_actor_depth"]
         if binding.get("source_crop_actor_depth"):

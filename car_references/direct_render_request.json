@@ -1,55 +1,19 @@
 {
-  "request_id": "v01_s08_r16_remaining38_after_actual_six_native_review",
+  "request_id": "v01_s22_actual_rim_and_outside_arm_497_498_r17_native1080",
   "stage": "final",
   "frame_count": 623,
   "frames": [
-    142,
-    143,
-    145,
-    146,
-    147,
-    150,
-    151,
-    152,
-    154,
-    155,
-    156,
-    157,
-    158,
-    159,
-    160,
-    161,
-    162,
-    163,
-    164,
-    165,
-    166,
-    167,
-    168,
-    169,
-    170,
-    171,
-    172,
-    173,
-    174,
-    175,
-    176,
-    177,
-    179,
-    180,
-    181,
-    182,
-    183,
-    184
+    497,
+    498
   ],
   "width": 1080,
   "height": 1920,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 10,
+  "max_parallel": 2,
   "save_blend": true,
-  "chunk_size": 4,
-  "render_timeout_minutes": 60,
+  "chunk_size": 1,
+  "render_timeout_minutes": 40,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -57,168 +21,32 @@
   "chunks": [
     {
       "frames": [
-        142,
-        143,
-        145,
-        146
+        497
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        700,
-        700,
-        700,
-        700
+        1000
       ]
     },
     {
       "frames": [
-        147,
-        150,
-        151,
-        152
+        498
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        700,
-        700,
-        700,
-        700
-      ]
-    },
-    {
-      "frames": [
-        154,
-        155,
-        156,
-        157
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        700,
-        700,
-        700,
-        700
-      ]
-    },
-    {
-      "frames": [
-        158,
-        159,
-        160,
-        161
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        700,
-        700,
-        700,
-        700
-      ]
-    },
-    {
-      "frames": [
-        162,
-        163,
-        164,
-        165
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        700,
-        700,
-        700,
-        700
-      ]
-    },
-    {
-      "frames": [
-        166,
-        167,
-        168,
-        169
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        700,
-        700,
-        700,
-        700
-      ]
-    },
-    {
-      "frames": [
-        170,
-        171,
-        172,
-        173
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        700,
-        700,
-        700,
-        700
-      ]
-    },
-    {
-      "frames": [
-        174,
-        175,
-        176,
-        177
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        700,
-        700,
-        700,
-        700
-      ]
-    },
-    {
-      "frames": [
-        179,
-        180,
-        181,
-        182
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        700,
-        700,
-        700,
-        700
-      ]
-    },
-    {
-      "frames": [
-        183,
-        184
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        700,
-        700
+        1000
       ]
     }
   ],
   "character_activation": {
     "mode": "V01_CHARACTER_PRODUCTION",
-    "gate_file": "car_references/qa/stage2_native1080/S08_R16_DENSE_CANDIDATE_ENVIRONMENT_GATE.json",
-    "gate_id": "V01_S08_R16_ENVIRONMENT_DENSE_CANDIDATE_ADMISSION"
+    "gate_file": "car_references/qa/stage2_native1080/LATE_SCOPES_ENVIRONMENT_GATE_R16.json",
+    "gate_id": "V01_LATE_SCOPES_NATIVE1080_AFTER_S08_R16_20261215"
   },
   "quality_scope": {
-    "purpose": "38remainingnative1080candidateframes afteractualsixcanaryreview; frameexactcrossfade andfull44motionQA pending",
+    "purpose": "Two corrective native1080 frames; actual rim contact and physical exterior arm plane repaired. Preserve accepted494495496499. Actual images/densejoins notyetpassed.",
     "native_visual_pass": false,
     "native_motion_pass": false,
-    "whole_video_QA_rounds": 0,
-    "preserve_completed_frames": [
-      144,
-      148,
-      149,
-      153,
-      178,
-      185
-    ]
+    "whole_video_QA_rounds": 0
   }
 }

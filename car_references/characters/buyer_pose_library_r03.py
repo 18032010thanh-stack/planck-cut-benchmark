@@ -718,6 +718,24 @@ def get_pose_spec(shot_id, frame):
             "source_artwork_placement_and_native_prop_unchanged": True,
             "full_hand_surface_contact_claimed": False,
             "native_visual_or_motion_pass": False}
+    if shot == "S22" and frame in (497,498):
+        spec["post_binding_source_layers"]="S22_F497_F498_F496_OUTSIDE_BODY_LAYERS_R17"
+    if shot == "S22" and frame == 497:
+        # The original visible hook had no real rim overlap. A bounded source
+        # wrist reconstruction in variants moves only that hook 24 canvas units;
+        # both witnesses remain inside their visible native skin contours.
+        spec["contact_landmarks_canvas"].update({"wheel_hand_far": [81., 488.],
+                                                  "wheel_hand_near": [61., 564.]})
+        for contact in spec["native_plane_contacts"]:
+            contact["provenance"] = "S22_F497_R17_VISIBLE_SKIN_INTERIOR_ACTUAL_RIM_WITNESS"
+        spec["contact_pad_evidence_r17"] = {
+            "scope_frame": 497, "far_hook_translation_canvas": [24., 0.],
+            "far_forearm_join_and_shoulder_unchanged": True,
+            "near_hand_contours_unchanged": True,
+            "actual_native_rim_and_camera_unchanged": True,
+            "source_inference": "Bounded visible wrist registration to the original licensed rim; hidden anatomy is not recovered.",
+            "contact_clearance_m": .002, "whole_hand_contact_pass": False,
+            "native_visual_pass": False, "native_motion_pass": False}
     if shot == "S21":
         pad=list(_S21_CLOSE_CABIN_PRESSURE_PADS_R14[frame])
         spec["contact_landmarks_canvas"]["wheel_hand_near_visible"]=pad

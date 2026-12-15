@@ -414,8 +414,11 @@ def s22_departure_body(frame):
     """
     s = shape
     if frame == 497:
+        # R17: the visible hook moves 24 canvas units toward the unchanged
+        # actual rim. Forearm join/shoulder, source expression and all other
+        # frames are retained; the source inference is explicit in the receipt.
         return [
-            s("S22 F497 far steering arm", "M 248 503 L 191 498 L 122 485 L 65 473 C 45 468 31 474 27 484 L 25 498 L 30 502 L 34 491 L 40 484 L 47 485 L 47 496 L 53 499 L 62 490 L 120 503 L 188 523 L 239 538 Z", "buyer_skin", 4, "far_steering_arm", 2.6),
+            s("S22 F497 far steering arm", "M 248 503 L 191 498 L 122 485 L 89 473 C 69 468 55 474 51 484 L 49 498 L 54 502 L 58 491 L 64 484 L 71 485 L 71 496 L 77 499 L 86 490 L 120 503 L 188 523 L 239 538 Z", "buyer_skin", 4, "far_steering_arm", 2.6),
             s("S22 F497 torso", "M 251 520 L 285 515 L 326 507 L 340 523 L 340 552 L 319 589 L 275 603 L 214 593 L 216 557 Z", "buyer_shirt", 6, "body", 3.0),
             s("S22 F497 shoulder opening", "M 283 540 C 302 540 320 555 322 574 L 307 604 L 279 605 L 251 583 L 259 553 Z", "ink", 7, "body"),
             s("S22 F497 neck", "M 251 511 L 295 514 L 314 509 L 311 522 L 284 533 L 258 529 Z", "buyer_skin", 8, "neck", 1.7),
