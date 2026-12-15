@@ -1,3 +1,7 @@
+## BX — S16 R07 full40 native production motion
+
+Actual BS image comparisons support R07 production admission over293–332. The new explicit production gate consumes the existing genuine ENV_PASS, pinned image/geometry evidence and unchanged source/limits; method diagnostics remain separate and the historical R05 path remains intact. Render all40 new production frames in ten4-frame chunks for dense motion QA; no40-frame motion or whole-film pass is asserted before review.
+
 ## BW — F241 native display split recovery
 
 BS241 failed before beauty because the aggregate screen/depth box conservatively overlapped background glass. Read-only examination of its exact saved scene proves all1997 unsupported-material triangles outside or behind the actual curve envelopes;37 require a continuous support-plane proof. This retains the complete Bezier/bevel bounds and existing margins, and does not support foreground transmission. Retry onlyF241; no other accepted pixels rerendered. Production39-frame split remains separate pending actual recovery.

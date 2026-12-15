@@ -1,0 +1,124 @@
+{
+  "schema": "CAR_BS_S16_R07_CONTINUOUS_HOLD_ACTUAL_NATIVE_CANARY_REVIEW",
+  "decision": "RETAIN_CONTINUOUS_R07_AND_ADVANCE_TO_FULL_S16_PRODUCTION_MOTION_REVIEW",
+  "blocking_new_visual_defects_found": [],
+  "reviewer": "visual_review actual source/native inspection",
+  "BS_run_id": 49519339168,
+  "BS_head_sha": "74c0c76223a1443dfbb1e7280ff8e8ccbebd8563",
+  "new_BS_full_frame_pairs_actually_viewed": [
+    293,
+    294,
+    308,
+    310,
+    317,
+    331,
+    332
+  ],
+  "contact_pairs_actually_viewed": [
+    293,
+    294,
+    308,
+    309,
+    310,
+    317,
+    331,
+    332
+  ],
+  "consecutive_native_windows_actually_viewed": [
+    [
+      293,
+      294
+    ],
+    [
+      308,
+      309,
+      310
+    ],
+    [
+      331,
+      332
+    ]
+  ],
+  "BP309_reused_native_png_sha256": "da77136b375212945a94cc38af3f30fe07ff9587b796c8898cbef71ac0e7b31f",
+  "new_BS309_render_claimed": false,
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "image_findings": [
+    "All7 new BS stills retain readable fingers and a closed continuous wrist/cuff. No new visible open seam, palm collapse, sleeve coverage of fingers, car intrusion or detached elbow appears in stated coverage. The native heel/outer-edge supported pose matches the accepted BP309 behavior.",
+    "Opening293\u2013294 reveals a stable contact pose during the fade.",
+    "Actual308\u2013BP309\u2013310 contact crops keep consistent finger contour, cuff band, heel position and elbow, without an isolated309 pose switch.",
+    "F317 and closing331\u2013332 retain a closed wrist and clear fingers. No late sleeve creep or new contact pop is visible in these canaries; the final pair fades coherently."
+  ],
+  "retained_P2": [
+    {
+      "finding": "Palm remains narrower and more upright than the broad diagonal source palm. Native arm/elbow contour is more angular and cuff band more explicit. This is the same visible reconstruction compromise as BP309, not source-exact broad-palm contact.",
+      "additional_isolated_redesign_recommended": false
+    },
+    {
+      "finding": "Existing S16 flare/haze, reflections and late dusk colour differences remain in the separately admitted environment P2 list."
+    }
+  ],
+  "actual_native_receipt_summary": {
+    "records": 8,
+    "new_BS": 7,
+    "reused_BP": 1,
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 32,
+    "hand_car_triangle_intersections": 0,
+    "unexplained_or_car_camera_occlusions": 0,
+    "source_cuff_exceptions_used": 0,
+    "cloth_car_intersections": 0,
+    "palette_all_roles_within_tolerance": true,
+    "projected_area_fraction_range": [
+      0.7506824860785145,
+      0.7583503897802596
+    ],
+    "minimum_transverse_width_fraction": 0.7541865353281682,
+    "heel_clearance_m_range": [
+      0.0006998984190527294,
+      0.0007001189078853917
+    ],
+    "producer_diagnostic_flags_preserved": true,
+    "producer_character_method_pass_remains_false": true,
+    "producer_record_status_unchanged": "RENDERED_NOT_VISUALLY_REVIEWED"
+  },
+  "all40_numeric_scope": "Separately pinned read-only native geometry under original cameras covers293\u2013332. It supports the continuous recipe but does not count as40 rendered visual frames.",
+  "next_action": "Admit the same frozen continuous R07 recipe through the existing actor-production gate, retain exact mesh/occlusion guards, and render F293\u2013332 production for dense actual motion review. No further isolated F309 microiteration is recommended.",
+  "acceptance_limits": {
+    "all40_rendered_image_or_motion_pass": false,
+    "intervening_unrendered_frames_claimed_visually_seen": false,
+    "normal_speed_playback_claimed": false,
+    "full_actor_film_pass": false,
+    "audio_listened": false,
+    "production_gate_modified_by_this_review": false,
+    "new_hidden_anatomy_or_skeleton_requirement": false
+  },
+  "evidence": [
+    {
+      "path": "scratch/qa/r07_hold/bs_native_review/BS_REVIEW_BOARDS.json",
+      "sha256": "957d33471476aa743bc053989e7b4434845a8f0c459661e818acf5a4475e1620"
+    },
+    {
+      "path": "scratch/qa/r07_hold/bs_native_review/BS_NATIVE_RECEIPT_VERIFICATION.json",
+      "sha256": "bedafea459a01925eb53bb323f1e83516f81d528e87140a9c5032d47c7dbe6e0"
+    },
+    {
+      "path": "scratch/qa/r07_hold/R07_HOLD_ALL40_NATIVE_GEOMETRY_PROOF.json",
+      "sha256": "1ba150392ef1965ee7a88f28471121c995e4f0104b91e72178bf12df6c8f8a5a"
+    },
+    {
+      "path": "scratch/qa/r07_hold/R07_CANONICAL_TAPER_PROOF.json",
+      "sha256": "6e912a72ec24815c5851391a75560be2207e27509729d8872235a6b9e553c294"
+    },
+    {
+      "path": "scratch/qa/r07_seam/native_review/BP_F309_R07_ACTUAL_VISUAL_REVIEW.json",
+      "sha256": "07cde8e579dcce8978c75c08b3148650020d970e735c68ad9513e26b7de1df36"
+    },
+    {
+      "path": "scratch/qa/r07_hold/BS_DOWNLOAD_VERIFIED.json",
+      "sha256": "56a375d025aaff66d66d28f2667e6c5a5cb77bf8d8c3751d0ae1c6862638026b"
+    }
+  ]
+}

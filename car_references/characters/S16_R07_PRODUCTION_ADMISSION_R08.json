@@ -1,0 +1,35 @@
+{
+  "schema": "CAR_V01_S16_R07_PRODUCTION_ADMISSION_R08",
+  "admission_id": "V01_S16_R07_BS_REVIEWED_CONTINUOUS_CONTACT_293_332",
+  "status": "ADMITTED_TO_NATIVE_PRODUCTION_MOTION_RENDER_NOT_FINAL_QA",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "frame_range": [
+    293,
+    332
+  ],
+  "shot_id": "V01_S16",
+  "actor_id": "owner",
+  "drawing_id": "owner_s16_rear_seated_touch",
+  "environment_gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215",
+  "environment_gate_sha256": "3f20271156b7d25b3dd5dfd4755ad86abf3b6bdbd16284f126dd95aa54edabaf",
+  "contact_recipe_sha256": "3b2b771696d3baafa75c3839659c42564af120cdd25b32448a3923ee92e5162a",
+  "evidence_sha256": {
+    "car_references/qa/s16_r07_admission/BS_S16_ACTUAL_NATIVE_CANARY_REVIEW.json": "6e773202098afdf65767ff0cc9e733832f9b2cdf558c1833ba3e595ed2b7c570",
+    "car_references/qa/s16_r07_admission/R07_HOLD_ALL40_NATIVE_GEOMETRY_PROOF.json": "1ba150392ef1965ee7a88f28471121c995e4f0104b91e72178bf12df6c8f8a5a"
+  },
+  "implementation_sha256": {
+    "car_references/characters/OWNER_SEATED_SOURCE_TRACKS_R03.json": "e6533e405c1c914c9e346825b67fc47d4628712883e1e1ed2bdb7050455c8e3c",
+    "car_references/characters/owner_seated_r03.py": "5918c92865b9798b1e98ee7611b6d00a1707f96f785ec0b32fa85ae7e3ec7537",
+    "car_references/characters/owner_seated_tracks_r03.py": "a4c49e94ed8769e2f4ac018c438624c2b5c6479c5a40ae88962f4096569c3995",
+    "car_references/characters/production_r03.py": "a4b04b83c483e4bd3bf8221e91923c40b68619f716c75aea050ab638b4119dca",
+    "car_references/characters/s16_r07_production_admission_r08.py": "d40ab912bbfb8d50ad741f32f42eb3186341a71b242b521323de2c48d0c6480a",
+    "car_references/characters/seated_panel_articulation_r04.py": "550459dcea5f31d7585e9bd2dc36097258b39a65a3e5625bda64f2aa0dda7a05",
+    "car_references/characters/seated_wrist_cloth_r07.py": "ba6b9dde8c5c59a8e2b8ccc912e3829664ed64f2007a724f5f49470d0b36d6bb"
+  },
+  "full40_rendered_motion_pass": false,
+  "final_actor_film_pass": false,
+  "historical_unadmitted_R05_path_retained": true,
+  "diagnostic_entry_remains_separate": true,
+  "geometry_readability_contact_limits_changed": false,
+  "production_admission_basis": "Actual BS seven-frame native source comparison plus explicit BP309 reuse and all40 private native geometry proof. Root adopted this bounded recommendation; production40 motion is the next required review."
+}

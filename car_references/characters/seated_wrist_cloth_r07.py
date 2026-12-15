@@ -33,14 +33,23 @@ def _refine_triangles(vertices,faces):
         if len(vertices)>75000:raise RuntimeError('Wrist cloth bounded refinement exceeded vertex budget')
     raise RuntimeError('Wrist cloth bounded refinement did not converge')
 
-def finish_wrist(scene,drawing,configuration,placement):
+def finish_wrist(scene,drawing,configuration,placement,*,production_admission=None):
     import bpy,math
     from .seated_panel_articulation_r04 import _matrix,_canvas,_source_world,_flat,_copy_flags
     from mathutils import Matrix,Vector
     from mathutils.bvhtree import BVHTree
     from car_references.characters.native_candidate import _point
-    if not 293<=scene.frame_current<=332 or drawing.root.get('pose_diagnostic_only') is not True:
-        raise RuntimeError('R07 wrist cloth finish is scoped to the S16 source-hold method candidate')
+    if not 293<=scene.frame_current<=332:
+        raise RuntimeError('R07 wrist cloth finish is restricted to the reviewed S16 interval')
+    if drawing.root.get('pose_diagnostic_only') is True:
+        if production_admission is not None:
+            raise RuntimeError('Method wrist geometry cannot consume production admission')
+    else:
+        from .s16_r07_production_admission_r08 import validate_drawing
+        verified=validate_drawing(drawing,scene.frame_current,
+                                  configuration['readable_rigid_hand']['method_heel_support_r07'])
+        if production_admission is None or production_admission!=verified:
+            raise RuntimeError('Production wrist geometry needs its explicit reviewed admission')
     lower=configuration['forearm_group'];hand=configuration['hand_group']
     group=drawing.groups[lower]
     inverse_rigid=_matrix(list(group['rigid_source_art_transform'])).inverted()
@@ -127,7 +136,9 @@ def finish_wrist(scene,drawing,configuration,placement):
             checked.append(obj.name)
         finally:ev.to_mesh_clear()
     return {'schema':'S16_TERMINAL_SLEEVE_NATIVE_DEPTH_FINISH_R07',
-        'cloth_finish_only':True,'method_frame_range':[293,332],'frame':int(scene.frame_current),'records':records,
+        'cloth_finish_only':True,'source_frame_range':[293,332],'frame':int(scene.frame_current),'records':records,
+        'execution_scope':'PRODUCTION_ADMITTED' if production_admission else 'DIAGNOSTIC_METHOD',
+        'production_admission_id':production_admission['admission_id'] if production_admission else None,
         'hand_plane_normal_world':list(normal),'target_behind_hand_plane_m':.001,
         'full_weight_longitudinal_canvas':2.,'zero_weight_longitudinal_canvas':8.,
         'longitudinal_space':'CANONICAL_SOURCE_CANVAS_UNITS_AFTER_MEASURED_SIMILARITY',

@@ -246,6 +246,10 @@ def build_actors(scene,result,frame):
     for role,spec,binding in prepared:
         drawing,receipt = build_native_pose(scene,frame,role["actor_id"],spec["drawing_id"],
             spec,binding["depth_m"],spec["measured_placement"],gate["environment_gate_id"])
+        if shot_id == "V01_S16":
+            from .s16_r07_production_admission_r08 import attach
+            receipt["s16_r07_production_admission"] = attach(
+                scene,drawing,spec,gate,frame,shot_id,role["actor_id"])
         contacts = []
         if binding["kind"]=="NATIVE_GROUNDED_VERTICAL_ART_PLANE":
             from .grounded_actor_plane_r03 import bind

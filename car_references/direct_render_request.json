@@ -1,42 +1,224 @@
 {
-  "request_id": "v01_bw_s12_f241_native_display_split_recovery",
-  "stage": "env_canary",
+  "request_id": "v01_bx_s16_r07_full40_production_motion",
+  "stage": "actor_motion",
   "frame_count": 623,
   "frames": [
-    241
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 1,
+  "max_parallel": 10,
   "save_blend": true,
-  "chunk_size": 1,
+  "chunk_size": 4,
   "render_timeout_minutes": 35,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
   ],
+  "character_activation": {
+    "mode": "V01_CHARACTER_PRODUCTION",
+    "gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",
+    "gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215"
+  },
   "chunks": [
     {
       "frames": [
-        241
+        293,
+        294,
+        295,
+        296
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        950
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        297,
+        298,
+        299,
+        300
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        301,
+        302,
+        303,
+        304
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        305,
+        306,
+        307,
+        308
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        309,
+        310,
+        311,
+        312
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        313,
+        314,
+        315,
+        316
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        317,
+        318,
+        319,
+        320
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        321,
+        322,
+        323,
+        324
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        325,
+        326,
+        327,
+        328
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        329,
+        330,
+        331,
+        332
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Actual F241 native color split recovery using strict complete-curve support-plane separation from background glass.",
-    "production_actors": false,
-    "native_visual_pass": false,
+    "purpose": "First complete40-frame native production motion of the actually reviewed S16 R07 contact and cuff integration.",
+    "production_actors": true,
     "native_motion_pass": false,
-    "whole_video_QA_rounds": 0
+    "whole_video_QA_rounds": 0,
+    "final_pass": false
   },
-  "scope_note": "Original actor and environment geometry/camera/material state unchanged. Every unsupported triangle is outside or strictly behind every actual conservative curve support envelope. Original margins, opacity and state restoration guards retained. Method only; no production extension.",
-  "character_method_diagnostic_frames": [
-    241
-  ]
+  "scope_note": "Explicit S16 R07 production admission from actual BS seven-frame image review, BP309 reuse and all40 native geometry evidence. Diagnostic-only historical pixels are not relabelled; all40 new native frames include legitimate actor production and finishing. Source poses, timing, camera, geometry and readability thresholds remain exact."
 }

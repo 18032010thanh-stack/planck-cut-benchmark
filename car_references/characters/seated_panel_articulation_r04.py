@@ -696,6 +696,12 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     rotation=Matrix.Rotation(math.radians(policy['rotation_about_car_up_degrees']),4,axis)
     heel_support=_method_heel_support_r07(
         policy,spec['placement_evidence']['frame'],drawing.root.get('pose_diagnostic_only') is True)
+    production_heel_admission=None
+    if drawing.root.get('s16_r07_production_admission_json') is not None:
+        from .s16_r07_production_admission_r08 import validate_drawing
+        production_heel_admission=validate_drawing(drawing,spec['placement_evidence']['frame'],
+                                                   policy['method_heel_support_r07'])
+        heel_support=policy['method_heel_support_r07']
     contact_placement=heel_support or _method_contact_placement_r06(
         policy,spec['placement_evidence']['frame'],drawing.root.get('pose_diagnostic_only') is True)
     if contact_placement:
@@ -851,7 +857,8 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     wrist_cloth_finish=None
     if heel_support:
         from .seated_wrist_cloth_r07 import finish_wrist
-        wrist_cloth_finish=finish_wrist(scene,drawing,configuration,placement)
+        wrist_cloth_finish=finish_wrist(scene,drawing,configuration,placement,
+                                        production_admission=production_heel_admission)
     full_scene=(_whole_scene_hand_r07(scene,drawing,hand,owner,evaluated,heel_camera_samples)
                 if heel_support else None)
     receipt={'schema':('CAR_S16_CONTINUOUS_HEEL_SUPPORT_R07' if heel_support else
@@ -878,7 +885,9 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     if contact_placement:
         receipt['declared_rigid_contact_placement']=contact_placement
         if not heel_support:receipt['actual_heel_and_finger_pressure_pads']=pressure_pads
-        receipt['diagnostic_research_only']=True
+        receipt['diagnostic_research_only']=production_heel_admission is None
+        if production_heel_admission:
+            receipt['explicit_production_admission']=production_heel_admission
         receipt['production_activation_implied']=False
     if heel_support:
         receipt['actual_outer_edge_proximity_not_claimed_contact']=receipt.pop('actual_pressure_edge_contact')
