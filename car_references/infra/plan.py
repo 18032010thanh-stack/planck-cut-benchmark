@@ -64,14 +64,14 @@ def validate_request(request: dict) -> dict:
         if (not isinstance(method, list) or not method
                 or any(type(v) is not int for v in method)
                 or method != sorted(set(method))
-                or not set(method).issubset({116, 309, 534, 546, 558, 573, 576, 622})
+                or not set(method).issubset({116, 293, 309, 317, 332, 534, 546, 558, 573, 576, 622})
                 or not set(method).issubset(frames)
                 or request["stage"] != "env_canary"
                 or request.get("save_blend") is not True
                 or request.get("audit_mode") or request.get("native_shot_overrides")
                 or set(method).intersection(request.get("component_probe_frames", []))
                 or set(method).intersection(request.get("s07_uv_onset_diagnostic_frames", []))):
-            raise ValueError("Character method research requires saved F116/F309/F534/F546/F558/F573/F576/F622 canaries; it is not production or accepted environment footage")
+            raise ValueError("Character method research requires saved F116/F293/F309/F317/F332/F534/F546/F558/F573/F576/F622 canaries; it is not production or accepted environment footage")
     if "s24_single_camera_diagnostic_frames" in request:
         if __package__:
             from .s24_single_camera_diagnostic_r18 import validate_request as validate_single_camera

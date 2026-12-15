@@ -1,4 +1,24 @@
-# CAR REFERENCES — R14AI current production checkpoint
+# CAR REFERENCES — BH current production checkpoint
+
+## Current handoff — 15 December 2026, Asia/Bangkok
+
+Stage 2 remains authorized. Continue V01 environment, V01 actors, V01 final, then V02 without another approval pause. The latest user-supplied full prompt permits Cloud Blender where useful; this supersedes historical GitHub-only method wording below. Production currently remains on public GitHub, with provenance guards preserved. No Kaggle and no AI imagery. Private source images/audio never enter this repository.
+
+Current gate is still **V01_ENV_OPEN**; complete current-video QA rounds remain **0**. No final video has been accepted. V01 is623frames at24fps; V02 is1086frames at24fps. Native final target is1080×1920.
+
+BF commit `bd3f99bfe92d6af2de7826c63644d93d6550b03d`, run `49494122506`, successfully rendered the six missing ordinary frames568–573. F567 was recovered from the successful BD artifact without rerendering. The private623-frame diagnostic now fills every timeline position, preserves the original AAC packets/tail, and is explicitly labelled as616 decoded prior-preview frames plus7 native replacements. It is not a fully native frame restoration or final actor video. Audio packet/timing preservation is verified; listening has not been performed.
+
+BG commit `67fa251490a31f8e3c27ccd84289ecee2e8e8d4b`, run `49495712812`, completed method309 and ordinary583/592. Actual309 closes the elbow notch and improves finger readability; the hand still reads as edge contact rather than the source resting palm. It is not a source-contact fidelity pass. Actual583/592 demonstrate the intended bounded dust attenuation with readable debris and no new major obscuration. The stronger source haze remains a recorded residual; keep this candidate unchanged until sequence/actor review.
+
+BH requests35 ordinary frames577–613 excluding already-rendered583/592, plus method-only293/317/332. Twelve independent jobs run with max_parallel12. Each four-frame dust chunk has55minutes with650seconds reserved per frame and600seconds setup/upload headroom. The atmosphere is exactly unchanged at integer560–576 and614–622. Method frames remain excluded from ordinary environment and final assemblies. S16 admission validation has10 focused passing checks; explicit failed-job-prefix environment admission has8 checks and retains the original failure history. The final assembler remains strict.
+
+Twenty actual valid BA prefix frames from partially failed jobs have been recovered with their original receipts and PNG hashes; their source applicability is being bound separately. The exact original534-frame reuse bridge is preserved. Next: assemble623 actual native environment frames, review image/motion/full-sequence scopes, record a truthful environment gate, then run the existing complete actor production builder. Reuse good pose libraries and assets; do not rebuild the rig or repeat the entire historical audit.
+
+Cloud performance was measured on one saved F543 scene with official Blender4.3.2:254.066seconds render versus the original GitHub190.786seconds render. This single-scene result does not justify moving the whole render batch to Cloud. The original pipeline/provenance checks were not weakened or spoofed.
+
+## Historical checkpoint records
+
+The sections below preserve earlier decisions and evidence. Old pending statuses and the old GitHub-only method sentence do not override the current handoff above.
 
 ## Authorization, order and acceptance
 

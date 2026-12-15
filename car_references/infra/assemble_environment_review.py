@@ -19,6 +19,7 @@ import subprocess
 import zipfile
 
 import assemble_video as strict
+import recover_partial_outputs as partial
 from assemble_github_v01 import GitHubArtifacts, RECEIPT_FILES, contact_sheet, verify_runtime_binding
 from character_activation import verify_assembly_actor_mode, verify_assembly_frame_actor
 
@@ -69,6 +70,105 @@ def dependency_catalog(plan):
 def source_delta(native,target):
     return [{'path':name,'native_sha256':native.get(name),'target_sha256':target.get(name)}
             for name in sorted(set(native)|set(target)) if native.get(name)!=target.get(name)]
+
+
+def recovery_declarations(group, rows, root=ROOT, check_checkout=True):
+    """An admission is per original failed job and exact selected frames."""
+    entries=group.get('partial_output_recoveries',[])
+    if not isinstance(entries,list):raise ValueError('Partial recovery declarations must be an explicit list')
+    result={}
+    for entry in entries:
+        job_id=entry.get('job_id');path=Path(entry.get('path',''))
+        selected=sorted(row['frame']for row in rows if row.get('source_group')==group['id'] and row.get('job_id')==job_id)
+        if (not selected or job_id in result or entry.get('selected_frames')!=selected
+                or path.is_absolute() or '..' in path.parts or path.suffix!='.json'
+                or path.parts[:2]!=('car_references','qa')
+                or not digest(entry.get('sha256')) or not digest(entry.get('recovery_id'))):
+            raise ValueError('Partial recovery is not bound to one exact selected job/frame scope')
+        if check_checkout and (not(root/path).resolve().is_relative_to((root/'car_references/qa').resolve())
+                or not(root/path).is_file() or strict.sha(root/path)!=entry['sha256']):
+            raise ValueError('Pinned partial recovery receipt is unavailable or changed')
+        result[job_id]=entry
+    return result
+
+
+class ReceiptDirectory:
+    def __init__(self,path):self.path=Path(path).resolve()
+    def read(self,name):
+        path=(self.path/name).resolve()
+        if not path.is_relative_to(self.path):raise ValueError('Recovery member leaves its original artifact')
+        return path.read_bytes()
+
+
+def verify_selected_job_runtime(directory, frames_directory, plan, plan_path, group, job,
+                                selected_frames, recovery=None, root=ROOT):
+    """Keep successful jobs strict; only an explicit receipt admits a failed prefix."""
+    directory=Path(directory)
+    original_job=json.loads((directory/'job_receipt.json').read_text())
+    if original_job.get('status')=='TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED':
+        if recovery is not None:raise ValueError('A successful job cannot be relabelled as a partial recovery')
+        return verify_runtime_binding(directory,plan,plan_path,group['run_id'],group['run_attempt'],job,
+                                      group['request_sha256'],group['workflow_sha256'])
+    if original_job.get('status')!='FAILED_PARTIAL_OUTPUT_PRESERVED' or recovery is None:
+        raise ValueError('Failed native job requires an explicit selected-frame recovery receipt')
+    if recovery.get('job_id')!=job['id'] or recovery.get('selected_frames')!=selected_frames:
+        raise ValueError('Partial recovery declaration changed selected job/frame scope')
+    relative=Path(recovery.get('path',''))
+    if relative.is_absolute() or '..' in relative.parts or relative.parts[:2]!=('car_references','qa'):
+        raise ValueError('Partial recovery receipt must remain in repository QA')
+    path=root/relative
+    if not path.resolve().is_relative_to((root/'car_references/qa').resolve()):
+        raise ValueError('Partial recovery receipt resolves outside repository QA')
+    if strict.sha(path)!=recovery['sha256']:raise ValueError('Partial recovery receipt bytes changed')
+    admitted=partial.json_bytes(path.read_bytes());body=dict(admitted);recovery_id=body.pop('recovery_id',None)
+    if (admitted.get('schema')!=partial.OUTPUT_SCHEMA or admitted.get('status')!=partial.STATUS
+            or admitted.get('allowed_use')!=partial.USE or recovery_id!=recovery['recovery_id']
+            or recovery_id!=partial.canonical_sha(body) or admitted.get('original_failures_preserved')is not True
+            or any(admitted.get(key)is not False for key in ('entire_job_success_claimed','visual_pass',
+                'motion_pass','environment_gate_pass','production_actors','final_video_pass'))
+            or admitted.get('whole_video_QA_rounds')!=0
+            or admitted.get('source_equivalence_to_other_commits')!='NOT_EVALUATED_REQUIRES_SEPARATE_FRAME_SCOPED_REVIEW'):
+        raise ValueError('Partial recovery cannot grant job success, source equivalence or quality acceptance')
+    declared_jobs=admitted.get('jobs',[])
+    declared_frames=[frame for row in declared_jobs for frame in row.get('selected_frames',[])]
+    if (not isinstance(declared_jobs,list) or not declared_jobs
+            or len({row.get('job_id')for row in declared_jobs})!=len(declared_jobs)
+            or len(set(declared_frames))!=len(declared_frames)
+            or admitted.get('selected_frames')!=sorted(declared_frames)
+            or admitted.get('selected_frame_count')!=len(declared_frames)
+            or any(not partial.ordered_frames(row.get('selected_frames'))
+                   or [item.get('frame')for item in row.get('frames',[])]!=row['selected_frames']for row in declared_jobs)):
+        raise ValueError('Partial recovery receipt has inconsistent selected-frame coverage')
+    identity=admitted.get('original',{})
+    for key in ('git_sha','plan_id','plan_file_sha256','request_sha256','workflow_sha256'):
+        if identity.get(key)!=group.get(key):raise ValueError('Partial recovery original source binding differs: '+key)
+    for key in ('run_id','run_attempt'):
+        if str(identity.get(key))!=str(group.get(key)):raise ValueError('Partial recovery run/attempt changed')
+    if admitted.get('repository')!=group.get('repository',os.environ.get('GITHUB_REPOSITORY')):
+        raise ValueError('Partial recovery belongs to another repository')
+    if (admitted.get('verifier_sha256')!=strict.sha(Path(partial.__file__))
+            or admitted.get('native_source_catalog_file_count')!=len(plan['source_hashes'])
+            or admitted.get('native_asset_manifest_sha256')!=plan['asset_manifest_sha256']
+            or admitted.get('native_asset_cache_key')!=plan['asset_cache_key']):
+        raise ValueError('Partial recovery verifier or original dependency catalog changed')
+    partial.verify_plan(Path(plan_path).read_bytes(),identity)
+    pinned={row['name']:row for row in group['artifacts']}
+    recorded={row['name']:row for row in admitted.get('original_artifacts',[])}
+    for kind in ('receipts','frames'):
+        name=f"car-{kind}-{group['run_id']}-{group['run_attempt']}-{job['id']}"
+        if name not in pinned or recorded.get(name)!={key:pinned[name][key]for key in ('id','name','digest','size_in_bytes')}:
+            raise ValueError('Partial recovery original artifact identity/digest differs')
+    selected=[row for row in admitted.get('jobs',[])if row.get('job_id')==job['id']]
+    if len(selected)!=1 or selected[0].get('selected_frames')!=selected_frames:
+        raise ValueError('Partial recovery receipt does not cover exactly the selected frames')
+    actual=partial.verify_job(plan,identity,job,selected_frames,ReceiptDirectory(directory),ReceiptDirectory(frames_directory))
+    if actual!=selected[0]:raise ValueError('Current original artifacts differ from the admitted recovery proof')
+    return {'job_id':job['id'],'frames':selected_frames,'run_id':str(group['run_id']),
+            'run_attempt':str(group['run_attempt']),'file_sha256':actual['original_receipt_sha256'],
+            'partial_output_recovery':{'recovery_id':recovery_id,'receipt_file':str(relative),
+                'receipt_sha256':recovery['sha256'],'original_failure':actual['original_failure'],
+                'original_runtime_binding':actual['original_runtime_binding'],
+                'entire_job_success_claimed':False,'environment_gate_pass':False,'final_video_pass':False}}
 
 
 def validate_manifest(manifest, root=ROOT, check_checkout=True):
@@ -144,6 +244,7 @@ def validate_manifest(manifest, root=ROOT, check_checkout=True):
                     or type(artifact.get('size_in_bytes'))is not int or artifact['size_in_bytes']<=0):
                 raise ValueError('Native artifact identity/digest/size is malformed or duplicated')
             ids.add(artifact['id']);names.add(artifact['name'])
+        recovery_declarations(group,rows,root,check_checkout)
     for row in rows:
         if (row.get('source_group') not in by_id or not digest(row.get('sha256'))
                 or row.get('file')!=f"frame_{row['frame']:06d}.png"
@@ -217,7 +318,7 @@ def assemble(integration_path,work,output):
         raise ValueError('Review assembly requires empty work/output directories')
     work.mkdir(parents=True,exist_ok=True);output.mkdir(parents=True,exist_ok=True)
     selected={row['frame']:row for row in manifest['frame_sources']}
-    images={};proofs=[];artifact_proofs=[];runtime_proofs=[];bundle_inputs=[]
+    images={};proofs=[];artifact_proofs=[];runtime_proofs=[];bundle_inputs=[];recovery_proofs=[]
     for name,group in groups.items():
         api=GitHubArtifacts(repository,group['run_id'],group['run_attempt'],os.environ.get('CAR_ASSEMBLY_TOKEN'))
         available={artifact['id']:artifact for artifact in api.list()}
@@ -240,6 +341,7 @@ def assemble(integration_path,work,output):
         plan=load_original_plan(first,group,manifest)
         bundle_inputs.append((first,name+'/car_render_plan.json'))
         planned={job['id']:job for job in plan['jobs']}
+        recoveries=recovery_declarations(group,manifest['frame_sources'])
         for job_id in jobs:
             job=planned.get(job_id)
             if job is None:raise ValueError('Selected job is absent from its native plan')
@@ -248,13 +350,20 @@ def assemble(integration_path,work,output):
                 raise ValueError('Selected source matrix does not share identical immutable plan bytes')
             receipt_directory=local[f'car-receipts-{api.run_id}-{api.attempt}-{job_id}']
             frames_directory=local[f'car-frames-{api.run_id}-{api.attempt}-{job_id}']
-            runtime_proofs.append({'source_group':name,**verify_runtime_binding(receipt_directory,plan,first,
-                api.run_id,api.attempt,job,group['request_sha256'],group['workflow_sha256'])})
-            for filename in RECEIPT_FILES:bundle_inputs.append((receipt_directory/filename,name+'/'+job_id+'/'+filename))
+            chosen=sorted(set(job['frames']).intersection(group['selected_frames']))
+            runtime_proof=verify_selected_job_runtime(receipt_directory,frames_directory,plan,first,
+                {**group,'repository':repository},job,chosen,recoveries.get(job_id))
+            runtime_proofs.append({'source_group':name,**runtime_proof})
+            partial_proof=runtime_proof.get('partial_output_recovery')
+            for filename in (partial.RECEIPTS if partial_proof else RECEIPT_FILES):
+                bundle_inputs.append((receipt_directory/filename,name+'/'+job_id+'/'+filename))
+            if partial_proof:
+                recovery_proofs.append({'source_group':name,'job_id':job_id,'frames':chosen,**partial_proof})
+                bundle_inputs.append((ROOT/partial_proof['receipt_file'],name+'/'+job_id+'/selected_partial_recovery.json'))
             receipt=json.loads((receipt_directory/'job_receipt.json').read_text())
             full={row['frame_zero_based']:row for row in json.loads((receipt_directory/'frame_records.json').read_text())}
             summaries={row['frame_zero_based']:row for row in receipt['frames']}
-            for frame in sorted(set(job['frames']).intersection(group['selected_frames'])):
+            for frame in chosen:
                 row=selected[frame]
                 proof=verify_selected_record(row,full[frame],summaries[frame],plan,job)
                 image=frames_directory/row['file']
@@ -263,6 +372,10 @@ def assemble(integration_path,work,output):
                     raise ValueError('Actual selected PNG differs from its immutable native receipt')
                 if frame in images:raise ValueError('Duplicate selected native frame')
                 images[frame]=image.resolve();proofs.append(proof)
+                if partial_proof:
+                    for phase in ('before','after'):
+                        filename=f"resources/F{frame:06d}_{full[frame]['shot']}.{phase}.json"
+                        bundle_inputs.append((receipt_directory/filename,name+'/'+job_id+'/'+filename))
     if sorted(images)!=list(range(FRAME_COUNT)):
         raise ValueError('Complete verified review coverage was not obtained')
     sequence=work/'sequence';sequence.mkdir()
@@ -281,6 +394,8 @@ def assemble(integration_path,work,output):
             'integration_sha256':strict.sha(integration_path),'target_catalog_sha256':canonical_hash(manifest['target_source_hashes']),
             'assembly_git_sha':os.environ['GITHUB_SHA'],'assembly_run_id':os.environ['GITHUB_RUN_ID'],
             'assembly_run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'source_artifacts':artifact_proofs,'native_runtime_bindings':runtime_proofs,
+            'selected_partial_output_recoveries':recovery_proofs,
+            'some_original_native_jobs_remain_failed':bool(recovery_proofs),
             'original_frame_provenance':proofs,'frame_provenance_sha256':canonical_hash(proofs),
             'video':strict.output_summary(video,meta),'contact_sheet':sheet,
             'immutable_receipts':{'file':bundle.name,'sha256':strict.sha(bundle),'bytes':bundle.stat().st_size},

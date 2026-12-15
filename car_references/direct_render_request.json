@@ -1,20 +1,55 @@
 {
-  "request_id": "v01_bg_hand_elbow_dust_canaries309_583_592",
+  "request_id": "v01_bh_s16_endpoints_and_settling_dust_sequence",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    309,
-    583,
-    592
+    293,
+    317,
+    332,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 3,
+  "max_parallel": 12,
   "save_blend": true,
-  "chunk_size": 1,
-  "render_timeout_minutes": 35,
+  "chunk_size": 4,
+  "render_timeout_minutes": 55,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -22,7 +57,7 @@
   "chunks": [
     {
       "frames": [
-        309
+        293
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -31,7 +66,7 @@
     },
     {
       "frames": [
-        583
+        317
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -40,32 +75,202 @@
     },
     {
       "frames": [
-        592
+        332
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        577,
+        578,
+        579,
+        580
+      ],
+      "timeout_minutes": 55,
+      "frame_reservation_seconds": [
+        650,
+        650,
+        650,
+        650
+      ]
+    },
+    {
+      "frames": [
+        581,
+        582,
+        584,
+        585
+      ],
+      "timeout_minutes": 55,
+      "frame_reservation_seconds": [
+        650,
+        650,
+        650,
+        650
+      ]
+    },
+    {
+      "frames": [
+        586,
+        587,
+        588,
+        589
+      ],
+      "timeout_minutes": 55,
+      "frame_reservation_seconds": [
+        650,
+        650,
+        650,
+        650
+      ]
+    },
+    {
+      "frames": [
+        590,
+        591,
+        593,
+        594
+      ],
+      "timeout_minutes": 55,
+      "frame_reservation_seconds": [
+        650,
+        650,
+        650,
+        650
+      ]
+    },
+    {
+      "frames": [
+        595,
+        596,
+        597,
+        598
+      ],
+      "timeout_minutes": 55,
+      "frame_reservation_seconds": [
+        650,
+        650,
+        650,
+        650
+      ]
+    },
+    {
+      "frames": [
+        599,
+        600,
+        601,
+        602
+      ],
+      "timeout_minutes": 55,
+      "frame_reservation_seconds": [
+        650,
+        650,
+        650,
+        650
+      ]
+    },
+    {
+      "frames": [
+        603,
+        604,
+        605,
+        606
+      ],
+      "timeout_minutes": 55,
+      "frame_reservation_seconds": [
+        650,
+        650,
+        650,
+        650
+      ]
+    },
+    {
+      "frames": [
+        607,
+        608,
+        609,
+        610
+      ],
+      "timeout_minutes": 55,
+      "frame_reservation_seconds": [
+        650,
+        650,
+        650,
+        650
+      ]
+    },
+    {
+      "frames": [
+        611,
+        612,
+        613
+      ],
+      "timeout_minutes": 55,
+      "frame_reservation_seconds": [
+        650,
+        650,
         650
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "F309 rigid open palm and closed elbow method diagnostic; F583/F592 actual native settling-dust canaries before expanding the affected F577-F613 range.",
+    "purpose": "Three saved-scene S16 method endpoints and 35 remaining native dust sequence frames. Reuse BG583/592; preserve all ordinary frames outside577-613.",
     "production_actors": false,
     "method_diagnostic_frames": [
-      309
+      293,
+      317,
+      332
     ],
     "ordinary_environment_candidate_frames": [
-      583,
-      592
+      577,
+      578,
+      579,
+      580,
+      581,
+      582,
+      584,
+      585,
+      586,
+      587,
+      588,
+      589,
+      590,
+      591,
+      593,
+      594,
+      595,
+      596,
+      597,
+      598,
+      599,
+      600,
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613
     ],
-    "source_preflight": "Original F309 hand contour and sequences293-332 inspected; original/current583/586/592 inspected. R05 geometry proof and actual R19 depth proof passed; visual and motion acceptance remain open.",
+    "source_preflight": "BG583 and BG592 actual-image scoped dust review; source293/317/332 and integrated method admission validated. Full sequence review follows this render.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": false,
     "whole_video_QA_rounds": 0
   },
   "character_method_diagnostic_frames": [
-    309
+    293,
+    317,
+    332
   ],
-  "scope_note": "F309 source-readable rigid open palm and closed elbow method diagnostic; F583/F592 native settling dust candidate. Preserve BF568\u2013573 and all unaffected prior evidence. No visual or final acceptance inferred."
+  "scope_note": "Ordinary dust candidate577-613 excluding already-rendered583/592; no changes560-576 or614-622. F293/317/332 are method diagnostics and excluded from ordinary environment/final assembly. Full native sequence and character production acceptance remain open."
 }

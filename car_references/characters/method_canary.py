@@ -18,15 +18,19 @@ from .native_candidate import (
 )
 from .contact_planes_r02 import bind_group_to_contact_plane
 
+# Directly reviewed S16 source endpoints plus two held-pose light states.
+# Every frame uses its own observed placement/palette; these are sparse
+# method stills, never proof that the intervening animation has passed.
+S16_METHOD_FRAMES = frozenset((293, 309, 317, 332))
 S24_METHOD_FRAMES = frozenset((534, 546, 558, 573, 576, 622))
-ALLOWED_FRAMES = {116, 309, *S24_METHOD_FRAMES}
+ALLOWED_FRAMES = {116, *S16_METHOD_FRAMES, *S24_METHOD_FRAMES}
 
 
 def _s16_method_spec(frame):
     """Resolve the observed seated drawing without inventing hidden support."""
     from .owner_pose_library_r03 import get_pose_spec
-    if frame != 309:
-        raise ValueError("S16 method evidence is restricted to its source anchor F309")
+    if frame not in S16_METHOD_FRAMES:
+        raise ValueError("S16 method evidence requires an explicitly admitted source frame")
     spec = get_pose_spec("V01_S16", frame)
     if spec is None or spec.get("placement_evidence", {}).get("frame") != frame:
         raise RuntimeError("S16 method proof requires this frame's observed placement")
@@ -209,7 +213,7 @@ def apply_method_canary(scene, result, frame):
             "unresolved": "Whole wrist/sleeve reach, individual fingers, thumb wrap and temporal grip require native QA.",
         }
         receipt["landmarks"] = export_landmarks(drawing, pose, receipt["placement"])
-    elif frame == 309:
+    elif frame in S16_METHOD_FRAMES:
         if result.get("shot_id") != "V01_S16":
             raise ValueError("S16 source method proof requires the matching native shot")
         drawing, receipt = _build_s16_method(scene, frame)
