@@ -97,9 +97,16 @@ def build_passenger(scene, context):
         strap = bpy.data.objects.new('V02 passenger native webbing',mesh)
         scene.collection.objects.link(strap)
         material = bpy.data.materials.new('V02 charcoal woven seatbelt');material.use_nodes=True
-        shader = material.node_tree.nodes['Principled BSDF']
-        shader.inputs['Base Color'].default_value=(.004,.004,.004,1)
-        shader.inputs['Roughness'].default_value=.88
+        # The source webbing reads nearblack. The first native Principled
+        # material produced a broad gray specular lobe under the close cabin
+        # fill. Use a diffuse cloth surface on the same real solidified mesh;
+        # no actor, light, contact or geometry mask is changed.
+        nodes,links=material.node_tree.nodes,material.node_tree.links
+        nodes.remove(nodes['Principled BSDF'])
+        shader=nodes.new('ShaderNodeBsdfDiffuse')
+        shader.inputs['Color'].default_value=(.0008,.0008,.0008,1)
+        shader.inputs['Roughness'].default_value=.9
+        links.new(shader.outputs['BSDF'],nodes['Material Output'].inputs['Surface'])
         mesh.materials.append(material)
         solid = strap.modifiers.new('Native webbing thickness','SOLIDIFY');solid.thickness=.001;solid.offset=0
         strap['source_visible_upper_band_preserved'] = True
