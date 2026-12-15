@@ -1,0 +1,1055 @@
+{
+  "schema": "V02_FULL1086_ACTION_EXECUTION_MAP_R01",
+  "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+  "frame_count": 1086,
+  "fps": 24,
+  "native_output": [
+    1080,
+    1920
+  ],
+  "all40shots_exactly_once": true,
+  "source_view_evidence": {
+    "private_frames": "/tmp/car_v02/source_sequence/frames.json",
+    "private_boards": "/tmp/car_v02/source_sequence/board_01.jpg through board_05.jpg",
+    "existing_shot_registry_reused": true,
+    "source_reference_not_to_be_published": true
+  },
+  "families": [
+    {
+      "id": "preserve_existing",
+      "shots": [
+        "V02_S01",
+        "V02_S05",
+        "V02_S07"
+      ],
+      "frames": 80,
+      "implementation": "Existing native source, assets and exposures; S01 needs native1080 migration, S05/S07 reuse verified1080 outputs."
+    },
+    {
+      "id": "opening_entry_pedal_burnout",
+      "shots": [
+        "V02_S02",
+        "V02_S03",
+        "V02_S04",
+        "V02_S06",
+        "V02_S08"
+      ],
+      "frames": 114,
+      "implementation": "Recovered S02/S04/S06 vector masters; existing S01 street and S08 wheel environment. Three action families, not114 independent drawings."
+    },
+    {
+      "id": "urban_vehicle_actions",
+      "shots": [
+        "V02_S09",
+        "V02_S11",
+        "V02_S16",
+        "V02_S17",
+        "V02_S18",
+        "V02_S20",
+        "V02_S21",
+        "V02_S22",
+        "V02_S23"
+      ],
+      "frames": 212,
+      "implementation": "One licensed pink-car rig, three racer rigs, truck/trailer pivot and city-road kit; sparse trajectory/camera keys with wheel rotation, smoke and fire."
+    },
+    {
+      "id": "cabin_acting",
+      "shots": [
+        "V02_S10",
+        "V02_S13",
+        "V02_S14",
+        "V02_S15",
+        "V02_S19",
+        "V02_S24",
+        "V02_S27",
+        "V02_S30",
+        "V02_S32",
+        "V02_S35",
+        "V02_S39"
+      ],
+      "frames": 279,
+      "implementation": "Reuse driver/passenger identity and expressions. Author frontal-between-seat grip, lean-left, brace, recline/phone and shoulder-view body families; real seat/prop contacts."
+    },
+    {
+      "id": "phone_pov",
+      "shots": [
+        "V02_S12",
+        "V02_S25",
+        "V02_S38"
+      ],
+      "frames": 122,
+      "implementation": "One native phone/game rig and observed hand families with road/cabin camera variants; native ring UI state changes and solved-screen ending."
+    },
+    {
+      "id": "rail_crossing",
+      "shots": [
+        "V02_S26",
+        "V02_S28",
+        "V02_S29",
+        "V02_S31",
+        "V02_S33",
+        "V02_S34"
+      ],
+      "frames": 201,
+      "implementation": "Shared desert rail set with actual track, pylons, crossing, EMD F-unit and coaches; train/crossing/car timing from sparse action keys."
+    },
+    {
+      "id": "town_ejection",
+      "shots": [
+        "V02_S36",
+        "V02_S37",
+        "V02_S40"
+      ],
+      "frames": 78,
+      "implementation": "Shared house/workshop/tree set; full-body eject/tumble/hang pose family and physically coherent whole-body trajectory."
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "V02_S01",
+      "frames": [
+        0,
+        29
+      ],
+      "frame_count": 30,
+      "action_family": "preserve_existing",
+      "source_action": "Red hoodie passenger asks for a ride beside smoking engine bay.",
+      "source_camera": "Front three-quarter white coupe with open hood",
+      "native_status": "EXISTING30_NATIVE720_KEEP_SCENE_UPGRADE_RENDER",
+      "suggested_action_keys": [
+        0,
+        14,
+        29
+      ],
+      "source_keyframe_board_viewed": false,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S02",
+      "frames": [
+        30,
+        67
+      ],
+      "frame_count": 38,
+      "action_family": "opening_entry_pedal_burnout",
+      "source_action": "Pink sedan drifts in behind the white car and passenger.",
+      "source_camera": "Wider roadside view across the intersection and steel bridge",
+      "native_status": "FROZEN38FRAME_SOURCE_ART_AND_STREET_ASSETS_RECOVERED_NATIVE_INTEGRATION_NEXT",
+      "suggested_action_keys": [
+        30,
+        48,
+        67
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S03",
+      "frames": [
+        68,
+        82
+      ],
+      "frame_count": 15,
+      "action_family": "opening_entry_pedal_burnout",
+      "source_action": "Pink sedan approaches and stops beside the white car.",
+      "source_camera": "Very low view beside white car front fender",
+      "native_status": "EXISTING_STREET_CAR_ASSETS_NATIVE_TRAJECTORY_CAMERA_NEXT",
+      "suggested_action_keys": [
+        68,
+        75,
+        82
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S04",
+      "frames": [
+        83,
+        101
+      ],
+      "frame_count": 19,
+      "action_family": "opening_entry_pedal_burnout",
+      "source_action": "Red hoodie passenger climbs into the magenta bucket seat; F90 is a drawing/pose change within this shot.",
+      "source_camera": "Passenger-side seat view toward entry aperture",
+      "native_status": "R02_NATIVE3POSE_CANARY_RUNNING_P0_CAMERA_REPAIR_REQUIRED",
+      "suggested_action_keys": [
+        83,
+        92,
+        101
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S05",
+      "frames": [
+        102,
+        126
+      ],
+      "frame_count": 25,
+      "action_family": "preserve_existing",
+      "source_action": "Anime driver holds smartphone and drinks from a cup, then lowers the cup.",
+      "source_camera": "Front three-quarter view of right-hand driver",
+      "native_status": "EXISTING25_NATIVE1080_PRESERVE_REUSE_OUTPUTS",
+      "suggested_action_keys": [
+        102,
+        114,
+        126
+      ],
+      "source_keyframe_board_viewed": false,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S06",
+      "frames": [
+        127,
+        149
+      ],
+      "frame_count": 23,
+      "action_family": "opening_entry_pedal_burnout",
+      "source_action": "Analog gauge needle rises and shoe operates a pedal.",
+      "source_camera": "Close dashboard, right-hand steering and footwell",
+      "native_status": "NATIVE_ACTION_23FRAME_LAYOUTS_IMPLEMENTED_3POSE_CANARY_READY_AFTER_INTEGRATION",
+      "suggested_action_keys": [
+        127,
+        138,
+        149
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S07",
+      "frames": [
+        150,
+        174
+      ],
+      "frame_count": 25,
+      "action_family": "preserve_existing",
+      "source_action": "Passenger is thrown sideways by acceleration; expression and bracing arms change.",
+      "source_camera": "Passenger seated three-quarter close-up",
+      "native_status": "EXISTING25_NATIVE1080_PRESERVE_REUSE_OUTPUTS",
+      "suggested_action_keys": [
+        150,
+        162,
+        174
+      ],
+      "source_keyframe_board_viewed": false,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S08",
+      "frames": [
+        175,
+        193
+      ],
+      "frame_count": 19,
+      "action_family": "opening_entry_pedal_burnout",
+      "source_action": "Rear wheel spins and tire smoke grows as the car accelerates.",
+      "source_camera": "Low side close-up of rear wheel and pink body",
+      "native_status": "EXISTING_F192_NATIVE_ENVIRONMENT_REUSE_AND_WHEEL_SMOKE_ACTION_NEXT",
+      "suggested_action_keys": [
+        175,
+        184,
+        193
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S09",
+      "frames": [
+        194,
+        204
+      ],
+      "frame_count": 11,
+      "action_family": "urban_vehicle_actions",
+      "source_action": "Pink sedan rotates across skid marks in front of the Rotate Rings billboard.",
+      "source_camera": "Exterior front three-quarter view across street",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        194,
+        199,
+        204
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S10",
+      "frames": [
+        205,
+        216
+      ],
+      "frame_count": 12,
+      "action_family": "cabin_acting",
+      "source_action": "Driver stays focused on cup and phone while passenger tumbles rearward, with legs briefly raised.",
+      "source_camera": "Frontal cabin view behind steering wheel",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        205,
+        210,
+        216
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S11",
+      "frames": [
+        217,
+        228
+      ],
+      "frame_count": 12,
+      "action_family": "urban_vehicle_actions",
+      "source_action": "Pink sedan slides past the billboard and exits camera-right.",
+      "source_camera": "Exterior three-quarter skid view",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        217,
+        222,
+        228
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S12",
+      "frames": [
+        229,
+        284
+      ],
+      "frame_count": 56,
+      "action_family": "phone_pov",
+      "source_action": "Native ring-game screen and finger input while the road rushes past.",
+      "source_camera": "Driver POV with tall smartphone in front of Toyota steering",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        229,
+        256,
+        284
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S13",
+      "frames": [
+        285,
+        298
+      ],
+      "frame_count": 14,
+      "action_family": "cabin_acting",
+      "source_action": "Driver reclines with phone and drink while steering/dashboard remain visible.",
+      "source_camera": "High view over driver shoulder",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        285,
+        291,
+        298
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S14",
+      "frames": [
+        299,
+        318
+      ],
+      "frame_count": 20,
+      "action_family": "cabin_acting",
+      "source_action": "Passenger grips a seatback and warns the driver to watch the road.",
+      "source_camera": "Rear passenger between the two seatbacks",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        299,
+        308,
+        318
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S15",
+      "frames": [
+        319,
+        337
+      ],
+      "frame_count": 19,
+      "action_family": "cabin_acting",
+      "source_action": "Driver smiles then closes eyes while holding phone and cup; passenger remains worried.",
+      "source_camera": "Frontal driver view behind wheel, passenger behind",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        319,
+        328,
+        337
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S16",
+      "frames": [
+        338,
+        351
+      ],
+      "frame_count": 14,
+      "action_family": "urban_vehicle_actions",
+      "source_action": "Hero car accelerates toward three other racing cars along a palm-lined road.",
+      "source_camera": "Rear tracking view of pink sedan",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        338,
+        344,
+        351
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S17",
+      "frames": [
+        352,
+        379
+      ],
+      "frame_count": 28,
+      "action_family": "urban_vehicle_actions",
+      "source_action": "Orange coupe, magenta roadster and silver-blue coupe race side by side.",
+      "source_camera": "Low lateral tracking view of three adjacent sports cars",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        352,
+        365,
+        379
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S18",
+      "frames": [
+        380,
+        400
+      ],
+      "frame_count": 21,
+      "action_family": "urban_vehicle_actions",
+      "source_action": "Pink hero passes the cluster of three racing cars.",
+      "source_camera": "High overhead road view",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        380,
+        390,
+        400
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S19",
+      "frames": [
+        401,
+        441
+      ],
+      "frame_count": 41,
+      "action_family": "cabin_acting",
+      "source_action": "Passenger speaks with changing facial expressions while holding a seatback.",
+      "source_camera": "Close red hoodie passenger leaning between seats",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        401,
+        421,
+        441
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S20",
+      "frames": [
+        442,
+        471
+      ],
+      "frame_count": 30,
+      "action_family": "urban_vehicle_actions",
+      "source_action": "Pink sedan squeezes beside the large moving truck and trailer; smoke follows.",
+      "source_camera": "Exterior road-level approach beside red semi-truck",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        442,
+        456,
+        471
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S21",
+      "frames": [
+        472,
+        526
+      ],
+      "frame_count": 55,
+      "action_family": "urban_vehicle_actions",
+      "source_action": "Truck approaches and overturns across the road; exact collision/rotation trajectory needs dense motion registration.",
+      "source_camera": "Road-level front approach becoming an underbody view",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        472,
+        499,
+        526
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S22",
+      "frames": [
+        527,
+        545
+      ],
+      "frame_count": 19,
+      "action_family": "urban_vehicle_actions",
+      "source_action": "The trailer sweeps across the road into the three-car cluster.",
+      "source_camera": "Elevated rear view of three racing cars and overturning truck",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        527,
+        536,
+        545
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S23",
+      "frames": [
+        546,
+        567
+      ],
+      "frame_count": 22,
+      "action_family": "urban_vehicle_actions",
+      "source_action": "Hero leaves a large orange fireball and dark smoke behind.",
+      "source_camera": "Low frontal tracking view of pink sedan",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        546,
+        556,
+        567
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S24",
+      "frames": [
+        568,
+        588
+      ],
+      "frame_count": 21,
+      "action_family": "cabin_acting",
+      "source_action": "Passenger is visible between magenta seatbacks. Horizontal whip blur starts F586; outgoing scene remains through F588.",
+      "source_camera": "Close rear view through the sedan rear window",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        568,
+        578,
+        588
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S25",
+      "frames": [
+        589,
+        635
+      ],
+      "frame_count": 47,
+      "action_family": "phone_pov",
+      "source_action": "Incoming cabin is blurred at F589, clean at F590. Driver plays the ring game while passing traffic.",
+      "source_camera": "Driver POV with phone, dashboard and desert road",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        589,
+        612,
+        635
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S26",
+      "frames": [
+        636,
+        697
+      ],
+      "frame_count": 62,
+      "action_family": "rail_crossing",
+      "source_action": "Power pylons, tracks, low structures and road traffic sweep past; blue passing vehicle at F672 is not a cut.",
+      "source_camera": "Moving side view across industrial desert and railway",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        636,
+        666,
+        697
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S27",
+      "frames": [
+        698,
+        738
+      ],
+      "frame_count": 41,
+      "action_family": "cabin_acting",
+      "source_action": "Red hoodie passenger looks toward the approaching train and changes to a worried expression.",
+      "source_camera": "Side tracking at rear passenger window",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        698,
+        718,
+        738
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S28",
+      "frames": [
+        739,
+        771
+      ],
+      "frame_count": 33,
+      "action_family": "rail_crossing",
+      "source_action": "Rounded black diesel locomotive with orange/yellow stripes pulls silver coaches along tracks.",
+      "source_camera": "Tracking view beside approaching locomotive",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        739,
+        755,
+        771
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S29",
+      "frames": [
+        772,
+        799
+      ],
+      "frame_count": 28,
+      "action_family": "rail_crossing",
+      "source_action": "Hero drives rapidly toward the crossing over coarse road/ground.",
+      "source_camera": "Low rear three-quarter tracking view of pink sedan",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        772,
+        785,
+        799
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S30",
+      "frames": [
+        800,
+        828
+      ],
+      "frame_count": 29,
+      "action_family": "cabin_acting",
+      "source_action": "Driver types on phone with both hands; hair streams upward/backward and legs are reclined.",
+      "source_camera": "Side view of reclining anime driver",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        800,
+        814,
+        828
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S31",
+      "frames": [
+        829,
+        855
+      ],
+      "frame_count": 27,
+      "action_family": "rail_crossing",
+      "source_action": "Train approaches through the pylons toward the crossing.",
+      "source_camera": "Wide view across crossing approach",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        829,
+        842,
+        855
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S32",
+      "frames": [
+        856,
+        870
+      ],
+      "frame_count": 15,
+      "action_family": "cabin_acting",
+      "source_action": "Passenger braces with both hands and clenches teeth; cup is visible below.",
+      "source_camera": "Rear passenger framed between front seatbacks",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        856,
+        863,
+        870
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S33",
+      "frames": [
+        871,
+        895
+      ],
+      "frame_count": 25,
+      "action_family": "rail_crossing",
+      "source_action": "Pink car jumps/crosses ahead of the locomotive at the road crossing.",
+      "source_camera": "Wide-angle forward view from locomotive nose",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        871,
+        883,
+        895
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S34",
+      "frames": [
+        896,
+        921
+      ],
+      "frame_count": 26,
+      "action_family": "rail_crossing",
+      "source_action": "Pink sedan races across the foreground, then silver train coaches pass behind.",
+      "source_camera": "Low stationary view toward the road crossing",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        896,
+        908,
+        921
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S35",
+      "frames": [
+        922,
+        940
+      ],
+      "frame_count": 19,
+      "action_family": "cabin_acting",
+      "source_action": "Driver remains on the phone while the rear passenger lurches between seatbacks as the car turns.",
+      "source_camera": "Frontal close view through tilted windshield",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        922,
+        931,
+        940
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S36",
+      "frames": [
+        941,
+        965
+      ],
+      "frame_count": 25,
+      "action_family": "town_ejection",
+      "source_action": "Pink sedan slides into view; red hoodie passenger is thrown up/out of the cabin.",
+      "source_camera": "Very low road-center view toward town intersection",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        941,
+        953,
+        965
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S37",
+      "frames": [
+        966,
+        994
+      ],
+      "frame_count": 29,
+      "action_family": "town_ejection",
+      "source_action": "Passenger rotates above the moving car while it passes houses; this is a real camera cut, unlike F967 motion.",
+      "source_camera": "Street-side three-quarter view following the car",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        966,
+        980,
+        994
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S38",
+      "frames": [
+        995,
+        1013
+      ],
+      "frame_count": 19,
+      "action_family": "phone_pov",
+      "source_action": "Phone shows game completion; shoes rest on dashboard, with animated Rotate Rings graphic.",
+      "source_camera": "Reclined driver POV over phone and center console",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        995,
+        1004,
+        1013
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S39",
+      "frames": [
+        1014,
+        1061
+      ],
+      "frame_count": 48,
+      "action_family": "cabin_acting",
+      "source_action": "Driver celebrates, lowers phone and looks around with a question; bilingual captions and game logo/icon change.",
+      "source_camera": "Side close-up of anime driver in magenta seat",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        1014,
+        1037,
+        1061
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    },
+    {
+      "shot_id": "V02_S40",
+      "frames": [
+        1062,
+        1085
+      ],
+      "frame_count": 24,
+      "action_family": "town_ejection",
+      "source_action": "Red hoodie passenger hangs upside down from the tree beside the pink car.",
+      "source_camera": "Exterior side view of parked/moving-off pink sedan and tree",
+      "native_status": "MISSING_NATIVE_IMPLEMENTATION",
+      "suggested_action_keys": [
+        1062,
+        1073,
+        1085
+      ],
+      "source_keyframe_board_viewed": true,
+      "image_round_pass": false,
+      "motion_round_pass": false,
+      "whole_video_round_pass": false
+    }
+  ],
+  "parallel_work_when_V01_agents_release": [
+    {
+      "id": "V02_CABIN_ACTING",
+      "scope": [
+        "cabin_acting",
+        "town_ejection"
+      ],
+      "ownership": "New art/body/face exposure files and native actor integration modules only; root integration hooks",
+      "first_assets": [
+        "art/v02_driver_phone_cup_r02.py",
+        "art/v02_passenger_approach_entry_r01.py",
+        "art/v02_passenger_strap_r01.py"
+      ],
+      "first_source_keys": [
+        211,
+        290,
+        310,
+        328,
+        420,
+        578,
+        716,
+        813,
+        864,
+        930,
+        980,
+        1035,
+        1073
+      ],
+      "deliverable": "Reuse identity but draw meaningful new body/face views; sparse source-motivated holds/actions and actual native seat/phone contact witnesses."
+    },
+    {
+      "id": "V02_EXTERIOR_ACTIONS",
+      "scope": [
+        "urban_vehicle_actions",
+        "rail_crossing"
+      ],
+      "ownership": "New action/camera/environment generation files; pinned asset manifest additions",
+      "first_source_keys": [
+        199,
+        225,
+        345,
+        365,
+        391,
+        456,
+        499,
+        537,
+        556,
+        665,
+        754,
+        785,
+        843,
+        884,
+        909
+      ],
+      "deliverable": "Shared city/desert rigs with vehicle paths, camera changes, truck/trailer overturn, train crossing and native effects. Dense source review only at collisions/crossing."
+    },
+    {
+      "id": "V02_PHONE_POV_AND_ASSEMBLY",
+      "scope": [
+        "phone_pov"
+      ],
+      "ownership": "New native phone/game/hand action modules plus collector and full1086frame assembly configuration",
+      "first_source_keys": [
+        250,
+        610,
+        1005
+      ],
+      "deliverable": "Native phone UI/hand geometry and source game progression; assembly must preserve exact24fps1086frames and original private audio."
+    }
+  ],
+  "known_asset_dependencies": [
+    {
+      "asset": "EMD F-unit",
+      "local_source": "/workspace/scratch/964a75db0043/upload/emd_f-unit.glb",
+      "sha256": "50d41db11532c50c4895060a0f3c2bf361fea71d9ce767b8db3b4c050a11fa81",
+      "bytes": 27894064,
+      "license": "CC-BY-4.0",
+      "native_import_previously_verified": true,
+      "remote_pinned_distribution": "NOT_YET_IN_CURRENT_MANIFEST"
+    },
+    {
+      "asset": "S2000 roadster",
+      "local_source": "/workspace/scratch/964a75db0043/upload/s2000 (1).glb",
+      "sha256": "0fb5eda90a663fad8088f4b7797be884a29767b34e90a63c952651ae9e487dd9",
+      "bytes": 2217264,
+      "license": "CC-BY-4.0",
+      "native_import_previously_verified": true,
+      "remote_pinned_distribution": "NOT_YET_IN_CURRENT_MANIFEST"
+    },
+    {
+      "asset": "Other city/truck/rail/building assets",
+      "manifest": "/workspace/scratch/964a75db0043/scratch/character_review/v02_passenger_entry_r01/staging/car_references/video02/sequence_asset_manifest_r01.json",
+      "native_import_previously_verified": true,
+      "source_match_accepted": false
+    }
+  ],
+  "production_rules": {
+    "no_rebuild_of_accepted_source": true,
+    "no_AI_images_or_video": true,
+    "no_source_raster_production": true,
+    "native_full1086_no_dropped_frames": true,
+    "native_canary_is_not_quality_pass": true,
+    "three_QA_rounds_still_required": true,
+    "Kaggle_is_CV_only": true
+  }
+}
