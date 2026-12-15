@@ -212,7 +212,9 @@ def _import_asset(bpy, root, asset, instance):
     for image in bpy.data.images:
         if image.source == 'FILE' and not image.packed_file:
             raise ValueError(f'Imported asset has an unpacked image: {image.name}')
-    points = [o.matrix_world @ Vector(v) for o in meshes for v in o.bound_box]
+    points = ([o.matrix_world @ v.co for o in meshes for v in o.data.vertices]
+              if asset['canonical_basis'].get('bounds_method') == 'mesh_vertices' else
+              [o.matrix_world @ Vector(v) for o in meshes for v in o.bound_box])
     low = Vector([min(v[k] for v in points) for k in range(3)])
     high = Vector([max(v[k] for v in points) for k in range(3)])
     basis = asset['canonical_basis']
@@ -386,6 +388,12 @@ def build_scene(context):
         from native_driver_r01 import build_driver
         build_driver(scene,context)
         scene['v02_scene_status']='INTEGRATED_DRIVER_PROP_CANARY_UNREVIEWED'
+    if layout.get('native_driver_s05'):
+        import sys
+        sys.path.insert(0,context['root'])
+        from native_driver_s05_r02 import build_driver_s05
+        build_driver_s05(scene,context)
+        scene['v02_scene_status']='INTEGRATED_DRIVER_S05_R02_CANARY_UNREVIEWED'
     if layout.get('native_typography'):
         from native_typography_r01 import build_typography
         scene['v02_native_typography_receipt_json']=json.dumps(build_typography(scene,context),sort_keys=True)

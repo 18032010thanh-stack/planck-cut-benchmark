@@ -1,0 +1,6005 @@
+{
+  "schema": "CAR_VIDEO_02_CANARY_LAYOUTS_R01",
+  "profiles": {
+    "102": {
+      "label": "driver_S05_R02_F000102",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "103": {
+      "label": "driver_S05_R02_F000103",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "104": {
+      "label": "driver_S05_R02_F000104",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "105": {
+      "label": "driver_S05_R02_F000105",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "106": {
+      "label": "driver_S05_R02_F000106",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "107": {
+      "label": "driver_S05_R02_F000107",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "108": {
+      "label": "driver_S05_R02_F000108",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "109": {
+      "label": "driver_S05_R02_F000109",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "110": {
+      "label": "driver_S05_R02_F000110",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "111": {
+      "label": "driver_S05_R02_F000111",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "112": {
+      "label": "driver_S05_R02_F000112",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "113": {
+      "label": "driver_S05_R02_F000113",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "114": {
+      "label": "driver_S05_R02_F000114",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "115": {
+      "label": "driver_S05_R02_F000115",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "116": {
+      "label": "driver_S05_R02_F000116",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "117": {
+      "label": "driver_S05_R02_F000117",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "118": {
+      "label": "driver_S05_R02_F000118",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "119": {
+      "label": "driver_S05_R02_F000119",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "That was fast",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "120": {
+      "label": "driver_S05_R02_F000120",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "121": {
+      "label": "driver_S05_R02_F000121",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "122": {
+      "label": "driver_S05_R02_F000122",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "123": {
+      "label": "driver_S05_R02_F000123",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "124": {
+      "label": "driver_S05_R02_F000124",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    },
+    "125": {
+      "label": "driver_S05_R02_F000125",
+      "source_registration_reviewed": false,
+      "pending_geometry": false,
+      "required_asset_ids": [
+        "mark_ii_jzx100",
+        "recaro_seat",
+        "smartphone",
+        "takeaway-coffee-cup"
+      ],
+      "camera": {
+        "location": [
+          -0.05,
+          0.7,
+          1.1
+        ],
+        "target": [
+          0.6,
+          -0.1,
+          1.06
+        ],
+        "lens_mm": 35
+      },
+      "assets": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "name": "V02 pink sedan",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "recaro_seat",
+          "name": "V02 driver Recaro seat",
+          "location": [
+            0.43,
+            -0.16,
+            0.4
+          ],
+          "yaw_degrees": 0,
+          "material_overrides": {
+            "fabric": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            },
+            "fabric_side": {
+              "color": [
+                0.45,
+                0.003,
+                0.16,
+                1
+              ],
+              "roughness": 0.45
+            }
+          }
+        },
+        {
+          "asset_id": "smartphone",
+          "name": "V02 driver licensed phone",
+          "location": [
+            0.3,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset_id": "takeaway-coffee-cup",
+          "name": "V02 driver licensed cup",
+          "location": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "hide_objects": [
+            "takeaway_lid"
+          ]
+        },
+        {
+          "asset_id": "office-tower",
+          "name": "V02 through driver window office",
+          "location": [
+            4,
+            -2,
+            0
+          ],
+          "yaw_degrees": 90,
+          "uniform_scale": 0.1
+        }
+      ],
+      "primitives": [
+        {
+          "name": "V02 asphalt road",
+          "kind": "plane",
+          "location": [
+            0,
+            0,
+            -0.004
+          ],
+          "scale": [
+            80,
+            100,
+            1
+          ],
+          "material": {
+            "color": [
+              0.18,
+              0.17,
+              0.15,
+              1
+            ],
+            "roughness": 0.86,
+            "surface_noise_scale": 145
+          }
+        },
+        {
+          "name": "V02 roadside curb",
+          "kind": "cube",
+          "location": [
+            -1.65,
+            0,
+            0.085
+          ],
+          "scale": [
+            0.18,
+            90,
+            0.17
+          ],
+          "material": {
+            "color": [
+              0.5,
+              0.48,
+              0.43,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 90
+          }
+        },
+        {
+          "name": "V02 sidewalk",
+          "kind": "cube",
+          "location": [
+            -4.2,
+            0,
+            0.04
+          ],
+          "scale": [
+            4.9,
+            90,
+            0.08
+          ],
+          "material": {
+            "color": [
+              0.3,
+              0.27,
+              0.23,
+              1
+            ],
+            "roughness": 0.85,
+            "surface_noise_scale": 110
+          }
+        },
+        {
+          "name": "V02 center stripe",
+          "kind": "plane",
+          "location": [
+            2.7,
+            0,
+            0.001
+          ],
+          "scale": [
+            0.06,
+            90,
+            1
+          ],
+          "material": {
+            "color": [
+              0.7,
+              0.48,
+              0.04,
+              1
+            ],
+            "roughness": 0.8
+          }
+        }
+      ],
+      "lights": [
+        {
+          "name": "V02 indirect cabin fill",
+          "type": "AREA",
+          "location": [
+            0.18,
+            0.25,
+            1.18
+          ],
+          "target": [
+            0.28,
+            -0.28,
+            0.75
+          ],
+          "energy": 6,
+          "size": 0.45,
+          "color": [
+            1,
+            0.96,
+            0.92
+          ]
+        }
+      ],
+      "world_color": [
+        0.35,
+        0.4,
+        0.48,
+        1
+      ],
+      "world_strength": 0.8,
+      "native_geometry": {
+        "mark_ii": {
+          "wheel_spin_degrees": 0,
+          "detailed_cabin": true,
+          "licensed_seats": true,
+          "external_props": true
+        }
+      },
+      "unresolved": [
+        "Actual F126 native registration and prop contact review."
+      ],
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "world_hdri": {
+        "asset_id": "kloofendal_43d_clear_puresky",
+        "rotation_degrees": 0
+      },
+      "native_typography": {
+        "dialogue": "",
+        "camera_depth_m": 0.06
+      },
+      "native_driver_s05": true
+    }
+  }
+}

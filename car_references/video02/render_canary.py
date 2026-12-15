@@ -50,6 +50,10 @@ def main(argv=None):
     if context['layout'].get('native_driver_phone_cup'):
         for relative in ['car_references/video02/native_driver_r01.py','car_references/video02/driver_props_details_r02.py','car_references/video02/F126_PROP_POSES_R01.json','car_references/video02/art/artwork_r01.py','car_references/video02/art/v02_driver_phone_cup_r01.py','car_references/video02/art/v02_driver_gradient_r01.py']:
             context['input_sha256'][relative]=sha256_file(args.project_root/relative)
+    if context['layout'].get('native_driver_s05'):
+        for name in ['native_driver_s05_r02.py', 'native_driver_r01.py', 'driver_props_details_r02.py', 'S05_PROP_POSES_R02.json', 'F126_PROP_POSES_R01.json', 'art/artwork_r01.py', 'art/v02_driver_phone_cup_r01.py', 'art/v02_driver_gradient_r01.py', 'art/v02_driver_phone_cup_r02.py', 'art/v02_driver_gradient_r02.py', 'art/V02_DRIVER_S05_TRACKS_R02.json']:
+            relative='car_references/video02/'+name
+            context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_typography'):
         for name in ['LuckiestGuy-Regular.ttf','LuckiestGuy-LICENSE.txt','Montserrat_700Bold.ttf','Montserrat-OFL.txt']:
             relative='car_references/video02/fonts/'+name
@@ -120,7 +124,7 @@ def main(argv=None):
             scene.cycles.device='GPU'
             receipt['actual_blender_cuda_devices']=gpu_devices
         if scene.get('v02_native_actor_receipt_json'):
-            receipt['purpose'] = ('V02_INTEGRATED_DRIVER_PROP_CANARY' if context['layout'].get('native_driver_phone_cup') else 'V02_INTEGRATED_OPENING_CALLER_CANARY')
+            receipt['purpose'] = ('V02_INTEGRATED_DRIVER_PROP_CANARY' if (context['layout'].get('native_driver_phone_cup') or context['layout'].get('native_driver_s05')) else 'V02_INTEGRATED_OPENING_CALLER_CANARY')
             receipt['native_actor'] = json.loads(scene['v02_native_actor_receipt_json'])
             receipt['actor_content_included'] = True
             receipt['missing_layers'] = [x for x in receipt['missing_layers'] if x not in ('actors','production actors')]
