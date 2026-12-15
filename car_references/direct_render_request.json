@@ -1,16 +1,16 @@
 {
-  "request_id": "v01_bs_continuous_s16_and_wheel_palette",
-  "stage": "env_canary",
+  "request_id": "v01_bt_production_s20_all_pose_families",
+  "stage": "actor_canary",
   "frame_count": 623,
   "frames": [
-    241,
-    293,
-    294,
-    308,
-    310,
-    317,
-    331,
-    332
+    423,
+    424,
+    425,
+    435,
+    439,
+    452,
+    454,
+    455
   ],
   "width": 720,
   "height": 1280,
@@ -24,107 +24,92 @@
   "direct_runner_hosts": [
     "ubuntu-24.04"
   ],
+  "character_activation": {
+    "mode": "V01_CHARACTER_PRODUCTION",
+    "gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",
+    "gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215"
+  },
   "chunks": [
     {
       "frames": [
-        241
+        423
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        950
+        900
       ]
     },
     {
       "frames": [
-        293
+        424
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        800
+        900
       ]
     },
     {
       "frames": [
-        294
+        425
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        800
+        900
       ]
     },
     {
       "frames": [
-        308
+        435
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        800
+        900
       ]
     },
     {
       "frames": [
-        310
+        439
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        800
+        900
       ]
     },
     {
       "frames": [
-        317
+        452
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        800
+        900
       ]
     },
     {
       "frames": [
-        331
+        454
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        800
+        900
       ]
     },
     {
       "frames": [
-        332
+        455
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        800
+        900
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Verify continuous S16 held contact at source endpoints and309 neighbors; explicitly testF241 native palette split after actualBR226285 image/artifact success.",
-    "production_actors": false,
-    "method_diagnostic_frames": [
-      241,
-      293,
-      294,
-      308,
-      310,
-      317,
-      331,
-      332
-    ],
+    "purpose": "First genuine gated production actor canaries for every S20 source pose family, with actual dialogue caption integration.",
+    "production_actors": true,
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": true,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "The environment base now has3 actual bounded review scopes and a source-bound admission. These outputs remain method stills. R07 same held behavior293332 passedall40originalcamera geometry checks; source contours/rig lengths/guards retained, F309 exactequivalence proof reuses acceptedBP309. F241 is a separately scoped native display split canary; palette and.75/255 tolerance unchanged. No final/whole actor motion QA is inferred.",
-  "character_method_diagnostic_frames": [
-    241,
-    293,
-    294,
-    308,
-    310,
-    317,
-    331,
-    332
-  ]
+  "scope_note": "Actual native early resting/held resting/free pointing poses from preserved source curves. Real evaluated car geometry and protected visibility checks; no pressure claim on free gestures. F425434 source specs preserved exactly. These are production canaries, not a complete film or completed motion QA."
 }

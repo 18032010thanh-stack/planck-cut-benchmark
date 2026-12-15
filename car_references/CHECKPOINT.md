@@ -1,3 +1,13 @@
+# CAR REFERENCES — BT current production checkpoint
+
+## First source-bound production actor canaries
+
+BT activates the independently reviewed environment gate for eight actual S20 production actor frames423,424,425,435,439,452,454,455. Each source pose family has explicit unchanged editable curves and all-car native geometry/visibility evidence. Early/held resting poses have the original1.5mm evaluated forearm witness; free pointing poses have no invented support claim. The existing driver now also integrates actual source dialogue captions for the production stage. No complete film or motion acceptance is granted by this canary request.
+
+BS run49519339168 continues eight independent method checks: S16 continuous held palm/sleeve at293,294,308,310,317,331,332 andF241 palette recovery. Environment basePASS; complete actor-film QA0; acceptedfinals0/2; audioNOT_LISTENED.
+
+## Preserved BS checkpoint
+
 # CAR REFERENCES — BS current production checkpoint
 
 ## Environment base admitted; bounded actor transition checks

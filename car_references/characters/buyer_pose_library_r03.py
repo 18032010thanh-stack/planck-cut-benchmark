@@ -579,7 +579,7 @@ def get_pose_spec(shot_id, frame):
         "contact_landmarks_canvas": dict(data["contacts"]), "contact_groups": dict(data["contact_groups"]),
         "contact_layers": dict(data["contact_layers"]), "anatomy_landmarks_canvas": dict(data["joints"]),
         "depth_anchor": "driver_seat", "native_parent_anchor": "V01_E46_ROOT",
-        "contact_binding_status": ("NATIVE_S20_LEANING_WINDOW_ART_PLANE" if shot == "S20" and 425 <= frame <= 434
+        "contact_binding_status": ("NATIVE_S20_LEANING_WINDOW_ART_PLANE" if shot == "S20"
                                    else "EXPLICIT_NATIVE_PLANE_CONTACTS" if data["contacts"] else "NO_VISIBLE_SURFACE_CONTACT"),
         "native_plane_contacts": [
             {"landmark": landmark, "group": data["contact_groups"][landmark],
