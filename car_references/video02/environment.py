@@ -377,6 +377,9 @@ def build_scene(context):
     scene['v02_input_hashes_json'] = json.dumps(context['input_sha256'], sort_keys=True)
     scene['v02_visual_review_complete'] = False
     scene['v02_final_video_pass'] = False
+    if layout.get('native_vehicle_scene'):
+        from native_vehicle_scene_r01 import prepare_vehicle_scene
+        prepare_vehicle_scene(scene,context)
     if layout.get('native_opening_caller'):
         import sys
         sys.path.insert(0, context['root'])
@@ -423,4 +426,8 @@ def build_scene(context):
     if layout.get('native_typography'):
         from native_typography_r01 import build_typography
         scene['v02_native_typography_receipt_json']=json.dumps(build_typography(scene,context),sort_keys=True)
+    if layout.get('native_cabin_acting'):
+        from native_cabin_acting_r01 import build_cabin_acting
+        build_cabin_acting(scene, context)
+        scene['v02_scene_status']='NATIVE_CABIN_ACTING_CANARY_UNREVIEWED'
     return scene, imported
