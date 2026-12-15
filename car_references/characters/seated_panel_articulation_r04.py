@@ -1,10 +1,10 @@
-"""GitHub-native S16 arm IK and bounded palm conformance to real body geometry.
+"""Native S16 fixed-length arm and readable hand at real body geometry.
 
 Head/torso stay fixed. Upper and lower arm groups move rigidly with exact
-source-derived segment lengths. The palm is first rotated rigidly onto a
-fixed licensed panel patch; a bounded fixed-normal projection then follows
-its actual curvature without moving tangent coordinates. This avoids screen-preserving deep hand stretching.
-Every required pad is measured independently against the evaluated body.
+source-derived segment lengths. The R05 hand keeps a broad source-readable
+rigid plane, actual outside-edge pressure contact and evaluated collision
+checks. Visible noncontact skin is not forced onto the car. The older R04
+surface-conformance path remains available for historical evidence only.
 """
 from __future__ import annotations
 import json,math,os
@@ -301,6 +301,233 @@ def _verify_rigid_arm(drawing,configuration,placement,source_joints,adapted_wris
         'source_metric_anatomy_recovered':False,
         'visual_sleeve_seam_or_anatomy_acceptance':False}
 
+
+def _elbow_cloth_bridge(scene,drawing,configuration,placement):
+    """Close the cloth contour at the actual rigid sleeve endpoints.
+
+    A coincident IK elbow is not a shared sleeve outline. BD309 exposed a
+    notch because the inner contour points rotate around that elbow from
+    different planes. Small native fill wedges and two matching ink joins
+    connect those contours; they do not stretch either bone or sleeve.
+    """
+    import bpy
+    from mathutils import Matrix,Vector
+    from .native_candidate import _point
+    upper=configuration['upper_arm_group'];lower=configuration['forearm_group']
+    def point(canvas,group,layer):
+        return _source_world(drawing,_point(canvas,placement),group,layer)
+    def source(label,role):
+        return next(obj for obj in drawing.layers
+                    if obj.get('shape_label')==label and obj.get('shape_role')==role)
+    red=source('S16 independently rigid upper sleeve','flat authored fill')
+    shade=source('S16 upper sleeve underside','flat authored fill')
+    ink=source('S16 upper sleeve exposed edges subpath 1','ink stroke')
+    root_inverse=drawing.root.matrix_world.inverted();created=[]
+    def mesh(label,points,faces,material_source,offset):
+        data=bpy.data.meshes.new(label)
+        points=[p+(scene.camera.matrix_world.translation-p).normalized()*offset for p in points]
+        data.from_pydata([root_inverse@p for p in points],[],faces);data.update()
+        obj=bpy.data.objects.new(label,data);scene.collection.objects.link(obj)
+        obj.parent=drawing.root;obj.matrix_parent_inverse=Matrix.Identity(4);obj.matrix_basis=Matrix.Identity(4)
+        _copy_flags(material_source,obj)
+        obj.data.materials.append(material_source.data.materials[0])
+        obj['shape_label']=label;obj['source_semantic_label']=label
+        obj['native_continuous_elbow_cloth']=True
+        obj['source_path']='ACTUAL_TRANSFORMED_SLEEVE_BOUNDARY_JOIN'
+        drawing.layers.append(obj);created.append(obj.name)
+        return obj
+    ui=point((224.,574.),upper,8.4);li=point((224.,574.),lower,8.6)
+    uo=point((241.,610.),upper,8.4);lo=point((241.,610.),lower,8.6)
+    elbow=point(configuration['elbow_canvas'],upper,configuration['source_joint_layers']['elbow'])
+    mesh('S16 continuous elbow cloth inner wedge',[ui,li,elbow],[(0,1,2)],red,.00004)
+    mesh('S16 continuous elbow cloth outer wedge',[uo,lo,elbow],[(0,1,2)],red,.00004)
+    si=point((239.,600.),upper,9.4);ti=point((239.,600.),lower,9.6)
+    so=point((241.,608.),upper,9.4);to=point((240.,608.),lower,9.6)
+    mesh('S16 continuous elbow underside',[si,ti,to,so],[(0,1,2),(0,2,3)],shade,.00005)
+    radius=float(ink.data.bevel_depth)
+    camera_forward=scene.camera.matrix_world.to_3x3()@Vector((0.,0.,-1.))
+    for label,a,b in [('inner',ui,li),('outer',uo,lo)]:
+        if (b-a).length<1e-7:continue
+        perpendicular=(b-a).cross(camera_forward).normalized()*radius
+        mesh('S16 continuous elbow '+label+' ink',
+             [a+perpendicular,a-perpendicular,b-perpendicular,b+perpendicular],
+             [(0,1,2),(0,2,3)],ink,.00012)
+    return {'kind':'NATIVE_CLOTH_WEDGES_AND_CONTINUOUS_CONTOUR_JOINS',
+        'native_objects':created,'upper_lower_inner_contour_span_m':float((ui-li).length),
+        'upper_lower_outer_contour_span_m':float((uo-lo).length),
+        'rigid_bone_or_sleeve_stretch_applied':False,'visual_acceptance':False}
+
+
+def _readable_hand_geometry(scene,drawing,hand):
+    """Capture actual evaluated curve geometry, including visible ink/cuff."""
+    import bpy
+    deps=bpy.context.evaluated_depsgraph_get();records=[]
+    for obj in drawing.layers:
+        if obj.parent!=drawing.groups[hand] or obj.hide_render:continue
+        evaluated=obj.evaluated_get(deps);data=evaluated.to_mesh()
+        try:
+            data.calc_loop_triangles();world=evaluated.matrix_world.copy()
+            points=[world@v.co for v in data.vertices]
+            triangles=[tuple(int(v) for v in t.vertices) for t in data.loop_triangles]
+            centres=[sum((points[v] for v in t),points[t[0]]*0.)/3. for t in triangles]
+            records.append({'object':obj,'vertices':points,'triangles':triangles,'centres':centres})
+        finally:evaluated.to_mesh_clear()
+    if not records:raise RuntimeError('Readable S16 hand has no evaluated native geometry')
+    return records
+
+
+def _adapt_readable_panel_contact(scene,drawing,spec,binding):
+    """Retain a readable rigid hand; only its real outer edge presses the car.
+
+    The seven authored visible-skin landmarks are not seven pressure pads.
+    The real panel constrains collision and the outside little-finger edge,
+    while the open hand keeps a source-readable 3D support plane. No vertex
+    is projected independently, and no source drawing is stretched.
+    """
+    import bpy
+    from mathutils import Matrix,Vector
+    from mathutils.bvhtree import BVHTree
+    from .production_r03 import _surface_mesh,_surface_hit
+    from .native_candidate import _point
+    configuration=spec['articulated_panel_contact'];policy=configuration['readable_rigid_hand']
+    placement=spec['measured_placement'];layers=configuration['source_joint_layers']
+    upper=configuration['upper_arm_group'];forearm=configuration['forearm_group'];hand=configuration['hand_group']
+    canvas=lambda key:_point(configuration[key],placement)
+    point=lambda key,group,layer:_source_world(drawing,canvas(key),group,layer)
+    bpy.context.view_layer.update();_SURFACES.clear()
+    source_s=point('shoulder_canvas',upper,layers['shoulder'])
+    source_e=point('elbow_canvas',upper,layers['elbow'])
+    source_fe=point('elbow_canvas',forearm,layers['forearm_elbow'])
+    source_fw=point('wrist_canvas',forearm,layers['wrist'])
+    source_w=source_e+(source_fw-source_fe)
+    source_joints={'shoulder':source_s,'elbow':source_e,'forearm_elbow':source_fe,'forearm_wrist':source_fw}
+    source_p=point('palm_pivot_canvas',hand,30.)
+    source_samples={name:_source_world(drawing,_point(value,placement),hand,30.)
+                    for name,value in configuration['required_surface_samples_canvas'].items()}
+    source_samples['wrist']=point('wrist_canvas',hand,30.)
+    panel=_surface_mesh(scene,configuration['surface'])
+    owner=scene.objects.get(configuration['surface']['owner_root'])
+    if owner is None or max(abs(float(v)-1.) for v in owner.matrix_world.to_scale())>1e-6:
+        raise RuntimeError('Readable hand needs the unchanged metric vehicle')
+    axis=(owner.matrix_world.to_3x3()@Vector((0.,0.,1.))).normalized()
+    outward=(owner.matrix_world.to_3x3()@Vector((1.,0.,0.))).normalized()
+    rotation=Matrix.Rotation(math.radians(policy['rotation_about_car_up_degrees']),4,axis)
+    initial=Matrix.Translation(source_p)@rotation@Matrix.Translation(-source_p)
+    records=_readable_hand_geometry(scene,drawing,hand)
+    pool=[initial@p for row in records for p in row['vertices']+row['centres']]
+    shift=0.;fit_steps=0
+    for fit_steps in range(8):
+        offset=outward*shift
+        closest=min((_nearest(scene,panel.name,p+offset)[:2]+(p+offset,) for p in pool),
+                    key=lambda row:(row[2]-row[0]).dot(row[1]))
+        surface,normal,actual=closest;gap=float((actual-surface).dot(normal))
+        error=policy['target_geometry_clearance_m']-gap
+        if abs(error)<2e-6:break
+        alignment=float(normal.dot(outward))
+        if alignment<.25:raise RuntimeError('Readable hand contact left the declared outer rear-corner patch')
+        shift+=error/alignment
+        if abs(shift)>policy['maximum_outward_translation_m']:
+            raise RuntimeError('Readable hand collision correction exceeds the bounded placement')
+    else:raise RuntimeError('Readable hand did not converge to a positive native clearance')
+    rigid=Matrix.Translation(outward*shift)@initial
+    if abs(rigid.to_3x3().determinant()-1.)>1e-5:
+        raise RuntimeError('Readable hand transform is not a proper rigid motion')
+    adapted={name:rigid@p for name,p in source_samples.items()}
+    observed={name:_canvas(scene,p) for name,p in adapted.items()}
+    original={name:_canvas(scene,p) for name,p in source_samples.items()}
+    spacing=math.dist(observed['index_pad'],observed['middle_pad'])
+    source_spacing=math.dist(original['index_pad'],original['middle_pad'])
+    if spacing/source_spacing<policy['minimum_index_middle_projected_spacing_fraction']:
+        raise RuntimeError('Native hand loses the source-readable open-finger spacing')
+    maximum_deviation=max(math.dist(observed[name],original[name]) for name in observed)
+    solve=solve_two_link(source_s,source_e,source_w,adapted['wrist'])
+    if not solve['reachable']:raise RuntimeError('Readable source hand is outside the fixed-length arm reach')
+    elbow=Vector(solve['elbow']);wrist=Vector(solve['wrist'])
+    elbow_deviation=math.dist(_canvas(scene,elbow),canvas('elbow_canvas'))
+    wrist_deviation=math.dist(observed['wrist'],canvas('wrist_canvas'))
+    if (elbow_deviation>configuration['maximum_elbow_displacement_canvas']
+            or wrist_deviation>configuration['maximum_wrist_displacement_canvas']
+            or maximum_deviation>configuration['maximum_required_hand_displacement_canvas']):
+        raise RuntimeError('Readable native hand exceeds bounded source placement')
+    protected={name:_flat(group.matrix_world) for name,group in drawing.groups.items()
+               if name not in (upper,forearm,hand)}
+    upper_rotation=(source_e-source_s).rotation_difference(elbow-source_s).to_matrix().to_4x4()
+    lower_rotation=(source_fw-source_fe).rotation_difference(wrist-elbow).to_matrix().to_4x4()
+    _rigid_group(drawing,upper,Matrix.Translation(source_s)@upper_rotation@Matrix.Translation(-source_s))
+    _rigid_group(drawing,forearm,Matrix.Translation(elbow)@lower_rotation@Matrix.Translation(-source_fe))
+    _rigid_group(drawing,hand,rigid)
+    drawing.groups[hand]['rigid_source_art_transform_kind']='SOURCE_READABLE_RIGID_OPEN_HAND'
+    bpy.context.view_layer.update()
+    evaluated=_readable_hand_geometry(scene,drawing,hand)
+    _,body_bvh,body_world,body_inverse=_surface(scene,panel.name)
+    geometry=[];pressure_candidates=[];all_vertices=[];all_faces=[]
+    for row in evaluated:
+        samples=row['vertices']+row['centres'];gaps=[]
+        for index,p in enumerate(samples):
+            hit,normal,polygon,distance=_nearest(scene,panel.name,p)
+            gap=float((p-hit).dot(normal));gaps.append(gap)
+            if (row['object'].get('shape_label')=='S16 open panel palm rounded fingers'
+                    and row['object'].get('shape_role')=='flat authored fill' and index<len(row['vertices'])):
+                source=rigid.inverted()@p;source_canvas=_canvas(scene,source)
+                x0,y0,x1,y1=policy['pressure_edge_source_canvas_bounds']
+                lo=_point((x0,y0),placement);hi=_point((x1,y1),placement)
+                if min(lo[0],hi[0])<=source_canvas[0]<=max(lo[0],hi[0]) and min(lo[1],hi[1])<=source_canvas[1]<=max(lo[1],hi[1]):
+                    pressure_candidates.append({'hand_world_m':list(p),'surface_world_m':list(hit),
+                        'surface_normal_world':list(normal),'surface_polygon':polygon,'clearance_m':gap,
+                        'nearest_distance_m':distance,'source_canvas':source_canvas,'actual_canvas':_canvas(scene,p),
+                        'native_hand_object':row['object'].name,'native_hand_vertex':index})
+        if min(gaps)<policy['minimum_geometry_clearance_m']:
+            raise RuntimeError('Actual readable hand or cuff penetrates the panel')
+        if max(gaps)>policy['maximum_visible_noncontact_skin_gap_m']:
+            raise RuntimeError('Actual readable hand exceeds the permitted noncontact extent')
+        base=len(all_vertices);all_vertices.extend(body_inverse@p for p in row['vertices'])
+        all_faces.extend(tuple(base+i for i in t) for t in row['triangles'])
+        geometry.append({'object':row['object'].name,'vertex_count':len(row['vertices']),
+            'triangle_count':len(row['triangles']),'vertices_and_triangle_centres_checked':True,
+            'signed_clearance_range_m':[min(gaps),max(gaps)]})
+    hand_bvh=BVHTree.FromPolygons(all_vertices,all_faces,all_triangles=True)
+    overlap=hand_bvh.overlap(body_bvh)
+    if overlap:raise RuntimeError('Actual readable hand triangles intersect the native vehicle')
+    if not pressure_candidates:raise RuntimeError('Readable hand has no actual little-side pressure-edge geometry')
+    pressure=min(pressure_candidates,key=lambda row:row['nearest_distance_m'])
+    if not policy['minimum_geometry_clearance_m']<=pressure['nearest_distance_m']<=policy['maximum_pressure_edge_gap_m']:
+        raise RuntimeError('Actual readable hand edge does not meet the rear corner')
+    try:
+        ray_hit=_surface_hit(scene,configuration['surface'],pressure['actual_canvas'])
+        pressure['camera_ray_has_panel_backing']=True
+        pressure['camera_ray_polygon']=ray_hit['polygon']
+    except RuntimeError:
+        # An actual contact at the silhouette can have an uncovered camera
+        # ray across its finite positive gap. Never relabel that as a hit.
+        pressure['camera_ray_has_panel_backing']=False
+    bridge=_elbow_cloth_bridge(scene,drawing,configuration,placement)
+    bpy.context.view_layer.update()
+    if any(_flat(drawing.groups[name].matrix_world)!=matrix for name,matrix in protected.items()):
+        raise RuntimeError('Readable hand adaptation moved a protected source group')
+    rigid_arm=_verify_rigid_arm(drawing,configuration,placement,source_joints,adapted['wrist'])
+    receipt={'schema':'CAR_S16_SOURCE_READABLE_RIGID_HAND_R05',
+        'handled_contact_groups':[hand],'source_frame':spec['placement_evidence']['frame'],
+        'source_reference_frame':spec['reference_frame'],'licensed_panel':panel.name,
+        'two_link_solution':solve,'actual_rigid_arm_joint_witness':rigid_arm,
+        'source_screen_deviation_canvas':{'wrist':wrist_deviation,'elbow':elbow_deviation,
+                                         'maximum_hand_point':maximum_deviation},
+        'actual_pressure_edge_contact':pressure,'actual_pressure_edge_contact_count':1,
+        'visible_skin_landmarks_counted_as_pressure_contacts':False,
+        'source_visible_skin_landmarks':{name:{'source_canvas':original[name],'actual_canvas':observed[name],
+            'world_m':list(adapted[name]),'surface_contact_claimed':False} for name in observed},
+        'source_index_middle_spacing_canvas':source_spacing,'actual_index_middle_spacing_canvas':spacing,
+        'index_middle_spacing_fraction':spacing/source_spacing,
+        'proper_rigid_palm_transform':_flat(rigid),'car_outward_translation_m':shift,'fit_iterations':fit_steps+1,
+        'evaluated_hand_geometry':geometry,'native_hand_body_triangle_intersections':len(overlap),
+        'continuous_elbow_cloth':bridge,'upper_and_lower_arm_stretch_applied':False,
+        'hand_stretch_or_vertex_surface_projection_applied':False,
+        'source_head_torso_and_free_arm_transforms_unchanged':True,
+        'environment_camera_and_geometry_changed':False,'source_palette_changed':False,
+        'source_metric_anatomy_recovered':False,'contact_visual_pass':False,
+        'native_visual_pass':False,'native_motion_pass':False}
+    drawing.root['seated_panel_articulation_json']=json.dumps(receipt,sort_keys=True)
+    return receipt
+
 def adapt_panel_contact(scene,drawing,spec,binding):
     """Return a numeric contact candidate; never awards visual/motion QA.
 
@@ -315,6 +542,8 @@ def adapt_panel_contact(scene,drawing,spec,binding):
     from .native_candidate import _point
     configuration=spec.get('articulated_panel_contact')
     if not configuration:raise ValueError('Missing explicit S16 native articulation contract')
+    if configuration.get('readable_rigid_hand'):
+        return _adapt_readable_panel_contact(scene,drawing,spec,binding)
     bpy.context.view_layer.update()
     # One adaptation owns one evaluated immutable panel snapshot. Avoid stale
     # cache reuse when a later same-process scene reuses native pointers.
@@ -489,3 +718,4 @@ def adapt_panel_contact(scene,drawing,spec,binding):
         'contact_visual_pass':False,'native_visual_pass':False,'native_motion_pass':False}
     drawing.root['seated_panel_articulation_json']=json.dumps(receipt,sort_keys=True)
     return receipt
+

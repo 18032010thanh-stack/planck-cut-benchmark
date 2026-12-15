@@ -1,8 +1,9 @@
 """Bounded native atmosphere candidate in the single S24 camera basis.
 
 The pre-impact eddy is shallow in world depth, with source-observed regional
-contrast used only as a broad proxy. After impact, a finite upper near cohort
-veils the overhead fragment while remaining behind the foreground seller.
+contrast used only as a broad proxy. After impact, a finite near cohort settles
+and disperses behind the foreground seller, veiling descending debris as well
+as the overhead fragment. Its F560..576 construction remains unchanged.
 No source raster, camera-facing opacity plane or actor-material recoloring.
 Diagnostic and fresh ordinary candidates share one native field core. Actual
 images and continuous motion remain unaccepted until separately reviewed.
@@ -13,7 +14,7 @@ import hashlib
 import json
 import math
 
-REVISION = "S24_SHALLOW_PREIMPACT_AND_UPPER_NEAR_DUST_R19"
+REVISION = "S24_SHALLOW_PREIMPACT_AND_SETTLING_NEAR_DUST_R19B"
 DATA_PATH = Path(__file__).with_name("data") / "s24_shallow_haze_r19.json"
 DATA_SHA256 = "67e27008a43a968fe54dca84f26c819c31bfb08adb2dffcace94ec2f17f9d0c2"
 BASE_PINS = {
@@ -23,6 +24,20 @@ BASE_PINS = {
 }
 NEAR_KEYS = ((560., 2.8), (568., 2.6), (572., 2.4),
              (576., 1.8), (580., .8), (586., 0.))
+# frame, Gaussian mass proxy before gates, center-y, center-z, sigma-y,
+# sigma-z, lower-zero-z, lower-full-z.  The first row is exactly the retained
+# F576 field (1.8 * 1.3 * .30 * .70).  Smoothstep transport leaves that boundary
+# C1 and lets the same cohort spread downwards instead of disappearing above
+# the descending wheel.  Mass proxy decreases; this is an authored settling
+# inference from F574..600, not a recovered fluid simulation.
+SETTLING_NEAR_KEYS = (
+    (576., .4914, .28, 2.70, .30, .70, 1.65, 2.15),
+    (584., .3900, .28, 2.05, .30, 1.10, .10, .35),
+    (592., .2850, .35, 1.70, .38, 1.20, .02, .18),
+    (600., .1450, .50, 1.20, .46, 1.05, .02, .18),
+    (608., .0400, .70, .65, .54, .90, .02, .18),
+    (614., .0000, .85, .45, .60, .80, .02, .18),
+)
 
 
 def _finite_frame(frame):
@@ -83,8 +98,32 @@ def preimpact_state(frame):
 
 def upper_near_state(frame):
     frame = _finite_frame(frame)
-    if not 560. <= frame < 586.:
+    if not 560. <= frame < SETTLING_NEAR_KEYS[-1][0]:
         return None
+    if frame > SETTLING_NEAR_KEYS[0][0]:
+        for a, b in zip(SETTLING_NEAR_KEYS, SETTLING_NEAR_KEYS[1:]):
+            if a[0] <= frame <= b[0]:
+                u = (frame-a[0])/(b[0]-a[0])
+                u = u*u*(3.-2.*u)
+                values = [x+(y-x)*u for x, y in zip(a[1:], b[1:])]
+                break
+        else:
+            raise RuntimeError("R19B settling near-dust interval missing")
+        mass, y, z, sy, sz, lower_zero, lower_full = values
+        return {
+            "frame": frame, "center_world_m": [2.0, y, z],
+            "sigma_m": [1.3, sy, sz], "peak_per_m": mass/(1.3*sy*sz),
+            "near_start_full_y": [-.06, .12],
+            "lower_zero_full_z": [lower_zero, lower_full],
+            "transport": {
+                "gaussian_mass_proxy_before_gates": mass,
+                "interpolation": "C1 smoothstep settling and dispersion; finite tail to F614",
+                "original_field_unchanged_through_frame": 576,
+                "foreground_seller_near_plane_clearance_unchanged": True,
+                "physical_inference_not_simulation": True,
+            },
+            "interpretation": "Same bounded near impact cohort settles across descending debris; native image and motion acceptance pending",
+        }
     for a, b in zip(NEAR_KEYS, NEAR_KEYS[1:]):
         if a[0] <= frame <= b[0]:
             u = (frame-a[0])/(b[0]-a[0])
@@ -327,3 +366,4 @@ def verify_scene(scene, required=False, *, mode=None):
             "execution_mode":mode,"execution_identity_sha256":state["execution_identity_sha256"],
             "native_density_and_world_basis_verified": True,
             "native_visual_pass": False, "native_motion_pass": False}
+

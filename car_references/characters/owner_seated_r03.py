@@ -10,7 +10,7 @@ from .artwork_r01 import shape, stroke
 from .owner_seated_tracks_r03 import placement_at, receipt_at, palette_at
 
 SOURCE_SHA256 = "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92"
-REVISION = "CAR_V01_S16_REAR_SEATED_R03_UNVALIDATED"
+REVISION = "CAR_V01_S16_REAR_SEATED_R05_READABLE_HAND_PENDING_NATIVE_QA"
 AVAILABLE_CANONICAL_FRAMES = [309]
 
 
@@ -85,7 +85,20 @@ def get_pose_spec(shot_id,frame):
             "guide_is_not_final_hand_binding":True,
         },
         "articulated_panel_contact":{
-            "kind":"BOUNDED_NATIVE_TWO_LINK_WITH_RIGID_SURFACE_PALM",
+            "kind":"BOUNDED_NATIVE_TWO_LINK_WITH_READABLE_RIGID_PALM_AND_EDGE_CONTACT",
+            "readable_rigid_hand":{
+                "kind":"SOURCE_READABLE_RIGID_PALM_WITH_ACTUAL_OUTER_EDGE_CONTACT",
+                "rotation_about_car_up_degrees":-50.,
+                "maximum_outward_translation_m":.06,
+                "minimum_geometry_clearance_m":.0002,
+                "target_geometry_clearance_m":.0007,
+                "maximum_pressure_edge_gap_m":.0035,
+                "maximum_visible_noncontact_skin_gap_m":.12,
+                "minimum_index_middle_projected_spacing_fraction":.70,
+                "pressure_edge_source_canvas_bounds":[291.,518.,298.,530.],
+                "visible_skin_landmarks_are_all_pressure_pads":False,
+                "source_anatomy_is_metric_ground_truth":False,
+            },
             "shoulder_canvas":[187.,563.],"elbow_canvas":[232.,591.],"wrist_canvas":[269.,535.],
             "palm_pivot_canvas":[276.,527.],
             "upper_arm_group":"raised_upper_arm","forearm_group":"raised_forearm","hand_group":"rear_panel_hand",
@@ -103,8 +116,11 @@ def get_pose_spec(shot_id,frame):
             "maximum_wrist_displacement_canvas":24.,"maximum_elbow_displacement_canvas":24.,
             "maximum_required_hand_displacement_canvas":28.,
             "all_contact_skin_vertices_use_evaluated_surface_proximity":True,
+            "visible_skin_uses_rigid_pose_and_collision_clearance_not_blanket_surface_projection":True,
             "noncontact_wrist_cloth_requires_native_collision_and_visibility_witness":True,
-            "all_required_contact_samples_require_camera_ray_backing":True,
+            "all_required_contact_samples_require_camera_ray_backing":False,
+            "required_surface_samples_semantics":"RETAINED_SOURCE_SKIN_LANDMARKS_NOT_PRESSURE_PADS",
+            "actual_pressure_edge_requires_evaluated_geometry_contact":True,
             "source_arm_lengths_inferred_from_grounded_art_plane":True,
             "source_metric_anatomy_recovered":False,"native_contact_pass":False,
         },
@@ -113,3 +129,4 @@ def get_pose_spec(shot_id,frame):
         "warning":"Grounded cloth outline and open palm tangent are native candidates. Native arm articulation preserves source-derived 3D segment lengths and reports screen deviation. Seated pelvis/leg anatomy, contact shadow, dusk palette and temporal contact need native image QA.",
         "native_visual_pass":False,"native_motion_pass":False,"native_contact_binding_checked":False,
     }
+

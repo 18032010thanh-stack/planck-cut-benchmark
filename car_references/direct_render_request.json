@@ -1,14 +1,11 @@
 {
-  "request_id": "v01_bf_recover_missing_ordinary568_573",
-  "stage": "env_motion",
+  "request_id": "v01_bg_hand_elbow_dust_canaries309_583_592",
+  "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    568,
-    569,
-    570,
-    571,
-    572,
-    573
+    309,
+    583,
+    592
   ],
   "width": 720,
   "height": 1280,
@@ -16,7 +13,7 @@
   "threads": 4,
   "max_parallel": 3,
   "save_blend": true,
-  "chunk_size": 2,
+  "chunk_size": 1,
   "render_timeout_minutes": 35,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
@@ -25,62 +22,50 @@
   "chunks": [
     {
       "frames": [
-        568,
-        569
+        309
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        650,
         650
       ]
     },
     {
       "frames": [
-        570,
-        571
+        583
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        650,
         650
       ]
     },
     {
       "frames": [
-        572,
-        573
+        592
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        650,
         650
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Recover only six ordinary frames absent after BA's rigid door registration failure. BD's successful ordinary F567 is preserved separately with its original native receipts. This request collects missing continuous evidence; it grants no visual, contact, motion or final acceptance.",
+    "purpose": "F309 rigid open palm and closed elbow method diagnostic; F583/F592 actual native settling-dust canaries before expanding the affected F577-F613 range.",
     "production_actors": false,
-    "ordinary_frames": [
-      568,
-      569,
-      570,
-      571,
-      572,
-      573
+    "method_diagnostic_frames": [
+      309
     ],
-    "preserved_ordinary_frame567": {
-      "run_id": 49387271108,
-      "commit": "ca6c264dac2ad4f7382d529b49b3cec3908c8308",
-      "frame_artifact_id": 16808470019,
-      "receipt_artifact_id": 16806709796,
-      "png_sha256": "2ae9db81338ff1723d0df411b1c9b250b2d92a65c7cfd2152ee418be25d80ee9"
-    },
-    "source_preflight": "Original F560-F579 and native BD F567 inspected. Observed plate first visible F569, top-right red fragment F571-F574, airborne wheel entry F574-F578. Native onset, fragment identity and continuous motion remain pending.",
-    "concrete_timing_basis": "Successful BD F567 total244.691s/render139.752s; successful BA F574-F583 ten frames in1996.544s. Reserve650s per frame; two frames plus600s setup/upload reserve=1900s within35min job.",
+    "ordinary_environment_candidate_frames": [
+      583,
+      592
+    ],
+    "source_preflight": "Original F309 hand contour and sequences293-332 inspected; original/current583/586/592 inspected. R05 geometry proof and actual R19 depth proof passed; visual and motion acceptance remain open.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": false,
     "whole_video_QA_rounds": 0
-  }
+  },
+  "character_method_diagnostic_frames": [
+    309
+  ],
+  "scope_note": "F309 source-readable rigid open palm and closed elbow method diagnostic; F583/F592 native settling dust candidate. Preserve BF568\u2013573 and all unaffected prior evidence. No visual or final acceptance inferred."
 }
-
