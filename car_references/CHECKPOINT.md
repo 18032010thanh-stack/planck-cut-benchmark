@@ -1,6 +1,8 @@
-# CAR REFERENCES — BH current production checkpoint
+# CAR REFERENCES — BI current production checkpoint
 
 ## Current handoff — 15 December 2026, Asia/Bangkok
+
+BI is a bounded runtime recovery of method293/317/332. BH run `49497872177`, commit `71854e1543dcfff35a0f389c1ef5854dd31012e3`, started all12jobs; the three method jobs stopped before building because the generated Blender driver retained a duplicated F309-only S16 allowlist. Planner and driver now share the same explicit method admission set. The exact driver validation branch and18 selected production-role pure contracts were exercised locally without native construction, identity spoofing or quality acceptance. The nine independent BH dust jobs continue; no ordinary frame is requested again.
 
 Stage 2 remains authorized. Continue V01 environment, V01 actors, V01 final, then V02 without another approval pause. The latest user-supplied full prompt permits Cloud Blender where useful; this supersedes historical GitHub-only method wording below. Production currently remains on public GitHub, with provenance guards preserved. No Kaggle and no AI imagery. Private source images/audio never enter this repository.
 

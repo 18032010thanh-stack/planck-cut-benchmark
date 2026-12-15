@@ -60,11 +60,15 @@ def validate_request(request: dict) -> dict:
         raise ValueError("frames must be unique and sorted; requests never silently reorder or deduplicate")
     validate_declaration(request)
     if "character_method_diagnostic_frames" in request:
+        if not __package__:
+            import sys
+            sys.path.insert(0, str(ROOT))
+        from car_references.characters.method_canary import ALLOWED_FRAMES
         method = request["character_method_diagnostic_frames"]
         if (not isinstance(method, list) or not method
                 or any(type(v) is not int for v in method)
                 or method != sorted(set(method))
-                or not set(method).issubset({116, 293, 309, 317, 332, 534, 546, 558, 573, 576, 622})
+                or not set(method).issubset(ALLOWED_FRAMES)
                 or not set(method).issubset(frames)
                 or request["stage"] != "env_canary"
                 or request.get("save_blend") is not True

@@ -951,12 +951,12 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         verify_frame_actor_record(actor_receipt, config['character_activation'], frame)
         scene['quality_gate'] = 'ACTOR_RENDER_PENDING_ACTUAL_IMAGE_MOTION_AND_FULL_FILM_QA'
     if frame in request.get('character_method_diagnostic_frames', []):
-        if (request['stage'] != 'env_canary' or frame not in (116, 309, 534, 546, 558, 573, 576, 622)
+        from car_references.characters.method_canary import ALLOWED_FRAMES, apply_method_canary
+        if (request['stage'] != 'env_canary' or frame not in ALLOWED_FRAMES
                 or transition or shot_override is not None
                 or config['builder_module'] != 'car_references.video01.environment'
                 or request.get('save_blend') is not True):
             raise RuntimeError('Character method research cannot replace production or motion frames')
-        from car_references.characters.method_canary import apply_method_canary
         apply_method_canary(scene, result, frame)
         if result.get('pose_diagnostic_only') is not True:
             raise RuntimeError('Character method canary must retain its explicit assembly exclusion')

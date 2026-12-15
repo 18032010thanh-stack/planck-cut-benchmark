@@ -1,55 +1,20 @@
 {
-  "request_id": "v01_bh_s16_endpoints_and_settling_dust_sequence",
+  "request_id": "v01_bi_s16_endpoint_runtime_recovery",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
     293,
     317,
-    332,
-    577,
-    578,
-    579,
-    580,
-    581,
-    582,
-    584,
-    585,
-    586,
-    587,
-    588,
-    589,
-    590,
-    591,
-    593,
-    594,
-    595,
-    596,
-    597,
-    598,
-    599,
-    600,
-    601,
-    602,
-    603,
-    604,
-    605,
-    606,
-    607,
-    608,
-    609,
-    610,
-    611,
-    612,
-    613
+    332
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 12,
+  "max_parallel": 3,
   "save_blend": true,
-  "chunk_size": 4,
-  "render_timeout_minutes": 55,
+  "chunk_size": 1,
+  "render_timeout_minutes": 35,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -81,187 +46,18 @@
       "frame_reservation_seconds": [
         650
       ]
-    },
-    {
-      "frames": [
-        577,
-        578,
-        579,
-        580
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        581,
-        582,
-        584,
-        585
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        586,
-        587,
-        588,
-        589
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        590,
-        591,
-        593,
-        594
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        595,
-        596,
-        597,
-        598
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        599,
-        600,
-        601,
-        602
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        603,
-        604,
-        605,
-        606
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        607,
-        608,
-        609,
-        610
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        611,
-        612,
-        613
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650
-      ]
     }
   ],
   "quality_scope": {
-    "purpose": "Three saved-scene S16 method endpoints and 35 remaining native dust sequence frames. Reuse BG583/592; preserve all ordinary frames outside577-613.",
+    "purpose": "Recover only the three BH S16 endpoints that stopped before native building at a duplicated generated-driver allowlist. Planner and driver now share the explicit method admission set.",
     "production_actors": false,
     "method_diagnostic_frames": [
       293,
       317,
       332
     ],
-    "ordinary_environment_candidate_frames": [
-      577,
-      578,
-      579,
-      580,
-      581,
-      582,
-      584,
-      585,
-      586,
-      587,
-      588,
-      589,
-      590,
-      591,
-      593,
-      594,
-      595,
-      596,
-      597,
-      598,
-      599,
-      600,
-      601,
-      602,
-      603,
-      604,
-      605,
-      606,
-      607,
-      608,
-      609,
-      610,
-      611,
-      612,
-      613
-    ],
-    "source_preflight": "BG583 and BG592 actual-image scoped dust review; source293/317/332 and integrated method admission validated. Full sequence review follows this render.",
+    "ordinary_environment_candidate_frames": [],
+    "source_preflight": "Exact source293/317/332 placement/palette inspected and real generated-driver validation branch exercised. Geometry and visual acceptance remain pending actual renders.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": false,
@@ -272,5 +68,5 @@
     317,
     332
   ],
-  "scope_note": "Ordinary dust candidate577-613 excluding already-rendered583/592; no changes560-576 or614-622. F293/317/332 are method diagnostics and excluded from ordinary environment/final assembly. Full native sequence and character production acceptance remain open."
+  "scope_note": "No image or geometry change. Recover only BH method293/317/332; keep all nine independent BH dust jobs running. Shared explicit admission replaces a stale duplicated frame whitelist; no provenance or quality guard is disabled."
 }
