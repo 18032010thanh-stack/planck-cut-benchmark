@@ -305,6 +305,9 @@ def build_actors(scene,result,frame):
                                               plane["normal"],plane["clearance_m"])
             data.update({"native_surface_object":plane["mesh"].name,"native_surface_polygon":plane["polygon"]})
             contacts.append(data)
+        if shot_id == "V01_S08" and spec.get("native_s08_source_registration_r16"):
+            from .s08_source_head_r16 import fit_geometry as fit_s08_geometry
+            receipt["native_s08_source_registration_r16"] = fit_s08_geometry(scene,drawing,spec)
         receipt["landmarks"] = export_landmarks(drawing,spec,spec["measured_placement"])
         if "cash_anchor" in binding:
             point = binding["cash_anchor"].matrix_world.translation

@@ -1,65 +1,23 @@
 {
-  "request_id": "v01_stage2_s05_s07_remaining44_s23_four_native1080",
+  "request_id": "v01_stage2_s08_r16_six_native1080_corrective_canaries",
   "stage": "final",
   "frame_count": 623,
   "frames": [
-    95,
-    96,
-    97,
-    98,
-    99,
-    100,
-    101,
-    103,
-    104,
-    105,
-    106,
-    107,
-    108,
-    109,
-    110,
-    111,
-    112,
-    113,
-    114,
-    115,
-    117,
-    118,
-    119,
-    120,
-    121,
-    122,
-    123,
-    124,
-    125,
-    126,
-    127,
-    128,
-    129,
-    130,
-    131,
-    132,
-    133,
-    134,
-    135,
-    136,
-    138,
-    139,
-    140,
-    141,
-    500,
-    506,
-    515,
-    530
+    144,
+    148,
+    149,
+    153,
+    178,
+    185
   ],
   "width": 1080,
   "height": 1920,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 8,
+  "max_parallel": 6,
   "save_blend": true,
-  "chunk_size": 5,
-  "render_timeout_minutes": 60,
+  "chunk_size": 1,
+  "render_timeout_minutes": 40,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -67,199 +25,66 @@
   "chunks": [
     {
       "frames": [
-        95,
-        96,
-        97,
-        98,
-        99
+        144
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        550,
-        550,
-        550,
-        550,
-        550
+        1000
       ]
     },
     {
       "frames": [
-        100,
-        101,
-        103,
-        104,
-        105
+        148
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        550,
-        550,
-        550,
-        550,
-        550
+        1000
       ]
     },
     {
       "frames": [
-        106,
-        107,
-        108,
-        109,
-        110
+        149
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        550,
-        550,
-        550,
-        550,
-        550
+        1000
       ]
     },
     {
       "frames": [
-        111,
-        112,
-        113,
-        114,
-        115
+        153
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        550,
-        550,
-        550,
-        550,
-        550
+        1000
       ]
     },
     {
       "frames": [
-        117,
-        118,
-        119,
-        120,
-        121
+        178
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        550,
-        550,
-        550,
-        550,
-        550
+        1000
       ]
     },
     {
       "frames": [
-        122,
-        123,
-        124,
-        125,
-        126
+        185
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        550,
-        550,
-        550,
-        550,
-        550
-      ]
-    },
-    {
-      "frames": [
-        127,
-        128,
-        129,
-        130,
-        131
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        550,
-        550,
-        550,
-        550,
-        550
-      ]
-    },
-    {
-      "frames": [
-        132,
-        133,
-        134,
-        135,
-        136
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        550,
-        550,
-        550,
-        550,
-        550
-      ]
-    },
-    {
-      "frames": [
-        138,
-        139,
-        140,
-        141
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        550,
-        550,
-        550,
-        550
-      ]
-    },
-    {
-      "frames": [
-        500
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        850
-      ]
-    },
-    {
-      "frames": [
-        506
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        850
-      ]
-    },
-    {
-      "frames": [
-        515
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        850
-      ]
-    },
-    {
-      "frames": [
-        530
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        850
+        1000
       ]
     }
   ],
   "character_activation": {
     "mode": "V01_CHARACTER_PRODUCTION",
-    "gate_file": "car_references/qa/stage2_native1080/S05_S07_S23_ENVIRONMENT_GATE_R15.json",
-    "gate_id": "V01_S05_S07_S23_SCOPED_ENVIRONMENT_20261215"
+    "gate_file": "car_references/qa/stage2_native1080/S08_R16_SIX_CANARIES_ENVIRONMENT_GATE.json",
+    "gate_id": "V01_S08_R16_SIX_CORRECTIVE_CANARIES_20261215"
   },
   "quality_scope": {
-    "purpose": "44unrenderedframes95..141 afteractual102116137canaries;4S23actorcanaries afteractual34frameenvironmentreview.",
+    "purpose": "Exact6actualnative1080correctiveactor/compositecanaries. Staticderivedinteriorcorrectionandboundedheadregistration; realimage/motionQA pending.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0

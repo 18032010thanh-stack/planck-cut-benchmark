@@ -1,0 +1,57 @@
+{
+  "schema": "CAR_S08_BOUNDED_ENVIRONMENT_CORRECTION_ADMISSION_R16",
+  "admission_scope": "Six corrective actor canaries only. Full S08 and final-film acceptance remain open.",
+  "native_header_images_actually_viewed": [
+    149,
+    172,
+    185
+  ],
+  "native_header_producer_run": 49596062242,
+  "native_header_producer_commit": "35256fac95c5a4934806ed1e4a48197acdb65911",
+  "native_header_artifacts": [
+    16907918566,
+    16907418536,
+    16908937575
+  ],
+  "header_png_sha256": {
+    "149": "94d009e187f5f886d1d963f80ac84d11869e05a4ff1e69196fb46040dd568143",
+    "172": "a062c4ac719fe96cd6554829ec277033ef6a1a91862ba230944f3f54c9cf9e4d",
+    "185": "2bfefbb55923966ac1028243536a974f78796e540a1e1fe93ef22e6ebf60c144"
+  },
+  "actual_header_findings": [
+    "The licensed exterior roof and car silhouette remain coherent. The narrow derived header stays inside the cabin. Warm road lighting, camera motion and the closing fade retain their accepted environment behavior.",
+    "These are header-only Cycles images without actors. The later thin-lining correction has only been reviewed as native geometry and in Workbench structural comparisons; its combined Cycles actor images are still pending."
+  ],
+  "thin_lining_structural_source_pairs_actually_viewed": [
+    153,
+    178,
+    185
+  ],
+  "structural_diagnostic_limits": "GenuineCloudDebianWorkbench geometry; transmissiveglass omittedforstructuraldisplay, nofinalpalette/lighting/fadeequivalence. Exactsourcecropcomparedtoreadableface/handgeometry.",
+  "thin_lining_geometry_evidence": "car_references/qa/stage2_native1080/S08_R16_FINAL_CANDIDATE_HANDOFF.json",
+  "thin_lining_evidence_sha256": "2b76cc29ad7998d1a381bbc90d41c1fc2268525a6011392ec46c22fd117b5292",
+  "actual_lining_proof": {
+    "samples": 849,
+    "minimum_actual_outer_roof_clearance_m": 0.009358882904052734,
+    "maximum_bounded_vertex_change_m": 0.03797475679338607,
+    "licensed_exterior_glass_header_camera_seats_and_wheel_contacts_unchanged": true,
+    "material_and_topology_unchanged": true
+  },
+  "basis_for_scoped_environment_reuse": [
+    "Historicalactualimage/motion/full-environmentreviews retainedforunchangedroad,vehicle,camera,lighting,timingandcontacts.",
+    "Changedderivedinteriorheader reviewedinactualGHimages. Thinliningcheckedagainstactualouterroof plusactualnativeWorkbenchsource-comparisonimages.",
+    "Interiorliningsourcechange isstaticunderactualroofandchangesnocarcameraorworldmotion; incomingS07componentandcrossfadeweightsuntouched."
+  ],
+  "remaining_gates": [
+    "ActualCyclesactor/composite/glassvisibilityofsixframes",
+    "F144at0.1incomingalpha/F148at0.8alpha mustretainactualocclusionreportsuntilimageinspection",
+    "Full44framenativeactorsequenceandfullfilmQA"
+  ],
+  "new_complete_S08_beauty_pass": false,
+  "new_complete_S08_motion_pass": false,
+  "final_video_pass": false,
+  "decision": "ALLOW_EXACT_SIX_NATIVE1080_CORRECTIVE_ACTOR_CANARIES",
+  "all44_native_geometry_scope_file": "car_references/qa/stage2_native1080/S08_R16_FINAL_NATIVE44_GEOMETRY_SCOPE.json",
+  "all44_native_geometry_scope_sha256": "7b651b7bf3e07034929cdffac8601f581d7fbb4d3dbec60181e911ef01c32a97",
+  "geometry_summary": "All 44 actual S08 component frames checked. All 37 visible frames149\u2013185 have zero essential-face occlusions across83,028 sampled points. Incoming frames142\u2013148 retain measured occlusions and unchanged alpha; actual composite images remain required."
+}

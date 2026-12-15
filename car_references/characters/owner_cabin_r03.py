@@ -128,6 +128,6 @@ def get_pose_spec(shot_id,frame):
         spec["drawing_id"] += "_native_rim_r11_f"+str(int(frame))
         spec["contact_landmarks_canvas"]["visible_wheel_grip"] = grip_pose["pressure_marker_canvas"]
         spec["native_grip_articulation_r11"] = evidence(frame)
-    if shot_id == "V01_S08" and 150 <= frame <= 185:
-        spec["native_cabin_head_roof_fit_r13"] = True
+    if shot_id == "V01_S08" and 142 <= frame <= 185:
+        spec["native_s08_source_registration_r16"] = True
     return spec

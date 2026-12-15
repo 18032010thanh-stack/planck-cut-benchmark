@@ -21,7 +21,7 @@
     "car_references/characters/OWNER_SEATED_SOURCE_TRACKS_R03.json": "e6533e405c1c914c9e346825b67fc47d4628712883e1e1ed2bdb7050455c8e3c",
     "car_references/characters/owner_seated_r03.py": "5918c92865b9798b1e98ee7611b6d00a1707f96f785ec0b32fa85ae7e3ec7537",
     "car_references/characters/owner_seated_tracks_r03.py": "a4c49e94ed8769e2f4ac018c438624c2b5c6479c5a40ae88962f4096569c3995",
-    "car_references/characters/production_r03.py": "b5ec2301a1961c30a84c4040488747b400e12a6e4aef23fd54fde313f159873b",
+    "car_references/characters/production_r03.py": "7d6aeb90f071b4cc5620abc3d4a61b0c6353d6b27b7c3a7b5306c1bad78dc8b9",
     "car_references/characters/s16_r07_production_admission_r08.py": "d40ab912bbfb8d50ad741f32f42eb3186341a71b242b521323de2c48d0c6480a",
     "car_references/characters/seated_panel_articulation_r04.py": "550459dcea5f31d7585e9bd2dc36097258b39a65a3e5625bda64f2aa0dda7a05",
     "car_references/characters/seated_wrist_cloth_r07.py": "ba6b9dde8c5c59a8e2b8ccc912e3829664ed64f2007a724f5f49470d0b36d6bb"
@@ -73,5 +73,10 @@
       "previous_gate_file_sha256": "5f34ea2e1c367a6bc14bcc3549137839f02343c226efa45366b03a5740f3e3ed",
       "scope": "S16 unchanged source reused at native1080; new gate explicitly restricts production to293332."
     }
-  ]
+  ],
+  "non_S16_R16_source_scope_revalidation": {
+    "source_scope_evidence": "car_references/qa/stage2_native1080/S08_R16_SOURCE_SCOPE_PROOF.json",
+    "evidence_sha256": "24802204a2d6520af1d1f6a5cb8d7df28056d5c072eb9ebefb25fd28b869102b",
+    "change": "ExplicitS08-onlypost-contactheadcorrection; removal recovers exactpreviousproductionbytes; S16codepath/geometry/timingunchanged"
+  }
 }
