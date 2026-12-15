@@ -112,6 +112,9 @@ def apply_scoped_method(scene,result,frame):
         elif binding["kind"]=="NATIVE_AIRBORNE_VERTICAL_ART_PLANE":
             from .vertical_actor_plane_r03 import bind
             contacts.append(bind(scene,drawing,spec,binding))
+        if binding["kind"]=="NATIVE_S20_LEANING_WINDOW_ART_PLANE":
+            from .window_lean_art_r08 import bind
+            contacts.append(bind(scene,drawing,spec,binding))
         handled_contacts=set()
         if spec.get("articulated_panel_contact"):
             from .seated_panel_articulation_r04 import adapt_panel_contact
@@ -147,6 +150,8 @@ def apply_scoped_method(scene,result,frame):
                 "cash_behind_hand_camera_depth_m":_depth(scene,point)-_depth(scene,hand),
                 "surface_triangle_verified":False,"contact_pass":False})
         receipt["contact_bindings"] = contacts
+        if binding.get("held_cash_actor_depth"):
+            receipt["held_cash_actor_depth"] = binding["held_cash_actor_depth"]
         if binding.get("source_crop_actor_depth"):
             receipt["source_crop_actor_depth"] = binding["source_crop_actor_depth"]
         if spec.get("ground_source_evidence"):

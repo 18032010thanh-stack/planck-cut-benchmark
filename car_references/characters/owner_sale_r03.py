@@ -152,4 +152,6 @@ def get_pose_spec(shot_id,frame):
         placement_evidence=receipt_at(shot_id,frame),
         native_visual_pass=False,native_motion_pass=False,contact_pass=False,
         warning='Native car glazing, roof/window occlusion, owner-to-buyer gesture depth and retained cash must be reviewed together. No scene object or cash pose is moved by this spec.')
+    if shot_id == 'V01_S19':
+        spec['depth_policy'] = 'BODY_BEHIND_ACTUAL_HELD_CASH'
     return spec

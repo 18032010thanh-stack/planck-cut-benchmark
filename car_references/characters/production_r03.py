@@ -55,6 +55,7 @@ def inspect_frame_coverage(frame,shot_id):
                          "NATIVE_SINGLE_VISIBLE_SOLE_ART_PLANE",
                          "NATIVE_KNEELING_GROUND_AND_TOOL_PLANES",
                          "NATIVE_SEATED_OUTLINE_AND_PANEL_CONTACTS",
+                         "NATIVE_S20_LEANING_WINDOW_ART_PLANE",
                          "EXPLICIT_NATIVE_PLANE_CONTACTS"}
             if binding not in supported:
                 issues.append("CONTACT_BINDING_MISSING_OR_UNRESOLVED")
@@ -149,6 +150,9 @@ def _prepare_native_binding(scene,spec):
     elif binding["kind"]=="NATIVE_SEATED_OUTLINE_AND_PANEL_CONTACTS":
         from .seated_actor_plane_r03 import prepare
         binding=prepare(scene,spec,placement)
+    elif binding["kind"]=="NATIVE_S20_LEANING_WINDOW_ART_PLANE":
+        from .window_lean_art_r08 import prepare
+        binding=prepare(scene,spec,placement)
     elif spec.get("vertical_native_art_plane"):
         from .vertical_actor_plane_r03 import prepare
         binding=prepare(scene,spec,placement)
@@ -168,6 +172,11 @@ def _prepare_native_binding(scene,spec):
         stand = _anchor(scene,spec["depth_anchor"])
         binding["depth_m"] = _depth(scene,stand.matrix_world.translation)
         binding["depth_anchor"] = stand.name
+    if spec.get("depth_policy") == "BODY_BEHIND_ACTUAL_HELD_CASH":
+        from .held_cash_actor_depth_r08 import prepare
+        record = prepare(scene, spec, binding["depth_m"])
+        binding["depth_m"] = record["actor_depth_m"]
+        binding["held_cash_actor_depth"] = record
     if binding["depth_m"]<=0:
         raise RuntimeError("Source actor depth anchor is behind the camera")
     if binding["kind"]=="NATIVE_RETAINED_CASH_ANCHOR_COMPARISON_REQUIRED":
@@ -253,6 +262,9 @@ def build_actors(scene,result,frame):
         elif binding["kind"]=="NATIVE_AIRBORNE_VERTICAL_ART_PLANE":
             from .vertical_actor_plane_r03 import bind
             contacts.append(bind(scene,drawing,spec,binding))
+        if binding["kind"]=="NATIVE_S20_LEANING_WINDOW_ART_PLANE":
+            from .window_lean_art_r08 import bind
+            contacts.append(bind(scene,drawing,spec,binding))
         handled_contacts=set()
         if spec.get("articulated_panel_contact"):
             from .seated_panel_articulation_r04 import adapt_panel_contact
@@ -288,6 +300,8 @@ def build_actors(scene,result,frame):
                 "cash_behind_hand_camera_depth_m":_depth(scene,point)-_depth(scene,hand),
                 "surface_triangle_verified":False,"contact_pass":False})
         receipt["contact_bindings"] = contacts
+        if binding.get("held_cash_actor_depth"):
+            receipt["held_cash_actor_depth"] = binding["held_cash_actor_depth"]
         if binding.get("source_crop_actor_depth"):
             receipt["source_crop_actor_depth"] = binding["source_crop_actor_depth"]
         if spec.get("ground_source_evidence"):

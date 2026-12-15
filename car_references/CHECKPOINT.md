@@ -1,4 +1,17 @@
-# CAR REFERENCES — BP current production checkpoint
+# CAR REFERENCES — BQ current production checkpoint
+
+## BQ native cash and leaning-window recovery
+
+BO006 and395 now both rendered successfully. Nine of the13 broad role diagnostics have actual native PNGs; this is technical progress, not complete actor QA. BP309 R07 also rendered and its static seam, readability and heel-side attachment were actually reviewed: no new static P1, with narrower/upright palm styling retained as P2. Continuous S16 adoption and joins are separate work. BP226/285 pass original palette calibration under Standard but correctly stop at a conservative potential foreground-material guard; strict actual material-triangle research continues.
+
+BQ requests only410 and425. The first moves the owner body behind the unchanged native cash, leaving the cash and bound hand fixed. The second preserves source contours on the actual outside-window plane, verifies1.5mm forearm clearance, and rejects car intersections or protected face/arm occlusion. Original seats, car and camera remain unchanged. F496 and opening10–14 remain separate arm-contact work.
+
+Native623 environment overview and focused transition review found no new P1 within recorded coverage; retain the base for actor integration and track P2 lighting/smoke/asset differences. Full actor film QA has not occurred. V02 targeted licensed F82/rim canaries are being refined in parallel.
+
+Current gate record remains V01_ENV_OPEN pending the three actual environment review scopes; complete actor-film QA rounds0; finals0/2.
+
+## Preserved BP and earlier checkpoint context
+
 
 ## BP isolated native palette and wrist recovery
 
