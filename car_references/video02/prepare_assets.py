@@ -14,6 +14,9 @@ def main():
  p.add_argument('--frame',type=int,action='append',help='Defaults to the explicit requested canary frames')
  args=p.parse_args();root=args.project_root.resolve()
  request,_=read_json(root,args.request);layouts,_=read_json(root,request['layouts']);manifest,mpath=read_json(root,request['asset_manifest'])
+ versions=json.loads(subprocess.check_output(['node','-p','JSON.stringify(process.versions)'],text=True))
+ if versions.get('node')!='24.24.0' or versions.get('zlib')!='1.4-02826db':
+  raise ValueError('Asset preparation requires pinned Node24.24.0/zlib1.4-02826db for exact existing PNG bytes')
  frames=args.frame or request['frames'];needed=set()
  for frame in frames:
   if frame not in request['frames']:raise ValueError('Frame is outside this explicit V02 request')
@@ -37,7 +40,7 @@ def main():
     raise ValueError('Existing shared decoder differs from the pinned preparation source: '+aid)
    subprocess.run(['node',str(converter),str(path),str(prepared)],check=True,capture_output=True,text=True)
   if not prepared.is_file() or prepared.stat().st_size!=a['bytes'] or sha256_file(prepared)!=a['sha256']:
-   raise ValueError('Prepared GLB differs from the exact native-canary asset bytes: '+aid)
+   raise ValueError('Prepared GLB differs from the exact native-canary asset bytes: '+aid+' expected='+a['sha256']+' actual='+(sha256_file(prepared) if prepared.is_file() else 'missing'))
   return {'asset_id':aid,'original_sha256':original['sha256'],'prepared_sha256':a['sha256'],'bytes':a['bytes'],'path':a['path']}
  with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:rows=list(pool.map(recover,sorted(needed)))
  print(json.dumps({'schema':'CAR_VIDEO_02_ASSET_RECOVERY_R01','status':'EXACT_PLACED_ASSET_BYTES_READY','frames':frames,
