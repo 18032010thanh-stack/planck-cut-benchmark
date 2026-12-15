@@ -31,7 +31,14 @@ def probe():
                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=150)
         if install.returncode:
             return {**result, 'status': 'OPTIONAL_CLI_INSTALL_FAILED', 'exit_code': install.returncode}
-        result['kaggle_version'] = importlib.metadata.version('kaggle')
+        # A new user-site directory may not be on this already-running Python's
+        # sys.path after pip installs it. Resolve metadata in a fresh interpreter.
+        version = subprocess.run([sys.executable, '-c',
+            'import importlib.metadata; print(importlib.metadata.version("kaggle"))'],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=15)
+        if version.returncode:
+            return {**result, 'status': 'OPTIONAL_CLI_METADATA_UNAVAILABLE'}
+        result['kaggle_version'] = version.stdout.strip()
         response = subprocess.run(['kaggle', 'kernels', 'list', '--mine', '--page-size', '1', '--csv'],
                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45)
         return {**result, 'status': ('AUTHENTICATED_READ_ONLY_GPU_NOT_TESTED' if response.returncode == 0
