@@ -1,0 +1,109 @@
+{
+  "schema": "S23_COHERENT_JOINT_CAMERA_CAR_REGISTRATION_R15_HANDOFF",
+  "bundle_root": "/workspace/scratch/964a75db0043/scratch/root_s23/coherent_registration_r15",
+  "files": [
+    {
+      "path": "car_references/video01/departure_source_registration_r15.py",
+      "bytes": 4939,
+      "sha256": "a8be493b32ed30f505d7091477536ce7d6f950a3885d9e50c21bfc32d8991012",
+      "base_sha256": null
+    },
+    {
+      "path": "car_references/video01/S23_SOURCE_REGISTRATION_R15.json",
+      "bytes": 14051,
+      "sha256": "4e0c2b4dbb0ea2f416ed54220cea5154e0451bcfb01268ac892300740acad652",
+      "base_sha256": null
+    },
+    {
+      "path": "car_references/video01/departure_trajectory_r13.py",
+      "bytes": 15825,
+      "sha256": "80e06c075f5ac7ef52e8fafcea89c3bc7a2fbc60efaa6270d74aecc2de9c51af",
+      "base_sha256": "5738d448eea09964d63e41ba0627713f5b79b65c24921d8477b0b912c5a444bf"
+    }
+  ],
+  "total_bytes": 34815,
+  "supersedes_uncommitted_car_only_r14": true,
+  "vehicle_translation_share": 0.4,
+  "opposite_camera_translation_share": 0.6,
+  "exact_relative_projection_max_error_canvas": 1.1368683772161603e-13,
+  "source_pinned_contact_frames": [
+    502,
+    503,
+    504,
+    505,
+    506
+  ],
+  "new_source_join_fits": [
+    507,
+    508,
+    510
+  ],
+  "correction_support_frame_interval": [
+    501,
+    512
+  ],
+  "affected_native_image_frames": [
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533
+  ],
+  "prior500501_and_post512_root_camera_pose_unchanged": true,
+  "later_wheel_roll_and_smoke_history_changed": true,
+  "coherent_consumers": [
+    "vehicle_state",
+    "kinematic_state",
+    "pose_at_frame",
+    "pose_at_phase",
+    "camera_pose",
+    "root_arc",
+    "perwheel_longitudinal_arc",
+    "native_smoke_emitter_history"
+  ],
+  "native_geometry_material_and_source_art_changed": false,
+  "conservative_wheel_right_edge_world_x_m": 0.9248833632334049,
+  "conservative_curb_x_clearance_m": 0.12511663676659512,
+  "conservative_curb_bound_is_not_actual_native_support_QA": true,
+  "numeric_review": "scratch/root_s23/S23_COHERENT_REGISTRATION_NUMERIC_VALIDATION_R15.json",
+  "actual_shared_F503_wheel_state": "scratch/root_s23/S23_F503_R15_ACTUAL_SHARED_WHEEL_STATE.json",
+  "required_new_review": [
+    "Actualsource/native501512imagecontinuity, including modestbackgroundparallax causedbyjointcamera correction.",
+    "Exact83meshF503renewedpressureproof withtranslated strictrecipe andcurrentwheelstate.",
+    "S23 nativeENV502503506507508510512 beforepromoting scopedgate; subsequentactorimages anddense502533motion."
+  ],
+  "motion_limitations": [
+    "Source-constrained kinematic candidate. Nominalpeakacceleration160.73m/s2 andyawacceleration155.69rad/s2 areexplicit; ordinaryroadphysics isnotclaimed.",
+    "Actualwheel/roadcontact andwholemotionQA remainrequired; conservativecurbclearance alone isnotphysicalpass."
+  ],
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "final_pass": false
+}

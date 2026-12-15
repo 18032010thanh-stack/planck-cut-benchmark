@@ -8,7 +8,8 @@ All positions are metres, time is the absolute zero-based 24 FPS source clock.
 from functools import lru_cache
 import math
 
-VERSION = 'V01_S23_R13_JOINT_CONTINUOUS_NATIVE_CANDIDATE_03_LAUNCH_HISTORY'
+VERSION = 'V01_S23_R15_COHERENT_SOURCE_REGISTRATION_CANDIDATE'
+from .departure_source_registration_r15 import correction as _registration_correction, RECORD_SHA256 as SOURCE_REGISTRATION_R15_SHA256, VEHICLE_TRANSLATION_SHARE
 REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
 E46_SHA256 = '8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e'
 START_FRAME = 500
@@ -45,7 +46,7 @@ CAMERA_PARAMETERS = (2.1013221794366466,
  -0.001482909418630261,
  0.1373981837330247)
 FIT_RECORD_SHA256 = '79a3bcde0a51ba5f531857d652bc9373aaffdd2ac5ccd67a4693cdeb71a9cc49'
-FROZEN_DENSE_BOUNDS = {'sampling_step_frame': 0.001,
+BASELINE_R13_FROZEN_DENSE_BOUNDS = {'sampling_step_frame': 0.001,
  'speed_m_per_s_peak': {'value': 24.6291460048441, 'frame_zero_based': 533.0},
  'acceleration_m_per_s2_peak': {'value': 45.00461794501742, 'frame_zero_based': 505.079},
  'tangential_acceleration_m_per_s2_min_max': [-31.413234266799304, 43.697800505695284],
@@ -90,14 +91,16 @@ def _path(u, derivative=0):
         for _ in range(derivative):
             values=_derivative_controls(values)
         out.append(_bezier(values,u)/DURATION_SECONDS**derivative)
-    return tuple(out)
+    correction=_registration_correction(START_FRAME+u*(END_FRAME-START_FRAME),derivative)
+    return tuple(v+VEHICLE_TRANSLATION_SHARE*correction[i]for i,v in enumerate(out))
 
 
 def _yaw(u, derivative=0):
     values=YAW_CONTROL_POINTS
     for _ in range(derivative):
         values=_derivative_controls(values)
-    return _bezier(values,u)/DURATION_SECONDS**derivative
+    return (_bezier(values,u)/DURATION_SECONDS**derivative
+            +_registration_correction(START_FRAME+u*(END_FRAME-START_FRAME),derivative)[2])
 
 
 _GAUSS_X=(-.9602898564975363,-.7966664774136267,-.5255324099163290,-.1834346424956498,
@@ -184,13 +187,17 @@ def camera_basis(frame):
 
 def camera_pose(frame):
     _parameter(frame);c=CAMERA_PARAMETERS;d=(float(frame)-515.)/33.
-    location=(c[0]+c[7]*d,c[1]+c[8]*d,c[2]);forward=camera_basis(frame)[2]
+    correction=_registration_correction(frame)
+    camera_offset=tuple(-(1.-VEHICLE_TRANSLATION_SHARE)*correction[i] if i<2 else 0. for i in range(3))
+    location=(c[0]+c[7]*d+camera_offset[0],c[1]+c[8]*d+camera_offset[1],c[2]);forward=camera_basis(frame)[2]
     return {'location':location,'target':tuple(location[i]+10*forward[i]for i in range(3)),
             'lens':c[4]*(1+c[9]*d),'roll':0.,'shift_y':0.,'focus':None,
             'sensor_fit':'VERTICAL','sensor_height_mm':36.,
             'diagnostics':{'schema':VERSION,'frame_zero_based':float(frame),
-                'fixed_height':True,'linear_camera_translation':True,
+                'fixed_height':True,'linear_camera_translation':False,'camera_offset_world_m':camera_offset,
+                'camera_translation_model':'base linear plus compactC2source registration',
                 'source_observation_fit_record_sha256':FIT_RECORD_SHA256,
+                'source_vehicle_registration_r15_sha256':SOURCE_REGISTRATION_R15_SHA256,
                 'camera_not_recovered_author_values':True,
                 'status':'JOINT_CAMERA_PATH_CANDIDATE_NOT_VISUAL_PASS'}}
 
@@ -330,3 +337,7 @@ def launch_state(frame):
             'no_reverse_translation_basis':'Every XY derivative Bezier control is nonpositive; nose-forward Y is monotone',
             'ordinary_road_physics_pass':False,'wheel_no_slip_pass':False,
             'visual_pass':False,'motion_pass':False}
+
+
+# Recomputed current-path bounds; the retained R13 baseline is named separately.
+FROZEN_DENSE_BOUNDS = {'sampling_step_frame': 0.001, 'speed_m_per_s_peak': {'value': 24.62914600393292, 'frame_zero_based': 532.9999999992197}, 'acceleration_m_per_s2_peak': {'value': 160.73029026397512, 'frame_zero_based': 501.3139999999689}, 'yaw_rate_abs_rad_per_s_peak': {'value': 3.2488578116939326, 'frame_zero_based': 509.29699999978016}, 'yaw_acceleration_abs_rad_per_s2_peak': {'value': 155.6881876234343, 'frame_zero_based': 502.14199999994935}, 'delta_xyz_min_max': [[-1.1102230246251565e-16, 0.41985159490760915], [0.0, 0.5130473333871166], [-0.01060680498614149, 0.08394987220388382]], 'ground_z_m': 0.0, 'wheel_no_slip_pass': False, 'ordinary_road_physics_pass': False, 'production_motion_pass': False, 'production_visual_pass': False}

@@ -1,33 +1,24 @@
 {
-  "request_id": "v01_cp_s10_remaining13_s22_native_tint3",
-  "stage": "actor_motion",
+  "request_id": "v01_cq_s23_coherent_r15_environment7",
+  "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    205,
-    206,
-    207,
-    208,
-    209,
-    210,
-    211,
-    212,
-    213,
-    214,
-    215,
-    216,
-    217,
-    475,
-    482,
-    489
+    502,
+    503,
+    506,
+    507,
+    508,
+    510,
+    512
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 8,
+  "max_parallel": 7,
   "save_blend": true,
-  "chunk_size": 3,
-  "render_timeout_minutes": 55,
+  "chunk_size": 1,
+  "render_timeout_minutes": 35,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -35,103 +26,73 @@
   "chunks": [
     {
       "frames": [
-        205,
-        206,
-        207
+        502
       ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        208,
-        209,
-        210
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        211,
-        212,
-        213
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        214,
-        215,
-        216
-      ],
-      "timeout_minutes": 55,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        217
-      ],
-      "timeout_minutes": 55,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
         650
       ]
     },
     {
       "frames": [
-        475
+        503
       ],
-      "timeout_minutes": 55,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
         650
       ]
     },
     {
       "frames": [
-        482
+        506
       ],
-      "timeout_minutes": 55,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
         650
       ]
     },
     {
       "frames": [
-        489
+        507
       ],
-      "timeout_minutes": 55,
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        508
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        510
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        512
+      ],
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
         650
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Thirteen missing S10 native frames after preserved204 method still; three explicit S22 native tinted-sheet canaries.",
+    "purpose": "Seven native environment images for source-constrained coherent S23 joint car/camera registration.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "Preserve originalCO204failed-host label and complete native output; no beauty rerender to repair receipt accounting. S10 remaining205\u2013217 keep source palette0.75 and actual three-pass method. S22 only475/482/489 tests native tint transport through the original rear privacy graph; unknown foreground/refraction/volume and all original contact failures still reject. Existing490\u2013498 untouched.",
-  "character_activation": {
-    "mode": "V01_CHARACTER_PRODUCTION",
-    "gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",
-    "gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215"
-  }
+  "scope_note": "R15 shares40%XYcorrection with vehicle path and opposite60%with camera/target; fullsourceyaw, coherent motion history and wheel/smoke consumers. Ordinaryimage changes502\u2013533 including downstream wheel/smoke history. Priorproducerframes remain retained, not silently admitted as current equivalents. ExistingENVgate intentionally stays at prior accepted source until actual canary/adjacent motion review. No actor activation in this request."
 }

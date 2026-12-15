@@ -1,0 +1,176 @@
+{
+  "schema": "S23_COHERENT_SOURCE_REGISTRATION_NUMERIC_VALIDATION_R15",
+  "actual_native_beauty_or_motion_pass": false,
+  "node_matches": [
+    {
+      "frame": 501,
+      "max_node_error": 0.0
+    },
+    {
+      "frame": 502,
+      "max_node_error": 0.0
+    },
+    {
+      "frame": 503,
+      "max_node_error": 1.3877787807814457e-17
+    },
+    {
+      "frame": 504,
+      "max_node_error": 2.7755575615628914e-17
+    },
+    {
+      "frame": 505,
+      "max_node_error": 5.551115123125783e-17
+    },
+    {
+      "frame": 506,
+      "max_node_error": 5.551115123125783e-17
+    },
+    {
+      "frame": 507,
+      "max_node_error": 0.0
+    },
+    {
+      "frame": 508,
+      "max_node_error": 0.0
+    },
+    {
+      "frame": 510,
+      "max_node_error": 0.0
+    },
+    {
+      "frame": 512,
+      "max_node_error": 0.0
+    }
+  ],
+  "position_yaw_velocity_acceleration_unchanged_outside_support": [
+    475,
+    494,
+    497,
+    500,
+    501,
+    512,
+    513,
+    520,
+    533
+  ],
+  "derivative_checks": [
+    {
+      "frame": 501.2,
+      "velocity_finite_difference_error_m_per_s": 1.9013623009378477e-08
+    },
+    {
+      "frame": 502,
+      "velocity_finite_difference_error_m_per_s": 1.8542232194107555e-08
+    },
+    {
+      "frame": 503,
+      "velocity_finite_difference_error_m_per_s": 8.479730473354152e-09
+    },
+    {
+      "frame": 505.5,
+      "velocity_finite_difference_error_m_per_s": 4.8034518584927355e-09
+    },
+    {
+      "frame": 507,
+      "velocity_finite_difference_error_m_per_s": 8.713094246104447e-09
+    },
+    {
+      "frame": 508,
+      "velocity_finite_difference_error_m_per_s": 7.289788328534996e-09
+    },
+    {
+      "frame": 509,
+      "velocity_finite_difference_error_m_per_s": 7.311747651783662e-09
+    },
+    {
+      "frame": 510.4,
+      "velocity_finite_difference_error_m_per_s": 1.9296976461191662e-08
+    },
+    {
+      "frame": 511.8,
+      "velocity_finite_difference_error_m_per_s": 1.134360516630295e-08
+    }
+  ],
+  "current_dense_bounds": {
+    "sampling_step_frame": 0.001,
+    "speed_m_per_s_peak": {
+      "value": 24.62914600393292,
+      "frame_zero_based": 532.9999999992197
+    },
+    "acceleration_m_per_s2_peak": {
+      "value": 160.73029026397512,
+      "frame_zero_based": 501.3139999999689
+    },
+    "yaw_rate_abs_rad_per_s_peak": {
+      "value": 3.2488578116939326,
+      "frame_zero_based": 509.29699999978016
+    },
+    "yaw_acceleration_abs_rad_per_s2_peak": {
+      "value": 155.6881876234343,
+      "frame_zero_based": 502.14199999994935
+    },
+    "delta_xyz_min_max": [
+      [
+        -1.1102230246251565e-16,
+        0.41985159490760915
+      ],
+      [
+        0.0,
+        0.5130473333871166
+      ],
+      [
+        -0.01060680498614149,
+        0.08394987220388382
+      ]
+    ],
+    "ground_z_m": 0.0,
+    "wheel_no_slip_pass": false,
+    "ordinary_road_physics_pass": false,
+    "production_motion_pass": false,
+    "production_visual_pass": false
+  },
+  "root_arc_and_history": [
+    {
+      "frame": 500,
+      "root_arc_delta_m": 0.0,
+      "pose_history_exactly_shared": true
+    },
+    {
+      "frame": 501,
+      "root_arc_delta_m": 0.0,
+      "pose_history_exactly_shared": true
+    },
+    {
+      "frame": 502,
+      "root_arc_delta_m": -0.017930864610083752,
+      "pose_history_exactly_shared": true
+    },
+    {
+      "frame": 503,
+      "root_arc_delta_m": -0.03751340321746488,
+      "pose_history_exactly_shared": true
+    },
+    {
+      "frame": 507,
+      "root_arc_delta_m": -0.1064211352450739,
+      "pose_history_exactly_shared": true
+    },
+    {
+      "frame": 508,
+      "root_arc_delta_m": -0.08839523346749001,
+      "pose_history_exactly_shared": true
+    },
+    {
+      "frame": 512,
+      "root_arc_delta_m": 0.05060391506838258,
+      "pose_history_exactly_shared": true
+    },
+    {
+      "frame": 533,
+      "root_arc_delta_m": 0.05060391922469165,
+      "pose_history_exactly_shared": true
+    }
+  ],
+  "render_dependency_implication": "F502--533 must be treated as affected; later positions may equal baseline while wheel roll and earlier smoke emission history changed. F500/F501 and all prior scenes are unchanged."
+}
