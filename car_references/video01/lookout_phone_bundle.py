@@ -20,6 +20,12 @@ SCHEMA = 'V01_S04_S06_JOINT_PHONE_BUNDLE_R01'
 STATUS = 'INTEGRATED_CANDIDATE_PENDING_NATIVE_MOTION_CONTEXT_PHONE_AND_CONTACT_QA'
 REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
 _CONTEXT_BUILDING = False
+# Source frames74/75 retain the F73 bronze-case exposure while the old
+#72-to82 interpolation descends toward the next hand/phone exposure.
+# These two6DoF poses fit the visible source case edges at the fixed20cm
+# metric. Neither the hand nor any camera/environment geometry is fitted.
+_S04_SOURCE_CASE_RIGID_R11 = {74: {'position_world_m': [0.37538264770526947, -2.577585790796825, 1.1117924778157036], 'rotation_world': [[0.9045820656071599, -0.4207867152927775, -0.06833613110938311], [0.3780899682195365, 0.8659585210205333, -0.32735884867172976], [0.19692450968234923, 0.2702857378868622, 0.9424257834871246]], 'source_case_corner_targets_canvas': [[302.5, 500.5], [282.5, 496.5], [270.5, 538.5], [290.5, 542.5]], 'max_corner_error_canvas_px': 0.22854421056531293}, 75: {'position_world_m': [0.3862240393920733, -2.5893725087647987, 1.1121532110143102], 'rotation_world': [[0.9045319178052129, -0.4209662772434775, -0.06789258498091717], [0.37833100923337987, 0.8657578075560273, -0.3276111507690682], [0.1966917820450964, 0.27064887230422463, 0.9423701665462334]], 'source_case_corner_targets_canvas': [[301.0, 497.5], [281.0, 493.5], [269.0, 535.5], [289.0, 539.5]], 'max_corner_error_canvas_px': 0.22709843970584337}}
+
 S04_HEAD_PIXEL_KEYS = [(72, (514., 796.)), (82, (540., 834.)), (92, (552., 772.))]
 
 _DATA = {'camera_keys': [(72,
@@ -222,17 +228,34 @@ def phone_pose(frame, shot):
     shot = int(shot)
     if camera_pose(frame, shot) is None:
         raise ValueError('Phone bundle is scoped to S04 and S06')
-    keys = _DATA['phone_keys'][shot]
-    position = _linear(keys, frame)
-    a, b = keys[-2:]
-    for first, second in zip(keys, keys[1:]):
-        if frame <= second[0]:
-            a, b = first, second
-            break
-    t = max(0., min(1., (float(frame)-a[0])/(b[0]-a[0])))
-    rotation = Matrix(a[2]).to_quaternion().slerp(Matrix(b[2]).to_quaternion(), t).to_matrix()
-    return {'position': position, 'rotation': rotation, 'metric_owner': 'physical_phone.build_physical_phone_case',
-            'physical_height_m': .20, 'parented_to_camera': False, 'status': STATUS}
+    source_refinement = _S04_SOURCE_CASE_RIGID_R11.get(int(frame)) if shot == 4 else None
+    if source_refinement is not None:
+        position = tuple(source_refinement['position_world_m'])
+        rotation = Matrix(source_refinement['rotation_world'])
+    else:
+        keys = _DATA['phone_keys'][shot]
+        position = _linear(keys, frame)
+        a, b = keys[-2:]
+        for first, second in zip(keys, keys[1:]):
+            if frame <= second[0]:
+                a, b = first, second
+                break
+        t = max(0., min(1., (float(frame)-a[0])/(b[0]-a[0])))
+        rotation = Matrix(a[2]).to_quaternion().slerp(Matrix(b[2]).to_quaternion(), t).to_matrix()
+    result = {'position': position, 'rotation': rotation, 'metric_owner': 'physical_phone.build_physical_phone_case',
+              'physical_height_m': .20, 'parented_to_camera': False, 'status': STATUS}
+    if source_refinement is not None:
+        result['source_case_rigid_refinement_r11'] = {
+            'schema': 'V01_S04_F74_F75_SOURCE_CASE_RIGID_HOLD_R11',
+            'source_video_sha256': REFERENCE_SHA256, 'source_frame_zero_based': int(frame),
+            'source_case_corner_targets_canvas': source_refinement['source_case_corner_targets_canvas'],
+            'native_corner_order': ['TOP_RIGHT', 'TOP_LEFT', 'BOTTOM_LEFT', 'BOTTOM_RIGHT'],
+            'bottom_left_corner_is_partly_occluded_and_inferred': True,
+            'manual_source_corner_uncertainty_canvas_px': .75,
+            'max_virtual_case_corner_error_canvas_px': source_refinement['max_corner_error_canvas_px'],
+            'source_hand_artwork_unchanged': True, 'camera_and_metric_unchanged': True,
+            'scope': [74, 75], 'visual_or_motion_or_actor_contact_pass': False}
+    return result
 
 
 def build_phone(frame, shot):
@@ -242,6 +265,8 @@ def build_phone(frame, shot):
     phone = build_physical_phone_case(frame, int(shot), pose['position'], pose['rotation'])
     if max(abs(float(x)-4/3) for x in phone['root'].scale) > 1e-7:
         raise RuntimeError('Shared phone metric was not applied exactly once')
+    if 'source_case_rigid_refinement_r11' in pose:
+        phone['diagnostics']['source_case_rigid_refinement_r11'] = pose['source_case_rigid_refinement_r11']
     phone['diagnostics']['S04_S06_bundle'] = {
         'schema': SCHEMA, 'module_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'numeric_proposal_sha256': _DATA['numeric_proposal_sha256'],

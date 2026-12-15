@@ -1,53 +1,27 @@
 {
-  "request_id": "v01_cd_supported_contacts_and_s16_recovery",
-  "stage": "actor_motion",
+  "request_id": "v01_ce_phone_case_74_75_source_hold",
+  "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    68,
-    73,
-    147,
-    150,
-    172,
-    234,
-    235,
-    299,
-    300,
-    303,
-    304,
-    306,
-    307,
-    308,
-    313,
-    314,
-    315,
-    316,
-    322,
-    323,
-    324,
-    327,
-    328
+    74,
+    75
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 11,
+  "max_parallel": 2,
   "save_blend": true,
-  "chunk_size": 4,
+  "chunk_size": 1,
   "render_timeout_minutes": 35,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
   ],
-  "character_activation": {
-    "mode": "V01_CHARACTER_PRODUCTION",
-    "gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",
-    "gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215"
-  },
   "chunks": [
     {
       "frames": [
-        68
+        74
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -56,124 +30,19 @@
     },
     {
       "frames": [
-        73
+        75
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
         650
-      ]
-    },
-    {
-      "frames": [
-        147
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        150
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        172
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        234
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        950
-      ]
-    },
-    {
-      "frames": [
-        235
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        950
-      ]
-    },
-    {
-      "frames": [
-        299,
-        300,
-        303,
-        304
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        300,
-        300,
-        300,
-        300
-      ]
-    },
-    {
-      "frames": [
-        306,
-        307,
-        308,
-        313
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        300,
-        300,
-        300,
-        300
-      ]
-    },
-    {
-      "frames": [
-        314,
-        315,
-        316,
-        322
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        300,
-        300,
-        300,
-        300
-      ]
-    },
-    {
-      "frames": [
-        323,
-        324,
-        327,
-        328
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        300,
-        300,
-        300,
-        300
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Recover16 missing S16 production frames without duplicating21 retained or3 pendingCBframes; native still review of actual supported phone/rim pads and cropped S12 depth.",
+    "purpose": "Review native source-case exposure correction at74/75 before narrow environment gate adoption. All40other phone states and42cameras remain exact.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "Existing source paths, palette and placement are preserved. Supported pads alter only19 actual source skin witnesses; head/body do not move. S12 firsttwo cropped bodies use existing wheel_axis depth, keeping both real hand contacts; no hidden foot support invented. S16 source color split retains strict foreground admission."
+  "scope_note": "Two observed bronze-case poses use the same20cm native prop; source hand artwork and complete environment remain unchanged. Native case image and adjacent-frame continuity review are still required. No actors activated, no gate update."
 }

@@ -1,3 +1,7 @@
+## CE — Two source-phone exposure environment canaries
+
+The bronze case at74/75 is corrected to its actual source hold with the same20cm metric. All40other S04/S06 phone states and42camera states remain exact. Render only74/75 without actor activation; original environment gate is retained pending actual images and adjacent-state continuity review. No broad environment rerender or whole-film QA claim. CD,CC,CB,CA andBZ retain their immutable sources.
+
 ## CD — Supported contact witnesses and missing S16 beauty
 
 Nineteen failedphone/rim frames have actual interior source-skin witnesses on the unchanged nativeprops; source artwork and prior passing states remain intact. Dispatch68/73/147/150/172 representativeimages and234/235 croppedwheeldepth canaries, plus16 remainingS16beautyframes excluding21 successfulBX and3 pendingCB. A separate26-state nativepreflight verifiesall19 supportedwitnesses,2 earlywheelstates and5 fullysource-occludedcurrencyframes388–392. Thosefive sourceframes were allactuallyviewed and contain no visiblehand/phone; latentdrawings remain preserved. Genuinepropregistration gaps phone74/75 and early/lateS08 remain separately open. Whole actor-film QA0; finals0/2.
