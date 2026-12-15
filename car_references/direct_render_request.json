@@ -1,29 +1,20 @@
 {
-  "request_id": "v01_stage2_s22_remaining12_native1080_after_actual_canaries",
-  "stage": "final",
+  "request_id": "v01_stage2_s08_header_environment149172185_r15",
+  "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    476,
-    477,
-    478,
-    479,
-    480,
-    481,
-    483,
-    484,
-    485,
-    486,
-    487,
-    488
+    149,
+    172,
+    185
   ],
-  "width": 1080,
-  "height": 1920,
+  "width": 720,
+  "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 4,
+  "max_parallel": 3,
   "save_blend": true,
-  "chunk_size": 4,
-  "render_timeout_minutes": 60,
+  "chunk_size": 1,
+  "render_timeout_minutes": 35,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -31,60 +22,37 @@
   "chunks": [
     {
       "frames": [
-        476,
-        477,
-        478,
-        479
+        149
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
+        700
       ]
     },
     {
       "frames": [
-        480,
-        481,
-        483,
-        484
+        172
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
+        700
       ]
     },
     {
       "frames": [
-        485,
-        486,
-        487,
-        488
+        185
       ],
-      "timeout_minutes": 60,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
+        700
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Complete bounded S22gesture afteractualsame-frame comparisons F475482489 confirmedcap+forearm recovery. All15dense motionreview pending.",
+    "purpose": "Actual nativeenvironment canaries for bounded physicalS08header revision. Noactoractivation. No inherited unchanged-environment claim.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "Only12 unrendered S22 gesture frames. Preserve actualnative1080 F475482489 from run49590326521; no fullmotion passclaimed.",
-  "character_activation": {
-    "mode": "V01_CHARACTER_PRODUCTION",
-    "gate_file": "car_references/qa/stage2_native1080/S22_ENVIRONMENT_GATE.json",
-    "gate_id": "V01_S22_REUSE_NATIVE1080_STAGE2_20261215"
-  }
+  "scope_note": "Three revised S08environment720canaries; finalnative1080actorsblockeduntilactualimageandgeometryreview."
 }

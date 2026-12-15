@@ -1,0 +1,33 @@
+{
+  "schema": "S08_HEADER_ONLY_ENVIRONMENT_CANDIDATE_R15",
+  "files": {
+    "car_references/video01/s08_source_header_r15.py": "8d23b9a50cecb9d44b2132d39c9e575840341239e1beaabee09d01a8ffb5a3f5",
+    "car_references/video01/environment.py": {
+      "base_sha256": "3a4c40f4a2ef48c42ab8f58d32270ffc1e775c590e575f0d168c23f8ef913a28",
+      "candidate_sha256": "18e438fd67bec3c88343a88ec8e5d506cc0bcf7e44056a4140f39910000da685"
+    }
+  },
+  "scope": "Actual S08 component only, F142\u2013185. Outgoing S07 component at142\u2013151 is excluded by shot==8; alpha/camera/world/motion functions untouched.",
+  "changed_native_objects": [
+    "V01_INTERIOR_FRONT_HEADER"
+  ],
+  "preserved": [
+    "licensed outer car/roof/glass",
+    "native roof lining",
+    "all wheels/contacts",
+    "camera and exposure",
+    "source drawings/palette/placements",
+    "transition ownership and alpha",
+    "source S07 phone/capture scene"
+  ],
+  "native_header_F172_proof": "/tmp/car_stage2_qa/v01/S08_F172_HEADER_ONLY_FEASIBILITY.json",
+  "geometry_minimum_outer_roof_clearance_m": 0.005180954933166504,
+  "raw_Cycles_native_image_pending": true,
+  "early_transition_native_scope_check_pending": true,
+  "late_actor_all36_geometry_check_pending": true,
+  "may_dispatch_environment_canary_without_actor_activation": true,
+  "may_claim_current_environment_unchanged": false,
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "whole_shot_pass": false
+}

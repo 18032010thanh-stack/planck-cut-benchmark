@@ -19,8 +19,8 @@ env:
   CAR_OPENVDB_PYTHON: /usr/bin/python3
   CAR_CONTAINER_IMAGE: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
-  CAR_DIRECT_REQUEST_SHA256: '340fc10aafb35855f2b6d8d02ce179eea4fec48af28abf3c1cd80af0c3c6bf91'
-  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000476-000479","timeout_minutes":60,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000480-000484","timeout_minutes":60,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000485-000488","timeout_minutes":60,"runner_host":"ubuntu-24.04"}]}'
+  CAR_DIRECT_REQUEST_SHA256: '431b563fc89471218ea3d1433a28dd8e93c32eef701bc6dedcc36b3d03cf3b54'
+  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000149-000149","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000172-000172","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000185-000185","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}'
 
 jobs:
   render:
@@ -33,8 +33,8 @@ jobs:
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
       fail-fast: false
-      max-parallel: 4
-      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000476-000479","timeout_minutes":60,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000480-000484","timeout_minutes":60,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000485-000488","timeout_minutes":60,"runner_host":"ubuntu-24.04"}]}') }}
+      max-parallel: 3
+      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000149-000149","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000172-000172","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000185-000185","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}') }}
     steps:
       - name: Start the render job deadline clock
         run: echo "CAR_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"

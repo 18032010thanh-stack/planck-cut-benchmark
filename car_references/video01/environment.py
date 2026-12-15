@@ -1178,6 +1178,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['mall_appearance_refinement']=refine_mall_appearance(cam,frame,shot)
     if shot==8 and vehicle:
         receipt['native_motion_blur']=_s08_native_motion_blur(scene,cam,vehicle,frame)
+        from .s08_source_header_r15 import build_s08_source_header
+        receipt['s08_source_header_r15']=build_s08_source_header(frame,vehicle)
     if shot in {19,21}:
         cam.data.clip_start=.006
         receipt['cabin_lighting']=common.cabin_bounce_fill()

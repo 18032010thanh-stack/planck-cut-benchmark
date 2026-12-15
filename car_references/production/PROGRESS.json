@@ -1,6 +1,6 @@
 {
   "schema": "CAR_STAGE2_PRODUCTION_PROGRESS_V1",
-  "updated_utc": "2026-12-15T16:39:47.171990+00:00",
+  "updated_utc": "2026-12-15T16:55:59.167289+00:00",
   "baseline_commit": "396e1e640dbf40ccea302f57766978c3b4cf02e9",
   "active_stage": 2,
   "final_videos": 0,
@@ -13,97 +13,29 @@
       1920
     ],
     "historical_environment_preview_frames": 623,
-    "current_native1080_verified_frames": 0,
-    "currently_prepared_native1080_frames": [
-      102,
-      116,
-      137,
-      186,
-      187,
-      188,
-      189,
-      190,
-      191,
-      192,
-      193,
-      194,
-      195,
-      196,
-      197,
-      198,
-      199,
-      200,
-      201,
-      218,
-      226,
-      233,
-      241,
-      247,
-      248,
-      254,
-      262,
-      263,
-      270,
-      277,
-      278,
-      285,
-      291,
-      292,
-      333,
-      334,
-      335,
-      336,
-      337,
-      338,
-      339,
-      340,
-      341,
-      342,
-      343,
-      344,
-      345,
-      346,
-      347,
-      348,
-      349,
-      350,
-      351,
-      352,
-      353,
-      354,
-      355,
-      356,
-      357,
-      369,
-      388,
-      389,
-      390,
-      391,
-      392,
-      395,
-      410,
-      421,
-      496,
-      542,
-      565,
-      600,
-      622
-    ],
+    "current_native1080_verified_frames": 30,
     "qa_passed_final_seconds": 0,
-    "next_action": "COMPLETE_S16_RECOVERY_AND_REVIEW_NATIVE1080_BATCHES_WHILE_FIXING_S08_AND_S21",
+    "next_action": "FINISH_UNBLOCKED_NATIVE1080_SCENES; S08_HEADER_CANARIES; S23_DENSE_ENVIRONMENT_REVIEW",
     "blocking_scope": [
-      "S08 near sleeve/wheel occludes source face after roof containment; bounded repair underway",
-      "S21 terminal hand silhouette requires bounded review/repair",
-      "S22 three corrected native1080 candidates in render",
-      "S23 all34 adjacent environment frames dispatched; actor admission pending actual review"
+      "S08 revised physicalheader candidate andactorface/handvisibility checks",
+      "S21 correctedthumbnative1080 candidates pending",
+      "S22 remaining12gestureframesqueued; whole25shotmotionpending",
+      "S23 denseenvironment34render underway; actoradmissionpending"
     ],
     "png_checksum_verified_frames": 5,
     "actually_viewed_native1080_stills": [
+      241,
+      254,
+      270,
+      285,
       293,
       308,
-      312
+      312,
+      475,
+      482,
+      489
     ],
-    "currently_dispatched_native1080_unique_frames": 154,
+    "currently_dispatched_native1080_unique_frames": 275,
     "active_runs": [
       {
         "id": 49587854850,
@@ -124,8 +56,31 @@
         "id": 49590435349,
         "scope": "S23 environment motion720",
         "requested_frames": 34
+      },
+      {
+        "id": 49592235294,
+        "scope": "retainedactorcanaries+intentionalabsence",
+        "requested_frames": 73
+      },
+      {
+        "id": 49593150595,
+        "scope": "S20dense33+S21correctedcanaries3",
+        "requested_frames": 36
+      },
+      {
+        "id": 49594724552,
+        "scope": "S22remaining12gesture",
+        "requested_frames": 12
       }
-    ]
+    ],
+    "strict_assembly_evidence": {
+      "run": 49592935695,
+      "frames": [
+        293,
+        322
+      ],
+      "final_pass": false
+    }
   },
   "V02": {
     "required_frames": 1086,
@@ -143,7 +98,14 @@
       90,
       100
     ],
-    "new_native1080_quality_passed_frames": 0
+    "new_native1080_quality_passed_frames": 0,
+    "S04_canaries_completed": 3,
+    "S04_result": "REPAIR_REQUIRED: actualdooroccludesentrant andcamera/seatcompositionwrong",
+    "S06_native1080_canaries_prepared": [
+      127,
+      131,
+      148
+    ]
   },
   "usage": {
     "tokens": null,
