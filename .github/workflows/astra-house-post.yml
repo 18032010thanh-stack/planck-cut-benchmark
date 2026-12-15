@@ -1,0 +1,40 @@
+name: Astra House | integrated review
+on:
+  push:
+    branches: [astra-house-cels-20261215]
+    paths: ['.github/workflows/astra-house-post.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  composite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libcairo2 fonts-dejavu-core >/dev/null
+          pip install -q cairosvg==2.7.1 Pillow numpy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: astra_ink
+        run: |
+          python - <<'PY'
+          from assemble import *
+          take_standard()
+          fs=[*range(1,36),57,100,141,199,213,*range(249,272),293,335,540,555,576]
+          fs=[f for f in fs if f not in [167]]
+          seq=take_native(set(fs))
+          pictures(seq,fs)
+          for g in [[6,17,57,100],[141,199,213,249],[250,251,253,256],[263,266,268,293],[335,540,555,576]]:board(g)
+          for f in fs:
+              if f>35:(root/f'F{f:04}.png').rename(Path('boards')/f'F{f:04}.png')
+          encode(1,35)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: astra-native-review-${{ github.run_id }}
+          path: deliver
