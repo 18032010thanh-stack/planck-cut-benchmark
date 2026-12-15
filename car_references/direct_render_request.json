@@ -1,50 +1,26 @@
 {
-  "request_id": "v01_stage2_s20_dense33_s21_thumb_candidates_native1080",
+  "request_id": "v01_stage2_s22_remaining12_native1080_after_actual_canaries",
   "stage": "final",
   "frame_count": 623,
   "frames": [
-    423,
-    424,
-    425,
-    426,
-    427,
-    428,
-    429,
-    430,
-    431,
-    432,
-    433,
-    434,
-    435,
-    436,
-    437,
-    438,
-    439,
-    440,
-    441,
-    442,
-    443,
-    444,
-    445,
-    446,
-    447,
-    448,
-    449,
-    450,
-    451,
-    452,
-    453,
-    454,
-    455,
-    456,
-    466,
-    474
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488
   ],
   "width": 1080,
   "height": 1920,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 8,
+  "max_parallel": 4,
   "save_blend": true,
   "chunk_size": 4,
   "render_timeout_minutes": 60,
@@ -55,10 +31,10 @@
   "chunks": [
     {
       "frames": [
-        423,
-        424,
-        425,
-        426
+        476,
+        477,
+        478,
+        479
       ],
       "timeout_minutes": 60,
       "frame_reservation_seconds": [
@@ -70,10 +46,10 @@
     },
     {
       "frames": [
-        427,
-        428,
-        429,
-        430
+        480,
+        481,
+        483,
+        484
       ],
       "timeout_minutes": 60,
       "frame_reservation_seconds": [
@@ -85,100 +61,10 @@
     },
     {
       "frames": [
-        431,
-        432,
-        433,
-        434
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        435,
-        436,
-        437,
-        438
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        439,
-        440,
-        441,
-        442
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        443,
-        444,
-        445,
-        446
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        447,
-        448,
-        449,
-        450
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        451,
-        452,
-        453,
-        454
-      ],
-      "timeout_minutes": 60,
-      "frame_reservation_seconds": [
-        650,
-        650,
-        650,
-        650
-      ]
-    },
-    {
-      "frames": [
-        455,
-        456,
-        466,
-        474
+        485,
+        486,
+        487,
+        488
       ],
       "timeout_minutes": 60,
       "frame_reservation_seconds": [
@@ -190,15 +76,15 @@
     }
   ],
   "quality_scope": {
-    "purpose": "S20 native1080 production after actual33frame dense review; S21 native1080 candidates after bounded thumb-gap source repair.",
+    "purpose": "Complete bounded S22gesture afteractualsame-frame comparisons F475482489 confirmedcap+forearm recovery. All15dense motionreview pending.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "36 native1080 frames; first33 S20, last3 corrected S21 candidates; actual1080 QA pending.",
+  "scope_note": "Only12 unrendered S22 gesture frames. Preserve actualnative1080 F475482489 from run49590326521; no fullmotion passclaimed.",
   "character_activation": {
     "mode": "V01_CHARACTER_PRODUCTION",
-    "gate_file": "car_references/qa/stage2_native1080/S20_S21_ENVIRONMENT_GATE.json",
-    "gate_id": "V01_S20_S21_NATIVE1080_STAGE2_20261215"
+    "gate_file": "car_references/qa/stage2_native1080/S22_ENVIRONMENT_GATE.json",
+    "gate_id": "V01_S22_REUSE_NATIVE1080_STAGE2_20261215"
   }
 }

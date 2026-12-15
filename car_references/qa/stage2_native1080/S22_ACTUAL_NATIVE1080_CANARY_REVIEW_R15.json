@@ -1,0 +1,33 @@
+{
+  "schema": "CAR_S22_ACTUAL_NATIVE1080_CANARY_REVIEW_R15",
+  "producer_run": 49590326521,
+  "producer_commit": "559a694de2613946db5f0dbcd97f265100e6ef7e",
+  "frames_actually_viewed_with_source": [
+    475,
+    482,
+    489
+  ],
+  "native_artifacts": {
+    "475": 16905153098,
+    "482": 16905721949,
+    "489": 16904834204
+  },
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_png_sha256": {
+    "475": "9682c6577a89c8c09ae4048b212fddfdeec6140d3c03962dab4a1b0e3495ff46",
+    "482": "971b119bdeed3d9214c36a87489efe4c4a3822ea7b3ce0cec1ffebc149690146",
+    "489": "11347164a2c190a8a78a7fdc81e4d2c6d3802fb0a90a3de54d358654b6fa089c"
+  },
+  "actual_findings": [
+    "Cap silhouette remains complete. The raised nearforearm and peacegesture are visible outside the window at allthree sampled poses.",
+    "F475quietexpression andlowgesture, F482raisedpeacegesture andopen smile, F489terminalgesture follow sourceposefamilies. Farsteeringarm remains insidecar.",
+    "Visible residual differences: simplified capfabric, heavier flat actorcontours, wrist/finger contours, stronger carreflections andbackgroundasset differences. No pixelidentityclaimed."
+  ],
+  "blocking_issue_status": {
+    "S22_cap_and_forearm_occlusion": "CLEARED_IN_THREE_ACTUAL_NATIVE_CANARIES"
+  },
+  "decision": "RENDER_REMAINING12_OF_GESTURE_SCOPE_475_489",
+  "full_shot_motion_pass": false,
+  "whole_video_QA_rounds": 0,
+  "final_video_pass": false
+}
