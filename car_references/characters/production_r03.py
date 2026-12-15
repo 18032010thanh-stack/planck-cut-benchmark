@@ -56,6 +56,7 @@ def inspect_frame_coverage(frame,shot_id):
                          "NATIVE_KNEELING_GROUND_AND_TOOL_PLANES",
                          "NATIVE_SEATED_OUTLINE_AND_PANEL_CONTACTS",
                          "NATIVE_S20_LEANING_WINDOW_ART_PLANE",
+                         "NATIVE_S22_OUTSIDE_WINDOW_GESTURE_LAYERS",
                          "NATIVE_F496_LAYERED_DRIVING_CONTACT_ART",
                          "EXPLICIT_NATIVE_PLANE_CONTACTS"}
             if binding not in supported:
@@ -153,6 +154,9 @@ def _prepare_native_binding(scene,spec):
         binding=prepare(scene,spec,placement)
     elif binding["kind"]=="NATIVE_F496_LAYERED_DRIVING_CONTACT_ART":
         from .driving_contact_art_r10 import prepare
+        binding=prepare(scene,spec,placement)
+    elif binding["kind"]=="NATIVE_S22_OUTSIDE_WINDOW_GESTURE_LAYERS":
+        from .s22_window_layers_r15 import prepare
         binding=prepare(scene,spec,placement)
     elif binding["kind"]=="NATIVE_S20_LEANING_WINDOW_ART_PLANE":
         from .window_lean_art_r08 import prepare
@@ -274,6 +278,9 @@ def build_actors(scene,result,frame):
             contacts.append(bind(scene,drawing,spec,binding))
         if binding["kind"]=="NATIVE_F496_LAYERED_DRIVING_CONTACT_ART":
             from .driving_contact_art_r10 import bind
+            contacts.append(bind(scene,drawing,spec,binding))
+        if binding["kind"]=="NATIVE_S22_OUTSIDE_WINDOW_GESTURE_LAYERS":
+            from .s22_window_layers_r15 import bind
             contacts.append(bind(scene,drawing,spec,binding))
         if binding["kind"]=="NATIVE_S20_LEANING_WINDOW_ART_PLANE":
             from .window_lean_art_r08 import bind

@@ -59,6 +59,11 @@ def main(argv=None):
         for name in ['native_passenger_s07_r01.py','art/artwork_r01.py','art/v02_passenger_strap_r01.py','art/V02_PASSENGER_STRAP_TRACKS_R01.json']:
             relative='car_references/video02/'+name
             context['input_sha256'][relative]=sha256_file(args.project_root/relative)
+    if context['layout'].get('native_passenger_entry'):
+        for name in ['native_passenger_entry_r02.py','art/artwork_r01.py',
+                     'art/v02_passenger_approach_entry_r01.py','art/V02_PASSENGER_APPROACH_ENTRY_TRACKS_R01.json']:
+            relative='car_references/video02/'+name
+            context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_typography'):
         for name in ['LuckiestGuy-Regular.ttf','LuckiestGuy-LICENSE.txt','Montserrat_700Bold.ttf','Montserrat-OFL.txt']:
             relative='car_references/video02/fonts/'+name
@@ -129,7 +134,7 @@ def main(argv=None):
             scene.cycles.device='GPU'
             receipt['actual_blender_cuda_devices']=gpu_devices
         if scene.get('v02_native_actor_receipt_json'):
-            receipt['purpose'] = ('V02_INTEGRATED_PASSENGER_WEBBING_CANARY' if context['layout'].get('native_passenger_s07') else 'V02_INTEGRATED_DRIVER_PROP_CANARY' if (context['layout'].get('native_driver_phone_cup') or context['layout'].get('native_driver_s05')) else 'V02_INTEGRATED_OPENING_CALLER_CANARY')
+            receipt['purpose'] = ('V02_INTEGRATED_PASSENGER_ENTRY_CANARY' if context['layout'].get('native_passenger_entry') else 'V02_INTEGRATED_PASSENGER_WEBBING_CANARY' if context['layout'].get('native_passenger_s07') else 'V02_INTEGRATED_DRIVER_PROP_CANARY' if (context['layout'].get('native_driver_phone_cup') or context['layout'].get('native_driver_s05')) else 'V02_INTEGRATED_OPENING_CALLER_CANARY')
             receipt['native_actor'] = json.loads(scene['v02_native_actor_receipt_json'])
             receipt['actor_content_included'] = True
             receipt['missing_layers'] = [x for x in receipt['missing_layers'] if x not in ('actors','production actors')]

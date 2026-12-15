@@ -1,0 +1,28 @@
+{
+  "schema": "CAR_STAGE2_S22_SOURCE_COMPATIBILITY_V1",
+  "reviewed_frame_ranges": [
+    [
+      475,
+      489
+    ]
+  ],
+  "baseline_environment_gate": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215",
+  "source_review": "Current kinematic_state(frame<500) calls unchanged _launch_path/_launch_yaw; launch_camera_pose(frame<500) returns unchanged fixed launch camera. New CQ correction is only in _path/_yaw and camera_pose at500\u2013533. Environment builder shot22 does not execute S23 smoke/tire-deposit branches. F475\u2013489 are before stationary launch onset494.",
+  "changed_dependencies": {
+    "car_references/infra/character_activation.py": {
+      "old": "e5643e7568b8947058fc89d8968b096ba1951bc79189520291d133c12fc4b8d7",
+      "current": "9e5014d9aebddda86031f1e36d7fdec1f0f2bb518af5fa6a5d42bcd97f0fa7c7"
+    },
+    "car_references/video01/departure_source_registration_r15.py": {
+      "old": null,
+      "current": "a8be493b32ed30f505d7091477536ce7d6f950a3885d9e50c21bfc32d8991012"
+    },
+    "car_references/video01/departure_trajectory_r13.py": {
+      "old": "5738d448eea09964d63e41ba0627713f5b79b65c24921d8477b0b912c5a444bf",
+      "current": "80e06c075f5ac7ef52e8fafcea89c3bc7a2fbc60efaa6270d74aecc2de9c51af"
+    }
+  },
+  "actor_correction_proof": "car_references/qa/stage2_native1080/S22_F482_NATIVE_GEOMETRY_REVIEW.json",
+  "actor_visual_motion_pass": false,
+  "full_film_pass": false
+}

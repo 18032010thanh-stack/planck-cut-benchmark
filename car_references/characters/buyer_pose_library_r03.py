@@ -693,6 +693,17 @@ def get_pose_spec(shot_id, frame):
         "warning": data["warning"]+" Source exposure is not a native anatomy, contact or motion pass. Glass transmission, real cabin occlusion and cap cloth finish remain unvalidated.",
     }
 
+    if shot == "S22" and 475 <= frame <= 489:
+        # The source cap and near gesture are outside the open window.
+        # Keep the original seat/rim binding for the far steering arm.
+        from .s22_window_layers_r15 import KIND
+        spec["contact_binding_status"] = KIND
+        spec["outside_window_source_r15"] = {
+            "observed_scope": [475, 489], "canary_frames": [475, 482, 489],
+            "source_contours_palette_and_placement_preserved": True,
+            "near_gesture_is_free_not_a_sill_pressure_contact": True,
+            "native_geometry_and_image_review_required": True}
+
     if frame in _SUPPORTED_RIM_PRESSURE_PADS_R13:
         pads = _SUPPORTED_RIM_PRESSURE_PADS_R13[frame]
         spec["contact_landmarks_canvas"].update({name: list(point) for name, point in pads.items()})

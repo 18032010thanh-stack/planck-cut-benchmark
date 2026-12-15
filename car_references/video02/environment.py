@@ -401,6 +401,12 @@ def build_scene(context):
         from native_passenger_s07_r01 import build_passenger
         build_passenger(scene,context)
         scene['v02_scene_status']='INTEGRATED_PASSENGER_S07_CANARY_UNREVIEWED'
+    if layout.get('native_passenger_entry'):
+        import sys
+        sys.path.insert(0,context['root'])
+        from native_passenger_entry_r02 import build_passenger_entry
+        build_passenger_entry(scene,context)
+        scene['v02_scene_status']='INTEGRATED_PASSENGER_ENTRY_CANARY_UNREVIEWED'
     if layout.get('native_typography'):
         from native_typography_r01 import build_typography
         scene['v02_native_typography_receipt_json']=json.dumps(build_typography(scene,context),sort_keys=True)
