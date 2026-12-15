@@ -1,16 +1,17 @@
 {
-  "request_id": "v01_cj_accepted_phone74_75_supported_source_contact",
+  "request_id": "v01_ck_native_roof_bound_head_three_canaries",
   "stage": "actor_canary",
   "frame_count": 623,
   "frames": [
-    74,
-    75
+    172,
+    178,
+    185
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 2,
+  "max_parallel": 3,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 35,
@@ -26,7 +27,7 @@
   "chunks": [
     {
       "frames": [
-        74
+        172
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -35,7 +36,16 @@
     },
     {
       "frames": [
-        75
+        178
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        185
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -44,10 +54,10 @@
     }
   ],
   "quality_scope": {
-    "purpose": "Actual native actor74/75 after supported source-interior pad registration to the already accepted ENV phone pose. Original artwork, prop, camera, palette and tolerances unchanged.",
+    "purpose": "Actual native172/178/185 after bounded rigid head placement inside the unchanged real roof, retaining source curves and all hands/body/contact guards.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "Only74/75 pressure witnesses change to source-interior pads. Corrected phone ENV e931024\u2026 and accepted gate405bfcb\u2026 remain exact. Prior failed CG actor jobs remain failed; no appearance or contact pass inferred."
+  "scope_note": "Only source S08 hold150\u2013185 is eligible; an unchanged non-protruding crown receives zero translation. Actual147/148/149 outputs remain exact. Existing CG late head failures are held; three new stills must establish roof/face/neck readability before any dense sequence promotion. No masks, added occluders, camera/prop change or tolerance change."
 }

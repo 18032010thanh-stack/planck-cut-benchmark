@@ -203,6 +203,10 @@ def _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
         face.matrix_parent_inverse = Matrix.Identity(4)
         face.matrix_basis = Matrix.Identity(4)
     bpy.context.view_layer.update()
+    cabin_head_pose = None
+    if spec.get("native_cabin_head_roof_fit_r13"):
+        from .cabin_head_roof_fit_r13 import fit_geometry
+        cabin_head_pose = fit_geometry(scene, drawing, spec)
     receipt = {
         "schema":"CAR_V01_NATIVE_ACTOR_DIAGNOSTIC_R03" if diagnostic else "CAR_V01_NATIVE_ACTOR_LIBRARY_R03",
         "frame":int(frame),
@@ -225,6 +229,8 @@ def _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
         "status":("SOURCE_METHOD_DIAGNOSTIC_PENDING_NATIVE_QA" if diagnostic
                   else "ACTOR_PRODUCTION_CANDIDATE_PENDING_IMAGE_AND_MOTION_QA"),
     }
+    if cabin_head_pose is not None:
+        receipt["native_cabin_head_roof_fit_r13"] = cabin_head_pose
     if diagnostic:
         receipt["pose_diagnostic_only"] = True
         receipt["production_activation"] = False

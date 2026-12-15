@@ -161,14 +161,18 @@ def export_landmarks(drawing,pose,placement):
         world=_world_canvas(drawing,source_canvas,groups[name],pose["contact_layers"].get(name,0.))
         uv=world_to_camera_view(drawing.scene,drawing.scene.camera,world)
         group=drawing.groups[groups[name]]
-        adapted=bool(group.get("rigid_source_art_transform") or group.get("surface_conform_native_object"))
+        contact_adapted=bool(group.get("rigid_source_art_transform") or group.get("surface_conform_native_object"))
+        head_pose_adapted=bool(group.get("native_cabin_head_roof_fit_r13"))
+        adapted=contact_adapted or head_pose_adapted
         canvas=[float(uv.x*540.),float((1.-uv.y)*960.)] if adapted else source_canvas
         output[name]={"canvas":canvas,"world_m":list(world),
                       "image_uv_top_left":[uv.x,1.-uv.y],"camera_depth_m":uv.z,
                       "part_group":groups[name],"basis":"AUTHORED_ARTWORK_LANDMARK_NOT_METRIC_ANATOMY"}
         if adapted:
-            output[name].update(source_canvas=source_canvas,native_contact_adapted=True,
+            output[name].update(source_canvas=source_canvas,native_contact_adapted=contact_adapted,
                                 source_deviation_canvas=math.dist(canvas,source_canvas))
+        if head_pose_adapted:
+            output[name]["native_head_pose_adapted"] = True
     return output
 
 
