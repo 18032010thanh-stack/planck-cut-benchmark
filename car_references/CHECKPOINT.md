@@ -1,3 +1,7 @@
+## BW — F241 native display split recovery
+
+BS241 failed before beauty because the aggregate screen/depth box conservatively overlapped background glass. Read-only examination of its exact saved scene proves all1997 unsupported-material triangles outside or behind the actual curve envelopes;37 require a continuous support-plane proof. This retains the complete Bezier/bevel bounds and existing margins, and does not support foreground transmission. Retry onlyF241; no other accepted pixels rerendered. Production39-frame split remains separate pending actual recovery.
+
 ## BV — Parallel native actor build preflight
 
 A separate GitHub QA workflow attempts 538/623 native actor states without scene beauty, plus both same-frame transition components. The remaining 85 frames are explicitly deferred to ongoing fixes or native-image review; they are not counted as passed. This creates no assembly-eligible frames or film QA pass. Ordinary V01 environment source is unchanged; its existing verified gate still validates.

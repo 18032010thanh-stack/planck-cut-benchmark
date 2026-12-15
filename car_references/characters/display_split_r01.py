@@ -302,13 +302,34 @@ def actor_projection_envelope(scene, actors):
             method = 'UNMODIFIED_EVALUATED_MESH_VERTEX_HULL'
         else:
             raise RuntimeError('No transmission contract for actor geometry type: ' + obj.type)
-        projected = [tuple(world_to_camera_view(scene, scene.camera, evaluated.matrix_world @ point)) for point in local]
+        world = [evaluated.matrix_world @ point for point in local]
+        projected = [tuple(world_to_camera_view(scene, scene.camera, point)) for point in world]
         bounds = _projection_bounds(projected)
         if bounds['near'] <= scene.camera.data.clip_start + 1e-5:
             raise RuntimeError('No transmission contract for actor crossing the camera near plane: ' + obj.name)
         points.extend(projected)
-        rows.append({'object': obj.name, 'method': method, 'control_envelope_points': len(projected),
-                     'projected_envelope_sha256': canonical(projected), 'bounds': bounds})
+        row = {'object': obj.name, 'method': method, 'control_envelope_points': len(projected),
+               'projected_envelope_sha256': canonical(projected), 'bounds': bounds}
+        # Every control/bevel point is inside this slab, hence so is the
+        # entire native curve at every render tessellation. For a pinhole
+        # camera on its near side, a triangle wholly beyond its far side
+        # cannot appear in front of any part of this actor. The axis is the
+        # curve's transformed local Z; no fitted/sampled surface is used.
+        if obj.type == 'CURVE' and scene.camera.data.type == 'PERSP':
+            normal = evaluated.matrix_world.inverted().transposed().to_3x3() @ Vector((0, 0, 1))
+            normal.normalize()
+            camera = scene.camera.matrix_world.translation
+            if normal.dot(camera - world[0]) < 0:
+                normal.negate()
+            offsets = [normal.dot(point) for point in world]
+            camera_offset = normal.dot(camera)
+            if camera_offset > max(offsets) + 1e-5:
+                row['camera_facing_support_plane'] = {
+                    'normal_world': list(normal), 'far_offset_m': min(offsets),
+                    'near_offset_m': max(offsets), 'camera_offset_m': camera_offset,
+                    'world_control_envelope_sha256': canonical([list(point) for point in world]),
+                    'method': 'ALL_BEZIER_CONTROL_AND_BEVEL_CUBE_POINTS_BETWEEN_SUPPORT_PLANES'}
+        rows.append(row)
     return _projection_bounds(points), rows
 
 
@@ -323,7 +344,35 @@ def triangle_separation(bounds, actor_bounds):
     return None
 
 
-def unsupported_triangle_proof(scene, obj, material_indices, actor_bounds):
+def per_actor_separation(bounds, world_vertices, actor_rows):
+    """Prove one triangle outside/behind every complete actor envelope.
+
+    A camera ray starts on the near side of each admitted support slab.
+    If all triangle vertices lie beyond its far side, linearity places the
+    entire triangle there. The ray therefore meets any actor surface first.
+    This retains the same metric margin and does not admit transmission.
+    """
+    if not actor_rows:
+        return None
+    reasons = []
+    for actor in actor_rows:
+        reason = triangle_separation(bounds, actor['bounds'])
+        if reason is None:
+            plane = actor.get('camera_facing_support_plane')
+            if plane:
+                far = plane['far_offset_m']
+                offsets = [sum(a*b for a, b in zip(plane['normal_world'], point)) for point in world_vertices]
+                if (plane['camera_offset_m'] > plane['near_offset_m'] + 1e-5
+                        and all(math.isfinite(value) for value in offsets)
+                        and max(offsets) < far - 1e-5):
+                    reason = 'STRICTLY_BEHIND_CAMERA_FACING_ACTOR_SUPPORT_PLANE'
+        if reason is None:
+            return None
+        reasons.append({'actor': actor['object'], 'separation': reason})
+    return reasons
+
+
+def unsupported_triangle_proof(scene, obj, material_indices, actor_bounds, actor_rows=None):
     """Every unsupported material triangle must be behind or outside the actor.
 
     Positive camera depth makes perspective projection of a triangle a
@@ -340,9 +389,11 @@ def unsupported_triangle_proof(scene, obj, material_indices, actor_bounds):
     mesh = evaluated.to_mesh()
     try:
         mesh.calc_loop_triangles()
-        points = [tuple(world_to_camera_view(scene, scene.camera, evaluated.matrix_world @ vertex.co))
-                  for vertex in mesh.vertices]
-        counts = {'STRICTLY_BEHIND_ACTOR_ENVELOPE': 0, 'OUTSIDE_ACTOR_SCREEN_ENVELOPE': 0}
+        world = [evaluated.matrix_world @ vertex.co for vertex in mesh.vertices]
+        points = [tuple(world_to_camera_view(scene, scene.camera, point)) for point in world]
+        counts = {'STRICTLY_BEHIND_ACTOR_ENVELOPE': 0, 'OUTSIDE_ACTOR_SCREEN_ENVELOPE': 0,
+                  'SEPARATED_FROM_EVERY_ACTOR_CONTROL_ENVELOPE': 0}
+        refined_pairs = {}
         selected, witnesses = [], []
         for triangle in mesh.loop_triangles:
             if triangle.material_index not in material_indices:
@@ -351,6 +402,13 @@ def unsupported_triangle_proof(scene, obj, material_indices, actor_bounds):
             bounds = _projection_bounds(vertices)
             selected.append([triangle.index, triangle.material_index, vertices])
             separation = None if bounds['near'] <= scene.camera.data.clip_start + 1e-5 else triangle_separation(bounds, actor_bounds)
+            if separation is None and bounds['near'] > scene.camera.data.clip_start + 1e-5:
+                reasons = per_actor_separation(bounds, [world[index] for index in triangle.vertices], actor_rows)
+                if reasons is not None:
+                    separation = 'SEPARATED_FROM_EVERY_ACTOR_CONTROL_ENVELOPE'
+                    for reason in reasons:
+                        key = reason['separation']
+                        refined_pairs[key] = refined_pairs.get(key, 0) + 1
             if separation is None:
                 witnesses.append({'triangle_index': triangle.index, 'material_index': triangle.material_index,
                                   'projected_vertices': vertices, 'bounds': bounds})
@@ -359,6 +417,7 @@ def unsupported_triangle_proof(scene, obj, material_indices, actor_bounds):
         return {'method': 'ALL_UNSUPPORTED_RENDER_TRIANGLES_VS_CONSERVATIVE_ACTOR_ENVELOPE',
                 'selected_triangles': len(selected), 'selected_projected_geometry_sha256': canonical(selected),
                 'screen_margin': .01, 'depth_margin': 1e-5, 'separation_counts': counts,
+                'refined_actor_count': len(actor_rows or []), 'refined_pair_separation_counts': refined_pairs,
                 'unresolved_triangles': len(witnesses), 'first_unresolved_triangles': witnesses[:8],
                 'proven_no_foreground_overlap': not witnesses}
     finally:
@@ -386,7 +445,7 @@ def transmission_preflight(scene, actors, environment_objects, evidence_path=Non
                        'materials': [slot.material.name if slot.material else None for slot in obj.material_slots],
                        'coarse_projected_bounds': projected_bounds(scene, [obj], bad)}
                 report['unsupported_materials'].append(row)
-                proof = unsupported_triangle_proof(scene, obj, bad, bounds)
+                proof = unsupported_triangle_proof(scene, obj, bad, bounds, actor_rows)
                 row.update(proof=proof, could_occlude_actor=not proof['proven_no_foreground_overlap'])
                 if row['could_occlude_actor']:
                     raise RuntimeError('No transmission contract for potential foreground material: ' + obj.name)

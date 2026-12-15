@@ -1,20 +1,15 @@
 {
-  "request_id": "v01_bu_production_opening_f009_014_contact_canary",
-  "stage": "actor_canary",
+  "request_id": "v01_bw_s12_f241_native_display_split_recovery",
+  "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    9,
-    10,
-    11,
-    12,
-    13,
-    14
+    241
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 6,
+  "max_parallel": 1,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 35,
@@ -22,74 +17,26 @@
   "direct_runner_hosts": [
     "ubuntu-24.04"
   ],
-  "character_activation": {
-    "mode": "V01_CHARACTER_PRODUCTION",
-    "gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",
-    "gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215"
-  },
   "chunks": [
     {
       "frames": [
-        9
+        241
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        10
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        11
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        12
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        13
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        14
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
+        950
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Native production canaries of preserved F9 and late F10–14 wrist-anchored source hand registration, with actual captions. No whole-grasp, full3D anatomy or final quality claim.",
-    "production_actors": true,
+    "purpose": "Actual F241 native color split recovery using strict complete-curve support-plane separation from background glass.",
+    "production_actors": false,
     "native_visual_pass": false,
     "native_motion_pass": false,
-    "whole_environment_pass": true,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "F0–9 source specs and all nonpalm curves unchanged. F10–14 rotates only the source palm and crease around its fixed wrist with unit scale. Original contact guards retained. Hidden layer depth discrepancy and conservative rim-edge overlaps remain documented for actual image/motion review."
+  "scope_note": "Original actor and environment geometry/camera/material state unchanged. Every unsupported triangle is outside or strictly behind every actual conservative curve support envelope. Original margins, opacity and state restoration guards retained. Method only; no production extension.",
+  "character_method_diagnostic_frames": [
+    241
+  ]
 }
