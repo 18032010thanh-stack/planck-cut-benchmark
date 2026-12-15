@@ -116,6 +116,8 @@ def build_driver(scene,context):
             obj['v02_actor_part']=row['group']
             if hasattr(obj,'visible_transmission'):obj.visible_transmission=True
     gradient=apply_gradient(scene,drawing,spec)
+    from seat_body_support_r03 import apply as apply_seat_support
+    seat_support=apply_seat_support(scene,drawing,seat,depth)
     # The source is a layered illustration. Its head is in front of the
     # interior headliner/pillar, while body support stays on the seat plane.
     # This is explicit 2.5D layering; no hidden 3D neck anatomy is asserted.
@@ -147,7 +149,7 @@ def build_driver(scene,context):
         'native_body_depth_m':depth,'actual_seat_ray_supports':seat_hits,
         'physical_support_is_layered_drawing_inference':True,
         'native_surface_contacts':contact,'native_hand_groups':moved,
-        'native_gradient_receipt':gradient,'native_prop_registration':poses,'native_prop_details':details,
+        'native_seat_support_receipt':seat_support,'native_gradient_receipt':gradient,'native_prop_registration':poses,'native_prop_details':details,
         'source_paths_or_visible_joint_projection_changed':False,
         'head_layer_depth_m':head_layer_depth,'actual_cabin_depth_witnesses':head_witnesses,
         'head_projection_preserved':True,'steering_rigid_camera_translation_m':[.04,-.035,0],

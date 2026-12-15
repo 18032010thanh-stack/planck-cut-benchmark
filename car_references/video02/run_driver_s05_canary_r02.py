@@ -24,11 +24,15 @@ def main():
         raise ValueError('Requested frame chunk differs from the explicit dispatch')
     if sha(video/'driver_s05_canary_request_r02.json') != dispatch['request_sha256']:
         raise ValueError('Native request changed after dispatch preparation')
+    request_name='driver_canary_request.json' if frames==[126] else 'driver_s05_canary_request_r02.json'
+    request_relative='car_references/video02/'+request_name
+    if frames==[126] and sha(video/request_name)!=dispatch['f126_request_sha256']:
+        raise ValueError('F126 support repair request changed after dispatch')
     for name in ['LuckiestGuy-Regular.ttf','LuckiestGuy-LICENSE.txt',
                  'Montserrat_700Bold.ttf','Montserrat-OFL.txt']:
         (video/'fonts').mkdir(exist_ok=True)
         shutil.copy2(root/'shared/fonts'/name,video/'fonts'/name)
-    prepare=[sys.executable,str(video/'prepare_assets.py'),'--project-root',str(root),'--request','car_references/video02/driver_s05_canary_request_r02.json']
+    prepare=[sys.executable,str(video/'prepare_assets.py'),'--project-root',str(root),'--request',request_relative]
     for frame in frames:
         prepare += ['--frame',str(frame)]
     subprocess.run(prepare,check=True,timeout=600)
@@ -42,7 +46,7 @@ def main():
         with (target/'native.log').open('w') as log:
             result=subprocess.run(['blender','-b','--factory-startup','-t','4',
                 '--python-exit-code','1','--python',str(video/'render_canary.py'),'--',
-                '--project-root',str(root),'--request','car_references/video02/driver_s05_canary_request_r02.json','--frame',str(frame),'--out',str(target),
+                '--project-root',str(root),'--request',request_relative,'--frame',str(frame),'--out',str(target),
                 '--executor-label','github_actions_cpu'],stdout=log,stderr=subprocess.STDOUT,
                 timeout=650)
         record=target/'frame_record.json'

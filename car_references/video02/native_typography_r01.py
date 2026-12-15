@@ -62,8 +62,12 @@ def build_typography(scene, context):
     cfg=context['layout']['native_typography']
     if cfg.get('dialogue'):
         # The contour is another editable FONT, with offset in font units.
-        text('V02 dialogue outline',cfg['dialogue'],(270,648),25.3,465,captionfont,black,.798,.045)
-        text('V02 dialogue',cfg['dialogue'],(270,648),22.8,460,captionfont,white,.797)
+        # Close cabin props can sit before0.8m. Keep dialogue on the same
+        # explicit camera overlay plane as its title, preserving legacy S01.
+        dialogue_outline_depth=.798 if header_depth==.8 else header_depth*.9975
+        dialogue_depth=.797 if header_depth==.8 else header_depth*.99625
+        text('V02 dialogue outline',cfg['dialogue'],(270,648),25.3,465,captionfont,black,dialogue_outline_depth,.045)
+        text('V02 dialogue',cfg['dialogue'],(270,648),22.8,460,captionfont,white,dialogue_depth)
     return {'schema':'CAR_V02_NATIVE_TYPOGRAPHY_R01','frame':context['frame'],
             'plate_canvas':[x0,y0,x1,y1],'objects':made,
             'actual_source_text_manually_reviewed':True,'native_visual_pass':False}
