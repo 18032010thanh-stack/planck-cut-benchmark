@@ -1,0 +1,40 @@
+{
+  "schema": "CAR_CN_S21_ENVIRONMENT_CANARY_SCOPE_R01",
+  "frames": [
+    456,
+    466,
+    474
+  ],
+  "changed_environment_source_dependencies": {
+    "car_references/video01/cabin_close_registration_r14.py": {
+      "before": null,
+      "candidate": "703ff375cdbcb72f59db8d1f6bbcfa1538fb65d457ed9e8ecede75284f12dc94"
+    },
+    "car_references/video01/environment.py": {
+      "before": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b",
+      "candidate": "3a4c40f4a2ef48c42ab8f58d32270ffc1e775c590e575f0d168c23f8ef913a28"
+    },
+    "car_references/video01/remaining_hand_props.py": {
+      "before": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc",
+      "candidate": "ccd4f009e0fc40761e1d2a19134e463b10c1d7f1057f504419c6ad64558fc28b"
+    }
+  },
+  "original_dependency_count": 230,
+  "candidate_dependency_count": 231,
+  "image_affecting_source_range": [
+    456,
+    474
+  ],
+  "all_other604_environment_states_unchanged": true,
+  "original_accepted_gate_sha256_preserved": "405bfcbde65e3bc4936f45ebcb8c68f1eb844a9ea8351074872803da500e29ae",
+  "new_environment_candidate_admitted_to_actor_gate": false,
+  "strict_actor_gate_will_require_actual_review_and_scoped_dependency_rebind": true,
+  "source_hand_and_vehicle_geometry_unchanged": true,
+  "existing_native_actor_producers_preserved": true,
+  "candidate_handoff": {
+    "file": "car_references/qa/s21_environment_cn/S21_ENVIRONMENT_CANDIDATE_HANDOFF_R14.json",
+    "sha256": "741c0661b431a7c9148bb7ac195b9f777dd2a0f972a669bff9001356ffd8a59f"
+  },
+  "native_visual_or_motion_pass": false,
+  "whole_film_QA_granted": false
+}

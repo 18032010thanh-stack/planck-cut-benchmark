@@ -914,9 +914,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             'status':'NUMERIC_MANNEQUIN_CANDIDATE_PENDING_RENDERED_CONTACT_QA',
         }
     elif shot==21:
-        # Lower inside-cabin close-up: owner seen through the far window,
-        # roof/header above, steering rim at the right edge (F466 evidence).
-        camera_location=(-.35,-.20,.85);target=(2.1,-.20,1.48);lens=28
+        from .cabin_close_registration_r14 import camera_pose as close_cabin_camera
+        close_cabin=close_cabin_camera(frame)
+        camera_location=close_cabin['location'];target=close_cabin['target']
+        lens=close_cabin['lens'];roll=close_cabin['roll'];shift_y=close_cabin['shift_y']
+        focus=close_cabin['focus'];receipt['s21_close_cabin_registration_r14']=close_cabin
     elif shot==22:
         from .departure_trajectory_r13 import launch_state
         launch=launch_state(frame);launch_camera=launch['camera']

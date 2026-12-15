@@ -1,0 +1,82 @@
+{
+  "schema": "S21_R14_ISOLATED_ENVIRONMENT_CAMERA_CASH_CANDIDATE_HANDOFF",
+  "files": [
+    {
+      "file": "car_references/video01/cabin_close_registration_r14.py",
+      "base_sha256": null,
+      "candidate_sha256": "703ff375cdbcb72f59db8d1f6bbcfa1538fb65d457ed9e8ecede75284f12dc94"
+    },
+    {
+      "file": "car_references/video01/environment.py",
+      "base_sha256": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b",
+      "candidate_sha256": "3a4c40f4a2ef48c42ab8f58d32270ffc1e775c590e575f0d168c23f8ef913a28"
+    },
+    {
+      "file": "car_references/video01/remaining_hand_props.py",
+      "base_sha256": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc",
+      "candidate_sha256": "ccd4f009e0fc40761e1d2a19134e463b10c1d7f1057f504419c6ad64558fc28b"
+    }
+  ],
+  "environment_changed_frames": [
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474
+  ],
+  "all_other_environment_branches_exact_text_preserved": true,
+  "all_non_S21_cash_behaviour_exact_text_preserved": true,
+  "S24_geometry_only_cash_template_preserved": true,
+  "source_actor_geometry_and_native_car_unchanged": true,
+  "camera": {
+    "location": [
+      -0.13489776720121666,
+      -0.2639365900199913,
+      0.8466466768339445
+    ],
+    "target": [
+      0.804711543491702,
+      -0.1769575166088022,
+      1.1776587371092597
+    ],
+    "lens": 24.184668635995966,
+    "roll": 0.03993012336455457,
+    "shift_y": 0.0
+  },
+  "maximum_manual_roof_window_pin_residual_canvas_px": 18.043441712620073,
+  "cash_max_original_corner_projection_error_canvas_px": 0.17264764358532397,
+  "cash_metric_dimensions_m_preserved": [
+    0.10607040000000001,
+    0.00992,
+    0.24952960000000002
+  ],
+  "camera_fit_proof": "/workspace/scratch/964a75db0043/scratch/character_review/steering/buyer_grips_r13/S21_JOINT_CAMERA_FIT_CANDIDATE_R14.json",
+  "cash_fit_proof": "/workspace/scratch/964a75db0043/scratch/character_review/steering/buyer_grips_r13/S21_RIGID_CASH_POSE_CANDIDATE_R14.json",
+  "isolated_patch_apply_and_scope_guard_check": true,
+  "shared_repo_edited": false,
+  "environment_gate_changed": false,
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "required_next_step": "Actual native environment canaries456/466/474, followed by truthful narrow gate extension only if reviewed; actor canaries use separate marker patch.",
+  "actual_review_criteria": [
+    "Source roof/window framing and rim scale/orientation.",
+    "Cash source-aligned visible corners and real owner/buyer occlusion.",
+    "No newly visible camera/body clipping.",
+    "Actual source hand contact and wrist continuity in subsequent actor canaries.",
+    "Dense456--474 motion and adjacent shot cuts remain open."
+  ]
+}

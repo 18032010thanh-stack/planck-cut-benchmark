@@ -346,6 +346,9 @@ def _build_cash_bundle(frame,shot=None,asset_directory=None,*,geometry_only=Fals
     if shot == 19 and not geometry_only:
         from .seller_cash_pose_r20 import pose_at
         record=pose_at(frame)
+    if shot == 21 and not geometry_only:
+        from .cabin_close_registration_r14 import cash_pose
+        record=cash_pose(frame)
     root=_empty('V01_S%02d_SELLER_CASH_ROOT'%shot,record['position'])
     root.rotation_mode='QUATERNION';root.rotation_quaternion=Matrix(record['rotation']).to_quaternion()
     root.scale=(CASH_UNIFORM_SCALE,)*3;root['object_id']='seller_cash_bundle'
@@ -411,5 +414,12 @@ def _build_cash_bundle(frame,shot=None,asset_directory=None,*,geometry_only=Fals
             'native_probe':probe_native(bpy.context.scene,root,obverse,frame),
         }
         diagnostics['motion']='Rigid source-held world track under unchanged R13 camera; actual finger grip still pending'
+    if shot == 21 and not geometry_only:
+        from .cabin_close_registration_r14 import verify_native_camera
+        bpy.context.view_layer.update()
+        diagnostics['s21_camera_cash_r14']={
+            'calibration':{key:value for key,value in record.items() if key not in ('position','rotation')},
+            'actual_native_camera':verify_native_camera(bpy.context.scene,frame)}
+        diagnostics['motion']='Rigid S21 held bundle under source-guided cabin camera; original source alignment preserved, hand occlusion pending actual review'
     root['seller_cash_diagnostics_json']=json.dumps(diagnostics,sort_keys=True)
     return {'root':root,'objects':objects,'anchors':anchors,'diagnostics':diagnostics}
