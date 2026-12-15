@@ -380,6 +380,12 @@ def build_scene(context):
         from native_actors_r01 import build_opening_caller
         build_opening_caller(scene, context)
         scene['v02_scene_status'] = 'INTEGRATED_ENVIRONMENT_AND_ACTOR_CANARY_UNREVIEWED'
+    if layout.get('native_driver_phone_cup'):
+        import sys
+        sys.path.insert(0,context['root'])
+        from native_driver_r01 import build_driver
+        build_driver(scene,context)
+        scene['v02_scene_status']='INTEGRATED_DRIVER_PROP_CANARY_UNREVIEWED'
     if layout.get('native_typography'):
         from native_typography_r01 import build_typography
         scene['v02_native_typography_receipt_json']=json.dumps(build_typography(scene,context),sort_keys=True)

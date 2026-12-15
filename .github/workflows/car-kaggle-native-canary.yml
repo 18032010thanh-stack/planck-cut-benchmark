@@ -1,0 +1,43 @@
+name: Car private Kaggle native CUDA canary
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/auxiliary/kaggle_native_request.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: car-native-kaggle-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native_canary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resolve the concrete launch or collection action
+        id: scope
+        run: python3 car_references/auxiliary/kaggle_native_canary.py --resolve
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: steps.scope.outputs.action == 'collect'
+        with:
+          name: car-kaggle-native-launch-${{ steps.scope.outputs.launch_run_id }}
+          path: kaggle_native_launch
+          run-id: ${{ steps.scope.outputs.launch_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Launch privately or collect once without waiting
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: python3 car_references/auxiliary/kaggle_native_canary.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-kaggle-native-${{ steps.scope.outputs.action }}-${{ github.run_id }}
+          path: kaggle_native/evidence
+          if-no-files-found: warn
+          retention-days: 60

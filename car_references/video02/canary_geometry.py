@@ -246,7 +246,9 @@ def adapt_mark_ii(config):
         for yy,label in [(1.43,'front'),(-1.265,'rear')]:wheel((side*.83,yy,.324),side,f'V02 {label} {side}',config.get('wheel_spin_degrees',12))
         cube('V02 pink side skirt',(side*.886,.08,.18),(.11,1.96,.14),pink,.018)
     if config.get('detailed_cabin'):
-        seats();dashboard();cup_and_phone_props()
+        if not config.get('licensed_seats'):seats()
+        dashboard()
+        if not config.get('external_props'):cup_and_phone_props()
     return {'adaptation':'MARK_II_NATIVE_WHEELS_AND_CABIN_R01','stock_wheels_and_seats_hidden':True,
             'body_asset_preserved':True,'cabin_created':bool(config.get('detailed_cabin')),
             'accepted_visual_match':False}

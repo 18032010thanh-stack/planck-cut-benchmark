@@ -34,7 +34,7 @@ def main(argv=None):
     parser.add_argument('--frame', type=int, required=True)
     parser.add_argument('--out', type=Path)
     parser.add_argument('--preflight-only', action='store_true')
-    parser.add_argument('--executor-label', choices=['cloud_blender_cpu', 'github_actions_cpu'])
+    parser.add_argument('--executor-label', choices=['cloud_blender_cpu', 'github_actions_cpu', 'kaggle_cuda'])
     args = parser.parse_args(argv)
     started = time.monotonic()
     context = inspect_inputs(args.project_root, args.request, args.frame)
@@ -47,6 +47,9 @@ def main(argv=None):
                      'v02_passenger_opening_r02.py','V02_PASSENGER_OPENING_TRACKS_R02.json']:
             relative = 'car_references/video02/art/' + name
             context['input_sha256'][relative] = sha256_file(args.project_root / relative)
+    if context['layout'].get('native_driver_phone_cup'):
+        for relative in ['car_references/video02/native_driver_r01.py','car_references/video02/driver_props_details_r02.py','car_references/video02/F126_PROP_POSES_R01.json','car_references/video02/art/artwork_r01.py','car_references/video02/art/v02_driver_phone_cup_r01.py','car_references/video02/art/v02_driver_gradient_r01.py']:
+            context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_typography'):
         for name in ['LuckiestGuy-Regular.ttf','LuckiestGuy-LICENSE.txt','Montserrat_700Bold.ttf','Montserrat-OFL.txt']:
             relative='car_references/video02/fonts/'+name
@@ -64,6 +67,17 @@ def main(argv=None):
     if args.executor_label == 'github_actions_cpu' and os.environ.get('GITHUB_ACTIONS') != 'true':
         raise ValueError('GitHub Actions execution cannot be claimed outside its actual runner')
     import bpy
+    gpu_devices=[]
+    if args.executor_label=='kaggle_cuda':
+        if not Path('/kaggle/working').is_dir() or not Path('/kaggle/input').is_dir():
+            raise ValueError('Kaggle executor requires its actual mounted working/input directories')
+        preferences=bpy.context.preferences.addons['cycles'].preferences
+        preferences.compute_device_type='CUDA'
+        preferences.get_devices()
+        for device in preferences.devices:
+            device.use=device.type=='CUDA'
+            if device.use:gpu_devices.append({'name':device.name,'type':device.type,'id':device.id})
+        if not gpu_devices:raise ValueError('Actual Blender CUDA device discovery returned no GPU')
     output = args.out.resolve()
     output.mkdir(parents=True, exist_ok=True)
     blend_path = output / f'frame_{args.frame:06d}.blend'
@@ -102,8 +116,11 @@ def main(argv=None):
     try:
         scene, imported = build_scene(context)
         receipt['imported_assets'] = imported
+        if gpu_devices:
+            scene.cycles.device='GPU'
+            receipt['actual_blender_cuda_devices']=gpu_devices
         if scene.get('v02_native_actor_receipt_json'):
-            receipt['purpose'] = 'V02_INTEGRATED_OPENING_CALLER_CANARY'
+            receipt['purpose'] = ('V02_INTEGRATED_DRIVER_PROP_CANARY' if context['layout'].get('native_driver_phone_cup') else 'V02_INTEGRATED_OPENING_CALLER_CANARY')
             receipt['native_actor'] = json.loads(scene['v02_native_actor_receipt_json'])
             receipt['actor_content_included'] = True
             receipt['missing_layers'] = [x for x in receipt['missing_layers'] if x not in ('actors','production actors')]
@@ -129,6 +146,7 @@ def main(argv=None):
         receipt['blend'] = {'file': blend_path.name, 'sha256': blend_sha, 'bytes': blend_path.stat().st_size}
         receipt['render_profile'] = {'width': 720, 'height': 1280, 'samples': 32, 'threads': 4, 'engine': 'CYCLES', 'device': reopened.cycles.device,
                                      'denoiser': reopened.cycles.denoiser, 'seed': reopened.cycles.seed, 'adaptive_threshold': reopened.cycles.adaptive_threshold}
+        if gpu_devices and reopened.cycles.device!='GPU':raise ValueError('Saved scene lost its actual CUDA render device')
         render_start = time.monotonic()
         bpy.ops.render.render(write_still=True)
         receipt['render_seconds'] = round(time.monotonic() - render_start, 6)
