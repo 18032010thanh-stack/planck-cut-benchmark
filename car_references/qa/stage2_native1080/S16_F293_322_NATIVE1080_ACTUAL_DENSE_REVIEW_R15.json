@@ -1,0 +1,187 @@
+{
+  "schema": "CAR_V01_S16_NATIVE1080_ACTUAL_DENSE_REVIEW_R15",
+  "status": "F293_F322_NATIVE1080_ACTOR_CONTINUITY_REVIEWED_WITH_P2_RESIDUALS",
+  "review_date_client": "2026-12-15",
+  "video": "V01",
+  "shot": "V01_S16",
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "producer": {
+    "run_id": 49587854850,
+    "run_attempt": 1,
+    "git_sha": "09a81d502418cd843edfadcfc1cbad7c3bd725ca",
+    "stage": "final",
+    "plan_id": "9731e55257819f5a5c762922a26a5cb2effbb4d1ca2cbfb5655ae4bb9e3bb636"
+  },
+  "assembly": {
+    "run_id": 49592935695,
+    "run_attempt": 1,
+    "git_sha": "0fa1e4a6a7c58717f89176fbc8c486301f63a4a9",
+    "artifact_id": 16905611807,
+    "zip_bytes": 2594750,
+    "zip_sha256": "8b5867c9c1f439728f094e20690ec73be2824a1f23195ce9eb332a5f02bf52e8",
+    "movie_file": "VIDEO_01_V01_S16_F000293_F000322_NATIVE1080_SILENT.mp4",
+    "movie_sha256": "2d5ad4876e010a0182c0803d9c5710b235393730d34220af41d989a496297265",
+    "receipt_sha256": "8977877ff3937c43fcddf52aae3b9f088f9c36f3e4dfa0497a2c5dcc0455de6c",
+    "frame_provenance_sha256": "47914a128077789b0e2e2875da7b52501053c8b19e1ee9acbb034b75ee150797",
+    "native_frame_set_sha256": "831570eae8d3afafe87dbe25c109e8c3f85f6d8c136fd9eae93b872332f409e8",
+    "assembly_status_preserved": "NATIVE1080_SHOT_SILENT_REVIEW_NOT_FULL_FILM"
+  },
+  "actual_view": {
+    "tool": "Video Understanding video_view",
+    "native_source_ref": "sediment://file_00000000ffe082098d6ca08230bcfea4",
+    "reference_source_ref": "sediment://file_0000000060f8821193ae58923d357d21",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "duration_seconds": 1.25,
+    "original_frames_viewed": [
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322
+    ],
+    "native_local_window_seconds": [
+      0,
+      1.25
+    ],
+    "source_window_seconds": [
+      12.208333333333334,
+      13.458333333333334
+    ],
+    "display_short_side": 540,
+    "native_page_frame_counts": [
+      6,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "source_page_frame_counts": [
+      7,
+      7,
+      6,
+      6,
+      4
+    ],
+    "both_pagination_cursors_exhausted": true,
+    "audio_requested_or_reviewed": false,
+    "view_interpolation_or_synthetic_frames": false
+  },
+  "shot_action": "Rear-view seated seller holds near hand against the rear quarter of the parked car while sun and clouds move; not a cash handoff.",
+  "actual_observations": [
+    {
+      "frames": [
+        293,
+        297
+      ],
+      "finding": "Opening exposure rises in the native and source images across the opening frames. Seller silhouette, cap, sleeve, wrist and fingers remain present while the image brightens."
+    },
+    {
+      "frames": [
+        293,
+        322
+      ],
+      "finding": "The visible near sleeve, wrist, palm and fingers stay connected throughout all thirty native frames. No missing hand, collapsed hand plane, isolated skin sliver, detached wrist, displaced actor or sudden outline pop is visible in the reviewed range."
+    },
+    {
+      "frames": [
+        298,
+        322
+      ],
+      "finding": "Seller holds the source-directed seated pose with small progressive body movement. Sun and sky advance continuously; the native actor does not jump at the actual five-frame producer joins."
+    },
+    {
+      "frames": [
+        293,
+        322
+      ],
+      "finding": "The header remains readable and stable. Car, palm trees and road remain present. No introduced opaque display panel or loss of actor visibility was observed."
+    }
+  ],
+  "producer_joins_actually_viewed": [
+    [
+      297,
+      298
+    ],
+    [
+      302,
+      303
+    ],
+    [
+      307,
+      308
+    ],
+    [
+      312,
+      313
+    ],
+    [
+      317,
+      318
+    ]
+  ],
+  "retained_residuals": [
+    {
+      "priority": "P2",
+      "scope": "Hand artwork and placement appearance",
+      "finding": "Native palm is narrower and more upright, with more vertical fingers and an angular sleeve corner. The source palm spreads more broadly and diagonally over the car quarter. Continuity acceptance does not mean an exact hand silhouette match."
+    },
+    {
+      "priority": "P2",
+      "scope": "Sunset lighting and licensed car appearance",
+      "finding": "Native car is visibly brighter red with a more graphic rear lamp/body, stronger defined ground shadows and less broad orange flare. Source car remains darker burgundy and the flare rolls across its rear-left edge around F313-F319."
+    },
+    {
+      "priority": "P2",
+      "scope": "Cloud and sky rendering",
+      "finding": "Native clouds are more graphic and pale, with a flatter sky gradient than the detailed golden source. Motion direction is retained, but exact illumination and cloud texture equivalence is not claimed."
+    }
+  ],
+  "decision": {
+    "bounded_actor_continuity_accepted": true,
+    "native1080_frame_range_reviewed": [
+      293,
+      322
+    ],
+    "no_new_blocking_actor_defect_seen_in_reviewed_range": true,
+    "original_producer_quality_flags_modified": false,
+    "whole_shot40_review_complete": false,
+    "whole_video623_review_complete": false,
+    "final_visual_pass": false,
+    "final_audio_pass": false,
+    "final_delivery_pass": false
+  },
+  "remaining_checks": [
+    "Review actual F323-F332 after the real recovery completes; includes closing fade and ten frames not in this movie.",
+    "Review joins F322/F323 and F327/F328 when attempt2 F323-F327 has authentic receipts; do not infer these from partial30.",
+    "Carry listed hand and environment P2 residuals into final visual assessment."
+  ],
+  "evidence_boundary": "This decision comes from actual displayed native/source images. GitHub SUCCESS and the strict assembly receipt establish execution and provenance, not visual acceptance. Original technical receipt flags remain unchanged."
+}

@@ -1,20 +1,77 @@
 {
-  "request_id": "v01_stage2_s08_header_environment149172185_r15",
-  "stage": "env_canary",
+  "request_id": "v01_stage2_s11_s15_remaining60_native1080",
+  "stage": "final",
   "frame_count": 623,
   "frames": [
-    149,
-    172,
-    185
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    242,
+    243,
+    244,
+    245,
+    246,
+    249,
+    250,
+    251,
+    252,
+    253,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    286,
+    287,
+    288,
+    289,
+    290
   ],
-  "width": 720,
-  "height": 1280,
+  "width": 1080,
+  "height": 1920,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 3,
+  "max_parallel": 8,
   "save_blend": true,
-  "chunk_size": 1,
-  "render_timeout_minutes": 35,
+  "chunk_size": 5,
+  "render_timeout_minutes": 60,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -22,37 +79,218 @@
   "chunks": [
     {
       "frames": [
-        149
+        219,
+        220,
+        221,
+        222,
+        223
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        700
+        550,
+        550,
+        550,
+        550,
+        550
       ]
     },
     {
       "frames": [
-        172
+        224,
+        225,
+        227,
+        228,
+        229
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        700
+        550,
+        550,
+        550,
+        550,
+        550
       ]
     },
     {
       "frames": [
-        185
+        230,
+        231,
+        232,
+        234,
+        235
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        700
+        550,
+        550,
+        550,
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        236,
+        237,
+        238,
+        239,
+        240
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        550,
+        550,
+        550,
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        242,
+        243,
+        244,
+        245,
+        246
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        550,
+        550,
+        550,
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        249,
+        250,
+        251,
+        252,
+        253
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        550,
+        550,
+        550,
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        255,
+        256,
+        257,
+        258,
+        259
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        550,
+        550,
+        550,
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        260,
+        261,
+        264,
+        265,
+        266
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        550,
+        550,
+        550,
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        267,
+        268,
+        269,
+        271,
+        272
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        550,
+        550,
+        550,
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        273,
+        274,
+        275,
+        276,
+        279
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        550,
+        550,
+        550,
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        280,
+        281,
+        282,
+        283,
+        284
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        550,
+        550,
+        550,
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        286,
+        287,
+        288,
+        289,
+        290
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        550,
+        550,
+        550,
+        550,
+        550
       ]
     }
   ],
+  "character_activation": {
+    "mode": "V01_CHARACTER_PRODUCTION",
+    "gate_file": "car_references/qa/stage2_native1080/S11_S15_ENVIRONMENT_GATE_R15.json",
+    "gate_id": "V01_S11_S15_NATIVE1080_AFTER_HEADER_20261215"
+  },
   "quality_scope": {
-    "purpose": "Actual nativeenvironment canaries for bounded physicalS08header revision. Noactoractivation. No inherited unchanged-environment claim.",
+    "purpose": "Remaining60native1080 afteractualsource/nativeimagecomparisons ofall5shotcanaries; retain5canaryoutputs. DensemotionandwholefilmQA pending.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
-  },
-  "scope_note": "Three revised S08environment720canaries; finalnative1080actorsblockeduntilactualimageandgeometryreview."
+  }
 }

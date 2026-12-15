@@ -1,0 +1,33 @@
+{
+  "schema": "CAR_SCOPED_ENVIRONMENT_SOURCE_COMPATIBILITY_R15",
+  "previous_gate": "car_references/qa/stage2_native1080/RETAINED_SCOPES_ENVIRONMENT_GATE.json",
+  "previous_gate_sha256": "b1b4851f13f53b435adbbc8945cc4cf9c658fb19e73807fc5b46876ee9141d4b",
+  "reviewed_frames": [
+    219,
+    290
+  ],
+  "changed_dependencies": {
+    "car_references/video01/environment.py": {
+      "before": "3a4c40f4a2ef48c42ab8f58d32270ffc1e775c590e575f0d168c23f8ef913a28",
+      "after": "18e438fd67bec3c88343a88ec8e5d506cc0bcf7e44056a4140f39910000da685"
+    },
+    "car_references/video01/s08_source_header_r15.py": {
+      "before": null,
+      "after": "8d23b9a50cecb9d44b2132d39c9e575840341239e1beaabee09d01a8ffb5a3f5"
+    }
+  },
+  "exact_source_diff_proof": "Removing two new lines under shot==8 recovers exact original environment.py SHA3a4c40f4a2ef48c42ab8f58d32270ffc1e775c590e575f0d168c23f8ef913a28. Newmodule onlycalledforS08 components142..185. AllS11-S15 frames219..290 are outside shot8.",
+  "historical_actual_environment_QA_reused": true,
+  "new_actor_or_wholefilm_QA_claimed": false,
+  "explicit_excluded_new_environment_scopes": [
+    [
+      142,
+      185
+    ],
+    [
+      500,
+      533
+    ]
+  ],
+  "decision": "UNCHANGED_NATIVE_ENVIRONMENT_FOR_S11_TO_S15_ONLY"
+}
