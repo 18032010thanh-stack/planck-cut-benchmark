@@ -1,0 +1,64 @@
+name: Car Video 1 native S20 actor sequence review
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/qa/actor_s20_review/integration.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: car-actor-s20-review-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  CAR_ACTOR_REVIEW_INTEGRATION_SHA256: '0f8008cfb7be73ec8ca3ce2f18fbbe24aac6dbd905071eeb325e73df88d4d711'
+jobs:
+  assemble_native_s20_review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate the exact33-frame shot selection
+        run: python3 car_references/qa/assemble_actor_review.py --integration car_references/qa/actor_s20_review/integration.json --check-only
+      - name: Provide CPU media tools if needed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Verify original producers and assemble the native S20 review
+        env:
+          CAR_ASSEMBLY_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 car_references/qa/assemble_actor_review.py \
+            --integration car_references/qa/actor_s20_review/integration.json \
+            --work "${{ runner.temp }}/car-s20-native-assembly" \
+            --output car_s20_native_review 2>&1 | tee actor_s20_assembly.log
+      - name: Preserve review video and exact provenance
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-actor-s20-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            car_s20_native_review/VIDEO_01_S20_NATIVE_ACTOR_REVIEW_SILENT.mp4
+            car_s20_native_review/S20_NATIVE33_ACTOR_FRAME_PROVENANCE.json
+            car_s20_native_review/ASSEMBLY_RECEIPT.json
+            actor_s20_assembly.log
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+      - name: Preserve the separate original-producer proof bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-actor-s20-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: car_s20_native_review/ORIGINAL_NATIVE_PRODUCER_RECEIPTS.zip
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 0

@@ -272,17 +272,20 @@ def verify_selected_job(plan,group,job,selected,receipts_dir,frames_dir,scope,ac
 
 
 def selected_timeline(manifest):
-    """Two explicit deliverables; a shot clip can never satisfy the full film."""
+    """Explicit full-film, S16 and S20 reviews; shot clips cannot satisfy the film."""
     if manifest.get('kind')=='NATIVE_ACTOR_REVIEW_ONLY':
         require(manifest.get('selected_frame_count',623)==623,
                 'Complete actor review must select all623 frames')
         return list(range(623))
-    require(manifest.get('kind')=='NATIVE_ACTOR_S16_SHOT_REVIEW_ONLY'
-            and manifest.get('shot_id')=='V01_S16'
-            and manifest.get('original_frame_range')==[293,332]
-            and manifest.get('selected_frame_count')==40,
-            'Only the explicit consecutive40-frame S16 diagnostic clip is supported')
-    return list(range(293,333))
+    allowed={'NATIVE_ACTOR_S16_SHOT_REVIEW_ONLY':('V01_S16',293,332),
+             'NATIVE_ACTOR_S20_SHOT_REVIEW_ONLY':('V01_S20',423,455)}
+    declared=allowed.get(manifest.get('kind'))
+    require(declared is not None,'Only explicit S16 or S20 consecutive shot reviews are supported')
+    shot,start,end=declared
+    require(manifest.get('shot_id')==shot and manifest.get('original_frame_range')==[start,end]
+            and manifest.get('selected_frame_count')==end-start+1,
+            'Shot identity, consecutive range or native frame count differs')
+    return list(range(start,end+1))
 
 
 def validate_manifest(manifest,root=ROOT):
@@ -335,22 +338,28 @@ def validate_manifest(manifest,root=ROOT):
     return groups
 
 
-def verify_s16_timeline(path):
+def verify_shot_timeline(path,expected_frames):
     from car_references.infra import assemble_video as strict
+    count=len(expected_frames)
+    require(expected_frames in (list(range(293,333)),list(range(423,456))),
+            'Unknown native shot timeline')
     metadata=strict.probe(path);stream=strict.video_stream(metadata)
     require((stream['width'],stream['height'])==(720,1280)
-            and int(stream.get('nb_read_frames',-1))==40
+            and int(stream.get('nb_read_frames',-1))==count
             and Fraction(stream['avg_frame_rate'])==Fraction(stream['r_frame_rate'])==24
-            and abs(float(stream['duration'])-40/24)<2e-6,
-            'S16 review must decode to exactly40 native720x1280 frames at24fps')
+            and abs(float(stream['duration'])-count/24)<2e-6,
+            'Shot review must decode to the exact native720x1280 count at24fps')
     timestamps=json.loads(strict.command(['ffprobe','-v','error','-select_streams','v:0','-show_frames',
         '-show_entries','frame=best_effort_timestamp_time','-of','json',str(path)]))['frames']
-    require(len(timestamps)==40 and all(abs(float(r['best_effort_timestamp_time'])-i/24)<2e-6
+    require(len(timestamps)==count and all(abs(float(r['best_effort_timestamp_time'])-i/24)<2e-6
                                        for i,r in enumerate(timestamps)),
-            'S16 timestamps do not preserve the consecutive original frame grid')
+            'Shot timestamps do not preserve the consecutive original frame grid')
     strict.command(['ffmpeg','-v','error','-xerror','-i',str(path),'-map','0:v:0','-f','null','-'])
     return metadata
 
+
+def verify_s16_timeline(path):
+    return verify_shot_timeline(path,list(range(293,333)))
 
 def assemble(integration_path,work,output):
     from car_references.infra.assemble_github_v01 import GitHubArtifacts
@@ -367,6 +376,7 @@ def assemble(integration_path,work,output):
         directory.mkdir(parents=True,exist_ok=True)
     expected_frames=selected_timeline(manifest)
     full_film=len(expected_frames)==623
+    shot_tag=None if full_film else manifest['shot_id'].removeprefix('V01_')
     selected={r['frame']:r for r in manifest['frame_sources']}
     sequence=work/'sequence';sequence.mkdir()
     frames=[];artifacts=[];jobs=[];producer_proofs=[];bundle=[]
@@ -403,17 +413,17 @@ def assemble(integration_path,work,output):
             for filename in RECEIPTS:bundle.append((receipt_dir/filename,name+'/'+jid+'/'+filename))
     frames.sort(key=lambda row:row['frame'])
     require([r['frame']for r in frames]==expected_frames,'Native actual-frame coverage is incomplete after verification')
-    video=output/('VIDEO_01_NATIVE_ACTOR_REVIEW_SILENT.mp4'if full_film else 'VIDEO_01_S16_NATIVE_ACTOR_REVIEW_SILENT.mp4')
+    video=output/('VIDEO_01_NATIVE_ACTOR_REVIEW_SILENT.mp4'if full_film else f'VIDEO_01_{shot_tag}_NATIVE_ACTOR_REVIEW_SILENT.mp4')
     strict.command(['ffmpeg','-v','error','-y','-framerate','24','-start_number',str(expected_frames[0]),'-i',str(sequence/'frame_%06d.png'),
                     '-frames:v',str(len(expected_frames)),'-an','-c:v','libx264','-crf','12','-preset','medium','-pix_fmt','yuv420p',
                     '-vf','setsar=1','-movflags','+faststart',str(video)])
-    timeline=strict.verify_timeline(video,720,1280)if full_film else verify_s16_timeline(video)
-    frame_manifest=output/('NATIVE623_ACTOR_FRAME_PROVENANCE.json'if full_film else 'S16_NATIVE40_ACTOR_FRAME_PROVENANCE.json')
+    timeline=strict.verify_timeline(video,720,1280)if full_film else verify_shot_timeline(video,expected_frames)
+    frame_manifest=output/('NATIVE623_ACTOR_FRAME_PROVENANCE.json'if full_film else f'{shot_tag}_NATIVE{len(expected_frames)}_ACTOR_FRAME_PROVENANCE.json')
     frame_manifest.write_text(json.dumps(frames,indent=2)+'\n')
     with zipfile.ZipFile(output/'ORIGINAL_NATIVE_PRODUCER_RECEIPTS.zip','w',compression=zipfile.ZIP_DEFLATED)as z:
         for path,member in bundle:z.write(path,member)
     result={'schema':'CAR_V01_NATIVE_ACTOR_REVIEW_ASSEMBLY_R01',
-        'status':'NATIVE623_SILENT_ACTOR_REVIEW_NOT_FINAL'if full_film else 'NATIVE_S16_40FRAME_SHOT_REVIEW_NOT_FULL_FILM',
+        'status':'NATIVE623_SILENT_ACTOR_REVIEW_NOT_FINAL'if full_film else f'NATIVE_{shot_tag}_{len(expected_frames)}FRAME_SHOT_REVIEW_NOT_FULL_FILM',
         'selected_frame_count':len(expected_frames),'original_frame_range':[expected_frames[0],expected_frames[-1]],
         'complete623_actor_sequence':full_film,
         'integration_sha256':sha(integration_path),'assembly_git_sha':os.environ.get('GITHUB_SHA'),
