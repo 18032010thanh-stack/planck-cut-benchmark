@@ -90,7 +90,20 @@ def build_passenger(scene, context):
             rings.append([[center[0]-24,y],[center[0]+24,y]])
         for center in lower:
             rings.append([[center[0]-18,center[1]],[center[0]+18,center[1]]])
-        vertices = [camera.matrix_world@local(p,strap_depth) for ring in rings for p in ring]
+        # Continue the real ribbon toward the hip instead of leaving a cut-off
+        # rectangular end in the visible door region. The last segment lies
+        # behind the observed native trouser silhouette; its hidden route is
+        # an explicit construction inference, not recovered source anatomy.
+        last_observed_y=max(p[1] for p in rings[-1])
+        if last_observed_y < 790:
+            rings.append([[448,790],[484,790]])
+        rings.append([[452,825],[488,825]])
+        vertices=[]
+        for ring in rings:
+            for p in ring:
+                t=max(0.,min(1.,(p[1]-last_observed_y)/(825-last_observed_y)))
+                actual_depth=strap_depth+(depth+.004-strap_depth)*t
+                vertices.append(camera.matrix_world@local(p,actual_depth))
         faces = [(i*2,i*2+1,i*2+3,i*2+2) for i in range(len(rings)-1)]
         mesh = bpy.data.meshes.new('V02 actual passenger webbing mesh')
         mesh.from_pydata(vertices,[],faces);mesh.update()
@@ -111,6 +124,8 @@ def build_passenger(scene, context):
         solid = strap.modifiers.new('Native webbing thickness','SOLIDIFY');solid.thickness=.001;solid.offset=0
         strap['source_visible_upper_band_preserved'] = True
         strap['width_behind_grip_is_inferred'] = True
+        strap['hidden_hip_continuation_is_inferred'] = True
+        strap['terminal_source_canvas'] = [470,825]
         bpy.context.view_layer.update()
         for name, p in spec['contact_landmarks_canvas'].items():
             if name=='near_wrist':
