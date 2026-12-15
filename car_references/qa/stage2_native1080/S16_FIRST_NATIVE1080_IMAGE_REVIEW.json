@@ -1,0 +1,77 @@
+{
+  "schema": "CAR_STAGE2_S16_FIRST_NATIVE1080_IMAGE_REVIEW_V1",
+  "producer_run": 49587854850,
+  "producer_commit": "09a81d502418cd843edfadcfc1cbad7c3bd725ca",
+  "native_artifacts": {
+    "293_297": 16903154052,
+    "308_312": 16905196499,
+    "308_312_receipts": 16904227208
+  },
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "png_checksum_verified": [
+    {
+      "frame": 308,
+      "sha256": "82abef81ac2838d1fdca0412d16e3cd1c7cb112454108d88b89b12ec97f3f6ed",
+      "width": 1080,
+      "height": 1920,
+      "samples": 32,
+      "render_seconds": 87.196,
+      "total_seconds": 130.159
+    },
+    {
+      "frame": 309,
+      "sha256": "54611a5d2bc44e197bdf81f8a22f0bba56e316e21f43e659e8cd92102ef4655e",
+      "width": 1080,
+      "height": 1920,
+      "samples": 32,
+      "render_seconds": 86.706,
+      "total_seconds": 125.816
+    },
+    {
+      "frame": 310,
+      "sha256": "a365b997e97009e7cba529e34a4c8dadceecf916284a557b2f56dfb7a18388c7",
+      "width": 1080,
+      "height": 1920,
+      "samples": 32,
+      "render_seconds": 85.502,
+      "total_seconds": 124.551
+    },
+    {
+      "frame": 311,
+      "sha256": "a1ad6da9672a857d290332a44222ba863ce178d5472736a9d1178cf5b862a169",
+      "width": 1080,
+      "height": 1920,
+      "samples": 32,
+      "render_seconds": 86.703,
+      "total_seconds": 125.796
+    },
+    {
+      "frame": 312,
+      "sha256": "d78258829070a59c3e8d70912dccc605453d07267befeb23133e9226081fc002",
+      "width": 1080,
+      "height": 1920,
+      "samples": 32,
+      "render_seconds": 86.615,
+      "total_seconds": 125.897
+    }
+  ],
+  "actual_native_images_viewed": [
+    293,
+    308,
+    312
+  ],
+  "actual_same_frame_source_native_pairs_viewed": [
+    308,
+    312
+  ],
+  "findings": [
+    "F308/F312 retain readable rear seated silhouette, attached wrist and visible panel-touch hand. No new outline fringe, detached fill, or missing car/actor element was seen in these two exact pairs.",
+    "F293 retains the observed opening fade treatment with bright independent title; it was viewed as a native image, not an entire fade transition.",
+    "Existing differences remain: stronger red body reflection, broader cloud shapes, lighting/shadow treatment, narrower upright palm and heavier flat actor contours. This review retains the approved source method and does not claim pixel identity."
+  ],
+  "decision": "RETAIN_VIEWED_NATIVE1080_STILLS_PENDING_DENSE_MOTION_AND_FULLFILM_QA",
+  "full_sequence_image_pass": false,
+  "motion_pass": false,
+  "whole_video_QA_rounds": 0,
+  "final_video_pass": false
+}
