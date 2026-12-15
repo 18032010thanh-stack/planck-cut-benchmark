@@ -104,4 +104,8 @@ def get_pose_spec(frame):
         spec['contact_landmarks_canvas']=dict(spec['ground_sole_landmarks'])
         spec['contact_groups']={'far_sole':'far_shoe','near_sole':'near_shoe'}
         spec['contact_layers']={'far_sole':1,'near_sole':2}
+    if canonical==502:
+        from .s23_owner_crop_depth_r17 import POLICY
+        spec['depth_policy']=POLICY
+        spec['support_status']='SOURCE_CROPPED_OWNER_ACTUAL_PAVEMENT_VISIBILITY_BOUND_NO_HIDDEN_SOLE_CONTACT'
     return spec

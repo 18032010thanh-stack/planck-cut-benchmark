@@ -1,20 +1,17 @@
 {
-  "request_id": "v01_stage2_s08_r16_parent_guard_fix_six_native1080_canaries",
+  "request_id": "v01_s23_actual_pavement_owner_crop_r17_three_native1080_canaries",
   "stage": "final",
   "frame_count": 623,
   "frames": [
-    144,
-    148,
-    149,
-    153,
-    178,
-    185
+    506,
+    515,
+    530
   ],
   "width": 1080,
   "height": 1920,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 6,
+  "max_parallel": 3,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 40,
@@ -25,7 +22,7 @@
   "chunks": [
     {
       "frames": [
-        144
+        506
       ],
       "timeout_minutes": 40,
       "frame_reservation_seconds": [
@@ -34,7 +31,7 @@
     },
     {
       "frames": [
-        148
+        515
       ],
       "timeout_minutes": 40,
       "frame_reservation_seconds": [
@@ -43,34 +40,7 @@
     },
     {
       "frames": [
-        149
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        153
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        178
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        185
+        530
       ],
       "timeout_minutes": 40,
       "frame_reservation_seconds": [
@@ -80,14 +50,13 @@
   ],
   "character_activation": {
     "mode": "V01_CHARACTER_PRODUCTION",
-    "gate_file": "car_references/qa/stage2_native1080/S08_R16_SIX_CANARIES_ENVIRONMENT_GATE.json",
-    "gate_id": "V01_S08_R16_SIX_CORRECTIVE_CANARIES_20261215"
+    "gate_file": "car_references/qa/stage2_native1080/S23_ENVIRONMENT_GATE_R17.json",
+    "gate_id": "V01_S23_CROP_REPAIR_ENVIRONMENT_R17"
   },
   "quality_scope": {
-    "purpose": "Exact6actualnative1080correctiveactor/compositecanaries. Staticderivedinteriorcorrectionandboundedheadregistration; realimage/motionQA pending.",
+    "purpose": "Three actual native1080 corrective owner candidates; unchanged500retained. All32geometry proof is not image or motion acceptance.",
     "native_visual_pass": false,
     "native_motion_pass": false,
-    "whole_video_QA_rounds": 0,
-    "parent_guard_repair": "Exclude only verified intentionally transformed head subtree; protect vehicle root and all remaining descendants. Original failed run 49602785506 retained."
+    "whole_video_QA_rounds": 0
   }
 }

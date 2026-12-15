@@ -1,0 +1,637 @@
+{
+  "schema": "CAR_V01_ENVIRONMENT_GATE_V1",
+  "gate_id": "V01_S23_CROP_REPAIR_ENVIRONMENT_R17",
+  "status": "V01_ENVIRONMENT_PASS",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "frame_range": [
+    0,
+    622
+  ],
+  "fps": 24,
+  "blocking_issues": [],
+  "decision": "S23 unchanged CQ34 native environment retained for three corrective owner candidates; actor beauty and dense motion acceptance remain open.",
+  "native_frame_manifest_sha256": "fbc3a868ab0c5ecfa3cd74d806eb459141fe0847bc5eb5a5c898158bf0162be1",
+  "native_frame_manifest_file": "car_references/qa/ce_phone_accepted_environment/ACCEPTED_NATIVE623_ENVIRONMENT_FRAME_SELECTION_CE.json",
+  "native_video_sha256": "b269087a29a97a4fdb8db0d29f0ccc112d95a27097206d0fdb4f298d0bc05e12",
+  "assembly_run_id": "49510460526",
+  "assembly_git_sha": "8ee4c000d7f5b1ea2e186e1738140de4ee67aeaf",
+  "qa_rounds": [
+    {
+      "scope": "image",
+      "status": "PASS",
+      "scope_limit": "Actual CQ34 environment frames500533 only. Corrected actor image/motion and final film not accepted.",
+      "evidence": [
+        {
+          "file": "car_references/qa/environment_base_bn/BN_NATIVE623_ENVIRONMENT_VISUAL_REVIEW.json",
+          "sha256": "2fa6d004642272aae3d50a50fef2cfb1f25527cc16f1cf7d23b973c348a04a37"
+        },
+        {
+          "file": "car_references/qa/environment_base_bn/BN_ENVIRONMENT_BASE_ADMISSION_RECOMMENDATION.json",
+          "sha256": "b424fc3283c42b1c5c4d0113dea9548ccff185a045d54e75d116e84082da33dd"
+        },
+        {
+          "file": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339"
+        },
+        {
+          "file": "car_references/qa/native_optical_co/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "4b0282b0512a2faaf71a9e4e762c6042b28708dc0255d22e18af5599bf2d1a66"
+        },
+        {
+          "file": "car_references/qa/stage2_native1080/S05_S07_S23_SOURCE_COMPATIBILITY_R15.json",
+          "sha256": "80aba5fb8b1207683c4f58f70eb95d045aa4eba86434225ee9e9550c056fd48d"
+        },
+        {
+          "file": "car_references/qa/stage2_native1080/S23_CQ34_ACTUAL_DENSE_ENVIRONMENT_REVIEW_R15.json",
+          "sha256": "8f3d3e6c313c8f98b0f7fe39889897fb0532690b100e789ba850fc28b354b859"
+        },
+        {
+          "file": "car_references/qa/stage2_native1080/S23_ENVIRONMENT_REUSE_R17.json",
+          "sha256": "671c36f922fca59b9b3c91275c8909e3eca3a8b69f306c301bf9a85d10e1a24f"
+        }
+      ],
+      "current_scoped_S21_revision_limits": "Historical baseline review retained; actual revised456/466/474 plates accepted for native actor canaries. Dense S21 actor motion and whole-film revision review remain open."
+    },
+    {
+      "scope": "motion_contact",
+      "status": "PASS",
+      "scope_limit": "Actual CQ34 environment frames500533 only. Corrected actor image/motion and final film not accepted.",
+      "evidence": [
+        {
+          "file": "car_references/qa/environment_base_bn/BN_ROOT_DENSE_ENVIRONMENT_MOTION_REVIEW.json",
+          "sha256": "f865fbf08939636d65cba8944cebbe29bcd003c83daee86f8f83a9508be8f1d6"
+        },
+        {
+          "file": "car_references/qa/environment_base_bn/S08_DENSE_MOTION_REVIEW.json",
+          "sha256": "1708d5547988e0f02d07e005658ffb9ba17dd1be4fc56d9b4dda6adeda740abb"
+        },
+        {
+          "file": "car_references/qa/environment_base_bn/BL_ONSET_DENSE_VISUAL_REVIEW.json",
+          "sha256": "aa376c3865bca17e5019aa8c0f9096db6e0f37350a55179d4dfe2831915668e4"
+        },
+        {
+          "file": "car_references/qa/environment_base_bn/BH_S24_DUST_DENSE_VISUAL_REVIEW.json",
+          "sha256": "025390aa425f221b0605ac4b82f5cc8d2776794e6e7c1b395e86e37315b633be"
+        },
+        {
+          "file": "car_references/qa/environment_base_bn/BL15_EXACT_REUSE_PROOF.json",
+          "sha256": "26c91e821efad6c0f51897c42ada3f5bc4ce21603c14ff5b45bf1373ae81dcf2"
+        },
+        {
+          "file": "car_references/qa/environment_base_bn/BH50_EXACT_REUSE_PROOF.json",
+          "sha256": "83a5dce6f86ff78eff37c5f301587e5387bdadebe55c3d59df6e4de1dced08e3"
+        },
+        {
+          "file": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339"
+        },
+        {
+          "file": "car_references/qa/native_optical_co/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "4b0282b0512a2faaf71a9e4e762c6042b28708dc0255d22e18af5599bf2d1a66"
+        },
+        {
+          "file": "car_references/qa/stage2_native1080/S05_S07_S23_SOURCE_COMPATIBILITY_R15.json",
+          "sha256": "80aba5fb8b1207683c4f58f70eb95d045aa4eba86434225ee9e9550c056fd48d"
+        },
+        {
+          "file": "car_references/qa/stage2_native1080/S23_CQ34_ACTUAL_DENSE_ENVIRONMENT_REVIEW_R15.json",
+          "sha256": "8f3d3e6c313c8f98b0f7fe39889897fb0532690b100e789ba850fc28b354b859"
+        },
+        {
+          "file": "car_references/qa/stage2_native1080/S23_ENVIRONMENT_REUSE_R17.json",
+          "sha256": "671c36f922fca59b9b3c91275c8909e3eca3a8b69f306c301bf9a85d10e1a24f"
+        }
+      ],
+      "current_scoped_S21_revision_limits": "Historical baseline review retained; actual revised456/466/474 plates accepted for native actor canaries. Dense S21 actor motion and whole-film revision review remain open."
+    },
+    {
+      "scope": "complete_sequence",
+      "status": "PASS",
+      "scope_limit": "Actual CQ34 environment frames500533 only. Corrected actor image/motion and final film not accepted.",
+      "evidence": [
+        {
+          "file": "car_references/qa/environment_base_bn/BN_ALL623_SEQUENCE_INTEGRITY.json",
+          "sha256": "3b6fdc4dfc81165fdf6dd1038ec7f57c5c93adaba63a717b684f73f932de168b"
+        },
+        {
+          "file": "car_references/qa/environment_base_bn/BN_ENVIRONMENT_BASE_ADMISSION_RECOMMENDATION.json",
+          "sha256": "b424fc3283c42b1c5c4d0113dea9548ccff185a045d54e75d116e84082da33dd"
+        },
+        {
+          "file": "car_references/qa/environment_base_bn/NATIVE623_FRAME_PROVENANCE.json",
+          "sha256": "93fe9a35ca22be01bb669eaa71b7ec15cfa56c021140111b4eb49fc6283711fa"
+        },
+        {
+          "file": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339"
+        },
+        {
+          "file": "car_references/qa/native_optical_co/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "4b0282b0512a2faaf71a9e4e762c6042b28708dc0255d22e18af5599bf2d1a66"
+        },
+        {
+          "file": "car_references/qa/stage2_native1080/S05_S07_S23_SOURCE_COMPATIBILITY_R15.json",
+          "sha256": "80aba5fb8b1207683c4f58f70eb95d045aa4eba86434225ee9e9550c056fd48d"
+        },
+        {
+          "file": "car_references/qa/stage2_native1080/S23_CQ34_ACTUAL_DENSE_ENVIRONMENT_REVIEW_R15.json",
+          "sha256": "8f3d3e6c313c8f98b0f7fe39889897fb0532690b100e789ba850fc28b354b859"
+        },
+        {
+          "file": "car_references/qa/stage2_native1080/S23_ENVIRONMENT_REUSE_R17.json",
+          "sha256": "671c36f922fca59b9b3c91275c8909e3eca3a8b69f306c301bf9a85d10e1a24f"
+        }
+      ],
+      "current_scoped_S21_revision_limits": "Historical baseline review retained; actual revised456/466/474 plates accepted for native actor canaries. Dense S21 actor motion and whole-film revision review remain open."
+    }
+  ],
+  "environment_source_hashes": {
+    "car_references/assets/manifest.json": "bc16277b013a0319ab5a77ab9e6fb4a5f73c9d66b37f2349fc485dea6b329dfe",
+    "car_references/infra/assemble_environment_review.py": "722a62c2d63fc644d07307de5e7501a452162ad85ff64f3e6ec714ab9450e1ab",
+    "car_references/infra/assemble_github_v01.py": "04160b491fe0351478c8b5828a9880ef96ff50c811c91f68169799e14fc754a4",
+    "car_references/infra/assemble_historical_h_diagnostic.py": "68516443ac8331a2e5e9da31f17222a1315cf3d07a68a1844ea51184ed76c2e4",
+    "car_references/infra/assemble_motion.py": "f7ac107c561057d10cfaf59014fb6c9a50a35b4d783b01d7bcc1966ee7895f7f",
+    "car_references/infra/assemble_replay_motion_diagnostic.py": "3c626a281fdb5341a2613fb75ae829a2a4e633d25a02756f7c2a4cbf4792b58e",
+    "car_references/infra/assemble_video.py": "03dd24549313815d9be68a939ba36d0c11074b1d8319c8edec9713ea0a26ad3e",
+    "car_references/infra/audit_received_canary.py": "c1c87bd6d7af4d7262d326556c3098cccd59fb3a9c42cf2e40930060623724b9",
+    "car_references/infra/character_activation.py": "9e5014d9aebddda86031f1e36d7fdec1f0f2bb518af5fa6a5d42bcd97f0fa7c7",
+    "car_references/infra/compare_frames.py": "d821bdd0ffb294a746c2ec671bc46101a4d0a3cfe95bb891be2198759d07912b",
+    "car_references/infra/currency_display_wipe.py": "f01b23014ea99a51345ebaec75803e6512115753303fc6545cf17cd46f708c2a",
+    "car_references/infra/currency_optical_verification.py": "3174bf46e7f32771d35bbab3a66c4329577bc5f0bb45f9a083839e39c83c9fa3",
+    "car_references/infra/direct_plan.py": "01ad4d78a3e506bf1c2dd774e3442c2a1ceebf8f6c3f64e0b9ec44fa91a262cd",
+    "car_references/infra/dirty_winding_persistence.py": "a86771059cd584ffddb63ecc74a7bc0c08819527d54ed1a6a27b0b3738874b91",
+    "car_references/infra/display_fade.py": "062eef76cc6bf1e417432e05777c5ea1a632e96746d26a3cee4e19d5efe7195c",
+    "car_references/infra/display_split_verification.py": "8c32b4164f2ebfddd09d82f02d9a650beec475fa5dc3aa683752e38523490cc9",
+    "car_references/infra/finish_v01_private_audio.py": "d9a725c8ca26990612572e19e23608f4cd7e4259c0f3e20425b163d35c939c75",
+    "car_references/infra/fit_display_color.py": "c426a269335328245b1f78dd034575e29894fe0cdf7e0183dd806858c672c232",
+    "car_references/infra/foreground_wheel_bridge_diagnostic_r19.py": "56702f0e28f192a63b976079d68f1e2e3b627ce89b45f3ef272f0078584cc7b2",
+    "car_references/infra/front_bridge_diagnostic_r19.py": "11c8e9a6ae9225fde572c118b5a0209ae7e9281bb6e9873fc415e0ba239d11cc",
+    "car_references/infra/front_flight_diagnostic_r18.py": "1e76ac12a69df84c3106e020ad5e3d35e19346c116869f0909d25f901c1c5e8e",
+    "car_references/infra/front_shell_diagnostic_r04.py": "8ce50a2a15ffed6860a9e6989a1b5db150fb307f4f295a9922a5f7c62988227f",
+    "car_references/infra/generate_direct_workflow.py": "29e3eadaccafeb8f77bb9b0ec5807660cb26c7f173ec98aedea3e4cfd0d38938",
+    "car_references/infra/generate_environment_review_workflow.py": "579f045f376857ebd56baad019cf03aca89b3b72e05ce280a31e1ab4620a2b69",
+    "car_references/infra/generate_full_direct_workflow.py": "1f860def860f70ddce47a4b8792b1a5ca8ff1a0e567d14c7296bfabf38bd872d",
+    "car_references/infra/generated_image_resources.py": "c4b7af582975549d4d1d5c6a19d818ff02b443533ddef746638338c93891bdd8",
+    "car_references/infra/money_occlusion.py": "0b8eea50109811e6c44fcde24525035de98958e6ad91aaac3c62ed1976b7a513",
+    "car_references/infra/native_morph_dependency.py": "dcbc35a6172665f0326d0dc69e6855a94d4d82e8bbd38d21536a2cb28cd6b8e5",
+    "car_references/infra/native_structure_audit.py": "f3f1b835d1a5d21e2fc1af4606b0b6ed007ea0248be0db088365551f6ed86e59",
+    "car_references/infra/native_transition_morph_job.py": "217b3de9433089272b0e9bf14ee6b140460441934b0a88e50e4c19dc5829b73a",
+    "car_references/infra/native_transition_morph_r13.py": "ae8c479608c866cb506e2ac7014f8251f7d3f69ec396da661a3b6dadf6313223",
+    "car_references/infra/noble_container_canary.py": "56d826399e05a3957c53be92190724087ea62bc43810db732e28853cc04df28a",
+    "car_references/infra/phone_road_native_semantics_r14.py": "7d92add9aae3ee3a926cfd8feed216fb30d7045415d60cb09a1764dd6e9d49b8",
+    "car_references/infra/phone_road_semantic_transition_r14.py": "91598141836568ccea8516968d35e5802485bd7df4f4fe62d78aeb039e6c0bf3",
+    "car_references/infra/phone_road_transition_r21.py": "5f221ef49c180553685325180e392c0eb80f6b95b783ad34904540e12c1f4293",
+    "car_references/infra/phone_road_uv_onset_r18.py": "88a1db00484a045ac72c92c7344e74ce54785cbdcc0a20ca720b78e216665fd7",
+    "car_references/infra/plan.py": "5f940df13651719426c53ddb160f0874ae293c16ee3bdb77fbfc7d4167f2ce41",
+    "car_references/infra/prepare_approach_yaris.py": "410cb652a8f2aeb9a666e852bc35c762e275195d85cc9f665845a0b63665dba3",
+    "car_references/infra/prepare_assets.py": "5c09a2844b0c83ccea97d26bbadabb84bedf2e217783e641e18a70cf3f18a59b",
+    "car_references/infra/probe_cloud_layers_4k.py": "de253d7b50f3be1e9c8300695627f9d0419efb85b5c56a0e568f57dd38b864ba",
+    "car_references/infra/probe_runner.py": "e4fb65d3b55fc355848ca5cc5268a3dc00a099644f73de431288da10ce6554e3",
+    "car_references/infra/recover_partial_outputs.py": "0a2df4950dc787e968e88f387f3794cb0b9143c192f3bc43f9e1f16c2019bcec",
+    "car_references/infra/render_job.py": "29ea003382452be8a35fc7f031ea79d08b579d4a2fc3079286b35a8269c1bfa0",
+    "car_references/infra/s07_uv_onset_diagnostic_r18.py": "1c419ee469c969231551dc22fe603e1d759c74327fc8b1d95632c0413aae3e6d",
+    "car_references/infra/s24_execution_mode_r22.py": "54b189a1b12590ccecf7b757689f745575a6acb4130dbec1628fd3eacb451059",
+    "car_references/infra/s24_production_profile_r22.py": "a5225158d87efb0ead7bc2f7e2bbdf4ab2758796ce2d0b04b6f05bf630bf88a3",
+    "car_references/infra/s24_single_camera_diagnostic_r18.py": "c9089c6ef0653f3fcb0a62c1634e75610e1d04137dfe5c753da0eaf5ecac7035",
+    "car_references/infra/setup_dependencies.py": "1d33558abd4cb2d504b41c35c3a6e68ce73b690ac6b315361977270791823c08",
+    "car_references/infra/tests/test_assemble_environment_review.py": "a8fc3f21f113e8a5b11d14a6f43a5247ed06dbb2cb0a356f5ac1d58e76934a4d",
+    "car_references/infra/tests/test_recover_partial_outputs.py": "351f05553c9b9a0867f58a26558ab36eb57dd554a086260556ed71d30dd7d554",
+    "car_references/spec/VIDEO_01_SHOTS.json": "b03ea10ddc90b3289d9397d6e08c2c38b10bf3959aa57f54d8b78365ef8080b4",
+    "car_references/video01/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "car_references/video01/approach_car_refinement.py": "2447fa552e59f408edcaf205838408e503ea1bcac6d64abc8abdaf235894e604",
+    "car_references/video01/approach_yaris_refinement.py": "911bb16617b0dff2ef290f55cc856a6931a0f06ca8c5ca5ac1361342bde36dc7",
+    "car_references/video01/beach_camera_refinement.py": "ca9782cd56d428b4ed9fba3641403c52b49a5585684b2ed368b4f6730a0b7117",
+    "car_references/video01/beach_contacts.py": "cd4c89154a77218978556246e2a97627f8319cab49f9074dccbaeb3ef192a67b",
+    "car_references/video01/body_normal_refinement.py": "6e6e95fdbcd3918687e26f7a8ab777914f17fd695d5e68720c112817fd67c620",
+    "car_references/video01/bridge_context_refinement.py": "cbc3b022edd62a924ef481b519b1c4ac98eecd9f3a9d9c76cf247aa41099ecb2",
+    "car_references/video01/bridge_lighting_refinement.py": "baa144711ee13e9c2d293942970162fef658bbe559479528f9c8c027cc0794ca",
+    "car_references/video01/bridge_motion_refinement.py": "88ee84bb8439536b78af8d6e79ccab70522f3a066d258b755c06cefc2d1ef8da",
+    "car_references/video01/bridge_refinement.py": "842aa69cf50cb6602e11c431a46d37966296482d8c0d7f59d749f9250275bfb2",
+    "car_references/video01/cabin_camera_r13.py": "a9544b2ca5b7dc390a7f64f3aab90c6326ef4b94a5bb62b93aadda5b50e80684",
+    "car_references/video01/cabin_close_registration_r14.py": "703ff375cdbcb72f59db8d1f6bbcfa1538fb65d457ed9e8ecede75284f12dc94",
+    "car_references/video01/cabin_housing_visibility_refinement.py": "1914dadfb6d629fd34d633765314b4f94296a5499b88656d707f14d4409cb1db",
+    "car_references/video01/cabin_inner_trim_refinement.py": "d0145db8a8c5c757589c35faefa84a878dd3ae6b76e0db4f3b0b659f959a48d8",
+    "car_references/video01/cabin_overhead_refinement.py": "d05c07a87755730ee7f705457ad7fccf3e6f66bdecb707be34d76254ab503016",
+    "car_references/video01/cabin_surface_bindings.py": "fc5e5f15659509b53d11c6afb226b9f255f7015672132ac18a87ea838e6b8205",
+    "car_references/video01/caliper_normal_refinement.py": "53dae53749d2763c04a3a046c48262ba06a5f1ad2f2e634ef2f22b5f30a2a078",
+    "car_references/video01/campus_observed_field_r13.py": "2e0bd0a089429706c47f2bd8eb6710b7c1de267c47a9482332bf191cd4eb2cdd",
+    "car_references/video01/campus_outward_field_r14.py": "d3c5acdf9803aede7dea44d79e05ca85983a44c0b9cb025a4fc808efda6fcc72",
+    "car_references/video01/campus_relative_motion.py": "60edda1f23835c868e75aeb29d2f0d2606b3a92d389a37730e7986c1b4d5b0eb",
+    "car_references/video01/city_distance_refinement.py": "5d80cfc26db6b1cca8b5fb28841c5f0c412cfb917dce7b4e09b5a65e45c46c18",
+    "car_references/video01/city_facade_refinement.py": "115296fcf92b98aa62de4b3624a4379a0d4f4371a0bccde5b460d58746f602dc",
+    "car_references/video01/city_ground_registration_r15.py": "288d5921ba5b63442719f079bebad453c3372a490db4c384e05488fd54d1756b",
+    "car_references/video01/city_mountable_curb_profile_r15.py": "891e78fb32de577869eb3ea58d0bd6b405a8e755384fcd33988dc7cb947cb564",
+    "car_references/video01/city_street_junction_r13.py": "c5062e2bb4b73dfbbf604d4252d98c31c91260417205727c3be6d74a605ab4fc",
+    "car_references/video01/city_surface_r13.py": "b407cebae9d0534ffb1f93750462e83ce20a5055d14f1813708952d8f493416f",
+    "car_references/video01/city_traffic_motion_r13.py": "5dd7d8b9e982dbd44b346550bb70500e943ff68885acb3d8f478e64252d4c361",
+    "car_references/video01/clean_coat_refinement.py": "dc859bd950926d1cdc67ea0dead40972295c838fb2bd00bd73fcd55d0ae77471",
+    "car_references/video01/clean_front_fascia.py": "925e18c7df46f05458df63caf89eae1d42b3ed53c3c025fb6119b574d28d5815",
+    "car_references/video01/clean_front_optical_refinement.py": "159bedc7bf4c20767608e249c57a9b1a16b34fc5ec5575c238ea56d340f71fc2",
+    "car_references/video01/clean_reflection_environment_refinement.py": "e23e5116a8a623af89ca5f09907337b1bd238fe64f305d0e57438ae2ab249840",
+    "car_references/video01/cloud_structure_refinement.py": "f450853cb22a61bffe0959e0f91bfd71020c1847e045de3129180a8e203c014d",
+    "car_references/video01/coastal_atmosphere.py": "fb30e1cbdfa77d430b09549c8c2e949cd9e501b109a0157e481e1f04c6de13bb",
+    "car_references/video01/coastal_cloud_masses_r13.py": "8089e7427324806ea4937146218096c55c727d6392c1f0cc0da7444177b5901d",
+    "car_references/video01/coastal_cloudlet_columns_r16.py": "bac64bf79f0103a8aa605aac8057b57ae76df30284c60d155992c65ace4428a2",
+    "car_references/video01/coastal_cloudlet_density_r15.py": "82b242488efa0dc5df0bc2862953be4e15007209bce8fb46e0f3a1ea060289fa",
+    "car_references/video01/coastal_connected_density_r13.py": "f80d9ec6d9e030e35a6c0b6d8a3e9d80a775e28f9bc6b1c50afcbb3b62499e24",
+    "car_references/video01/coastal_contour_density_r14.py": "f5dbd965cb58a3f4e4921a1ec6ab03aa019bbf47e74eb35807dc47d025418e61",
+    "car_references/video01/coastal_finishing.py": "b4ccaff3839413e5edc8103d0e99b37b80da6326c50d219ceb846c085b4d5f24",
+    "car_references/video01/coastal_incident_source_r17.py": "a426c9ee1bbeb1bdcf31c8bbe057e8786e830fd2ca131e72ebc1285013dc9fe5",
+    "car_references/video01/coastal_palette.py": "99cbd310397fc7b26be690181e16b6e7b6e960ddee21526f2cc91e18dc079298",
+    "car_references/video01/coastal_radiance_refinement.py": "b908f10df25abe7fc214a8d0bfcc3e5eee296e3d9b56f4a6bc85736caf7b1542",
+    "car_references/video01/common.py": "fb371cb955b15ad3964a9334f56a5c95b36f0cbf42f726e602f319db851a26a1",
+    "car_references/video01/crash_atmosphere_refinement.py": "07a8b62bb4a6c3d2bfa47531c4825c82b9b8f29a36efd5dcc2a5d82dfd4a8f9a",
+    "car_references/video01/crash_debris.py": "daa454bfce36809fdd334a55aef61cb50dbba48c47ad803a613f56dbb2635780",
+    "car_references/video01/crash_preimpact_smoke.py": "368ceca129c1dfe4ec87f29a48731f17ab4ebbe81a4aa7d8b1f0c1cc99a5be69",
+    "car_references/video01/currency.py": "913a1b5a93149894ca73d773ab6a271818f342df8805250c298d108363e0172f",
+    "car_references/video01/currency_bottom_phase_r18.py": "7bea462f1eae1197574f2eac3e86ec6f5ad596b1379180048ca2f8d83b763abb",
+    "car_references/video01/currency_foreground_roles_r17.py": "41d408bbd73349d4813aa94c76317229bc20b551f1c7d7f3aea4210e6da7210f",
+    "car_references/video01/currency_hero_wave.py": "327fc80ecf1cb5f3678462eb2d59d91b9dc8c5fb9e8e181b76dde300569c9cf5",
+    "car_references/video01/currency_left_bright_r16.py": "9415e460a3666b608b88a8b728440323ef984e6314a5d8f342b294bd18f58e5b",
+    "car_references/video01/currency_motion.py": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9",
+    "car_references/video01/currency_optical_layer.py": "c1580369c0223e09386b037290dcc098bc4bba7d057ed9b5da464d1d790f8bd8",
+    "car_references/video01/currency_rigid_left_r14.py": "f83e00620aeab9d48e0d9628b6ed7d14fb7b545469e4c3b0e77ef9b76b4f9bda",
+    "car_references/video01/currency_semantic_tracks_r13.py": "933a666d0ebe14b2d1363dcdaf9668b906883d6222eeacbe4c29df262de4d52a",
+    "car_references/video01/currency_studio.py": "22c3aa2ce81055c36ebdfc3c149aff69a562d46ee0b35804d6a02ec7a0d331f8",
+    "car_references/video01/currency_upright_r15.py": "976ef7fa1bc9e9bb053fe395bfda25dd19db1d962e9816b6419f96597fe8884f",
+    "car_references/video01/day_light_refinement.py": "b500201f71610a4c78c6d4cb0fe4c8456c8a548a0b9754de189444260ce4ad76",
+    "car_references/video01/departure_contact_history.py": "d03992d66a264385b0e4fcfc4ad6a96995f1f13ea855aa11395344068dfe086f",
+    "car_references/video01/departure_contour_candidate_r15.py": "2d02ed7d42268cdb074ee8bd1d70935246c23823e6585ac2fda66d70c5325470",
+    "car_references/video01/departure_joint_native_r15.py": "9ef0d2393e8f744754b7c02a1af6469a2cfb059c11d60505f092221c4f585a65",
+    "car_references/video01/departure_metric_camera.py": "d49ca4e4476f7b57c9dd7cf73062fb210793d4c64442664fa0e0a82366028ac4",
+    "car_references/video01/departure_physical_clock_r15.py": "7f813dd4b62f9dd963dbf025236917c989f543ebb8c4cd39d760a834f7af2ad4",
+    "car_references/video01/departure_physical_native_history_r15.py": "530a21a15c4676d2298f4cb5e47a46ee04882932711d33dccf3d567b87eb5c63",
+    "car_references/video01/departure_physical_native_r15.py": "8eee18cf61e8f1e47a72b87db7674c11d41dd3cd3636f9e26eac08e114964f29",
+    "car_references/video01/departure_physical_native_smoke_r15.py": "f55065cc01c800e899e977352b08d8eb65d7d4af947b2397b7f8a001866b9230",
+    "car_references/video01/departure_physical_smoke_r15.py": "c205fe1dfdb3376682e56ec7a190cbbdc3caaa029fee07e48a9f720480c85adf",
+    "car_references/video01/departure_pose_diagnostic.py": "bbb20d608cd2199f17d8610650be062d037aa5866632bdbcace38a87c6d7e0f1",
+    "car_references/video01/departure_smoke_eddies.py": "a08355fb9c6d14ea1f85acfede5c96531bc0bd0d0c47f5ab1533d7b843ab3afb",
+    "car_references/video01/departure_smoke_refinement.py": "4db897db8e9ed77b826ace04a9b0c9ca5c29531eadaea5d9f3b508981befe66e",
+    "car_references/video01/departure_smoke_vdb.py": "468b40e9a23bf9653bebc68341799d3fbe6038cbc050464ae994b4b19604c8cb",
+    "car_references/video01/departure_smoke_vdb_convert.py": "57208f26e8432f557efcddaaa68a55cecf9885457c85aeeeeb97e0798bb0d534",
+    "car_references/video01/departure_source_registration_r15.py": "a8be493b32ed30f505d7091477536ce7d6f950a3885d9e50c21bfc32d8991012",
+    "car_references/video01/departure_support_observer_r15.py": "3ac9cfa003e233b811d9791c40c1ea872904ec96d03641eca2a9d47f82aacbc2",
+    "car_references/video01/departure_trajectory_r13.py": "80e06c075f5ac7ef52e8fafcea89c3bc7a2fbc60efaa6270d74aecc2de9c51af",
+    "car_references/video01/departure_wheel_motion_r13.py": "8d7d6a33de8edbe6d8c4a12129cd2d15808ea295708d73de0a254290cd9e32be",
+    "car_references/video01/dirty_kidney_winding_refinement.py": "fd896b62d2bb79f488d65623489170f632f1072ad80355ef519086e242379ad0",
+    "car_references/video01/dirty_paint_refinement.py": "8933a5fb1ca3a6c68bf8d9c3e924bdefe1240cc1bcc5e838a3052b20f12b8060",
+    "car_references/video01/dirty_source_binding.py": "81a7c8885d2d1e9c492797313571bab633353f877cd8c539fe06ff211c758577",
+    "car_references/video01/dirty_state_material_refinement.py": "87762f8555ba02e510f6380c83784ebaba3f4a1077a350b30d9ffa0f3068a4b7",
+    "car_references/video01/door_fragments_r18.py": "e98226a013bc86e0e3a9e0b70595af94e28dba0c6915f67962be8bedbd94b349",
+    "car_references/video01/door_rail_fracture_r20.py": "89c5716e07f699aa32cb30288cd01a0b21a9d018c704dc121e8867e2e9f14240",
+    "car_references/video01/environment.py": "3536e8eafaef27e3ac42f3751cb75dc5533882b4f7ce95e7025e0dd115e86bd8",
+    "car_references/video01/fog_diffuser_r13.py": "3975c88ff7f13552eb39614cce3c76abacf2cb5f0f142714cd380ea201a29b02",
+    "car_references/video01/foreground_wheel_bridge_r19.py": "7df9af7c5cb2df7c26e77a30d11cc08132b5fee3d03ee9e08a57da5d29e3224f",
+    "car_references/video01/foreground_wheel_contact_r16.py": "88e808e87a04d4e19a5d0753f2e3cec564084ead9c4202daee276b7c2443261d",
+    "car_references/video01/front_contact_bridge_r19.py": "5ef7443c8f481be0711f78eb6b8f284dc9084af7d9982c17be46438f15f86f85",
+    "car_references/video01/front_intake_geometry.py": "a4032c846c3c2bfc6f2a210fddc6a272b1fee97507c3f43165251bfd6acc23fc",
+    "car_references/video01/front_shell_contact_r04.py": "17d3c4cc80829f210e37c7e29d45fa2eda00770ff54bbeeec75a4d123ab02668",
+    "car_references/video01/front_widebody_r13.py": "5d4822a32d9a349cce45396f50cddb7eaac13d2746d50aed8573d27c5e48314e",
+    "car_references/video01/garage_camera_motion.py": "696d1648e5019f2b352a358de595e280151ca0bea56d911517346cddba45e37b",
+    "car_references/video01/garage_emitter_reconciliation.py": "342f25f898f578ff9ec6bbc00e97a6a5dcef06bc79ecbc7bb1a0d06cb5d00b68",
+    "car_references/video01/garage_refinement.py": "301eeda215db77f0df85608952b5f7e87cc23937e604141710ffb988e0755f44",
+    "car_references/video01/garage_support_guides.py": "6f5edef8901df1ecb15c5a960e482b7691cf2be98bdd13d2dc6ba62edcd0eb5e",
+    "car_references/video01/gear_material_r13.py": "0d979a61c8bc26284e8b090365aeeefcd3c6d4accf4a4f7ec6f443f01cf7b46a",
+    "car_references/video01/golden_camera_sky.py": "88c32a011d8e40983a1c7d3d3cd0ef3d2b0df6af013d6e2425b0944931a1b7a7",
+    "car_references/video01/hand_props.py": "9e68a3fc1ee2c0afd33b3f1da1a09a581e3c82d252c022e2678eb825d51a0caa",
+    "car_references/video01/impact_dust_tail_r15.py": "8c328ad9ef7e5ae4f0e959fafeda3264bc82d273aa239484f2ffab3e86ec86a3",
+    "car_references/video01/impact_field_r13.py": "80aad41dd99849458271f2511f1028926da700b0f9c9a07cee299d58ecb6359d",
+    "car_references/video01/interaction_registry.py": "79f2ff42f3e5d1900a4d96a8561672cb1706fceb8851e62c1eaeaa64ed899e93",
+    "car_references/video01/layered_cloud_refinement.py": "8f997690d1864594b5ab59a746e5d7e81a77d48e54fe03469301ff27795526d1",
+    "car_references/video01/listing_capture_optics_r13.py": "cdf74ba8fc67bbaca268d70b2b32f763b892fca49d1393153f6766f7675190c8",
+    "car_references/video01/listing_phone_motion_refinement.py": "01e6c8ef821826cc0b310ec320daa39c86a98e1c5d5b8f2ce2013f3c1c4bc03e",
+    "car_references/video01/location_campus.py": "fd57f253d791d59c530428cb1531a53038bb7166eed6569ce5aea3fe4e0d9a66",
+    "car_references/video01/location_city.py": "a664d5d599ecc3c4dc300f2897135c2a227033bc2fca8d6c8c55f8f391561d29",
+    "car_references/video01/location_lookout_context.py": "8752fea9c039bbd9dcbe9a8287c587262f9ea512c9a312e49d2fa48735033c99",
+    "car_references/video01/location_mall_context.py": "bb49376393175f786cf3be1dc6e1b01cd9990d1c68c261822e5ae3dbc247db54",
+    "car_references/video01/location_rear_lookout.py": "b40b1b446bcf5bfc1a639c4944bd6f9f9faa22fa65fd75986d80f96091c4626d",
+    "car_references/video01/location_sunset_context.py": "715754c075f5dbbc19a856d8521ebe41966e56acd1636a9d05239a84d78f002a",
+    "car_references/video01/lookout_material.py": "9b18a32843d62a87aaeff39bbd13157c2675b645c8d0a553c4f115f4e1b4a710",
+    "car_references/video01/lookout_phone_bundle.py": "e9310242219c5f2a8ca46ec054c024a2fbe877a7f6f66c135686f41b85e81b3f",
+    "car_references/video01/lookout_portrait.py": "db358cdb8864655458e42429fb97260f90cfaea361d91c2d707eae73f418fc75",
+    "car_references/video01/lookout_sky_refinement.py": "827e284f77980ef44b93dad5dc4ad4bf91d68ceb0156ae3807acac0dc0a73fd0",
+    "car_references/video01/lookout_surface_details.py": "228c295d000c22818a7de1757f929446810b35c95c9dae4d0d60b99f202ad532",
+    "car_references/video01/maintenance_surface_readability_r15.py": "a40efe431295e97500ac4b1a1af63eb99f45d57a05c5b171a9b43339c5238034",
+    "car_references/video01/mall_appearance_refinement.py": "3cc373446100873558bd081b4788aee812b74e1da181edc8851929c6ee2179a3",
+    "car_references/video01/mall_camera_motion_refinement.py": "decf2b0dcf938a71b85bf4854fc367d0c7ff3c5b4489d6a520357d551a8467bb",
+    "car_references/video01/mall_lighting_refinement.py": "ce5fced3124e625da8c0e156e760382f5c744ae032ad041310582e1792bbe03d",
+    "car_references/video01/mall_open_lot_refinement.py": "91ef490de7da47e11e0b9195b80bd92dc4f082000877798cb486ec15b4419240",
+    "car_references/video01/neon_architecture.py": "f4cd9ab00639843755fcd485fd692b9d2f41024d909c3989705f88f774c2f067",
+    "car_references/video01/neon_depth_layers_r15.py": "c0d38ed3267d7bc3d376844e3284410780c1d226b9fad09d2f0727ad8def3c54",
+    "car_references/video01/neon_registered_context_r14.py": "afe5d1f603814bf7c1eaa6278555f70a2f2ec23989ac26e7aa6e6b0237d3f18f",
+    "car_references/video01/opening_atmosphere.py": "6ab25ae9a968e417ed22a264b43b211bfb09d301cacfdd11b019ff23ea167e42",
+    "car_references/video01/opening_context_refinement.py": "3dd68fb98a2158035cea0b87da2b0872d1099b8757394873f4bff148137ef4f4",
+    "car_references/video01/opening_tracking_motion.py": "e7313909855758e8038a5bb376b0d8e39a094bd1b322351cafe1ea930b4ec21a",
+    "car_references/video01/overlay.py": "ba52e0ac434882cb65ee2049d6d0438813e32de5616adf19bf6230656f3e75f1",
+    "car_references/video01/palm_geometry.py": "04e007803ef0204c548d5e18fe2da7b792d20b666e9b8c3b9935515de146b93b",
+    "car_references/video01/phone.py": "2c1511bd84666daad1aee92fec22b07b904e0e80b9278486371e76b5f9157227",
+    "car_references/video01/phone_ui_outline_font_r13.py": "fddec2c22cac66950ba8758d589cb1f924b378f09adaa2cbc63b4e0673e4b100",
+    "car_references/video01/photo_phone_refinement.py": "e1463343925eccf28118384f947a24038d84fff1e3cdce0be619cf08800ec8d9",
+    "car_references/video01/photo_phone_transition_layers.py": "7a95db8f8e523284ac4c787160d0faa9291a6734e6e324144bd661ff9d423dc3",
+    "car_references/video01/photo_return_camera_motion.py": "fedcd9f56a7146f5f6cf0f989541a6bd4f6f0497f107bc97d38e28fbec827ccf",
+    "car_references/video01/photo_return_context_r13.py": "beb70c456ef3e26dc433fc36e2341ca9e5a0f7a20fb54b0f65a26ff948b390ca",
+    "car_references/video01/photo_return_refinement.py": "faac963c0edc2fa2c248c87408eed96ad2ec7ba772e5f4bcbd0f378b5ad3a0ee",
+    "car_references/video01/physical_phone.py": "f688deaefe71fcc2bc16bbbe114f492a0826a94b9bb93cd97734c638ce87f20d",
+    "car_references/video01/physical_phone_contacts.py": "e5f74c440e79d4e34b61059f2c7136bab35fe9688d63d9f6d8a8530283e36a5c",
+    "car_references/video01/physical_phone_pose_data.py": "b6e127926f4815f9a8c2f15744e13292c94095c63c2fed09ba8c15c09bff130d",
+    "car_references/video01/portrait_lookout_refinement.py": "c5fef49b6973fad3d2fee816ce00ec4f5cd62c51cf8dfb8852b9e39f68f1e726",
+    "car_references/video01/reaction_cash_r15.py": "8158afb6b9416ca98d19e9a17bad9e5222c4e0c0769d13e3dd2cc099a4a2eece",
+    "car_references/video01/reaction_context_refinement.py": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647",
+    "car_references/video01/reaction_world_details.py": "91bc34750b2fe01f78e9887e2672eb7ac7e5334b4186742081f281ce63215446",
+    "car_references/video01/rear_chamber_material_r14.py": "a200d2bb557d2bc4a06dfd30f347850ea1219e3cdb206a38f054c7f6bca9f9d5",
+    "car_references/video01/rear_damper_partition_r02.py": "5d1f88ad7cc8c60fd037f9985ed75c0dadf8a24ef1d99c5e0d2b1a31e43f489f",
+    "car_references/video01/rear_glass_tint_r13.py": "bc1e489a0274a4aceaddce58a2a0eafd4408fad84f9c3cbd760ee42030b4f3d3",
+    "car_references/video01/rear_lamp_diffusers_r13.py": "9e389a94d4cb3af7c417ee4f77bf81b99959ca7ee85a9f3ae5c60f4879de402c",
+    "car_references/video01/rear_lamp_surface_r13.py": "47ca6f57820e8a9c9252dab939e1229709bf3cea040a9fb279d99d4a221811f3",
+    "car_references/video01/remaining_hand_props.py": "ccd4f009e0fc40761e1d2a19134e463b10c1d7f1057f504419c6ad64558fc28b",
+    "car_references/video01/repair_contacts.py": "b9f75563c65df9336252148aba946dc9873e9ed12137b8275f0738f48b4fcf6f",
+    "car_references/video01/repair_state_refinement.py": "668c35910af553af8586a51bbbe48612cd1a6302d1a316a023ac5922db275140",
+    "car_references/video01/s08_roof_lining_r16.py": "62b97cf9f11cfe7ecb1995ff123398499cf8cd910bfbb761921696ac9436c04a",
+    "car_references/video01/s08_source_header_r15.py": "8d23b9a50cecb9d44b2132d39c9e575840341239e1beaabee09d01a8ffb5a3f5",
+    "car_references/video01/s24_atmosphere_r19.py": "a35f48b8f81364c3676ca9847440f05a29c0254b792761821ee8ceaa9b864ec4",
+    "car_references/video01/s24_camera_basis_r18.py": "ed1ad4fb548a7f2a3274d0405e3445c77c3b97853cd7d04eedab18cacc9271cf",
+    "car_references/video01/s24_metric_camera_r17.py": "c54dd6793d966708c3cb2845f4486e570d27be913502504b71063109926c00a1",
+    "car_references/video01/s24_other_debris_r19.py": "f1228acc4e5bdea526bfeb12a3a7bbbca179fe8510dad9ef87eeb50bb7300bf1",
+    "car_references/video01/s24_plate_pose_r13.py": "10e9473e59f3af798f181390da52cc31dd5fb222d2fe6f5c0d340b1cdefe431f",
+    "car_references/video01/s24_rigid_registration_r23.py": "74f7bd502bdf784e44caa31a4229d8c624eb969585d705c59c4240781535c034",
+    "car_references/video01/s24_single_camera_r18.py": "4126f6b4dcaa8f32463956c50a4bb103be4589bdca89f8a56a3c414467e67e1a",
+    "car_references/video01/seller_cash_pose_r20.py": "aa19b2c79aa4a2bf321b3c3c62252c3b3ab2a5f47c465092a56f616b4a96ba2f",
+    "car_references/video01/sunset_camera_r13.py": "0b66c274c994399929928361dc6ffbcdb4b31d03b32cf093720025bcbba91af4",
+    "car_references/video01/sunset_early_transition_r19.py": "c11e169f7cfd8831a6ab20ef4a938793ea2a2743ff9a38d84c0243e4dbce1f82",
+    "car_references/video01/sunset_joint_camera_r14.py": "937913732ee4d736807bfd03552541adfb182690d615b2511c6ef9344595f227",
+    "car_references/video01/sunset_joint_field_r14.py": "02ee668c0394f347a8bcea1f7bd0deae511ac30f3a76f559c1152c74824b9807",
+    "car_references/video01/sunset_left_bank_r13.py": "12cd431650d008a3e982de4d07d32bb5b66a22dd1e04a7a77a57c2950c3ca7d9",
+    "car_references/video01/sunset_observed_field_r13.py": "91d67c5ee4d93fc40e290abc3e57d29ec16c22dc6564726895e319ded8d8c483",
+    "car_references/video01/sunset_onset_environment_r21.py": "4783486385ee344c6be2117e129694845001067ed8cccc9bfcedaab4037baefd",
+    "car_references/video01/sunset_onset_motion_r21.py": "6cda8ef0a46a4e2bcf43fb64af670b7f1c18fae379e43414632a392d8fcae609",
+    "car_references/video01/sunset_outward_field_r13.py": "b173acdeb68301f6bd2321bd5a0d2f3157eb0eaa0cafef3f897150bda189f561",
+    "car_references/video01/sunset_paint_layer_r15.py": "b075f59d1c3ca2a129d6574b0dbb9d41687cdc363d361629ee398b322bcce7ce",
+    "car_references/video01/sunset_physical_sky_alignment.py": "d32453da7c4fac73b2b618b79990c3dc7e9fad3f812f99f4219c92927e472e6d",
+    "car_references/video01/sunset_reflected_fill_r15.py": "d867daebf15583ca7ef717b8a0423aa18c432582282835b0d8b10cd3c6e45d2e",
+    "car_references/video01/sunset_road_albedo_r13.py": "4b4b1a4e3878ece8a81204e91396ebf31bb64e2b9a37743a3e207c2214f02f62",
+    "car_references/video01/sunset_road_warm_material_r14.py": "25fa443b697e5f5ab100087e56cab2c75f5736247f4da286b0f5c58cd5353c6f",
+    "car_references/video01/sunset_shared_radiance_r13.py": "67e06fd9a7ad278e4a730c4f9211cf4db71f97f4444fe71fd3d61798b2ab90a7",
+    "car_references/video01/sunset_sky.py": "d55d00a86ebc9874aa1b3c58c3650657ab1ae0a857ce327bf70328ce69883805",
+    "car_references/video01/tire_surface_r15.py": "8a9e1c7c9dec95ba7caa6e0e9324c7f86f8630b33499d6a415a1b999b5b1364b",
+    "car_references/video01/tire_traces.py": "f8934c76ab44d3837454143c8b245938b1f5c5309df2b90016d710ce6221be4e",
+    "car_references/video01/title_letterforms_r14.py": "aa7fe9e35b227ef398265616a28e0849208832040fe65581960c3fe863ba8e6b",
+    "car_references/video01/transition_fades.py": "23470095aabd7567122989396b29d120151086910984fa2b58cce2aa50576c03",
+    "car_references/video01/van_glass_refinement.py": "89540366f9cdb4cb2eda5d582ffeaf8fd322dd6a68b9aaaa8f2455326d643a32",
+    "car_references/video01/vehicle.py": "2f016a3e2191d14ba3508e7933c0233835f12e4bba5e23070307fb31dec8b83e",
+    "car_references/video01/widebody_rear_derivative_r13.py": "20bac1984e2f403c3d0389680e52007a6bcc1ca15ff31e82a8722f9fbc639182",
+    "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9"
+  },
+  "ordinary_environment_driver_applicability": {
+    "file": "car_references/qa/environment_base_bn/DISPLAY_SPLIT_ORDINARY_SOURCE_SCOPE.json",
+    "sha256": "eb0401db90d1eed844bf88c23ebe9c006bc5efd6cfd1452810f0386b0cceaaf9"
+  },
+  "nonblocking_issues": [
+    {
+      "id": "BN_P2_S02_APPEARANCE",
+      "severity": "P2_REFINEMENT",
+      "shot": "V01_S02",
+      "frames": [
+        15,
+        35
+      ],
+      "observed_at": [
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33
+      ],
+      "finding": "Source has stronger rear-window/body flare and a faint bright ground plume at left. Native car is cleaner and more evenly lit; the plume is much weaker. Rolling/parking progression remains coherent at8fps samples.",
+      "action": "If appearance refinement is scheduled, adjust only S02 physical haze/reflection lighting, preserving accepted path and actor anchors.",
+      "blocks_independent_actor_work": false
+    },
+    {
+      "id": "BN_P2_CAR_AND_ENVIRONMENT_ASSET",
+      "severity": "P2_RETAINED_ASSET_APPEARANCE",
+      "shot": "Multiple shots",
+      "frames": [
+        0,
+        622
+      ],
+      "finding": "Licensed car proportions, headlamps, grille, trim, window/roof thickness, damage decals, paint reflections and some skyline/vegetation/building detail differ from source. Particularly visible in S03/S10 front views, S11/S12 repair shots, and S19/S21 interior roof and seat geometry.",
+      "action": "Retain existing asset for bounded reconstruction; use actual native contact/occlusion during actor integration. Do not treat source pixels as exact native surface locations.",
+      "blocks_independent_actor_work": false
+    },
+    {
+      "id": "BN_P2_S07_BLEND",
+      "severity": "P2_REFINEMENT",
+      "shot": "V01_S07/V01_S08",
+      "frames": [
+        143,
+        149
+      ],
+      "finding": "Crossfade runs in the correct direction without a hard pop. Source retains a weak double image/phone ghost at147\u2013149 after native has become clearer. Road/camera roll and flare strength also differ.",
+      "action": "Optional narrow blend-weight refinement only if this short transition is revisited; no temporal reset found.",
+      "blocks_independent_actor_work": false
+    },
+    {
+      "id": "BN_P2_S13_LIGHT",
+      "severity": "P2_REFINEMENT",
+      "shot": "V01_S13",
+      "frames": [
+        249,
+        261
+      ],
+      "finding": "Native red car and diffuse smoke are brighter; source car is darker with more concentrated lamps/moon glow. Every consecutive frame shows coherent turn and rear-smoke growth; fades and support stay consistent.",
+      "action": "If revisited, reduce car body fill and match lamp/smoke contrast without retiming the turn.",
+      "blocks_independent_actor_work": false
+    },
+    {
+      "id": "BN_P2_S16_GRADE",
+      "severity": "P2_REFINEMENT",
+      "shot": "V01_S16",
+      "frames": [
+        293,
+        332
+      ],
+      "observed_at": [
+        299,
+        300,
+        311,
+        312,
+        323,
+        324,
+        329,
+        330,
+        331,
+        332
+      ],
+      "finding": "Early and middle native sky is paler, the rear car is glossier/brighter, and the backlight is less hazy. Sunset-to-dusk progression is present. At331\u2013332 source shifts to a cooler blue/purple dusk while native retains a stronger orange/magenta horizon during the fade.",
+      "action": "If refining after actor composition, restrict changes to S16 light/sky exposure and late331\u2013332 color keys; preserve the stationary car and all actor/contact geometry.",
+      "blocks_independent_actor_work": false
+    },
+    {
+      "id": "BN_P2_S18_CASH",
+      "severity": "P2_REFINEMENT",
+      "shot": "V01_S18/V01_S19",
+      "frames": [
+        383,
+        396
+      ],
+      "finding": "SOLD, money burst, white flash and interior reveal occur in the correct sampled order. Bills differ in bend, orientation, density and local coverage. Native foreground money occasionally covers more of the header/phone; source also intentionally covers these during the transition.",
+      "action": "Preserve event order and require separate final caption/actor readability review. Do not interpret the floating cash in the empty actor scene as a missing environment object.",
+      "blocks_independent_actor_work": false
+    },
+    {
+      "id": "BN_P2_S23_SMOKE_PATH",
+      "severity": "P2_REFINEMENT",
+      "shot": "V01_S23",
+      "frames": [
+        500,
+        533
+      ],
+      "observed_at": [
+        500,
+        502,
+        504,
+        506,
+        508,
+        510,
+        512,
+        514,
+        516,
+        518,
+        520,
+        522,
+        524,
+        526,
+        528,
+        530,
+        532
+      ],
+      "finding": "Native white puffs are denser and more contiguous, obscuring more road and leaving darker-looking skid marks. Car/traffic screen spacing differs, including earlier projected overlap near526\u2013530. Departure, yaw and receding motion remain coherent; sampled overlap alone does not establish a physical collision.",
+      "action": "If refining, reduce smoke opacity/cluster density and check projection against accepted car/traffic trajectories; avoid a new whole-shot path redesign.",
+      "blocks_independent_actor_work": false
+    },
+    {
+      "id": "BN_P2_S24_APPEARANCE",
+      "severity": "P2_RETAINED_APPEARANCE",
+      "shot": "V01_S24",
+      "frames": [
+        563,
+        622
+      ],
+      "finding": "Tiny sourceF563 lower-right sliver remains unmatched. Fragment silhouette, plate angle/lettering and wheel/body finish differ; wheels remain darker/crisper and source haze spreads more broadly. Main fragment onset564\u2013566 and right-edge entry571 are corrected in the exact reviewed BL frames.",
+      "action": "Retain corrected timing/dust base; assess exposed fragment contours only after actual foreground actor integration. No further isolated dust iteration is proposed.",
+      "blocks_independent_actor_work": false
+    },
+    {
+      "id": "BN_P2_S08_ROAD_AND_MOTION",
+      "severity": "P2_RETAINED_APPEARANCE",
+      "shot": "V01_S08",
+      "frames": [
+        150,
+        185
+      ],
+      "finding": "Smoother road/center lines and skyline, cooler lamps, weaker road/background blur and less camera vibration; stable licensed car shape differences. Continuous approach and closing fade are coherent.",
+      "blocks_environment_base": false
+    },
+    {
+      "scope": "CE phone73\u201376",
+      "issue": "Native case color shifts from darker brown73 to muted gray-bronze74/75 and brighter gold76 more visibly than the source. The case logo/specular detail is also more explicit. This is a remaining appearance difference at the small on-screen prop scale; it does not undo the corrected silhouette hold.",
+      "severity": "P2"
+    },
+    {
+      "scope": "CN S21 camera/cash revision",
+      "severity": "P2",
+      "issue": "Native roof/visor and facade material pattern differ from the source. Source has illustrated-character occlusion that is intentionally absent in these environment-only plates."
+    },
+    {
+      "scope": "CN S21 camera/cash revision",
+      "severity": "P2",
+      "issue": "Small source camera/pose motion is not represented by this static environment-canary comparison; dense actor sequence review remains required."
+    }
+  ],
+  "actual_visual_coverage": {
+    "current_assembly_distinct_frames": 234,
+    "including_exact_prior_native_reuse_distinct_frames": 287,
+    "technical_frames": 623,
+    "all623semantic_frames_viewed": false,
+    "normal_speed_playback_claimed": false
+  },
+  "actor_film_qa_rounds": 0,
+  "final_videos_accepted": 0,
+  "audio_listening": "NOT_LISTENED",
+  "production_actors_reviewed_as_complete_film": false,
+  "final_video_pass": false,
+  "source_compatibility_reviews": [
+    {
+      "path": "car_references/qa/display_split_production39/SOURCE_COMPATIBILITY_REVIEW.json",
+      "sha256": "9068c345e8ab7ebb6322daed99b52c9e17d33ae5ce5d38cc30f0495bcad98a80",
+      "previous_gate_file_sha256": "3f20271156b7d25b3dd5dfd4755ad86abf3b6bdbd16284f126dd95aa54edabaf"
+    },
+    {
+      "path": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
+      "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339",
+      "previous_gate_file_sha256": "13937982706059640b51a6503d39846181b8054aecf568371467e276bdc80293"
+    },
+    {
+      "path": "car_references/qa/native_optical_co/SOURCE_COMPATIBILITY_REVIEW.json",
+      "sha256": "4b0282b0512a2faaf71a9e4e762c6042b28708dc0255d22e18af5599bf2d1a66",
+      "previous_gate_file_sha256": "405bfcbde65e3bc4936f45ebcb8c68f1eb844a9ea8351074872803da500e29ae"
+    },
+    {
+      "path": "car_references/qa/native_optical_cp/SOURCE_COMPATIBILITY_REVIEW.json",
+      "sha256": "f7df51bd3dd9259e84ed189e7447211ddfe1685f78c1da3000f16b35607b67cf",
+      "previous_gate_file_sha256": "5efbf69744fc64e0cfa5493cb3707c0d752c4615640f67cdbfdbfb5d039937b9"
+    }
+  ],
+  "base_native_frame_manifest_file": "car_references/qa/environment_base_bn/NATIVE623_FRAME_PROVENANCE.json",
+  "base_native_frame_manifest_sha256": "f4cd9665361e6ef2bd0edb40659eb2bb748c0c8cf343bbd67453c01d4787b7ad",
+  "native_video_represents_base_before_scoped_replacements": true,
+  "accepted_scoped_replacements": [
+    74,
+    75
+  ],
+  "current_selection_encoded_full_video": false,
+  "scoped_environment_source_revisions": [
+    {
+      "id": "CN_S21_R14",
+      "changed_frame_range": [
+        456,
+        474
+      ],
+      "actual_ENV_images_reviewed": [
+        456,
+        466,
+        474
+      ],
+      "all_other604_frames_source_equivalent": true,
+      "standalone_all19_new_ENV_images_exist": false,
+      "dense_actor_sequence_review_complete": false,
+      "review_file": "car_references/qa/native_optical_co/CN_S21_ACTUAL_ENVIRONMENT_REVIEW_R01.json",
+      "review_sha256": "d2c73763c0c86c2ac4a57f7a6c3d77106e2e1552d7d6307e32c2315de6ea3d45",
+      "admission": "BOUNDED_ENVIRONMENT_RECIPE_ACCEPTANCE_FOR_ACTOR_CANARIES",
+      "source_compatibility_review_file": "car_references/qa/native_optical_co/SOURCE_COMPATIBILITY_REVIEW.json",
+      "source_compatibility_review_sha256": "4b0282b0512a2faaf71a9e4e762c6042b28708dc0255d22e18af5599bf2d1a66"
+    }
+  ],
+  "native_frame_manifest_is_retained_baseline_with_explicit_scoped_revisions": true,
+  "current_source_all623_standalone_ENV_PNGs_exist": false,
+  "reviewed_frame_ranges": [
+    [
+      500,
+      533
+    ]
+  ],
+  "source_compatibility_review": "car_references/qa/stage2_native1080/RETAINED_SCOPES_SOURCE_REVIEW.json",
+  "replacement_native_scopes": [
+    {
+      "range": [
+        500,
+        533
+      ],
+      "run_id": 49590435349,
+      "native_video_sha256": "3177f14b8b691b048890f4a32e244a0a08a7107d512228f505d6b77bd09235c5",
+      "review_file": "car_references/qa/stage2_native1080/S23_CQ34_ACTUAL_DENSE_ENVIRONMENT_REVIEW_R15.json",
+      "review_sha256": "8f3d3e6c313c8f98b0f7fe39889897fb0532690b100e789ba850fc28b354b859"
+    }
+  ]
+}

@@ -171,6 +171,11 @@ def _prepare_native_binding(scene,spec):
         binding["depth_m"] = max(_depth(scene,hit["mesh"].matrix_world @ Vector(v))
                                  for v in hit["mesh"].bound_box)+.006
         binding["planes"].append(dict(hit,group="phone_fingers_near",clearance_m=.0015))
+    elif spec.get("depth_policy")=="S23_SOURCE_CROPPED_OWNER_ACTUAL_PAVEMENT_BOUND_R17":
+        from .s23_owner_crop_depth_r17 import prepare
+        record=prepare(scene,spec)
+        binding["depth_m"]=record["actor_depth_m"]
+        binding["source_crop_actor_depth"]=record
     elif spec.get("depth_policy")=="SHARED_S24_SOURCE_CROP_PAVEMENT_BOUND":
         from .s24_actor_depth_r03 import prepare
         record=prepare(scene,spec["placement_evidence"]["frame"])
@@ -308,6 +313,9 @@ def build_actors(scene,result,frame):
         if shot_id == "V01_S08" and spec.get("native_s08_source_registration_r16"):
             from .s08_source_head_r16 import fit_geometry as fit_s08_geometry
             receipt["native_s08_source_registration_r16"] = fit_s08_geometry(scene,drawing,spec)
+        if spec.get("depth_policy")=="S23_SOURCE_CROPPED_OWNER_ACTUAL_PAVEMENT_BOUND_R17":
+            from .s23_owner_crop_depth_r17 import verify_geometry
+            receipt["s23_visible_owner_pavement_guard_r17"] = verify_geometry(scene,drawing,spec)
         receipt["landmarks"] = export_landmarks(drawing,spec,spec["measured_placement"])
         if "cash_anchor" in binding:
             point = binding["cash_anchor"].matrix_world.translation
