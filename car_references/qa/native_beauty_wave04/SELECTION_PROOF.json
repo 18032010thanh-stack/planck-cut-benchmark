@@ -1,0 +1,183 @@
+{
+  "schema": "CAR_CL_EXPLICIT_NATIVE_BEAUTY_SELECTION_R01",
+  "frames": [
+    229,
+    230,
+    231,
+    237,
+    240,
+    243,
+    245,
+    246,
+    389,
+    390,
+    391,
+    405,
+    406,
+    407,
+    408,
+    409,
+    422,
+    490,
+    491,
+    492,
+    493,
+    494,
+    500,
+    501,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533
+  ],
+  "source_families": {
+    "source_sidecar28": [
+      500,
+      501,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      517,
+      518,
+      519,
+      520,
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527,
+      528,
+      529,
+      530,
+      531,
+      532,
+      533
+    ],
+    "source_occluded_white3": [
+      389,
+      390,
+      391
+    ],
+    "drill3": [
+      229,
+      230,
+      231
+    ],
+    "detached_wheel5": [
+      237,
+      240,
+      243,
+      245,
+      246
+    ],
+    "retained_source_steering1": [
+      422
+    ],
+    "existing_s22_calibrated5": [
+      490,
+      491,
+      492,
+      493,
+      494
+    ],
+    "complete_s19_planes5": [
+      405,
+      406,
+      407,
+      408,
+      409
+    ]
+  },
+  "prior_native_producer_frame_count": 351,
+  "prior_native_producer_ledger_sha256": "cd0a8c0b8b88cff95232fd748530606838a745a9b49577f807c8c3b6eec36364",
+  "overlap_with_valid_native_producer_frames": [],
+  "overlap_with_other_pending_native_requests": [],
+  "explicit_retry_of_original_failed_job": [
+    {
+      "group": "CG",
+      "job_id": "v01-017-000405-000405",
+      "run_id": "49531869783",
+      "expected_frames": [
+        405
+      ],
+      "original_status": "FAILED_PARTIAL_OUTPUT_PRESERVED",
+      "evidence": "scratch/pipeline_recovery/producer_evidence/CG_16877513269.json",
+      "evidence_sha256": "d85c6fe49b1e14ce0b4d97d81ae576c2a0b348d237e5894d663f796963fa7da7"
+    }
+  ],
+  "original_CG_build_partition": {
+    "file": "car_references/qa/native_beauty_wave04/CG101_BUILD_PARTITION.json",
+    "sha256": "bad5793200cbe94a1a84a364b4dd0733353c8f064f9da0016862bc28fc5ec89b"
+  },
+  "new_S19_source_proof": {
+    "file": "car_references/qa/native_beauty_wave04/S19_COMPLETE_HAND_PLANE_HANDOFF_R13.json",
+    "sha256": "abc1c2098982f5cf38f97d47c68d4b02fa269842ec82c0e187b084347668b6cf"
+  },
+  "changed_character_file": {
+    "file": "car_references/characters/buyer_pose_library_r03.py",
+    "before_sha256": "1e132af2250d7a7b23c7fdb1951f23548c466eab7127e1561e3dd06e2762f64e",
+    "sha256": "88b20c1ea192b5b8952b4c5cd7ed958e735cbae2a0d4da85a75e689326274195",
+    "exact_frames": [
+      405,
+      406,
+      407,
+      408,
+      409
+    ]
+  },
+  "existing_S16_dense_actual_acceptance": {
+    "file": "car_references/qa/actor_s16_review/CJ_S16_NATIVE40_ACTUAL_DENSE_MOTION_REVIEW_R01.json",
+    "sha256": "e672548c85259e0a2cae33382bd1923b1a5be9c094582a3b561ad618cb6fa457"
+  },
+  "environment_activation": {
+    "mode": "V01_CHARACTER_PRODUCTION",
+    "environment_gate": "PASS",
+    "environment_gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215",
+    "environment_gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",
+    "environment_gate_sha256": "405bfcbde65e3bc4936f45ebcb8c68f1eb844a9ea8351074872803da500e29ae",
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "validated_environment_dependencies": 230,
+    "acceptance_origin": "RECORDED_ACTUAL_REVIEW_NOT_INFERRED_FROM_RENDER_SUCCESS"
+  },
+  "render_profile": [
+    720,
+    1280,
+    32,
+    24
+  ],
+  "original_palette_and_contact_guards_unchanged": true,
+  "native_render_required_before_assembly": true,
+  "build_only_proofs_are_not_image_or_motion_acceptance": true,
+  "full_film_QA_rounds": 0,
+  "final_native1080": false
+}

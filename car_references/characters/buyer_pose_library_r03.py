@@ -34,11 +34,11 @@ PALETTE = {
 # Pressure centres lie inside the unchanged visible skin, rather than in the
 # open space inside a drawn hook. Exact native rim witnesses were measured at
 # the source frame; source art, camera, prop, and contact clearance are unchanged.
-_SUPPORTED_RIM_PRESSURE_PADS_R13 = {405: {'wheel_hand_near': [331.0, 626.0]},
- 406: {'wheel_hand_near': [331.0, 625.5]},
- 407: {'wheel_hand_near': [331.0, 625.5]},
- 408: {'wheel_hand_near': [331.0, 625.0]},
- 409: {'wheel_hand_near': [331.0, 625.0]},
+_SUPPORTED_RIM_PRESSURE_PADS_R13 = {405: {'wheel_hand_near': [331.5, 626.0], 'wheel_hand_far': [419.0, 478.5]},
+ 406: {'wheel_hand_near': [331.5, 625.5], 'wheel_hand_far': [419.0, 478.5]},
+ 407: {'wheel_hand_near': [331.5, 625.5], 'wheel_hand_far': [419.0, 478.5]},
+ 408: {'wheel_hand_near': [331.5, 625.0], 'wheel_hand_far': [419.0, 478.5]},
+ 409: {'wheel_hand_near': [331.5, 625.0], 'wheel_hand_far': [419.0, 478.5]},
  421: {'wheel_hand_near': [346.5, 604.5]},
  422: {'wheel_hand_near': [346.5, 606.0]},
  475: {'wheel_hand_far': [115.0, 488.0]},
