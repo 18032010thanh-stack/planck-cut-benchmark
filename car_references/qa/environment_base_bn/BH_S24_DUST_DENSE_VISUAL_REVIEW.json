@@ -1,0 +1,102 @@
+{
+  "schema": "CAR_V01_BH_DUST_DENSE_VISUAL_REVIEW",
+  "decision": "RETAIN_DUST_CANDIDATE_FOR_ACTOR_INTEGRATION_WITH_RECORDED_RESIDUALS",
+  "reviewed_frame_range": [
+    572,
+    622
+  ],
+  "consecutive_frames_actually_viewed": 51,
+  "inspection_method": "VideoTool all consecutive timestamped frames at24fps, all10pages inspected; no audio",
+  "video_source_ref": "sediment://file_0000000049808212a000c91181bf7706",
+  "comparison_video": "scratch/qa/dust_continuity/S24_SOURCE_NATIVE_DUST_572_622_24FPS.mp4",
+  "slow_review_artifact": "scratch/qa/dust_continuity/S24_SOURCE_NATIVE_DUST_572_622_8FPS.mp4",
+  "slow_artifact_playback_claimed": false,
+  "native_source_manifest": "scratch/qa/dust_continuity/manifest.json",
+  "native_source_manifest_sha256": "d66b637419b717f1f37eb94faccfc8f8af6b7fde1e99806c5c6b6f2047fc54c6",
+  "actual_native_batches": {
+    "BA": 12,
+    "BF": 2,
+    "BG": 2,
+    "BH": 35
+  },
+  "new_dust_frames_actually_viewed": 35,
+  "resolution_of_native_inputs": [
+    720,
+    1280
+  ],
+  "resolution_of_comparison": [
+    720,
+    672
+  ],
+  "dust_continuity_review_pass": true,
+  "join_observations": [
+    {
+      "frames": [
+        576,
+        577
+      ],
+      "observation": "Warm cloud evolves smoothly into the new settling tail; no brightness or density pop."
+    },
+    {
+      "frames": [
+        582,
+        583,
+        584
+      ],
+      "observation": "First retained BG canary fits adjacent BH wheel-descent frames; no batch seam."
+    },
+    {
+      "frames": [
+        585,
+        586
+      ],
+      "observation": "Attenuation persists as the wheel turns flatter; the old near-field disappearance is no longer visible as a cutoff."
+    },
+    {
+      "frames": [
+        591,
+        592,
+        593
+      ],
+      "observation": "Second BG canary fits adjacent BH overhead-panel and descending-wheel motion; no batch seam."
+    },
+    {
+      "frames": [
+        613,
+        614
+      ],
+      "observation": "Near-dust settles to the retained base atmosphere without a visible abrupt clear frame."
+    }
+  ],
+  "temporal_observations": [
+    "From577\u2013586 the airborne wheel descends and rotates continuously while remaining readable through warm attenuation.",
+    "The overhead hood enters at587, sweeps right/down through596, then joins its retained settlement through602; the dust change does not introduce a pose jump.",
+    "The base atmosphere clears progressively through600\u2013614; the ending background and title remain stable through622.",
+    "The plate and rolling wheel retain coherent adjacent-frame progression. Their physical/source identity gates are separate from this dust review."
+  ],
+  "residuals": [
+    {
+      "severity": "P2_APPEARANCE",
+      "scope": "577\u2013586 and foreground wheel",
+      "finding": "Native tyres remain darker/crisper than source, especially before the wheel enters the strongest local haze; source haze extends more broadly. Bounded improvement is visually useful and no further dust microiteration is proposed before actor integration."
+    },
+    {
+      "severity": "OPEN_ACTOR_INTEGRATION_HOLDOUT",
+      "scope": "574\u2013576 and later red skin",
+      "finding": "Much of the source red fragment is actor-occluded. The empty environment exposes the inferred travel; this review does not accept exact source silhouette or actor occlusion."
+    },
+    {
+      "severity": "P1_OPEN",
+      "scope": "564\u2013566 onset,571 rail entry",
+      "finding": "Not corrected byBH. Separate bounded rigid candidate is being tested inBJ565/571; no onset acceptance claimed."
+    }
+  ],
+  "quality_authority": {
+    "whole_environment_pass": false,
+    "full_crash_source_match_pass": false,
+    "actor_integration_pass": false,
+    "final_video_pass": false,
+    "whole_video_QA_rounds": 0
+  },
+  "private_source_pixels": true
+}

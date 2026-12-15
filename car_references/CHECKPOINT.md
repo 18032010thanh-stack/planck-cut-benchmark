@@ -1,3 +1,15 @@
+# CAR REFERENCES — BS current production checkpoint
+
+## Environment base admitted; bounded actor transition checks
+
+The retained native623 environment base is now admitted for production actors by car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json. Image, environment motion/contact and complete-sequence scopes have actual recorded evidence: all24 shots represented,234 current-assembly indices directly viewed,287 including exact prior native reuse, all623 decoded, exact15 black timings. Remaining licensed asset/light/haze differences are recorded P2. This is not three whole actor-film QA rounds or an auditory pass.
+
+BR226 and285 both produced native split PNGs, preserved all source colors/tolerances, and passed independent immutable-plan/pass/state/composite/fade/title checks. Actual source/native images were reviewed with readable poses and no new composite edge defect. BS requests explicit241 recovery plus S16 [293,294,308,310,317,331,332]; BP309 is retained by exact source/geometry equivalence. R07 same-source held behavior passed all40 native geometry checks, including canonical sleeve correction; production still keeps R05 until actual bounded images and motion are reviewed.
+
+BQ410/425 native fixes were actually reviewed: visible money/fingers and full leaning buyer head/arm restored. Separate423424/pointing poses, lateopening10–14 andF496 are being refined. V02 opening phone-caller drawings and licensed environment assets proceed in parallel. Whole actor-film QA rounds0, finals0/2, audioNOT_LISTENED.
+
+## Preserved BR checkpoint
+
 # CAR REFERENCES — BR current production checkpoint
 
 ## BR exact native material retries

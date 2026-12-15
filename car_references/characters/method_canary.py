@@ -18,10 +18,10 @@ from .native_candidate import (
 )
 from .contact_planes_r02 import bind_group_to_contact_plane
 
-# Directly reviewed S16 source endpoints plus two held-pose light states.
+# Directly reviewed S16 source endpoints, held-pose neighbors and light states.
 # Every frame uses its own observed placement/palette; these are sparse
 # method stills, never proof that the intervening animation has passed.
-S16_METHOD_FRAMES = frozenset((293, 309, 317, 332))
+S16_METHOD_FRAMES = frozenset((293, 294, 308, 309, 310, 317, 331, 332))
 S24_METHOD_FRAMES = frozenset((534, 546, 558, 573, 576, 622))
 from .multi_role_method_r07 import FRAMES as MULTI_ROLE_METHOD_FRAMES
 ALLOWED_FRAMES = {116, *S16_METHOD_FRAMES, *S24_METHOD_FRAMES, *MULTI_ROLE_METHOD_FRAMES}

@@ -1,4 +1,4 @@
-"""Two native display passes for the exact F226/F285 method stills.
+"""Two native display passes for the exact F226/F241/F285 method stills.
 
 The source palette and its .75/255 numeric tolerance are unchanged. Actors
 are constructed under a temporary Standard view; the saved source scene
@@ -16,8 +16,8 @@ import struct
 import time
 import zlib
 
-FRAMES = frozenset((226, 285))
-SHOTS = {226: 'V01_S11', 285: 'V01_S15'}
+FRAMES = frozenset((226, 241, 285))
+SHOTS = {226: 'V01_S11', 241: 'V01_S12', 285: 'V01_S15'}
 PROPERTY = 'car_character_native_display_split_r01'
 SCHEMA = 'CAR_CHARACTER_NATIVE_DISPLAY_SPLIT_R01'
 RAY_FLAGS = ('visible_camera', 'visible_diffuse', 'visible_glossy',
@@ -57,7 +57,7 @@ FINISHING = ('Saved AgX scene requires display_split_r01 native AgX environment 
 def build_method_under_standard(scene, result, frame, builder):
     """Use the existing genuine-GitHub builder/calibrator under an explicit view."""
     if frame not in FRAMES or result.get('shot_id') != SHOTS[frame]:
-        raise ValueError('Display split is limited to the exact F226/S11 and F285/S15 method stills')
+        raise ValueError('Display split is limited to the exact F226/S11, F241/S12 and F285/S15 method stills')
     if result.get('character_activation') or result.get('character_production'):
         raise ValueError('Display split cannot activate production actors')
     original = view_state(scene)

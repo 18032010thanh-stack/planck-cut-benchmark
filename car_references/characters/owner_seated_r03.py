@@ -7,7 +7,7 @@ anatomical hip or hand grip is inferred from the rear silhouette.
 from __future__ import annotations
 
 from .artwork_r01 import shape, stroke
-from .owner_seated_tracks_r03 import placement_at, receipt_at, palette_at
+from .owner_seated_tracks_r03 import placement_at, receipt_at, palette_at, DATA_SHA256 as SEATED_TRACK_SHA256
 
 SOURCE_SHA256 = "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92"
 REVISION = "CAR_V01_S16_REAR_SEATED_R05_READABLE_HAND_PENDING_NATIVE_QA"
@@ -89,7 +89,7 @@ def get_pose_spec(shot_id,frame):
             "readable_rigid_hand":{
                 "kind":"SOURCE_READABLE_RIGID_PALM_WITH_ACTUAL_OUTER_EDGE_CONTACT",
                 "method_contact_placement_r06":{'diagnostic_frames': [309], 'rotation_euler_car_xyz_degrees': [17.499828617349163, 40.27341097360937, -75.00145469654666], 'translation_car_local_m': [-0.010593584128361056, -0.03310478850281287, -0.04538827777734478], 'maximum_translation_m': 0.075, 'pressure_pads_canvas': {'palm_heel': [274.0, 533.0], 'middle_pad': [287.0, 507.0], 'little_pad': [293.0, 523.0]}, 'scope': 'BOUND_CANDIDATE_FOR_F309_NATIVE_REVIEW_NO_POSE_OR_MOTION_ACCEPTANCE'},
-                "method_heel_support_r07":{'diagnostic_frames': [309], 'rotation_euler_car_xyz_degrees': [-3.0527532409617204, 17.189522197353398, -53.02719796935239], 'translation_car_local_m': [-0.0017452626081679787, -0.026615636151470733, -3.468228391057199e-05], 'maximum_translation_m': 0.075, 'heel_canvas': [283.5, 530.0], 'contact_radius_m': 0.0015, 'taper_radius_m': 0.007, 'baseline_thickness_m': 0.0002, 'maximum_heel_thickness_m': 0.015, 'heel_clearance_m': 0.0007, 'maximum_heel_mesh_edge_m': 0.00125, 'minimum_contact_patch_area_m2': 1e-06, 'minimum_heel_inside_front_margin_canvas': 0.5, 'minimum_projected_area_fraction': 0.75, 'minimum_transverse_width_fraction': 0.75, 'maximum_wrist_displacement_canvas': 8.0, 'maximum_elbow_displacement_canvas': 8.0, 'maximum_required_hand_displacement_canvas': 12.0, 'readability_landmarks_canvas': {'heel_axis': [280.0, 535.5], 'thumb': [265.0, 522.0], 'index': [277.0, 508.0], 'middle': [287.0, 507.0], 'little': [293.0, 523.0]}, 'scope': 'F309_NATIVE_HEEL_VOLUME_RESEARCH_ONLY_R05_PRODUCTION_RETAINED'},
+                "method_heel_support_r07":{'diagnostic_frame_range': [293, 332], 'source_track_sha256': SEATED_TRACK_SHA256, 'rotation_euler_car_xyz_degrees': [-3.0527532409617204, 17.189522197353398, -53.02719796935239], 'translation_car_local_m': [-0.0017452626081679787, -0.026615636151470733, -3.468228391057199e-05], 'maximum_translation_m': 0.075, 'heel_canvas': [283.5, 530.0], 'contact_radius_m': 0.0015, 'taper_radius_m': 0.007, 'baseline_thickness_m': 0.0002, 'maximum_heel_thickness_m': 0.015, 'heel_clearance_m': 0.0007, 'maximum_heel_mesh_edge_m': 0.00125, 'minimum_contact_patch_area_m2': 1e-06, 'minimum_heel_inside_front_margin_canvas': 0.5, 'minimum_projected_area_fraction': 0.75, 'minimum_transverse_width_fraction': 0.75, 'maximum_wrist_displacement_canvas': 8.0, 'maximum_elbow_displacement_canvas': 8.0, 'maximum_required_hand_displacement_canvas': 12.0, 'readability_landmarks_canvas': {'heel_axis': [280.0, 535.5], 'thumb': [265.0, 522.0], 'index': [277.0, 508.0], 'middle': [287.0, 507.0], 'little': [293.0, 523.0]}, 'scope': 'S16_SOURCE_HELD_HEEL_CONTACT_DIAGNOSTIC_ONLY_R05_PRODUCTION_RETAINED'},
                 "rotation_about_car_up_degrees":-50.,
                 "maximum_outward_translation_m":.06,
                 "minimum_geometry_clearance_m":.0002,

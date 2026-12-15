@@ -1,0 +1,30 @@
+{
+  "schema": "CAR_NATIVE_DISPLAY_SPLIT_ORDINARY_SOURCE_SCOPE_R01",
+  "before_render_job_sha256": "3f11a581c305623f535802f89f073af2f1dc27cb85d43b502b62b708dcc918e8",
+  "after_render_job_sha256": "c0585fc7b006e049ec6241376254b4fe8fc862c9aa3b9028ea4217512589f087",
+  "new_actor_module": "car_references/characters/display_split_r01.py",
+  "new_actor_module_sha256": "62daf9d229ab9c79535e9e0ebba41626424d3d4e279a1f1b14e8e808ff32d8d3",
+  "scope": {
+    "method_frames": [
+      226,
+      285
+    ],
+    "ordinary_request_has_character_method_diagnostic_frames": false,
+    "ordinary_builder_metadata_has_character_display_split": false
+  },
+  "host_driver_planner_and_verifier_AST_identical": true,
+  "changed_generated_functions": [
+    "render_native_scene"
+  ],
+  "ordinary_generated_driver_AST_identical_after_explicit_branch_reduction": true,
+  "normalizations": [
+    "Remove the pre-existing character-method branch for an ordinary request.",
+    "Resolve only the new absent character_display_split metadata tests and local None result.",
+    "Exclude the new character_display_split_native:null output receipt field from the image-path comparison."
+  ],
+  "ordinary_receipt_bytes_claimed_identical": false,
+  "ordinary_scene_geometry_camera_shader_and_render_call_unchanged": true,
+  "native_image_byte_identity_rerender_claimed": false,
+  "environment_gate_pass": false,
+  "actor_or_full_sequence_quality_granted": false
+}

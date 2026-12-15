@@ -1,16 +1,22 @@
 {
-  "request_id": "v01_br_proved_native_display_occlusion",
+  "request_id": "v01_bs_continuous_s16_and_wheel_palette",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    226,
-    285
+    241,
+    293,
+    294,
+    308,
+    310,
+    317,
+    331,
+    332
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 2,
+  "max_parallel": 8,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 35,
@@ -21,7 +27,7 @@
   "chunks": [
     {
       "frames": [
-        226
+        241
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -30,29 +36,95 @@
     },
     {
       "frames": [
-        285
+        293
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        950
+        800
+      ]
+    },
+    {
+      "frames": [
+        294
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        800
+      ]
+    },
+    {
+      "frames": [
+        308
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        800
+      ]
+    },
+    {
+      "frames": [
+        310
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        800
+      ]
+    },
+    {
+      "frames": [
+        317
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        800
+      ]
+    },
+    {
+      "frames": [
+        331
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        800
+      ]
+    },
+    {
+      "frames": [
+        332
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        800
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Retry only the two actual BP native scenes with a conservative all-surface foreground material proof.",
+    "purpose": "Verify continuous S16 held contact at source endpoints and309 neighbors; explicitly testF241 native palette split after actualBR226285 image/artifact success.",
     "production_actors": false,
     "method_diagnostic_frames": [
-      226,
-      285
+      241,
+      293,
+      294,
+      308,
+      310,
+      317,
+      331,
+      332
     ],
     "native_visual_pass": false,
     "native_motion_pass": false,
-    "whole_environment_pass": false,
+    "whole_environment_pass": true,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "Same palette targets and .75/255 tolerance, exact saved/reopened scene, unchanged driver, native AgX environment/Standard actor passes. Replace false-positive aggregate boxes with conservative Bezier control hull and all unsupported-material triangles; unresolved foreground, DOF, motion, displacement and instancing still reject. Diagnostic stills only.",
+  "scope_note": "The environment base now has3 actual bounded review scopes and a source-bound admission. These outputs remain method stills. R07 same held behavior293332 passedall40originalcamera geometry checks; source contours/rig lengths/guards retained, F309 exactequivalence proof reuses acceptedBP309. F241 is a separately scoped native display split canary; palette and.75/255 tolerance unchanged. No final/whole actor motion QA is inferred.",
   "character_method_diagnostic_frames": [
-    226,
-    285
+    241,
+    293,
+    294,
+    308,
+    310,
+    317,
+    331,
+    332
   ]
 }

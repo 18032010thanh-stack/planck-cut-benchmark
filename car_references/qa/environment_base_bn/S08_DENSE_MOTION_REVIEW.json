@@ -1,0 +1,192 @@
+{
+  "schema": "CAR_BN_S08_DENSE_ENVIRONMENT_MOTION_REVIEW",
+  "reviewer": "visual_review actual visual inspection",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_video_sha256": "b269087a29a97a4fdb8db0d29f0ccc112d95a27097206d0fdb4f298d0bc05e12",
+  "comparison_video_sha256": "f816595135964333f698c8c24b644634642a3da73a4b476dde0a3159d3fee95d",
+  "frames": [
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185
+  ],
+  "frame_pairs": 36,
+  "all_consecutive_frames_actually_viewed": true,
+  "source_native_boards": [
+    {
+      "frames": [
+        150,
+        151,
+        152,
+        153
+      ],
+      "path": "scratch/qa/native623/s08_motion/S08_F150_F153.png",
+      "sha256": "1c79c22e0cbbe0d2f4fd09453e37869ddf07517e05157333d310a53085034b24",
+      "actually_viewed": true
+    },
+    {
+      "frames": [
+        154,
+        155,
+        156,
+        157
+      ],
+      "path": "scratch/qa/native623/s08_motion/S08_F154_F157.png",
+      "sha256": "71f7d72a75796c86ca5441ee082a2bd9e7e83065794be415b8184db8bc5f5f20",
+      "actually_viewed": true
+    },
+    {
+      "frames": [
+        158,
+        159,
+        160,
+        161
+      ],
+      "path": "scratch/qa/native623/s08_motion/S08_F158_F161.png",
+      "sha256": "29b281c093ebac4ccc2f967ee096af32db63b436060c009d27b746c573bf0c16",
+      "actually_viewed": true
+    },
+    {
+      "frames": [
+        162,
+        163,
+        164,
+        165
+      ],
+      "path": "scratch/qa/native623/s08_motion/S08_F162_F165.png",
+      "sha256": "8dc136b322334599b3c45b16f5916f678b8291f9c0208ad341f8dc180701510c",
+      "actually_viewed": true
+    },
+    {
+      "frames": [
+        166,
+        167,
+        168,
+        169
+      ],
+      "path": "scratch/qa/native623/s08_motion/S08_F166_F169.png",
+      "sha256": "3b1201768536f921f36fd1665fba177de242c203a8f0e321067fce49367b6d79",
+      "actually_viewed": true
+    },
+    {
+      "frames": [
+        170,
+        171,
+        172,
+        173
+      ],
+      "path": "scratch/qa/native623/s08_motion/S08_F170_F173.png",
+      "sha256": "23469b64cc8379a1be5ecbe9f40b2f2c7e14d50f17858291e34f27fa2f9cd127",
+      "actually_viewed": true
+    },
+    {
+      "frames": [
+        174,
+        175,
+        176,
+        177
+      ],
+      "path": "scratch/qa/native623/s08_motion/S08_F174_F177.png",
+      "sha256": "89c547b9de2637d7304d9f8693e89b6c0bb95d9d9bb7e01fd79919d1ca32650f",
+      "actually_viewed": true
+    },
+    {
+      "frames": [
+        178,
+        179,
+        180,
+        181
+      ],
+      "path": "scratch/qa/native623/s08_motion/S08_F178_F181.png",
+      "sha256": "fbfde9bd6f4529f3e5d3d332ed945f1d499ed2a03ca76a6fbb0794948de826b8",
+      "actually_viewed": true
+    },
+    {
+      "frames": [
+        182,
+        183,
+        184,
+        185
+      ],
+      "path": "scratch/qa/native623/s08_motion/S08_F182_F185.png",
+      "sha256": "b86c3b4049b6db165e4b823590f1a84f27995817382f187e24d4dd8b9b5a77bb",
+      "actually_viewed": true
+    }
+  ],
+  "manifest": {
+    "path": "scratch/qa/native623/s08_motion/manifest.json",
+    "sha256": "34c197090d14781744b06b427d71f6446072d3dbf478ec6ca507a0ba1bcb667d"
+  },
+  "mode": "Every consecutive source/native pair inspected chronologically on9boards; each picture320x569 after scaling pinned720x672 pair, no interpolation. No normal-speed playback or audio claimed.",
+  "decision": "NO_NEW_BLOCKING_ENVIRONMENT_MOTION_DEFECT",
+  "findings": [
+    {
+      "frames": [
+        150,
+        183
+      ],
+      "observed": "The front-three-quarter driving view remains continuously registered with the road. The approaching car and roadside movement evolve smoothly, with no visible reset, missing state or isolated car/camera pop across consecutive pairs. The car grows gradually toward the closing fade."
+    },
+    {
+      "frames": [
+        184,
+        185
+      ],
+      "observed": "Source and native both darken progressively at184 then185 while the title remains bright; this leads into the already inspected source/native black frames186\u2013187."
+    }
+  ],
+  "retained_P2": [
+    {
+      "frames": [
+        150,
+        185
+      ],
+      "issue": "Licensed body, front bumper/grille and headlamp appearance differ. Native skyline/vegetation is simpler, road texture and center lines are smoother/sharper, and headlamps are less warm. These are stable appearance differences."
+    },
+    {
+      "frames": [
+        150,
+        183
+      ],
+      "issue": "Source road/background blur and small frame-to-frame camera vibration are stronger. Native driving is steadier. The broad camera/vehicle progression remains coherent."
+    }
+  ],
+  "environment_base_blocking_issues_found": [],
+  "actor_holdout": "Source driver is visible; native actor/steering/windscreen occlusion are for subsequent actor composition and were not admitted by this environment review.",
+  "normal_speed_playback_claimed": false,
+  "audio": "NOT_LISTENED",
+  "final_actor_film_qa_rounds_added": 0,
+  "final_video_pass": false
+}

@@ -386,12 +386,20 @@ def _method_contact_placement_r06(policy,frame,diagnostic):
 
 
 def _method_heel_support_r07(policy,frame,diagnostic):
-    """The finite heel-volume research option cannot activate production."""
+    """Use one contact behavior over the observed S16 hold; production stays R05.
+
+    Frame variation comes only from the measured source placement and native
+    camera. There is no F309-only switch or invented hand gesture to blend.
+    """
     option=policy.get('method_heel_support_r07')
     if option is None or not diagnostic:return None
-    if option.get('diagnostic_frames')!=[309]:
-        raise ValueError('R07 heel support is admitted only for the F309 method still')
-    return option if frame==309 else None
+    from .owner_seated_tracks_r03 import DATA_SHA256
+    if (option.get('diagnostic_frame_range')!=[293,332]
+            or option.get('source_track_sha256')!=DATA_SHA256):
+        raise ValueError('R07 held contact requires the exact observed S16 source interval')
+    if isinstance(frame,bool) or not isinstance(frame,(int,float)) or int(frame)!=frame:
+        raise ValueError('R07 held contact requires an integer source frame')
+    return option if 293<=frame<=332 else None
 
 
 def _readability_r07(scene,drawing,hand,placement,records,rigid,option):

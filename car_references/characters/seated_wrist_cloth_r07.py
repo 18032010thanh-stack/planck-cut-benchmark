@@ -39,16 +39,23 @@ def finish_wrist(scene,drawing,configuration,placement):
     from mathutils import Matrix,Vector
     from mathutils.bvhtree import BVHTree
     from car_references.characters.native_candidate import _point
-    if scene.frame_current!=309 or drawing.root.get('pose_diagnostic_only') is not True:
-        raise RuntimeError('R07 wrist cloth finish is an F309 method-only candidate')
+    if not 293<=scene.frame_current<=332 or drawing.root.get('pose_diagnostic_only') is not True:
+        raise RuntimeError('R07 wrist cloth finish is scoped to the S16 source-hold method candidate')
     lower=configuration['forearm_group'];hand=configuration['hand_group']
     group=drawing.groups[lower]
     inverse_rigid=_matrix(list(group['rigid_source_art_transform'])).inverted()
-    source_w=Vector(configuration['wrist_canvas']);source_e=Vector(configuration['elbow_canvas'])
+    # The source pose scales uniformly during the held shot. Measure the
+    # terminal cloth window in canonical source units, not raw F309 pixels,
+    # so the same seam does not creep over the palm as the camera approaches.
+    source_w=Vector(_point(configuration['wrist_canvas'],placement))
+    source_e=Vector(_point(configuration['elbow_canvas'],placement))
+    source_scale=float(placement['scale'])
+    if not math.isfinite(source_scale) or source_scale<=0:
+        raise ValueError('Wrist cloth requires the measured positive source scale')
     axis=(source_e-source_w).normalized()
     def longitudinal(world):
         source=Vector(_canvas(scene,inverse_rigid@world))
-        return (source-source_w).dot(axis)
+        return (source-source_w).dot(axis)/source_scale
     def point(canvas):return _source_world(drawing,_point(canvas,placement),hand,30.)
     p0,p1,p2=point((259.,529.)),point((280.,538.)),point((265.,522.))
     normal=(p1-p0).cross(p2-p0).normalized()
@@ -119,10 +126,11 @@ def finish_wrist(scene,drawing,configuration,placement):
                 raise RuntimeError('Finished terminal sleeve intersects licensed car: '+obj.name)
             checked.append(obj.name)
         finally:ev.to_mesh_clear()
-    return {'schema':'F309_TERMINAL_SLEEVE_NATIVE_DEPTH_FINISH_R07',
-        'cloth_finish_only':True,'method_frames':[309],'records':records,
+    return {'schema':'S16_TERMINAL_SLEEVE_NATIVE_DEPTH_FINISH_R07',
+        'cloth_finish_only':True,'method_frame_range':[293,332],'frame':int(scene.frame_current),'records':records,
         'hand_plane_normal_world':list(normal),'target_behind_hand_plane_m':.001,
         'full_weight_longitudinal_canvas':2.,'zero_weight_longitudinal_canvas':8.,
+        'longitudinal_space':'CANONICAL_SOURCE_CANVAS_UNITS_AFTER_MEASURED_SIMILARITY',
         'all_native_transform_matrices_unchanged':True,'hand_curves_or_fingers_changed':False,
         'licensed_car_meshes_checked':len(checked),'cloth_car_intersections':0,
         'no_visibility_guard_modified':True,'native_render_and_sleeve_visual_pass':False}

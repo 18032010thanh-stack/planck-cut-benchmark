@@ -1,0 +1,179 @@
+{
+  "schema": "S16_CONTINUOUS_R07_FROZEN_DISPATCH_CANDIDATE",
+  "status": "READY_FOR_BOUNDED_NATIVE_METHOD_MOTION_CHECKS",
+  "frozen": true,
+  "scope": {
+    "shot": "V01_S16",
+    "frames": [
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332
+    ],
+    "method_only": true,
+    "ordinary_production_mode": "R05_UNCHANGED",
+    "environment_car_camera_source_tracks_unchanged": true,
+    "new_hand_contour_or_finger_drawing": false,
+    "new_occlusion_exception": false,
+    "guard_or_tolerance_relaxed": false
+  },
+  "files": [
+    {
+      "repo_path": "car_references/characters/owner_seated_r03.py",
+      "candidate_path": "scratch/qa/r07_hold/candidate/car_references/characters/owner_seated_r03.py",
+      "base_sha256": "6ca17bdc3b227d064bbc44e367e7c17a059549fa9b11a2feb2d4c4202e596bea",
+      "candidate_sha256": "5918c92865b9798b1e98ee7611b6d00a1707f96f785ec0b32fa85ae7e3ec7537"
+    },
+    {
+      "repo_path": "car_references/characters/seated_panel_articulation_r04.py",
+      "candidate_path": "scratch/qa/r07_hold/candidate/car_references/characters/seated_panel_articulation_r04.py",
+      "base_sha256": "ab24bc9e84351b8fbf9adde0db0a0b3ef646f18aceacca2be3197c15eddf71aa",
+      "candidate_sha256": "e86044adf656c5987583ee35f66ecec0ac0fa9bf94c1d7f4d32b9dca35620b78"
+    },
+    {
+      "repo_path": "car_references/characters/seated_wrist_cloth_r07.py",
+      "candidate_path": "scratch/qa/r07_hold/candidate/car_references/characters/seated_wrist_cloth_r07.py",
+      "base_sha256": "3c5ba6ad56ac522a623caa782e78e0a04e5c6317b955fe61bc8815d5de285c0a",
+      "candidate_sha256": "ac2cbdd764772e9a6918564d943fb50df9d0ebe93dd53178d0058019f67a3a68"
+    }
+  ],
+  "patch": {
+    "path": "scratch/qa/r07_hold/S16_CONTINUOUS_HEEL_R07_CANDIDATE.patch",
+    "sha256": "e214d4acddc1e251956257eb9dde75570770056c703615091bb9c17cdb331301"
+  },
+  "implementation": [
+    "One R07 native heel contact recipe is selected throughout the observed held S16 pose, bound to the exact measured source track hash. There is no isolated F309 production switch or invented pose blend.",
+    "Terminal sleeve taper uses placed wrist/elbow and divides longitudinal distance by measured uniform source scale. This keeps the existing 2-to-8 canonical canvas-unit taper attached to the same source cuff through the shot.",
+    "Existing 1mm behind-hand plane, 50mm depth ceiling, heel size/contact/readability limits, source hand paths, and full-scene guard remain unchanged."
+  ],
+  "numeric_validation": {
+    "frames_checked": 40,
+    "all_integer_frames_passed": true,
+    "errors": 0,
+    "original_AM_camera_used_for_each_frame": true,
+    "native_car_geometry_retained": true,
+    "native_visual_pass": false,
+    "native_motion_pass": false,
+    "metrics": {
+      "readability_area_range": [
+        0.7506827503614046,
+        0.7583504932045304
+      ],
+      "readability_width_min": 0.7541865353281682,
+      "maximum_wrist_displacement_canvas": 4.8678755672587455,
+      "maximum_elbow_displacement_canvas": 3.5918764836962613,
+      "maximum_heel_thickness_m": 0.014391400587241828,
+      "heel_clearance_range_m": [
+        0.0006998225687250538,
+        0.0007001556154456939
+      ],
+      "minimum_contact_patch_area_m2": 3.0608240291118547e-06,
+      "maximum_cloth_depth_change_m": 0.04651034296170147,
+      "maximum_control_projection_error_canvas": 0.0001299629631028954,
+      "maximum_arm_length_error_m": 6.3680669348809e-08
+    },
+    "maximum_adjacent_frame_steps": {
+      "wrist_canvas_step": 0.22442714643179523,
+      "elbow_canvas_step": 0.23429080877015496,
+      "heel_contact_world_step_m": 0.002681077336264076,
+      "hand_landmark_world_max_step_m": 0.002682277943235844
+    },
+    "F309_geometry_values_preserved": true,
+    "strict_full_scene_guard_executed_all40": true,
+    "execution": "Cloud Blender 4.3.2 read-only native geometry, not GitHub producer evidence",
+    "rendered": false,
+    "saved_blend": false
+  },
+  "known_residuals": [
+    {
+      "severity": "P2",
+      "issue": "The actual BP309 R07 palm is narrower and more upright than the broad diagonal source palm; its fingers and wrist remain readable. That static disposition does not prove continuous appearance."
+    }
+  ],
+  "proposed_native_check": {
+    "new_method_frames": [
+      293,
+      294,
+      308,
+      310,
+      317,
+      331,
+      332
+    ],
+    "existing_309": "Reuse BP309 only if root accepts exact implementation/source equivalence; otherwise render309 in the same batch.",
+    "method_dispatch_hook_note": "Root must add294/308/310/331 to the diagnostic allowlist; candidate does not edit method_canary.py.",
+    "preserved_gate": "pose_diagnostic_only=true; character_method_pass=false; no environment, actor-production, audio, or whole-film gate is awarded."
+  },
+  "join_assessment": {
+    "within_shot": "All39 adjacent-frame numeric steps checked. No recipe switch at309.",
+    "start": "F293 follows existing source/native black transition F291\u2013292.",
+    "end": "F332 precedes existing source/native black transition F333\u2013334.",
+    "image_or_motion_acceptance": "Actual endpoint and neighbor native renders still required."
+  },
+  "evidence": [
+    {
+      "path": "scratch/qa/r07_hold/BASE_FILE_HASHES.json",
+      "sha256": "148df2a5a3e76a59ae2b0bb2a4dab0de58d63c8945bc2441edbc137d283412da"
+    },
+    {
+      "path": "scratch/qa/r07_hold/R07_HOLD_PURE_SCOPE_PROOF.json",
+      "sha256": "c050268d7e49c9751234a10d41027de59cad60c14da679d601e031ae40d629d6"
+    },
+    {
+      "path": "scratch/qa/r07_hold/R07_CANONICAL_TAPER_PROOF.json",
+      "sha256": "6e912a72ec24815c5851391a75560be2207e27509729d8872235a6b9e553c294"
+    },
+    {
+      "path": "scratch/qa/r07_hold/AM_RECEIPT_DOWNLOAD_VERIFIED.json",
+      "sha256": "e5c0b6ac017990224426e46f63c11fd3ab9a7f3848442a477b011119a79b938f"
+    },
+    {
+      "path": "scratch/qa/r07_hold/AM_S16_ORIGINAL_CAMERA_CAR_RECORDS.json",
+      "sha256": "da92b978034d7939d2bb0fe66454534c3df3bb577ee537b6717b0f815e906849"
+    },
+    {
+      "path": "scratch/qa/r07_hold/R07_HOLD_ALL40_NATIVE_GEOMETRY_PROOF.json",
+      "sha256": "1ba150392ef1965ee7a88f28471121c995e4f0104b91e72178bf12df6c8f8a5a"
+    },
+    {
+      "path": "scratch/qa/r07_hold/native_hold_geometry.py",
+      "sha256": "bb8d851688ef20e3f5a30bf940885bb4635f404ba493b8c2f4ce86ecc8a140b9"
+    }
+  ]
+}
