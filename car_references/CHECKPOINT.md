@@ -1,4 +1,4 @@
-# CAR REFERENCES — BN current production checkpoint
+# CAR REFERENCES — BO current production checkpoint
 
 ## Current authorization and scope — 15 December2026, Asia/Bangkok
 
@@ -25,6 +25,8 @@ Native dialogue finishing is prepared only for future verified actor_canary/acto
 Gate remains **V01_ENV_OPEN**, whole-current-video QA rounds **0**, accepted final videos **0**. The full native environment integration is assembled only after actual source applicability is established. Next: bounded onset canaries/remaining affected frames, native623 environment assembly and actual image/motion/sequence review; then15 gated production actor stills including395 for caption/bill overlap, actor motion/full native1080 delivery. Preserve all valid recovered results. V02 has its exact1086-frame reference locally and is preparing vehicle/cabin registration and first canaries separately.
 
 BN assembles all623 native environment frames from16 strictly verified provenance groups. The exact F563–577 paired motion review resolves onset timing P1 and admits the seven BL replacements, BK565 and BJ571. Source fragment shape/edge/detail and actor occlusion remain residuals. Admission b17963d0491a7b7a29539d17eed0fc5f325418e6374c76caf0d2a4f45c0e386d passed strict check-only; assembly is a review artifact, not ENV_PASS. Separately, only failed method102 is recovered by selecting the actual existing common lookout paved ground, preserving geometry and contact tolerances. BM completed six technical image candidates116,136,273,410,425,500 and seven pre-render failures. Actual image review found buyer/seat occlusion at425 and hidden seller money410; these remain open. Two saturated palette targets need a bounded native display treatment; no numeric tolerance or target has changed. V02 has three actual Cloud native saved/reopened720x1280 canaries0,192,288; vehicle identity/camera/detail acceptance is still pending.
+
+BO requests only failed method6/241/395 after actual native ray witnesses. Steering6/395 pressure pads remain inside existing source contours and the licensed rim;241 uses actual fingertip contacts with a one-canvas-unit far-tip adjustment. No source pose placement, prop, camera or clearance is changed. Original opening10–14 and late-wave496 unresolved contact gaps remain explicit; leaning-out425 needs a true sill/body depth binding and seller410 needs visible native money. The separately running BN623 environment assembly uses its immutable source.
 
 ## Earlier checkpoints (historical, superseded where noted)
 

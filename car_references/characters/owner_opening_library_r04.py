@@ -67,6 +67,14 @@ _UPPER_FINGER_FOLD = {
     14: "M 154.1 490.5 C 155.2 488.8 155.6 488.5 156.2 488.4",
 }
 _PALM_CONTACT = {0: [195.2, 485.], 6: [178.5, 486.8], 9: [170.5, 490.], 14: [157.8, 494.]}
+# Pressure-pad markers within the unchanged source palm contour, witnessed
+# against the evaluated licensed steering rim. These do not move the art.
+# F10–14 still need a separate native pose repair; the exact-ray guard remains.
+_NATIVE_PALM_PAD_CANVAS = {
+    5: [180.4833333333, 487.0], 6: [176.9, 487.5],
+    7: [173.8333333333, 488.8666666667],
+    8: [170.9666666667, 490.4333333333], 9: [168.5, 491.8],
+}
 _ARM_JOINTS = {
     0: {"wrist": [205., 490.], "elbow": [278., 517.], "shoulder": [349., 500.]},
     6: {"wrist": [192., 489.], "elbow": [270., 521.], "shoulder": [345., 509.]},
@@ -166,7 +174,8 @@ def get_pose_spec(shot_id, frame):
     placement = head_placement_at(frame)
     head_pivot = _point([340., 485.], placement)
     body_pivot = _point([340., 518.], placement)
-    contacts = {"single_grip_palm_rim_border": _point_at(_PALM_CONTACT, frame)}
+    contacts = {"single_grip_palm_rim_border": list(_NATIVE_PALM_PAD_CANVAS.get(
+        frame, _point_at(_PALM_CONTACT, frame)))}
     groups = {"single_grip_palm_rim_border": "steering_grip_palm"}
     layers = {"single_grip_palm_rim_border": 9}
     if wrapped_fingers_at(frame):

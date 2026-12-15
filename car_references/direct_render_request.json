@@ -1,15 +1,17 @@
 {
-  "request_id": "v01_bn_f102_native_ground_selector_recovery",
+  "request_id": "v01_bo_supported_native_grip_recovery",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    102
+    6,
+    241,
+    395
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 1,
+  "max_parallel": 3,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 35,
@@ -20,7 +22,25 @@
   "chunks": [
     {
       "frames": [
-        102
+        6
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        241
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        395
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -29,19 +49,23 @@
     }
   ],
   "quality_scope": {
-    "purpose": "Recover only failed F102 using the actual shared lookout paving object; all scene geometry, camera and contact tolerances unchanged.",
+    "purpose": "Recover only three failed source-supported native steering and tyre fingertip bindings.",
     "production_actors": false,
     "method_diagnostic_frames": [
-      102
+      6,
+      241,
+      395
     ],
-    "source_preflight": "S05 common.lookout builds V01 continuous paved ground; no S05-specific terrace is built. Correct only source library surface selector/dependency name. Existing scoped method admission and native contact checks remain required.",
+    "source_preflight": "Exact unchanged licensed rim/tyre ray witnesses; source-interior steering pads6/395, one canvas-unit far-tip correction241 and unchanged near fingertip. Geometry/camera/contactclearance and tolerance unchanged.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "BM succeeded116,136,273,410,425,500; no repeated successful images.102 remains method-only pending actual native image. No production/environment gate is granted.",
+  "scope_note": "All three frames remain isolated method diagnostics. Opening10\u201314, late wave496, leaning buyer425, seller money410 andS16wrist remain unresolved separate work. No global gate or motion acceptance.",
   "character_method_diagnostic_frames": [
-    102
+    6,
+    241,
+    395
   ]
 }

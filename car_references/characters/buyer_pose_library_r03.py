@@ -328,7 +328,8 @@ def _s19_state(frame):
                     head_pivot=[156, 546], body_pivot=[146, 743],
                     eyes={"near": [169, 442], "far": [229, 447]},
                     head_landmarks={"crown": [158, 301], "chin": [202, 548], "neck": [158, 540]},
-                    contacts={"wheel_hand_near": [335, 598], "wheel_hand_far": [430, 480]},
+                    # Shared interior palm pad; exact native rim rays checked F393–404.
+                    contacts={"wheel_hand_near": [339., 599.5], "wheel_hand_far": [430, 480]},
                     joints={"near_shoulder": [45, 620], "near_elbow": [119, 745], "near_wrist": [267, 601]})
     elif frame <= 409:
         mouth = "closed" if frame == 409 else "small_open"

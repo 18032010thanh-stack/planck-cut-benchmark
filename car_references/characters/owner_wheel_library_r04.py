@@ -20,7 +20,18 @@ _HEAD_LANDMARKS={235:([478,258],{'visible_near':[458,228]},{'crown':[460,106],'c
 
 def drawing_at(frame):
     r=row_at(frame);body=r['body_state'];head=r['head_state']
-    if body==241:return wheel241()
+    if body==241:
+        rows=wheel241()
+        # BM241 proved that the old palm markers miss the unchanged tyre.
+        # Retain the source silhouette apart from this one-pixel far-tip
+        # adjustment (540-canvas); the near fingertip already overlaps it.
+        # No prop/camera change or contact-tolerance relaxation is involved.
+        far=next(v for v in rows if v['name']=='S12 far fingers above tire')
+        before='300 366 L 306 367'
+        if far['path'].count(before)!=1:
+            raise RuntimeError('F241 observed far-finger endpoint changed')
+        far['path']=far['path'].replace(before,'300 367 L 306 367')
+        return rows
     if body==235:
         rows=c.initial_body235();arms=c.initial_arms235()
         if frame==234:
@@ -41,6 +52,8 @@ def get_pose_spec(shot_id,frame):
             or int(frame)!=frame or not 234<=frame<=246):return None
     frame=int(frame);r=row_at(frame);head=r['head_state'];hp,eyes,landmarks=_HEAD_LANDMARKS[head]
     contacts={'wheel_far_grip':r['far_grip_canvas'],'wheel_near_grip':r['near_grip_canvas']}
+    if frame==241:
+        contacts={'wheel_far_grip':[300.,367.],'wheel_near_grip':[362.,396.]}
     groups={'wheel_far_grip':'wheel_hand_far','wheel_near_grip':'wheel_hand_near'}
     layers={'wheel_far_grip':5,'wheel_near_grip':18}
     spec={'factory':lambda:drawing_at(frame),'drawing_id':f"owner_s12_body{r['body_state']}_head{head}_arms{r['arm_state']}",
@@ -61,6 +74,17 @@ def get_pose_spec(shot_id,frame):
             'source_fade_in_frame234_not_in_artwork':True},
         'native_visual_pass':False,'native_motion_pass':False,'native_contact_binding_checked':False,
         'warning':'Each source pose/exposure is a candidate. Both actual tread contacts, wrist-to-sleeve continuity, native wheel occlusion, visible-sole support and shadow require native image/motion review. First-frame fade and title occlusion are not anatomy evidence. No cropped far-foot support is invented.'}
+    if frame==241:
+        spec['native_contact_selection_evidence']={
+            'revision':'S12_F241_ACTUAL_TYRE_FINGERTIP_CONTACT_R08',
+            'source_observed_grip_markers':{'far':r['far_grip_canvas'],'near':r['near_grip_canvas']},
+            'old_markers_miss_actual_native_tyre':True,
+            'new_markers_are_fingertips_not_palm_centres':True,
+            'far_endpoint_canvas_before_after':[[300.,366.],[300.,367.]],
+            'near_hand_contour_changed':False,
+            'source_track_data_changed':False,
+            'native_prop_camera_and_clearance_changed':False,
+            'native_render_and_contact_visual_pass':False}
     if r['near_sole_canvas'] is not None:
         contacts['near_sole']=r['near_sole_canvas'];groups['near_sole']='near_shoe';layers['near_sole']=1
         spec.update(single_visible_sole={'landmark':'near_sole','group':'near_shoe'},
