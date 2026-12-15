@@ -404,7 +404,10 @@ def build_scene(context):
     if layout.get('native_passenger_entry'):
         import sys
         sys.path.insert(0,context['root'])
-        from native_passenger_entry_r02 import build_passenger_entry
+        if layout.get('native_entry_cabin_action'):
+            from native_entry_cabin_r03 import build_passenger_entry_r03 as build_passenger_entry
+        else:
+            from native_passenger_entry_r02 import build_passenger_entry
         build_passenger_entry(scene,context)
         scene['v02_scene_status']='INTEGRATED_PASSENGER_ENTRY_CANARY_UNREVIEWED'
     if layout.get('native_pedal_action'):

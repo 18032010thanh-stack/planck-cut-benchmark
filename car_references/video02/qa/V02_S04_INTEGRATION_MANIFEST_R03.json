@@ -1,0 +1,48 @@
+{
+  "schema": "V02_S04_STRUCTURAL_INTEGRATION_R03",
+  "native_quality_pass": false,
+  "motion_pass": false,
+  "local_images_rendered": 0,
+  "canary_frames": [
+    83,
+    90,
+    100
+  ],
+  "existing_asset_manifest": "car_references/video02/driver_asset_manifest.json",
+  "new_files": [
+    {
+      "path": "car_references/video02/native_entry_cabin_r03.py",
+      "sha256": "9476e507a2397c83c689d99f766cfe860eaf5c475e636f7952155378b7bfef84",
+      "bytes": 8124
+    },
+    {
+      "path": "car_references/video02/run_passenger_entry_r03.py",
+      "sha256": "642dc3853fa2a59b36ba328277df3d74fcf2f24f6180dc4123511d775b6c565c",
+      "bytes": 4455
+    },
+    {
+      "path": "car_references/video02/passenger_entry_layouts_r03.json",
+      "sha256": "443dfae41de546c09864a67ba761071cc265ebba31753bbce76429b59ea3da6d",
+      "bytes": 91451
+    },
+    {
+      "path": "car_references/video02/passenger_entry_request_r03.json",
+      "sha256": "8d223910669066829103b220d72d0ecb248535015a4e41c6125001010bb3b75b",
+      "bytes": 983
+    },
+    {
+      "path": "car_references/video02/passenger_entry_dispatch_r03.json",
+      "sha256": "30a458d1fd14a71adfd4e5ced8a91f3b1ae1e9346ca80b74f587d1f2b12c7bbd",
+      "bytes": 528
+    }
+  ],
+  "patch_path": "/tmp/car_v02/integration_r03/V02_ENTRY_STRUCTURAL_INTEGRATION_R03.patch",
+  "workflow_template": "/tmp/car_v02/integration_r03/car-v02-entry-structural-r03.yml",
+  "preserve_r02_historical_outputs": true,
+  "changes": [
+    "Physical hinged native passenger door, with every source polygon conserved during separation",
+    "Bounded topology aperture in licensed roof, native glass insert and rubber frame",
+    "Camera behind the steering wheel and under the roof",
+    "Office moved farther from open doorway"
+  ]
+}

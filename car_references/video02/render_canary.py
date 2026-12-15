@@ -64,6 +64,9 @@ def main(argv=None):
                      'art/v02_passenger_approach_entry_r01.py','art/V02_PASSENGER_APPROACH_ENTRY_TRACKS_R01.json']:
             relative='car_references/video02/'+name
             context['input_sha256'][relative]=sha256_file(args.project_root/relative)
+    if context['layout'].get('native_entry_cabin_action'):
+        relative='car_references/video02/native_entry_cabin_r03.py'
+        context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_pedal_action'):
         for name in ['native_pedal_action_r01.py','art/artwork_r01.py',
                      'art/v02_driver_pedal_r01.py','art/V02_DRIVER_PEDAL_TRACKS_R01.json']:

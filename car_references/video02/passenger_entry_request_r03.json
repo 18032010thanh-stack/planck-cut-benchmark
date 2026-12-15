@@ -1,0 +1,32 @@
+{
+  "schema": "CAR_VIDEO_02_CANARY_REQUEST_R01",
+  "purpose": "V02_ENVIRONMENT_CANARY",
+  "dispatchable": true,
+  "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+  "frame_count": 1086,
+  "fps": 24,
+  "frames": [
+    83,
+    90,
+    100
+  ],
+  "width": 1080,
+  "height": 1920,
+  "samples": 32,
+  "threads": 4,
+  "shot_registry": "car_references/video02/VIDEO_02_SHOTS.json",
+  "asset_manifest": "car_references/video02/driver_asset_manifest.json",
+  "layouts": "car_references/video02/passenger_entry_layouts_r03.json",
+  "unresolved": [
+    "Physical door, source roof opening and camera support require actual native1080 review."
+  ],
+  "missing_layers_for_environment_canary": [
+    "native visual and contact review",
+    "audio assembly"
+  ],
+  "production_actors": false,
+  "final_video_pass": false,
+  "actor_content_included": true,
+  "native_title_and_dialogue_included": true,
+  "id": "V02_S04_STRUCTURAL_ENTRY_NATIVE1080_MASTER3_R03"
+}
