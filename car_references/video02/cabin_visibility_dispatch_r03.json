@@ -1,0 +1,43 @@
+{
+  "schema": "V02_SEQUENCE_DISPATCH_R01",
+  "request": "car_references/video02/cabin_visibility_canary_request_r03.json",
+  "request_sha256": "b327191fbeb3f5249bf20591cbb9f8a3e83e9026b03adf860a5a32981ee47a31",
+  "chunks": [
+    [
+      205,
+      211
+    ],
+    [
+      285,
+      293
+    ],
+    [
+      319,
+      327
+    ],
+    [
+      698,
+      722
+    ]
+  ],
+  "quality_review_pending": true,
+  "family": "V02_CABIN_VISIBILITY_RECOVERY_R03",
+  "scope": "Eight native1080 canaries across four physically corrected camera/seat families; no full sequence acceptance.",
+  "retry_of": {
+    "run_ids": [
+      49611279479,
+      49611279503
+    ],
+    "source_commit": "2b5cadeac5b846eec971180c803590741c6eca14",
+    "actual_rejected_frames": [
+      211,
+      285,
+      293,
+      319,
+      722
+    ],
+    "immutable_producer_evidence_preserved": true
+  },
+  "required_native_cabin_text_sha256": "53a56fa7f2337e0fe66b420fe7d5e33c8bfa3676f2c0df8cd617f49bb60360f2",
+  "semantic_or_visual_equivalence_claimed": false
+}
