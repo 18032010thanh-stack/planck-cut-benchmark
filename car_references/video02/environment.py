@@ -383,9 +383,16 @@ def build_scene(context):
     if layout.get('native_route_world'):
         from native_route_world_r01 import build_route_world
         build_route_world(scene,context)
+    if layout.get('native_railway'):
+        import sys
+        sys.path.insert(0, str(context['root']))
+        from native_railway_r01 import prepare_railway, finish_railway
+        prepare_railway(scene, context)
     if layout.get('native_vehicle_scene'):
         from native_vehicle_scene_r01 import prepare_vehicle_scene
         prepare_vehicle_scene(scene,context)
+    if layout.get('native_railway'):
+        finish_railway(scene, context)
     if layout.get('native_opening_caller'):
         import sys
         sys.path.insert(0, context['root'])
@@ -444,6 +451,12 @@ def build_scene(context):
     if layout.get('native_opening_effects'):
         from native_opening_effects_r01 import build_opening_effects
         build_opening_effects(scene,context)
+    if layout.get('native_phone_pov'):
+        import sys
+        sys.path.insert(0, str(context['root']))
+        from native_phone_pov_r01 import build_phone_pov
+        build_phone_pov(scene,context)
+        scene['v02_scene_status']='INTEGRATED_PHONE_POV_CANARY_UNREVIEWED'
     if layout.get('native_typography'):
         if layout['native_typography'].get('outline_registration')=='R02':
             from native_typography_registration_r02 import build_typography
@@ -456,6 +469,9 @@ def build_scene(context):
         from native_cabin_acting_r01 import build_cabin_acting
         build_cabin_acting(scene, context)
         scene['v02_scene_status']='NATIVE_CABIN_ACTING_CANARY_UNREVIEWED'
+    if layout.get('native_phone_pov'):
+        from native_phone_pov_r01 import finalize_phone_pov_overlays
+        finalize_phone_pov_overlays(scene,context)
     if layout.get('native_vehicle_scene'):
         from native_camera_typography_lock_r01 import lock_camera_typography
         lock_camera_typography(scene,context)

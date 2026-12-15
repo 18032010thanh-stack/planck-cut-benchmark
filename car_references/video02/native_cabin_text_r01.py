@@ -21,7 +21,7 @@ def build_cabin_text(scene,context,exposure):
     fonts=Path(context['root'])/'car_references/video02/fonts'
     latin=bpy.data.fonts.load(str(fonts/'Montserrat_700Bold.ttf'))
     japanese=bpy.data.fonts.load(str(fonts/'CabinJPSubsetBold.otf'))
-    made=[]
+    made=[];created={}
     def label(name,body,xy,size,maxwidth,font,mat,offset=0,z=depth):
         d=bpy.data.curves.new(name,'FONT');d.body=body;d.font=font;d.size=1;d.align_x='CENTER';d.align_y='CENTER';d.offset=offset
         obj=bpy.data.objects.new(name,d);scene.collection.objects.link(obj);d.materials.append(mat)
@@ -32,6 +32,7 @@ def build_cabin_text(scene,context,exposure):
         for flag in ('visible_diffuse','visible_glossy','visible_shadow','visible_transmission'):
             if hasattr(obj,flag):setattr(obj,flag,False)
         obj['v02_native_typography']=True
+        created[name]=obj
         made.append({'object':obj.name,'text':body,'font':font.name,'canvas_center':list(xy),'native_editable':True})
     ja=exposure.get('dialogue_ja','');en=exposure.get('dialogue_en','')
     if ja:
@@ -70,11 +71,39 @@ def build_cabin_text(scene,context,exposure):
             drawing.layers[-1].data.materials.clear();drawing.layers[-1].data.materials.append(native.material(color,'V02 game brand'))
         if not is_icon:
             cyan=emission('V02 game logo cyan border',(.02,.40,.62));yellow=emission('V02 game logo yellow',(1,.68,0))
+            # The complete word stack stays in front of the mascot/ring curve
+            # layers; camera-space fitting preserves the intended canvas size.
             for word,y,size,mat in [('Rotate',356,39,white),('Rings',390,43,yellow)]:
-                label('V02 game logo '+word+' dark',word,(420,y),size+5,166,latin,black,.10,z=depth+.0007)
-                label('V02 game logo '+word+' cyan',word,(420,y),size+2,163,latin,cyan,.055,z=depth+.0005)
-                label('V02 game logo '+word,word,(420,y),size,158,latin,mat,z=depth-.0002)
+                label('V02 game logo '+word+' dark',word,(420,y),size+5,166,latin,black,.10,z=depth-.0031)
+                label('V02 game logo '+word+' cyan',word,(420,y),size+2,163,latin,cyan,.055,z=depth-.0033)
+                label('V02 game logo '+word,word,(420,y),size,158,latin,mat,z=depth-.004)
         logo=[obj.name for obj in drawing.layers]
-    return {'schema':'V02_CABIN_NATIVE_BILINGUAL_TEXT_R01','frame':context['frame'],'exposure':exposure['id'],
+    # A contour must follow its foreground glyph basis, not a separately fitted
+    # offset bounding box. Preserve the existing fill projection and compensate
+    # only for the small physical depth separation behind it.
+    registrations=[];view=camera.matrix_world.inverted()
+    contour_pairs=[('V02 cabin Japanese outline','V02 cabin Japanese'),
+                   ('V02 cabin English outline','V02 cabin English')]
+    for word in ('Rotate','Rings'):
+        contour_pairs += [('V02 game logo '+word+' dark','V02 game logo '+word),
+                          ('V02 game logo '+word+' cyan','V02 game logo '+word)]
+    for contour_name,fill_name in contour_pairs:
+        if contour_name not in created:continue
+        contour=created[contour_name];fill=created[fill_name]
+        if contour.data.body!=fill.data.body or contour.data.font!=fill.data.font:
+            raise ValueError('Cabin contour and fill must have the same native glyphs')
+        contour_depth=-(view@contour.matrix_world.translation).z
+        fill_depth=-(view@fill.matrix_world.translation).z
+        if not 0<fill_depth<contour_depth:
+            raise ValueError('Cabin contour must remain behind its actual fill')
+        contour.matrix_world=camera.matrix_world@Matrix.Scale(contour_depth/fill_depth,4)@view@fill.matrix_world
+        registrations.append({'contour':contour.name,'fill':fill.name,
+            'same_text_and_font':True,'shared_glyph_basis':True,
+            'fill_text_size_and_projection_unchanged':True,
+            'contour_camera_depth_m':contour_depth,'fill_camera_depth_m':fill_depth,
+            'offset_font_units':float(contour.data.offset),'native_visual_pass':False})
+    bpy.context.view_layer.update()
+    return {'schema':'V02_CABIN_NATIVE_BILINGUAL_TEXT_R02','frame':context['frame'],'exposure':exposure['id'],
+            'contour_registration':registrations,
             'objects':made,'native_game_logo_objects':logo,'logo_artwork':'Independent native editable reconstruction from observed text/shape intent; no source crop',
             'all_japanese_glyphs_available':True,'source_images_in_scene':False,'native_visual_pass':False}

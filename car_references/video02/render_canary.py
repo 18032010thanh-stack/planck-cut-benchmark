@@ -95,6 +95,17 @@ def main(argv=None):
     if context['layout'].get('native_opening_effects'):
         relative='car_references/video02/native_opening_effects_r01.py'
         context['input_sha256'][relative]=sha256_file(args.project_root/relative)
+    if context['layout'].get('native_railway'):
+        for name in ['native_railway_r01.py', 'native_asset_parts_r01.py',
+                     'native_curve_geometry_r01.py', 'art/artwork_r01.py', 'native_cabin_text_r01.py',
+                     'fonts/CabinJPSubsetBold.otf', 'fonts/CabinJPSubsetBold_LICENSE.txt',
+                     'fonts/CabinJPSubsetBold_PROVENANCE.json']:
+            relative='car_references/video02/'+name
+            context['input_sha256'][relative]=sha256_file(args.project_root/relative)
+    if context['layout'].get('native_phone_pov'):
+        for name in ['native_phone_pov_r01.py','native_phone_game_r01.py','native_cabin_text_r01.py','art/artwork_r01.py','art/v02_driver_phone_cup_r01.py','art/v02_phone_pov_r01.py','phone_pov_exposures_r01.json','fonts/CabinJPSubsetBold.otf','fonts/CabinJPSubsetBold_LICENSE.txt','fonts/CabinJPSubsetBold_PROVENANCE.json']:
+            relative='car_references/video02/'+name
+            context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_cabin_acting'):
         for name in ['native_cabin_acting_r01.py','native_cabin_gradient_r01.py','native_cabin_text_r01.py','native_cabin_roadside_r01.py',
                      'F126_PROP_POSES_R01.json','art/artwork_r01.py','art/v02_driver_phone_cup_r01.py',
@@ -182,7 +193,7 @@ def main(argv=None):
             receipt['native_action']=json.loads(scene['v02_native_action_receipt_json'])
             receipt['purpose']='V02_NATIVE_VEHICLE_ACTION_CANARY'
         if scene.get('v02_native_actor_receipt_json'):
-            receipt['purpose'] = ('V02_NATIVE_EXTERIOR_ACTORS_CANARY' if context['layout'].get('native_exterior_actors') else 'V02_INTEGRATED_CABIN_ACTING_CANARY' if context['layout'].get('native_cabin_acting') else 'V02_INTEGRATED_PEDAL_ACTION_CANARY' if context['layout'].get('native_pedal_action') else 'V02_INTEGRATED_PASSENGER_ENTRY_CANARY' if context['layout'].get('native_passenger_entry') else 'V02_INTEGRATED_PASSENGER_WEBBING_CANARY' if context['layout'].get('native_passenger_s07') else 'V02_INTEGRATED_DRIVER_PROP_CANARY' if (context['layout'].get('native_driver_phone_cup') or context['layout'].get('native_driver_s05')) else 'V02_INTEGRATED_OPENING_CALLER_CANARY')
+            receipt['purpose'] = ('V02_INTEGRATED_PHONE_POV_CANARY' if context['layout'].get('native_phone_pov') else 'V02_NATIVE_EXTERIOR_ACTORS_CANARY' if context['layout'].get('native_exterior_actors') else 'V02_INTEGRATED_CABIN_ACTING_CANARY' if context['layout'].get('native_cabin_acting') else 'V02_INTEGRATED_PEDAL_ACTION_CANARY' if context['layout'].get('native_pedal_action') else 'V02_INTEGRATED_PASSENGER_ENTRY_CANARY' if context['layout'].get('native_passenger_entry') else 'V02_INTEGRATED_PASSENGER_WEBBING_CANARY' if context['layout'].get('native_passenger_s07') else 'V02_INTEGRATED_DRIVER_PROP_CANARY' if (context['layout'].get('native_driver_phone_cup') or context['layout'].get('native_driver_s05')) else 'V02_INTEGRATED_OPENING_CALLER_CANARY')
             receipt['native_actor'] = json.loads(scene['v02_native_actor_receipt_json'])
             receipt['actor_content_included'] = True
             receipt['missing_layers'] = [x for x in receipt['missing_layers'] if x not in ('actors','production actors')]
@@ -190,6 +201,13 @@ def main(argv=None):
         if scene.get('v02_native_typography_receipt_json'):
             receipt['native_typography']=json.loads(scene['v02_native_typography_receipt_json'])
             receipt['missing_layers']=[x for x in receipt['missing_layers'] if x not in ('title','dialogue','title and dialogue','title and dialogue overlays')]
+        if scene.get('v02_native_railway_receipt_json'):
+            receipt['native_railway']=json.loads(scene['v02_native_railway_receipt_json'])
+            receipt['purpose']='V02_NATIVE_RAILWAY_ACTION_CANARY'
+        if scene.get('v02_native_railway_caption_json'):
+            receipt['native_railway_caption']=json.loads(scene['v02_native_railway_caption_json'])
+        if scene.get('v02_phone_whip_transition_json'):
+            receipt['native_phone_transition']=json.loads(scene['v02_phone_whip_transition_json'])
         scene.render.filepath = str(png_path)
         bpy.ops.file.pack_all()
         bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
