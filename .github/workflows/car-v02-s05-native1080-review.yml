@@ -1,0 +1,38 @@
+name: Car V02 S05 original native1080 shot review
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/video02/qa/s05_native1080/integration.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CAR_S05_INTEGRATION_SHA256: '87d5c13aac29b7acf7d3583f6d7af3eef26f8b82aa5b08d8e7a4fa480e8d9ed1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install native video assembly dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+      - name: Verify fourteen exact archives and assemble25 original native1080 frames
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 car_references/video02/qa/assemble_s05_native1080.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-v02-s05-native1080-review-${{ github.run_id }}
+          path: |
+            s05_review/*.mp4
+            s05_review/*.jpg
+            s05_review/*.json
+          if-no-files-found: error
+          retention-days: 90
