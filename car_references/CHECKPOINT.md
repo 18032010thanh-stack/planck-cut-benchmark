@@ -1,4 +1,4 @@
-# CAR REFERENCES — BK current production checkpoint
+# CAR REFERENCES — BL current production checkpoint
 
 ## Current authorization and scope — 15 December2026, Asia/Bangkok
 
@@ -11,6 +11,8 @@ BH run49497872177 supplied all35 ordinary dust PNGs577–613 excluding retainedB
 BJ run49502353971 completed all four canaries. Method293 recovered exact-color convergence with the unchanged0.75 tolerance. Diagnostic309 R06 is rejected: it satisfies selected contact distances but turns the palm nearly edge-on and loses readable hand area/finger gaps. Full-scene mesh checks did not establish another car mesh as the cause. Ordinary production keeps R05; its residual resting-palm fidelity is still open. No R06 promotion. BJ ordinary571 improves the right-crop fragment entry and is retained. BJ565 reveals a lower fragment that is too tall and an upper corner obscured by near dust.
 
 BK requests only ordinary565 after a bounded rigid orientation/depth correction. No geometry, scale, material, camera, volume or floor guard is changed. Relative toBJ, actual poses change only564–567; all568–622 outputs, including accepted571, are byte-identical. The lower clipped native silhouette now predicts the source shallow shard; this remains a candidate until its actual native image is reviewed. If565 is accepted, only remaining564,566–570,572 require the new onset sequence. Original573+ trajectories and all other successful work stay intact.
+
+BK run49504536946 returned actual565 and resolved the two bounded silhouette/depth failures sufficiently for motion review. The lower shard now ends above the bottom crop; the upper corner is visible through dust. Contour/edge/detail differences remain recorded. BL renders only564,566,567,568,569,570,572; reuseBK565 andBJ571, then inspect all15frames563–577. The onset P1 stays open until that actual motion review. Independent multi-role native method stills are being prepared with explicit diagnostic exclusions; the production gate is unchanged.
 
 Native dialogue finishing is prepared only for future verified actor_canary/actor_motion/final stages. Environment and method frames remain caption-free. Exact observable transitions for12 visually read cues were inspected; the hidden onset under money remains unknown and395 is only the first partially visible source frame. The existing licensed CarReferenceUI-Bold derivative avoids known Blender glyph fill defects. Native caption alpha uses the original native bill coverage; all source/code/font/input/output hashes stay linked. This does not certify auditory review.
 

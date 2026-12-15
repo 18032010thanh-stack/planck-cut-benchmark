@@ -1,15 +1,21 @@
 {
-  "request_id": "v01_bk_single_fragment_silhouette_canary",
+  "request_id": "v01_bl_remaining_seven_fragment_onset_frames",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    565
+    564,
+    566,
+    567,
+    568,
+    569,
+    570,
+    572
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 1,
+  "max_parallel": 7,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 35,
@@ -20,7 +26,61 @@
   "chunks": [
     {
       "frames": [
-        565
+        564
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        566
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        567
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        568
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        569
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        570
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        572
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -29,16 +89,22 @@
     }
   ],
   "quality_scope": {
-    "purpose": "One native F565 for bounded rigid fragment silhouette/depth refinement after actual BJ image rejection.",
+    "purpose": "Seven remaining ordinary onset frames after actual BK565/BJ571 native canary review.",
     "production_actors": false,
     "ordinary_environment_candidate_frames": [
-      565
+      564,
+      566,
+      567,
+      568,
+      569,
+      570,
+      572
     ],
-    "source_preflight": "Source/native565 actually viewed; clipped native mesh bounds and camera/ground proof recorded. Only564..567 pose outputs change versusBJ; all568+ including571 remain identical.",
+    "source_preflight": "Actual source/BJ/BK565 board reviewed; BK565 corrects shallow lower crop and makes upper corner visible. BJ571 retained. Source/native563..577 will be inspected consecutively after these seven return.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "No geometry/material/volume/scale changes. Preserve BJ571 and all retained frames, productionR05 character, and existing QA gates. Only actualF565 result may validate this candidate."
+  "scope_note": "Reuse actual BK565 and BJ571; preserve573+ and completed dust. No characters, source pixels, geometry/material/camera/volume changes or quality-gate claims."
 }
