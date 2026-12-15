@@ -11,7 +11,7 @@ concurrency:
   group: car-native1080-assembly-${{ github.sha }}
   cancel-in-progress: false
 env:
-  CAR_NATIVE1080_SELECTION_REQUEST_SHA256: 'd718f3fd0ba23deb511dc495fe3da9a9fd6aa6cb8b91285315f3014ac86bb52f'
+  CAR_NATIVE1080_SELECTION_REQUEST_SHA256: 'ab648d0c9bea9189e698f8328177c1a8ab91039ef6a9f10f8cfc2749412cb2f6'
 jobs:
   assemble_selected_native1080:
     runs-on: ubuntu-24.04

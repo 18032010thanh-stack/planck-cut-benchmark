@@ -1,6 +1,6 @@
 {
   "schema": "CAR_V01_NATIVE1080_SELECTION_REQUEST_V1",
-  "request_id": "s16_f293_f322_native1080_a1",
+  "request_id": "s16_native1080_full40_recovered",
   "kind": "NATIVE1080_ACTOR_SHOT_REVIEW",
   "repository": "18032010thanh-stack/planck-cut-benchmark",
   "shot_id": "V01_S16",
@@ -14,9 +14,10 @@
   "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
   "original_frame_range": [
     293,
-    322
+    332
   ],
-  "selected_frame_count": 30,
+  "selected_frame_count": 40,
+  "readiness_note": "Actualrecoveryattempt2job152712847298 completedSUCCESS. Framesartifact16907653700, receipts16908558465, plan16907125832 available. Retain35originalattempt1frames+5attempt2frames; allbytesstillstrictlyverifiedduringassembly.",
   "source_groups": [
     {
       "id": "S16_FINAL_A1",
@@ -53,7 +54,25 @@
         319,
         320,
         321,
-        322
+        322,
+        328,
+        329,
+        330,
+        331,
+        332
+      ]
+    },
+    {
+      "id": "S16_FINAL_RECOVERY_A2",
+      "git_sha": "09a81d502418cd843edfadcfc1cbad7c3bd725ca",
+      "run_id": "49587854850",
+      "run_attempt": "2",
+      "selected_frames": [
+        323,
+        324,
+        325,
+        326,
+        327
       ]
     }
   ]
