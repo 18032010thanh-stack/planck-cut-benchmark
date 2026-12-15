@@ -22,11 +22,14 @@ FRAMES = frozenset((226, 241, 285))
 SHOTS = {226: 'V01_S11', 241: 'V01_S12', 285: 'V01_S15'}
 PRODUCTION_SHOTS = {frame: shot for shot, start, end in (
     ('V01_S10', 204, 217), ('V01_S11', 219, 232),
-    ('V01_S12', 234, 246), ('V01_S15', 279, 290), ('V01_S16', 293, 332))
+    ('V01_S12', 234, 246), ('V01_S15', 279, 290), ('V01_S16', 293, 332),
+    ('V01_S22', 475, 489))
     for frame in range(start, end + 1)}
 # S16 eligibility is explicit for its complete shot. Recovery requests keep
 # every earlier valid beauty and select only missing/unrendered frames;
 # every requested frame still needs its own native strict occlusion proof.
+# Only S22's fifteen observed earring-palette failures use this extension.
+# Existing calibrated native frames490–498 retain their original producer.
 PRODUCTION_FRAMES = frozenset(PRODUCTION_SHOTS)
 METHOD_SCOPE = 'EXACT_METHOD_STILL'
 PRODUCTION_SCOPE = 'VERIFIED_GATE_PRODUCTION_ACTOR'

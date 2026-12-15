@@ -1,0 +1,396 @@
+{
+  "schema": "CAR_CM_S22_EXACT_PALETTE_RECOVERY_SCOPE_R01",
+  "old_module_sha256": "1592d937405f7352e941664f455bcbb13bbf460358e2c6f1e29b5fd0793c6638",
+  "new_module_sha256": "c150dabbcefd67839bdfaeeec4b1d4ad64df23da5afe458484ab41858483f72c",
+  "existing93_scope_preserved": true,
+  "added_frames": [
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489
+  ],
+  "added_shot": "V01_S22",
+  "all_function_ASTs_exactly_unchanged": true,
+  "original_failed_builds": [
+    {
+      "frame": 475,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877035929,
+        "name": "car-actor-build-49531869813-1-v01-009-000475-000479",
+        "size_in_bytes": 8897,
+        "digest": "sha256:95c9ddfcc879cb6b7b333d84db9c8cc4417b732b9219d2eee0e3c8e8f29cc1c1",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "1bd8b1ce454254ed64e9a415508fb978bf503934e2db4b954edeb1d28b8075bb"
+    },
+    {
+      "frame": 476,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877035929,
+        "name": "car-actor-build-49531869813-1-v01-009-000475-000479",
+        "size_in_bytes": 8897,
+        "digest": "sha256:95c9ddfcc879cb6b7b333d84db9c8cc4417b732b9219d2eee0e3c8e8f29cc1c1",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "1bd8b1ce454254ed64e9a415508fb978bf503934e2db4b954edeb1d28b8075bb"
+    },
+    {
+      "frame": 477,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877035929,
+        "name": "car-actor-build-49531869813-1-v01-009-000475-000479",
+        "size_in_bytes": 8897,
+        "digest": "sha256:95c9ddfcc879cb6b7b333d84db9c8cc4417b732b9219d2eee0e3c8e8f29cc1c1",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "1bd8b1ce454254ed64e9a415508fb978bf503934e2db4b954edeb1d28b8075bb"
+    },
+    {
+      "frame": 478,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877035929,
+        "name": "car-actor-build-49531869813-1-v01-009-000475-000479",
+        "size_in_bytes": 8897,
+        "digest": "sha256:95c9ddfcc879cb6b7b333d84db9c8cc4417b732b9219d2eee0e3c8e8f29cc1c1",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "1bd8b1ce454254ed64e9a415508fb978bf503934e2db4b954edeb1d28b8075bb"
+    },
+    {
+      "frame": 479,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877035929,
+        "name": "car-actor-build-49531869813-1-v01-009-000475-000479",
+        "size_in_bytes": 8897,
+        "digest": "sha256:95c9ddfcc879cb6b7b333d84db9c8cc4417b732b9219d2eee0e3c8e8f29cc1c1",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "1bd8b1ce454254ed64e9a415508fb978bf503934e2db4b954edeb1d28b8075bb"
+    },
+    {
+      "frame": 480,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877571697,
+        "name": "car-actor-build-49531869813-1-v01-010-000480-000484",
+        "size_in_bytes": 8946,
+        "digest": "sha256:04d598dd82327cb209bef3720bcfbc2ea2040a5603fe54b0a5bc3c553dd26d7b",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "c0c19bb64e5e44990a4254922d338822e46bdcaef3fd70491c1e0669729a0359"
+    },
+    {
+      "frame": 481,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877571697,
+        "name": "car-actor-build-49531869813-1-v01-010-000480-000484",
+        "size_in_bytes": 8946,
+        "digest": "sha256:04d598dd82327cb209bef3720bcfbc2ea2040a5603fe54b0a5bc3c553dd26d7b",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "c0c19bb64e5e44990a4254922d338822e46bdcaef3fd70491c1e0669729a0359"
+    },
+    {
+      "frame": 482,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877571697,
+        "name": "car-actor-build-49531869813-1-v01-010-000480-000484",
+        "size_in_bytes": 8946,
+        "digest": "sha256:04d598dd82327cb209bef3720bcfbc2ea2040a5603fe54b0a5bc3c553dd26d7b",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "c0c19bb64e5e44990a4254922d338822e46bdcaef3fd70491c1e0669729a0359"
+    },
+    {
+      "frame": 483,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877571697,
+        "name": "car-actor-build-49531869813-1-v01-010-000480-000484",
+        "size_in_bytes": 8946,
+        "digest": "sha256:04d598dd82327cb209bef3720bcfbc2ea2040a5603fe54b0a5bc3c553dd26d7b",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "c0c19bb64e5e44990a4254922d338822e46bdcaef3fd70491c1e0669729a0359"
+    },
+    {
+      "frame": 484,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877571697,
+        "name": "car-actor-build-49531869813-1-v01-010-000480-000484",
+        "size_in_bytes": 8946,
+        "digest": "sha256:04d598dd82327cb209bef3720bcfbc2ea2040a5603fe54b0a5bc3c553dd26d7b",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "c0c19bb64e5e44990a4254922d338822e46bdcaef3fd70491c1e0669729a0359"
+    },
+    {
+      "frame": 485,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877607387,
+        "name": "car-actor-build-49531869813-1-v01-011-000485-000489",
+        "size_in_bytes": 8937,
+        "digest": "sha256:e37e8402c775e25f54ad8cd01139a774c32d513fe54a2957378b836cc5730c41",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "bfde6740c8e792a43085c3a14f20169800e82dc1410ee56945d74ea2bbb324a2"
+    },
+    {
+      "frame": 486,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877607387,
+        "name": "car-actor-build-49531869813-1-v01-011-000485-000489",
+        "size_in_bytes": 8937,
+        "digest": "sha256:e37e8402c775e25f54ad8cd01139a774c32d513fe54a2957378b836cc5730c41",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "bfde6740c8e792a43085c3a14f20169800e82dc1410ee56945d74ea2bbb324a2"
+    },
+    {
+      "frame": 487,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877607387,
+        "name": "car-actor-build-49531869813-1-v01-011-000485-000489",
+        "size_in_bytes": 8937,
+        "digest": "sha256:e37e8402c775e25f54ad8cd01139a774c32d513fe54a2957378b836cc5730c41",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "bfde6740c8e792a43085c3a14f20169800e82dc1410ee56945d74ea2bbb324a2"
+    },
+    {
+      "frame": 488,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877607387,
+        "name": "car-actor-build-49531869813-1-v01-011-000485-000489",
+        "size_in_bytes": 8937,
+        "digest": "sha256:e37e8402c775e25f54ad8cd01139a774c32d513fe54a2957378b836cc5730c41",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "bfde6740c8e792a43085c3a14f20169800e82dc1410ee56945d74ea2bbb324a2"
+    },
+    {
+      "frame": 489,
+      "error": {
+        "type": "PaletteConvergenceError",
+        "message": "Native character palette failed display roundtrip: {'earring': 4.108949416342426}",
+        "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/actor_sequence_preflight.py\", line 150, in native_worker\n    actor_record = build_actors(scene, result, frame)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/production_r03.py\", line 253, in build_actors\n    drawing,receipt = build_native_pose(scene,frame,role[\"actor_id\"],spec[\"drawing_id\"],\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 76, in build_native_pose\n    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/library_native_r03.py\", line 122, in _build_native_pose\n    colors,color_receipt = calibrate_palette(scene,{role:palette[role] for role in used})\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 110, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 165, in solve_palette\n    raise PaletteConvergenceError(failures,trace)\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'earring': 4.108949416342426}\n"
+      },
+      "original_artifact": {
+        "id": 16877607387,
+        "name": "car-actor-build-49531869813-1-v01-011-000485-000489",
+        "size_in_bytes": 8937,
+        "digest": "sha256:e37e8402c775e25f54ad8cd01139a774c32d513fe54a2957378b836cc5730c41",
+        "workflow_run": {
+          "id": 49531869813,
+          "repository_id": 1484862897,
+          "head_repository_id": 1484862897,
+          "head_branch": "car-references-v1v2-20261213",
+          "head_sha": "38c8bf69c4927726d4d3e7643f89fa19f3433a3f"
+        }
+      },
+      "evidence_sha256": "bfde6740c8e792a43085c3a14f20169800e82dc1410ee56945d74ea2bbb324a2"
+    }
+  ],
+  "native_canary_frames": [
+    475,
+    482,
+    489
+  ],
+  "native_build_only_frames": [
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489
+  ],
+  "source_palette_targets_and_tolerance_075_unchanged": true,
+  "all_geometry_camera_source_contours_unchanged": true,
+  "actual_foreground_transmission_guard_unmodified": true,
+  "existing490_498_native_frames_not_rerendered": true,
+  "environment_activation": {
+    "mode": "V01_CHARACTER_PRODUCTION",
+    "environment_gate": "PASS",
+    "environment_gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215",
+    "environment_gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",
+    "environment_gate_sha256": "405bfcbde65e3bc4936f45ebcb8c68f1eb844a9ea8351074872803da500e29ae",
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "validated_environment_dependencies": 230,
+    "acceptance_origin": "RECORDED_ACTUAL_REVIEW_NOT_INFERRED_FROM_RENDER_SUCCESS"
+  },
+  "scope_and_invalid_gate_tests_passed": 6,
+  "native_build_visual_or_motion_pass_inferred": false,
+  "production_native1080_final": false
+}
