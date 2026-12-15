@@ -145,15 +145,23 @@ def main(argv=None):
         reopened = bpy.context.scene
         if reopened.get('v02_source_sha256') != SOURCE_SHA256 or reopened.frame_current != args.frame:
             raise ValueError('Actual reopened canary scene lost its V02 frame/source binding')
+        expected_dimensions = [context['request']['width'], context['request']['height']]
+        expected_profile = (*expected_dimensions, 100, context['request']['samples'],
+                            context['request']['threads'], 'CYCLES')
+        if expected_profile not in ((720, 1280, 100, 32, 4, 'CYCLES'),
+                                    (1080, 1920, 100, 32, 4, 'CYCLES')):
+            raise ValueError('Requested native profile is outside the two explicit controlled profiles')
         if (reopened.render.resolution_x, reopened.render.resolution_y, reopened.render.resolution_percentage,
-            reopened.cycles.samples, reopened.render.threads, reopened.render.engine) != (720, 1280, 100, 32, 4, 'CYCLES'):
+            reopened.cycles.samples, reopened.render.threads, reopened.render.engine) != expected_profile:
             raise ValueError('Actual reopened canary scene changed its controlled rendering profile')
         if json.loads(reopened['v02_input_hashes_json']) != context['input_sha256']:
             raise ValueError('Actual reopened scene lost its input hash binding')
         receipt['build_save_reopen_seconds'] = round(time.monotonic() - started, 6)
         receipt['actual_individual_scene_save_reopen'] = True
         receipt['blend'] = {'file': blend_path.name, 'sha256': blend_sha, 'bytes': blend_path.stat().st_size}
-        receipt['render_profile'] = {'width': 720, 'height': 1280, 'samples': 32, 'threads': 4, 'engine': 'CYCLES', 'device': reopened.cycles.device,
+        receipt['render_profile'] = {'width': reopened.render.resolution_x, 'height': reopened.render.resolution_y,
+                                     'samples': reopened.cycles.samples, 'threads': reopened.render.threads,
+                                     'engine': reopened.render.engine, 'device': reopened.cycles.device,
                                      'denoiser': reopened.cycles.denoiser, 'seed': reopened.cycles.seed, 'adaptive_threshold': reopened.cycles.adaptive_threshold}
         if gpu_devices and reopened.cycles.device!='GPU':raise ValueError('Saved scene lost its actual CUDA render device')
         render_start = time.monotonic()
@@ -162,7 +170,7 @@ def main(argv=None):
         actual_image = bpy.data.images.load(str(png_path), check_existing=False)
         dimensions = list(actual_image.size)
         bpy.data.images.remove(actual_image)
-        if dimensions != [720, 1280]:
+        if dimensions != expected_dimensions:
             raise ValueError('Actual decoded native PNG has unexpected dimensions')
         receipt['png'] = {'file': png_path.name, 'sha256': sha256_file(png_path), 'bytes': png_path.stat().st_size,
                           'width': dimensions[0], 'height': dimensions[1], 'source': 'ACTUAL_BLENDER_NATIVE_RENDER'}

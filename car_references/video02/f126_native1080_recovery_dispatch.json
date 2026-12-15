@@ -1,7 +1,9 @@
 {
-  "schema": "V02_NATIVE1080_SINGLE_RECOVERY_R01",
+  "schema": "V02_NATIVE1080_SINGLE_RECOVERY_R02",
   "frame": 126,
-  "reason": "Initial720-onlypreflight correctly rejected1080; explicitnative1080profile added withsame32samples and4threads; no rerender of3othercanaries",
+  "reason": "Actual1080 saved scene was correctly built but rejected by a leftover720-only reopen tuple; bind reopened profile, decoded PNG dimensions and receipt to the two explicit request profiles.",
   "request_sha256": "868cdc2e61bc46c6b67e85e6063823965ef263ef6abf0b901c46b0d966515317",
-  "actual_image_pass": false
+  "actual_image_pass": false,
+  "failed_run_id": 49541179853,
+  "no_existing_beauty_png": true
 }
