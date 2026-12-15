@@ -18,6 +18,10 @@ def build_cabin_acting(scene, context):
     from car_references.video02.art.v02_cabin_acting_r01 import get_actors, SOURCE_SHA256
     import native_curve_geometry_r01 as native
 
+    roadside=None
+    if context['layout'].get('native_cabin_roadside'):
+        from native_cabin_roadside_r01 import build_cabin_roadside
+        roadside=build_cabin_roadside(scene,context)
     frame=context['frame'];cfg=context['layout']['native_cabin_acting']
     actors=get_actors(context['shot']['id'],frame)
     camera=scene.camera
@@ -313,7 +317,7 @@ def build_cabin_acting(scene, context):
             'authorship_revision':'V02_CABIN_ACTING_R01','required_roles':required,
             'constructed_roles':[r['role'] for r in records],'actors':records,
             'native_prop_registrations':prop_records,'actual_recaro_material_updates':seat_updates,
-            'native_cabin_text':text_record,'native_transition':transition,'source_images_in_scene':False,
+            'native_cabin_text':text_record,'native_transition':transition,'native_roadside':roadside,'source_images_in_scene':False,
             'native_visual_pass':False,'native_contact_pass':False,'native_motion_pass':False,'final_pass':False}
     scene['v02_native_actor_receipt_json']=json.dumps(result,sort_keys=True)
     return result

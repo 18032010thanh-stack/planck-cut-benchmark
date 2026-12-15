@@ -30,5 +30,29 @@
   ],
   "quality_review_pending": true,
   "family": "V02_CABIN_ACTING_FIRST12_R01",
-  "scope": "Twelve native1080 source-pose canaries for S10/S13/S14/S15/S19; geometry is authored, visual/contact/motion review remains pending."
+  "scope": "Twelve native1080 source-pose canaries for S10/S13/S14/S15/S19; geometry is authored, visual/contact/motion review remains pending.",
+  "dispatch_revision": "R02_WORLD_IMPORT_AND_CAMERA_LOCK_RECOVERY",
+  "retry_of": {
+    "run_id": 49607270726,
+    "source_commit": "05f68e8cb6749c861736b22da22d78d9936df6e1",
+    "verified_failure": "ModuleNotFoundError: car_references in the cabin integration hook",
+    "actual_failure_artifact_ids": [
+      16911319186,
+      16911329049
+    ],
+    "actual_failure_frames_read": [
+      205,
+      208,
+      327,
+      401
+    ],
+    "immutable_producer_evidence_preserved": true,
+    "accepted_native_frame_coverage": 0
+  },
+  "candidate_changes": [
+    "Proven scoped cabin project-root import-path fix.",
+    "Explicit city route geometry replaces the first run limited roadside dressing; actual new appearance review is required.",
+    "Final native camera typography lock after cabin text construction."
+  ],
+  "semantic_or_visual_equivalence_claimed": false
 }

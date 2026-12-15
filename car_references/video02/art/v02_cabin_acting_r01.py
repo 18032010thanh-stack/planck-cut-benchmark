@@ -348,7 +348,7 @@ def _windshield_actors(exposure):
     d['rows']=placed(d['rows'],.54,-6,(251,616),(95,553))
     theta=math.radians(-6)
     d['props']['phone']['quad']=[[95+.54*(math.cos(theta)*(p[0]-251)-math.sin(theta)*(p[1]-616)),553+.54*(math.sin(theta)*(p[0]-251)+math.cos(theta)*(p[1]-616))] for p in d['props']['phone']['quad']]
-    d['support_probes']=[[106,580],[140,586]]
+    d['support_probes']=[[120,650],[190,680],[230,690],[150,630]]
     shift=exposure.get('lurch',0)
     p=_passenger_brace(dict(exposure,shot='V02_S14',mouth='clenched',eyes='blink'))
     p['rows']=[r for r in p['rows'] if r['group'] not in ('far_arm','near_arm','near_hand','far_hand')]

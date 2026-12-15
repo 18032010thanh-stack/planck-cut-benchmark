@@ -45,6 +45,7 @@ def build_cabin_text(scene,context,exposure):
     if exposure.get('game_logo'):
         palette={'ink':'063049','orange':'F29222','orange_dark':'BB5A18','cream':'FFF2BB','face':'FFE7B0','white':'FFFFFF','blue':'16A8ED','green':'65D330','red':'EE3A4B','yellow':'FFD100'}
         native.PALETTE=palette;drawing=native.Drawing(scene,'V02 independent game brand geometry',depth,context['frame'])
+        drawing.root['v02_native_typography']=True
         drawing.unit=(ymax-ymin)*depth/960;drawing.root.matrix_world=camera.matrix_world@Matrix.Translation(((xmin+xmax)*depth/2,(ymin+ymax)*depth/2,-depth))
         is_icon=exposure['game_logo']=='icon'
         rows=[]

@@ -1,6 +1,6 @@
 {
   "schema": "CAR_STAGE2_PRODUCTION_PROGRESS_V1",
-  "updated_utc": "2026-12-15T16:55:59.167289+00:00",
+  "updated_utc": "2026-12-15T18:06:38.060242+00:00",
   "baseline_commit": "396e1e640dbf40ccea302f57766978c3b4cf02e9",
   "active_stage": 2,
   "final_videos": 0,
@@ -13,74 +13,69 @@
       1920
     ],
     "historical_environment_preview_frames": 623,
-    "current_native1080_verified_frames": 30,
+    "current_native1080_verified_frames": 40,
     "qa_passed_final_seconds": 0,
-    "next_action": "FINISH_UNBLOCKED_NATIVE1080_SCENES; S08_HEADER_CANARIES; S23_DENSE_ENVIRONMENT_REVIEW",
+    "next_action": "FINISH V01: review S08 actualsix, repair S23 cropped owner and S22 F497498, render remaining68 never-dispatched positions, strict623assembly and three whole-filmQA scopes",
     "blocking_scope": [
-      "S08 revised physicalheader candidate andactorface/handvisibility checks",
-      "S21 correctedthumbnative1080 candidates pending",
-      "S22 remaining12gestureframesqueued; whole25shotmotionpending",
-      "S23 denseenvironment34render underway; actoradmissionpending"
+      "S08 currentnative6 candidates awaitactualreview",
+      "S23 F502533 source-visible owner clipped by pavement; actual32scope repair pending",
+      "S22 F497498 actual steering contact ray miss; valid494495 retained",
+      "All623 whole-film image,motion,sequence/audioQA not complete"
     ],
-    "png_checksum_verified_frames": 5,
-    "actually_viewed_native1080_stills": [
-      241,
-      254,
-      270,
-      285,
-      293,
-      308,
-      312,
-      475,
-      482,
-      489
-    ],
-    "currently_dispatched_native1080_unique_frames": 275,
+    "currently_dispatched_native1080_unique_frames": 555,
     "active_runs": [
       {
-        "id": 49587854850,
-        "scope": "S16",
-        "requested_frames": 40
-      },
-      {
         "id": 49589600576,
-        "scope": "opening and S10",
-        "requested_frames": 111
-      },
-      {
-        "id": 49590326521,
-        "scope": "S22 candidate final profile",
-        "requested_frames": 3
-      },
-      {
-        "id": 49590435349,
-        "scope": "S23 environment motion720",
-        "requested_frames": 34
+        "scope": "opening111",
+        "status_observed": "all23jobs_success"
       },
       {
         "id": 49592235294,
-        "scope": "retainedactorcanaries+intentionalabsence",
-        "requested_frames": 73
+        "scope": "retained73",
+        "status_observed": "allartifactsavailable"
       },
       {
         "id": 49593150595,
-        "scope": "S20dense33+S21correctedcanaries3",
-        "requested_frames": 36
+        "scope": "S20dense33 S21canary3",
+        "status_observed": "all9jobs_success"
       },
       {
         "id": 49594724552,
-        "scope": "S22remaining12gesture",
-        "requested_frames": 12
+        "scope": "S22gesture12",
+        "status_observed": "needs_refresh"
+      },
+      {
+        "id": 49597492351,
+        "scope": "S11S15remaining60",
+        "status_observed": "needs_refresh"
+      },
+      {
+        "id": 49600505139,
+        "scope": "early44 S23canary4",
+        "status_observed": "all13jobs_success; S23actualP1"
+      },
+      {
+        "id": 49604966440,
+        "scope": "late166",
+        "status_observed": "in_progress;494495retained;497498contactfailure"
+      },
+      {
+        "id": 49606411700,
+        "scope": "S08correctedsix",
+        "status_observed": "4success2running_lastcheck"
       }
     ],
     "strict_assembly_evidence": {
-      "run": 49592935695,
-      "frames": [
+      "run": 49601221523,
+      "inclusive_frames": [
         293,
-        322
+        332
       ],
-      "final_pass": false
-    }
+      "count": 40,
+      "actual_dense_review_complete": true,
+      "whole_film_final_pass": false
+    },
+    "metric_definition": "555 = unique frame positions requested at least once; includes failed and P1 candidates. It is NOT completed or quality-passed coverage."
   },
   "V02": {
     "required_frames": 1086,
@@ -91,21 +86,43 @@
     ],
     "historical_native1080_frames": 50,
     "historical_preview720_frames": 30,
-    "next_action": "REVIEW_NATIVE1080_S04_CANARIES_AND_BUILD_RECOVERED_S06_S02_S03_S08",
-    "new_native1080_canary_run": 49590326864,
-    "new_requested_frames": [
-      83,
-      90,
-      100
-    ],
+    "next_action": "Parallel cabin279,urban212,phone122,town78,rail201; evaluate six corrected entry/pedal and opening/glyphcanaries; dense promotion only afteractualnativeQA",
     "new_native1080_quality_passed_frames": 0,
     "S04_canaries_completed": 3,
-    "S04_result": "REPAIR_REQUIRED: actualdooroccludesentrant andcamera/seatcompositionwrong",
+    "S04_result": "R03actualdoorP1; R04boundeddoor/glassfixcanariesdispatched",
     "S06_native1080_canaries_prepared": [
       127,
       131,
       148
-    ]
+    ],
+    "native_strict_assembled_frames": 50,
+    "actual_dense_review_frames": 50,
+    "old_caption_p1_scopes": {
+      "S05": [
+        102,
+        119
+      ],
+      "S07": [
+        150,
+        173
+      ]
+    },
+    "caption_free_preservable_scopes": [
+      [
+        120,
+        126
+      ],
+      [
+        174,
+        174
+      ]
+    ],
+    "S06_result": "R01actualsolefloorP1; R02physicalclearancefixcanariesdispatched",
+    "S01_glyph_run": 49608596571,
+    "opening6_run": 49608596668,
+    "cabin12_run": 49607270726,
+    "cabin12_status": "all6jobsfailed beforebeauty: missing root package import path; boundedhookfixunderway",
+    "wheel_dense16_run": 49604966580
   },
   "usage": {
     "tokens": null,

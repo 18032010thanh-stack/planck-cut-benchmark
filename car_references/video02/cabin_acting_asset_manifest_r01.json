@@ -1,6 +1,6 @@
 {
   "schema": "CAR_VIDEO_02_ASSET_MANIFEST_R01",
-  "scope": "CABIN_ACTING_NATIVE_CANARY_EXISTING_LICENSED_ASSETS_ONLY",
+  "scope": "V02 cabin acting native candidate assets R02: seven original pinned licensed assets plus the existing decoded licensed power-pylon for S30.",
   "assets": [
     {
       "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_43d_clear_puresky_1k.hdr",
@@ -239,6 +239,57 @@
           "materials": 1,
           "images": 3
         }
+      }
+    },
+    {
+      "id": "power-pylon",
+      "path": "car_references/video02/assets/decoded/power-pylon.glb",
+      "url": "https://tevy.dev/models/power-pylon/v2/lod0.glb",
+      "sha256": "6ca65b4a16f9bff81b437928c28527a785f53acf48eef673b17a7d6082a7b82f",
+      "bytes": 1703856,
+      "source_page": "https://tevy.dev/models/power-pylon",
+      "author": "Tevy.dev",
+      "license": "CC0-1.0",
+      "usage_in_video": true,
+      "redistribution": true,
+      "native_import_verified": true,
+      "source_match_accepted": false,
+      "external_resources": [],
+      "candidate_status": "EXISTING_LICENSED_ASSET_RECOVERED_AND_NATIVE_IMPORT_VERIFIED",
+      "original_download": {
+        "path": "car_references/video02/assets/power-pylon.glb",
+        "sha256": "2cfb8be2848dc4c3145123f3528b05c206a93b6667c6d166042f577927a4dbb2",
+        "bytes": 983788
+      },
+      "conversion": {
+        "decoder_source": "shared/tools/decode_glb.cjs",
+        "decoder_sha256": "c357ed1c3edd8b9dcef5fd76e671e2405b6c30bff8c70c4c5dc5055061eea7cd"
+      },
+      "canonical_basis": {
+        "long_axis": "Y",
+        "length_m": 65.15165567398071,
+        "yaw_degrees": 0,
+        "coordinate_convention": "Blender Z up; centered imported footprint including original60m conductors; groundZ0",
+        "length_status": "preserves actual imported source units; only explicit uniform instance scale",
+        "bounds_method": "mesh_vertices"
+      },
+      "native_import_evidence": {
+        "sha256": "e7e5fad6e795ab8004699a8c9bd7792b26da24771c2f89afeadd751280b9dd4f",
+        "bounds": [
+          [
+            -8.150052070617676,
+            -60.00165557861328,
+            -0.10005775094032288
+          ],
+          [
+            8.149333000183105,
+            5.150000095367432,
+            45.400001525878906
+          ]
+        ],
+        "blender_version": "4.3.2",
+        "native_mesh_objects": 6,
+        "images_packed": true
       }
     }
   ]

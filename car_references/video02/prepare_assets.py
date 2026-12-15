@@ -28,11 +28,15 @@ def main():
   a=assets[aid];original=a.get('original_download',a);path=project_file(root,original['path'])
   if not path.is_file() or path.stat().st_size!=original['bytes'] or sha256_file(path)!=original['sha256']:
    path.parent.mkdir(parents=True,exist_ok=True)
-   data=urllib.request.urlopen(a['url'],timeout=45).read()
-   import hashlib
-   if len(data)!=original['bytes'] or hashlib.sha256(data).hexdigest()!=original['sha256']:
-    raise ValueError('Original licensed download hash/size mismatch: '+aid)
-   path.write_bytes(data)
+   if a.get('source_parts'):
+    from native_asset_parts_r01 import recover_parts
+    recover_parts(root,a)
+   else:
+    data=urllib.request.urlopen(a['url'],timeout=45).read()
+    import hashlib
+    if len(data)!=original['bytes'] or hashlib.sha256(data).hexdigest()!=original['sha256']:
+     raise ValueError('Original licensed download hash/size mismatch: '+aid)
+    path.write_bytes(data)
   prepared=project_file(root,a['path'])
   if a.get('conversion') and (not prepared.is_file() or sha256_file(prepared)!=a['sha256']):
    converter=root/a['conversion']['decoder_source']

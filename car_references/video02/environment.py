@@ -451,6 +451,8 @@ def build_scene(context):
             from native_typography_r01 import build_typography
         scene['v02_native_typography_receipt_json']=json.dumps(build_typography(scene,context),sort_keys=True)
     if layout.get('native_cabin_acting'):
+        import sys
+        sys.path.insert(0,str(context['root']))
         from native_cabin_acting_r01 import build_cabin_acting
         build_cabin_acting(scene, context)
         scene['v02_scene_status']='NATIVE_CABIN_ACTING_CANARY_UNREVIEWED'

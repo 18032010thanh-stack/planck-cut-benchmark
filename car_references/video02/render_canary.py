@@ -96,7 +96,7 @@ def main(argv=None):
         relative='car_references/video02/native_opening_effects_r01.py'
         context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_cabin_acting'):
-        for name in ['native_cabin_acting_r01.py','native_cabin_gradient_r01.py','native_cabin_text_r01.py',
+        for name in ['native_cabin_acting_r01.py','native_cabin_gradient_r01.py','native_cabin_text_r01.py','native_cabin_roadside_r01.py',
                      'F126_PROP_POSES_R01.json','art/artwork_r01.py','art/v02_driver_phone_cup_r01.py',
                      'art/v02_passenger_strap_r01.py','art/v02_cabin_acting_r01.py',
                      'art/V02_CABIN_ACTING_EXPOSURES_R01.json',
