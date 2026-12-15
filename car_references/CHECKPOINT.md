@@ -1,3 +1,7 @@
+## BZ — Native actor motion248–271
+
+BV verified24 native actor states248–271; dispatch their actual production beauty in six four-frame chunks. BU9–14 actual dense image/contact review retained; BW241 actual native color/guard recovery retained. BX partial production outputs remain preserved while newly identified palette failures are isolated. BY39 preflight and three color production canaries remain at their immutable commits. V02 native caller/phone is built and targeted environment/typography improvements proceed independently. Whole actor-film QA0, finals0/2.
+
 ## BY — Gated production color split and39 native build checks
 
 BW241 recovered successfully on GitHub. Native two-pass display integration now has an explicit39-frame production scope with unchanged actual geometry/color math and strict host checks. The ordinary environment source binding is refreshed from concrete source-scope review; no base environment render or QA is repeated. Three genuine production canaries and a separate all39 build/occlusion preflight are dispatched. S16 BX40-frame motion remains running at its own immutable source; its existing reviewed contact admission remains valid with the documented environment-compatible host change. Whole-film QA0, finals0/2.

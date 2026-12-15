@@ -19,8 +19,8 @@ env:
   CAR_OPENVDB_PYTHON: /usr/bin/python3
   CAR_CONTAINER_IMAGE: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
-  CAR_DIRECT_REQUEST_SHA256: '2bfd38bad5df376b62a7653d740e1647200e826a93e7e25c45706539f55150b4'
-  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000226-000226","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000241-000241","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000285-000285","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}'
+  CAR_DIRECT_REQUEST_SHA256: 'c6fe8f968638cea04dfbfea2d764b273564179df37e140ecd0f30f33da32290c'
+  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000248-000251","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000252-000255","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000256-000259","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000260-000263","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000264-000267","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-005-000268-000271","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}'
 
 jobs:
   render:
@@ -33,8 +33,8 @@ jobs:
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
       fail-fast: false
-      max-parallel: 3
-      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000226-000226","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000241-000241","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000285-000285","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}') }}
+      max-parallel: 6
+      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000248-000251","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000252-000255","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000256-000259","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000260-000263","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000264-000267","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-005-000268-000271","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}') }}
     steps:
       - name: Start the render job deadline clock
         run: echo "CAR_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"

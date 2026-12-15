@@ -1,19 +1,40 @@
 {
-  "request_id": "v01_by_native_production_color_split_canaries",
-  "stage": "actor_canary",
+  "request_id": "v01_bz_native_production_motion_248_271",
+  "stage": "actor_motion",
   "frame_count": 623,
   "frames": [
-    226,
-    241,
-    285
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 3,
+  "max_parallel": 6,
   "save_blend": true,
-  "chunk_size": 1,
+  "chunk_size": 4,
   "render_timeout_minutes": 35,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
@@ -27,37 +48,100 @@
   "chunks": [
     {
       "frames": [
-        226
+        248,
+        249,
+        250,
+        251
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        950
+        300,
+        300,
+        300,
+        300
       ]
     },
     {
       "frames": [
-        241
+        252,
+        253,
+        254,
+        255
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        950
+        300,
+        300,
+        300,
+        300
       ]
     },
     {
       "frames": [
-        285
+        256,
+        257,
+        258,
+        259
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        950
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        260,
+        261,
+        262,
+        263
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        264,
+        265,
+        266,
+        267
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        268,
+        269,
+        270,
+        271
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Actual gated production color split canaries with full native two-pass and final finishing host verification.",
+    "purpose": "Native continuous actor beauty over24 separately verified BV native-build states248\u2013271. All frames require actual image and motion review.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "Source colors and geometry unchanged from inspected BR226/285 and recovered BW241 method stills. Fresh genuine production actors retain the verified environment gate; separate native passes and per-frame original saved scene are required. No method pixels relabelled."
+  "scope_note": "The BV native build/save/reopen receipts for248\u2013271 passed. This request creates actual production images using the existing verified environment gate and unchanged actor code. It does not claim beauty acceptance from build preflight. Prior accepted scopes are retained."
 }
