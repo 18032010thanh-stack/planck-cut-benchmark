@@ -133,6 +133,7 @@ def construction(f):
     cut=None
     if kind=='car': cut='M0 0 H270 V480 H44 L39 318 L31 285 L0 284Z'
     elif 284<=f<=285: cut='M0 0 H270 V250 L0 262Z'
+    elif 290<=f<=293: cut='M0 0 H270 V480 H164 L164 273 L149 260 L130 260 L109 266 L76 265 L50 256 L0 273Z'
     elif f in (294,295): cut='M0 0 H270 V250 L0 260Z'
     elif kind=='beam': cut='M0 0 H270 V143 H0Z M0 159 H270 V480 H0Z'
     elif f in (310,311): cut='M0 0 H270 V262 H0Z'
