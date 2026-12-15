@@ -1,3 +1,7 @@
+## BV — Parallel native actor build preflight
+
+A separate GitHub QA workflow attempts 538/623 native actor states without scene beauty, plus both same-frame transition components. The remaining 85 frames are explicitly deferred to ongoing fixes or native-image review; they are not counted as passed. This creates no assembly-eligible frames or film QA pass. Ordinary V01 environment source is unchanged; its existing verified gate still validates.
+
 ## BU — Native opening wrist registration canaries
 
 Verified environment gate remains PASS; whole-video QA remains 0 and finals remain 0/2. Six genuine gated production canaries F9–14 preserve the source drawing outside the palm and retain existing contact checks. Hidden depth between 2D art layers is documented separately; native image, rim-edge occlusion and transition review are pending. BS S16 canaries are returning successfully except F241 under separate recovery; BT S20 production canaries are running. V02 editable opening caller and corrected licensed ten-spoke wheel are under native development.

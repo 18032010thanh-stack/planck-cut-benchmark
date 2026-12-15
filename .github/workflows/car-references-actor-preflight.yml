@@ -1,0 +1,145 @@
+name: Car reference native actor build preflight
+
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/actor_preflight_request.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: car-references-actor-preflight-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+  CAR_OPENVDB_PYTHON: /usr/bin/python3
+  CAR_CONTAINER_IMAGE: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+
+  CAR_PREFLIGHT_REQUEST_SHA256: 'b819b3f29c7d4efe6b3ebaadb926ae59acd44702238b2560b131099ecb0d9fd8'
+  CAR_PREFLIGHT_MATRIX_JSON: '{"include":[{"id":"v01-000-000000-000028","timeout_minutes":35},{"id":"v01-001-000029-000052","timeout_minutes":35},{"id":"v01-002-000053-000076","timeout_minutes":35},{"id":"v01-003-000077-000100","timeout_minutes":35},{"id":"v01-004-000101-000124","timeout_minutes":35},{"id":"v01-005-000125-000148","timeout_minutes":35},{"id":"v01-006-000149-000172","timeout_minutes":35},{"id":"v01-007-000173-000196","timeout_minutes":35},{"id":"v01-008-000197-000247","timeout_minutes":35},{"id":"v01-009-000248-000271","timeout_minutes":35},{"id":"v01-010-000272-000347","timeout_minutes":35},{"id":"v01-011-000348-000371","timeout_minutes":35},{"id":"v01-012-000372-000395","timeout_minutes":35},{"id":"v01-013-000396-000419","timeout_minutes":35},{"id":"v01-014-000420-000443","timeout_minutes":35},{"id":"v01-015-000444-000467","timeout_minutes":35},{"id":"v01-016-000468-000491","timeout_minutes":35},{"id":"v01-017-000492-000516","timeout_minutes":35},{"id":"v01-018-000517-000533","timeout_minutes":35},{"id":"v01-019-000534-000541","timeout_minutes":35},{"id":"v01-020-000542-000549","timeout_minutes":35},{"id":"v01-021-000550-000557","timeout_minutes":35},{"id":"v01-022-000558-000565","timeout_minutes":35},{"id":"v01-023-000566-000573","timeout_minutes":35},{"id":"v01-024-000574-000581","timeout_minutes":35},{"id":"v01-025-000582-000589","timeout_minutes":35},{"id":"v01-026-000590-000597","timeout_minutes":35},{"id":"v01-027-000598-000605","timeout_minutes":35},{"id":"v01-028-000606-000613","timeout_minutes":35},{"id":"v01-029-000614-000621","timeout_minutes":35},{"id":"v01-030-000622-000622","timeout_minutes":35}]}'
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    container:
+      image: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: ${{ matrix.timeout_minutes }}
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000000-000028","timeout_minutes":35},{"id":"v01-001-000029-000052","timeout_minutes":35},{"id":"v01-002-000053-000076","timeout_minutes":35},{"id":"v01-003-000077-000100","timeout_minutes":35},{"id":"v01-004-000101-000124","timeout_minutes":35},{"id":"v01-005-000125-000148","timeout_minutes":35},{"id":"v01-006-000149-000172","timeout_minutes":35},{"id":"v01-007-000173-000196","timeout_minutes":35},{"id":"v01-008-000197-000247","timeout_minutes":35},{"id":"v01-009-000248-000271","timeout_minutes":35},{"id":"v01-010-000272-000347","timeout_minutes":35},{"id":"v01-011-000348-000371","timeout_minutes":35},{"id":"v01-012-000372-000395","timeout_minutes":35},{"id":"v01-013-000396-000419","timeout_minutes":35},{"id":"v01-014-000420-000443","timeout_minutes":35},{"id":"v01-015-000444-000467","timeout_minutes":35},{"id":"v01-016-000468-000491","timeout_minutes":35},{"id":"v01-017-000492-000516","timeout_minutes":35},{"id":"v01-018-000517-000533","timeout_minutes":35},{"id":"v01-019-000534-000541","timeout_minutes":35},{"id":"v01-020-000542-000549","timeout_minutes":35},{"id":"v01-021-000550-000557","timeout_minutes":35},{"id":"v01-022-000558-000565","timeout_minutes":35},{"id":"v01-023-000566-000573","timeout_minutes":35},{"id":"v01-024-000574-000581","timeout_minutes":35},{"id":"v01-025-000582-000589","timeout_minutes":35},{"id":"v01-026-000590-000597","timeout_minutes":35},{"id":"v01-027-000598-000605","timeout_minutes":35},{"id":"v01-028-000606-000613","timeout_minutes":35},{"id":"v01-029-000614-000621","timeout_minutes":35},{"id":"v01-030-000622-000622","timeout_minutes":35}]}') }}
+    steps:
+      - name: Start the render job deadline clock
+        run: echo "CAR_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Bootstrap the pinned Noble render container
+        run: |
+          set -euo pipefail
+          test "${GITHUB_ACTIONS:-}" = true
+          test "$(id -u)" = 0
+          test -f /.dockerenv
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          test "$VERSION_CODENAME" = noble
+          test "$(dpkg --print-architecture)" = amd64
+          test -f /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          car_noble_sources=$(mktemp /tmp/car-noble-bootstrap.XXXXXX.sources)
+          trap 'rm -f -- "$car_noble_sources"' EXIT
+          # The minimal image has no CA bundle yet. These public HTTP archive
+          # indexes/packages retain mandatory Ubuntu GPG signature checks.
+          # Existing setup_dependencies then uses its unchanged HTTPS sources.
+          cat > "$car_noble_sources" <<'SOURCES'
+          Types: deb
+          URIs: http://archive.ubuntu.com/ubuntu
+          Suites: noble noble-updates
+          Components: main universe
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+          Types: deb
+          URIs: http://security.ubuntu.com/ubuntu
+          Suites: noble-security
+          Components: main universe
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          SOURCES
+          car_apt_options=(-o "Dir::Etc::sourcelist=$car_noble_sources" -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
+          apt-get "${car_apt_options[@]}" update -qq
+          apt-get "${car_apt_options[@]}" install -y --no-install-recommends \
+            ca-certificates curl git sudo python3 python-is-python3 nodejs xz-utils zstd \
+            libx11-6 libxext6 libxxf86vm1 libxfixes3 libxi6 libxrender1 \
+            libxrandr2 libxcursor1 libxinerama1 libsm6 libice6 libxkbcommon0 \
+            libwayland-client0 libwayland-cursor0 libdecor-0-0 \
+            libfontconfig1 libfreetype6 libglib2.0-0t64 libdbus-1-3 \
+            libegl-mesa0 libgl1-mesa-dri libglx-mesa0 libgl1 libgomp1
+          /usr/bin/python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
+          node --version
+          git --version
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Trust only the explicit checked-out repository for the root container
+        run: |
+          set -euo pipefail
+          test "$PWD" = "$GITHUB_WORKSPACE"
+          test -d "$GITHUB_WORKSPACE/.git"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - id: plan
+        name: Bind the explicit request and plan in this render job
+        env:
+          CAR_JOB_ID: ${{ matrix.id }}
+          CAR_MATRIX_TIMEOUT: ${{ matrix.timeout_minutes }}
+        run: python car_references/qa/actor_sequence_preflight.py --plan-only
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: car-actor-preflight-plan-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.id }}
+          path: car_render_plan.json
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: /github/home/.cache/dreamhouse/blender-4.3.2-linux-x64
+          key: car-refs-blender-4.3.2-4da1c956-noble-github-home-v2
+      - name: Install CPU rendering libraries
+        env:
+          CAR_JOB_ID: ${{ matrix.id }}
+        run: python car_references/infra/setup_dependencies.py
+      - run: bash car_references/infra/setup_blender.sh
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: steps.plan.outputs.has_assets == 'true'
+        with:
+          key: ${{ steps.plan.outputs.asset_cache_key }}
+          path: |
+            car_references/assets/**/*.glb
+            car_references/assets/**/*.gltf
+            car_references/assets/**/*.bin
+            car_references/assets/**/*.obj
+            car_references/assets/**/*.mtl
+            car_references/assets/**/*.blend
+            car_references/assets/**/*.jpg
+            car_references/assets/**/*.jpeg
+            car_references/assets/**/*.png
+            car_references/assets/**/*.hdr
+            car_references/assets/**/*.exr
+            car_references/assets/**/*.npz
+            car_references/assets/**/*.zip
+            car_references/assets/**/*.gz
+            car_references/assets/**/*.conversion.json
+      - name: Verify asset cache or recover selected missing inputs
+        run: python car_references/infra/prepare_assets.py --plan car_render_plan.json --workers 4
+      - name: Build native actor states and retain independent failures
+        run: python car_references/qa/actor_sequence_preflight.py --job '${{ matrix.id }}'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-actor-build-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.id }}
+          path: car_actor_preflight/
+          if-no-files-found: error
+          retention-days: 90
