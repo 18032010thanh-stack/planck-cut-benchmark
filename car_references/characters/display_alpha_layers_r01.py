@@ -1,4 +1,4 @@
-"""Three native passes for explicit S10 unrefracted thin-sheet transport.
+"""Three native passes for explicit S10/S22 unrefracted thin-sheet transport.
 
 Supported surfaces are original constant Principled opacity, constant
 Transparent BSDF tint and bounded native Fresnel reflection/tint graphs.
@@ -13,10 +13,19 @@ CONTRACT='DIRECT_PRINCIPLED_CONSTANT_ALPHA_NO_REFRACTION_R01'
 COMPOSITION='DISPLAY_LINEAR_NATIVE_BLACK_BASE_PLUS_EMISSION_TRANSPORT_R02'
 KINDS=('ENVIRONMENT_AGX_ACTOR_CAMERA_INVISIBLE','ENVIRONMENT_AGX_ACTOR_CAMERA_BLACK','ACTOR_STANDARD_NATIVE_UNREFRACTED_TRANSPORT')
 
-FRAMES=frozenset(range(204,218))
+FRAMES=frozenset((*range(204,218),*range(475,490)))
 METHOD='S10_NATIVE_UNREFRACTED_THIN_SHEET_THREE_PASS_R02'
+S22_METHOD='S22_NATIVE_UNREFRACTED_THIN_SHEET_THREE_PASS_R03'
 FINISHING='Three native passes: original AgX environment, AgX native camera-black actors retaining original indirect materials, and Standard emission transported through exact native constant alpha or unrefracted tinted Fresnel sheets. Add native radiance in display-linear sRGB; retain original environment at zero actor coverage. No refracting glass or volume. Original palette tolerance0.75/255 and actual visual review remain mandatory.'
 DENOISING_POLICY='ORIGINAL_OPAQUE_ENVIRONMENT_RETAINED_NATIVE_TRANSPARENT_CONTRIBUTIONS_UNDENOISED'
+
+
+def method_for_frame(frame):
+    if 204 <= frame <= 217:
+        return METHOD
+    if 475 <= frame <= 489:
+        return S22_METHOD
+    raise ValueError('No native thin-sheet method for this explicit frame')
 
 
 def identity_transparent_material(material):
@@ -450,11 +459,11 @@ def render_production(scene,frame,png,output,snapshot,activation,declaration,cor
     import os
     if (os.environ.get('GITHUB_ACTIONS')!='true' or frame not in FRAMES
             or declaration.get('scope')!=core.PRODUCTION_SCOPE
-            or declaration.get('shot_id')!='V01_S10'
-            or declaration.get('native_optical_method')!=METHOD
+            or declaration.get('shot_id')!=('V01_S10' if 204<=frame<=217 else 'V01_S22')
+            or declaration.get('native_optical_method')!=method_for_frame(frame)
             or declaration.get('native_alpha_layer_helper_sha256')!=core.sha(__file__)
             or declaration.get('consumed_environment_activation')!=core.production_activation(activation)):
-        raise ValueError('Native alpha layers require exact source-bound S10 production admission')
+        raise ValueError('Native alpha layers require exact source-bound S10/S22 production admission')
     output=Path(output);png=Path(png);saved=output/'scenes'/snapshot['file']
     if core.sha(saved)!=snapshot['sha256']:
         raise ValueError('Original saved scene changed before three native transport passes')
@@ -473,7 +482,7 @@ def render_production(scene,frame,png,output,snapshot,activation,declaration,cor
         raise RuntimeError('Native transport composite lacks the required actor/environment coverage')
     passes=[dict(row,file=str((directory/row['file']).relative_to(output)))for row in layer['passes']]
     result={'schema':core.SCHEMA,'frame':frame,'scope':core.PRODUCTION_SCOPE,
-        'native_optical_method':METHOD,'native_alpha_layer_helper_sha256':core.sha(__file__),
+        'native_optical_method':method_for_frame(frame),'native_alpha_layer_helper_sha256':core.sha(__file__),
         'production_actors':True,'pose_diagnostic_only':False,'consumed_environment_activation':activation,
         'original_saved_scene':snapshot['file'],'original_saved_scene_sha256':snapshot['sha256'],
         'original_saved_scene_preserved':True,'state_before_sha256':layer['state_before_sha256'],

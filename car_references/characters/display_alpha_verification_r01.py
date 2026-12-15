@@ -1,8 +1,9 @@
-"""Host verification for three actual native S10 unrefracted transport passes."""
+"""Host verification for explicit S10/S22 native unrefracted transport passes."""
 from pathlib import Path
 import math
 
 METHOD='S10_NATIVE_UNREFRACTED_THIN_SHEET_THREE_PASS_R02'
+S22_METHOD='S22_NATIVE_UNREFRACTED_THIN_SHEET_THREE_PASS_R03'
 COMPOSITION='DISPLAY_LINEAR_NATIVE_BLACK_BASE_PLUS_EMISSION_TRANSPORT_R02'
 POLICY='ORIGINAL_OPAQUE_ENVIRONMENT_RETAINED_NATIVE_TRANSPARENT_CONTRIBUTIONS_UNDENOISED'
 KINDS=['ENVIRONMENT_AGX_ACTOR_CAMERA_INVISIBLE','ENVIRONMENT_AGX_ACTOR_CAMERA_BLACK',
@@ -11,12 +12,13 @@ KINDS=['ENVIRONMENT_AGX_ACTOR_CAMERA_INVISIBLE','ENVIRONMENT_AGX_ACTOR_CAMERA_BL
 
 def verify(split,receipt_dir,*,frame,width,height,scope,activation,module_sha256,helper_sha256):
     from car_references.infra import display_split_verification as base
-    if (not 204<=frame<=217 or scope!='VERIFIED_GATE_PRODUCTION_ACTOR'
+    method=METHOD if 204<=frame<=217 else S22_METHOD if 475<=frame<=489 else None
+    if (method is None or scope!='VERIFIED_GATE_PRODUCTION_ACTOR'
             or split.get('schema')!=base.SCHEMA or split.get('frame')!=frame or split.get('scope')!=scope
             or split.get('pose_diagnostic_only')is not False or split.get('production_actors')is not True
             or split.get('consumed_environment_activation')!=activation
             or split.get('execution_environment')!='GITHUB_ACTIONS_BLENDER'
-            or split.get('native_optical_method')!=METHOD
+            or split.get('native_optical_method')!=method
             or not isinstance(helper_sha256,str)or len(helper_sha256)!=64
             or split.get('native_alpha_layer_helper_sha256')!=helper_sha256):
         raise ValueError('Three-pass transport identity/source/frame admission differs')
@@ -132,5 +134,5 @@ def verify(split,receipt_dir,*,frame,width,height,scope,activation,module_sha256
     return {'passes':checked,'native_scene_renders':3,'render_seconds':total,
             'state_restored_exactly':True,'state_sha256':base.canonical(before),
             'occlusion_preflight_sha256':base.sha(pre_path),'occlusion_preflight_checked':True,
-            'native_optical_method':METHOD,'denoising_policy':POLICY,
+            'native_optical_method':method,'denoising_policy':POLICY,
             'retained_composite':{'file':split['retained_composite_file'],**composite}}

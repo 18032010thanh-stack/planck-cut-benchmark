@@ -1,0 +1,17 @@
+{
+  "schema": "CAR_CP_TARGETED_HOST_CHECK_RESULTS_R01",
+  "command": "python -m unittest car_references.characters.test_display_alpha_verification_r01",
+  "tests_run": 32,
+  "success": true,
+  "includes_original15_host_cases": true,
+  "new_failure_cases": [
+    "Missing mall finish",
+    "Changed source/recipe",
+    "Broken native-to-mall or mall-to-fade hash",
+    "S22 method relabelled as S10",
+    "Refraction admitted",
+    "Scope expanded to retained490"
+  ],
+  "actual_CO204_original_artifacts_rechecked": true,
+  "new_native_fixture_render_needed_for_host_only_fix": false
+}

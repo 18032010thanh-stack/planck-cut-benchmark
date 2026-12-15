@@ -74,13 +74,13 @@ def evidence_path(receipt_dir, relative, frame):
 
 
 def verify_pass_files(split, receipt_dir, *, frame, width, height, scope, activation, module_sha256, helper_sha256=None):
-    if 204 <= frame <= 217 and scope == 'VERIFIED_GATE_PRODUCTION_ACTOR':
+    if (204 <= frame <= 217 or 475 <= frame <= 489) and scope == 'VERIFIED_GATE_PRODUCTION_ACTOR':
         from car_references.characters.display_alpha_verification_r01 import verify
         return verify(split, receipt_dir, frame=frame, width=width, height=height,
                       scope=scope, activation=activation, module_sha256=module_sha256,
                       helper_sha256=helper_sha256)
     if split.get('native_optical_method') or helper_sha256 is not None:
-        raise ValueError('Native scalar-alpha layers leaked outside explicit S10 scope')
+        raise ValueError('Native scalar-alpha layers leaked outside explicit S10/S22 scope')
     from car_references.characters.display_split_r01 import PRODUCTION_SCOPE
     production = scope == PRODUCTION_SCOPE
     if (split.get('schema') != SCHEMA or split.get('frame') != frame or split.get('scope') != scope
@@ -200,6 +200,56 @@ def _safe_scene_path(directory, filename):
     return path
 
 
+def verify_mall_finishing(record, plan, frame, native_sha256):
+    """Bind the existing native mall grade before the fade/title chain.
+
+    This checks the original source recipe and its input/output hashes. It
+    does not regenerate pixels, change a producer receipt, or accept quality.
+    An older producer with another recipe needs its exact source copy.
+    """
+    from car_references.video01 import mall_appearance_refinement as mall
+    appearance = (record.get('builder_metadata') or {}).get('mall_appearance_refinement') or {}
+    finish = record.get('mall_display_finishing')
+    shot = mall.shot_for_frame(frame)
+    if shot is None:
+        if appearance.get('applied') or finish is not None:
+            raise ValueError('Mall finishing leaked outside its original source frame scope')
+        return native_sha256, None
+    module = 'car_references/video01/mall_appearance_refinement.py'
+    source_sha = plan['source_hashes'].get(module)
+    recipe = mall.finishing_recipe(frame)
+    request = plan['request']
+    if (not source_sha or sha(mall.__file__) != source_sha
+            or appearance.get('applied') is not True or appearance.get('frame') != frame
+            or appearance.get('shot') != shot or appearance.get('module_sha256') != source_sha
+            or appearance.get('display_finishing_recipe') != recipe
+            or appearance.get('display_finishing_applied_in_scene') is not False
+            or not isinstance(finish, dict) or finish.get('applied') is not True
+            or finish.get('module_sha256') != source_sha
+            or any(finish.get(k) != v for k, v in recipe.items())
+            or finish.get('pass_role') != 'main_beauty'
+            or (finish.get('width'), finish.get('height'), finish.get('mode')) !=
+               (request['width'], request['height'], 'RGB')
+            or finish.get('input_sha256') != native_sha256
+            or not isinstance(finish.get('output_sha256'), str)
+            or len(finish['output_sha256']) != 64
+            or any(c not in '0123456789abcdef' for c in finish['output_sha256'])
+            or finish.get('alpha_sha256_before') is not None
+            or finish.get('alpha_sha256_after') is not None
+            or finish.get('idempotent_existing_output') is not False
+            or finish.get('status') != 'DISPLAY_FINISH_APPLIED_NATIVE_AND_MOTION_QA_PENDING'):
+        raise ValueError('Native mall finishing source/frame/recipe/hash contract differs')
+    values = finish.get('transmission_range', [])
+    minimum = finish.get('film_only_min_transmission')
+    if (len(values) != 2 or any(not isinstance(v, (int, float)) or not math.isfinite(v) for v in values)
+            or not 0 < values[0] <= values[1] <= 1
+            or not isinstance(minimum, (int, float)) or not math.isfinite(minimum) or not 0 < minimum <= 1):
+        raise ValueError('Native mall finishing exceeded its bounded transmission recipe')
+    return finish['output_sha256'], {'module_sha256': source_sha, 'recipe_sha256': canonical(recipe),
+        'input_sha256': native_sha256, 'output_sha256': finish['output_sha256'],
+        'source_bound_recipe_checked': True, 'pixel_regeneration_claimed': False}
+
+
 def verify_record(record, *, receipt_dir, plan, frame, final_png, run_id, run_attempt,
                   scene_dir=None, runner_scene_files=None):
     """Check evidence only. A failed job remains failed after an individual check."""
@@ -230,7 +280,7 @@ def verify_record(record, *, receipt_dir, plan, frame, final_png, run_id, run_at
             or declaration.get('temporary_build_view_restored') is not True
             or declaration.get('original_palette_targets_unchanged') is not True or declaration.get('actor_view') != STANDARD
             or declaration.get('environment_gate_pass') is not False or declaration.get('final_video_pass') is not False
-            or declaration.get('transmission_supported') is not (production and 204 <= frame <= 217)
+            or declaration.get('transmission_supported') is not (production and (204 <= frame <= 217 or 475 <= frame <= 489))
             or declaration.get('full_sequence_pass') is not False):
         raise ValueError('Native split source/view/activation declaration differs from its immutable plan')
     if (record.get('frame_zero_based') != frame or record.get('blender_frame') != frame or record.get('shot') != shot
@@ -267,15 +317,17 @@ def verify_record(record, *, receipt_dir, plan, frame, final_png, run_id, run_at
     if split != metadata.get('character_display_split_native'):
         raise ValueError('Native split receipt aliases differ')
     helper_sha256 = None
-    if production and 204 <= frame <= 217:
+    if production and (204 <= frame <= 217 or 475 <= frame <= 489):
         helper = 'car_references/characters/display_alpha_layers_r01.py'
         helper_sha256 = plan['source_hashes'].get(helper)
-        if (not helper_sha256 or declaration.get('native_optical_method') != 'S10_NATIVE_UNREFRACTED_THIN_SHEET_THREE_PASS_R02'
+        method = ('S10_NATIVE_UNREFRACTED_THIN_SHEET_THREE_PASS_R02' if 204 <= frame <= 217
+                  else 'S22_NATIVE_UNREFRACTED_THIN_SHEET_THREE_PASS_R03')
+        if (not helper_sha256 or declaration.get('native_optical_method') != method
                 or declaration.get('native_alpha_layer_helper_sha256') != helper_sha256
                 or split.get('native_alpha_layer_helper_sha256') != helper_sha256):
-            raise ValueError('S10 native alpha helper is not bound to its immutable source plan')
+            raise ValueError('S10/S22 native alpha helper is not bound to its immutable source plan')
     elif declaration.get('native_optical_method') or declaration.get('native_alpha_layer_helper_sha256'):
-        raise ValueError('Native alpha declaration leaked outside explicit S10 scope')
+        raise ValueError('Native alpha declaration leaked outside explicit S10/S22 scope')
     checked = verify_pass_files(split, receipt_dir, frame=frame, width=request['width'], height=request['height'],
         scope=scope, activation=activation, module_sha256=declaration['module_sha256'], helper_sha256=helper_sha256)
     before = read(evidence_path(receipt_dir, split['state_before_file'], frame))
@@ -303,9 +355,10 @@ def verify_record(record, *, receipt_dir, plan, frame, final_png, run_id, run_at
         raise ValueError('Downloaded evidence lacks the original runner snapshot hash')
     else:
         scene_scope = 'ORIGINAL_RUNNER_HASH_VERIFIED_NO_LOCAL_SCENE_DOWNLOAD'
+    pre_fade_sha, mall_check = verify_mall_finishing(record, plan, frame, split['composite_sha256'])
     fade, title = record.get('display_fade_finishing') or {}, record.get('title_overlay') or {}
     if (split['composite_sha256'] != record.get('native_main_beauty_sha256')
-            or fade.get('input_sha256') != split['composite_sha256']
+            or fade.get('input_sha256') != pre_fade_sha
             or fade.get('alpha') != float(metadata.get('display_fade_factor', 1.))
             or fade.get('output_sha256') != title.get('raw_beauty_sha256')):
         raise ValueError('Native composite/fade/title hash chain differs')
@@ -325,7 +378,8 @@ def verify_record(record, *, receipt_dir, plan, frame, final_png, run_id, run_at
         'source_run_attempt': str(run_attempt), 'source_module_sha256': declaration['module_sha256'],
         'environment_gate_id_consumed': activation['environment_gate_id'] if production else None,
         'native_passes': checked, 'original_scene_check_scope': scene_scope,
-        'finishing_hash_chain_verified': True, 'dialogue_step_present': caption is not None,
+        'finishing_hash_chain_verified': True, 'mall_finishing_step': mall_check,
+        'dialogue_step_present': caption is not None,
         'final_png_sha256': final['sha256'], 'pixel_recomposition_claimed': False,
         'native_image_visual_pass': False, 'motion_contact_pass': False, 'final_video_pass': False,
         'status': 'NATIVE_SPLIT_FILES_AND_FINISHING_CHAIN_VERIFIED_NOT_QUALITY_PASS'}

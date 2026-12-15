@@ -1,0 +1,39 @@
+{
+  "schema": "CAR_S22_EXPLICIT_NATIVE_TINTED_SHEET_SCOPE_R03",
+  "frames": [
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489
+  ],
+  "actual_CO_failure": "Six Object_129 triangles remain potential foreground after strict near-clip/actor-envelope separation.",
+  "actual_proof_file_sha256": "c86de882ee37952212f801a989a3f20d9b84e6b4d97472ef1d00a2b152a83043",
+  "source_files": {
+    "car_references/video01/vehicle.py": "2f016a3e2191d14ba3508e7933c0233835f12e4bba5e23070307fb31dec8b83e",
+    "car_references/video01/rear_glass_tint_r13.py": "bc1e489a0274a4aceaddce58a2a0eafd4408fad84f9c3cbd760ee42030b4f3d3"
+  },
+  "source_graph_evidence": {
+    "vehicle_function": "_thin_glass",
+    "graph": "Constant Transparent BSDF tint plus original opaque Principled reflection mixed by native Fresnel; Backfacing/ADD/MULTIPLY compensation. No Glass BSDF, refraction, volume or displacement.",
+    "rear_glass_function": "refine_rear_glass",
+    "operation": "Copies the exact original thin-sheet graph; changes only its unlinked transparent color to [0.25,0.30,0.34,1] and assigns132 existing rear-glass faces.",
+    "source_geometry_and_materials_changed_by_this_patch": false
+  },
+  "material_parser_and_transport_render_function_ASTs_unchanged": true,
+  "per_frame_runtime_graph_classification_and_complete_unsupported_geometry_proof_still_required": true,
+  "old_opaque_only_S22_failed_jobs_retained": true,
+  "retained_native490_498_excluded": true,
+  "runtime_S22_three_pass_success_yet": false,
+  "native_image_or_motion_pass": false
+}

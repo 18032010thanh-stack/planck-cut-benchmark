@@ -10,6 +10,7 @@ from car_references.characters.test_display_split_verification import HostVerifi
 class AlphaHostCases(unittest.TestCase):
     _replan = _HostFixture._replan
     def setUp(self):
+        self.frame=204
         _HostFixture.setUp(self)
         def remap(value):
             if isinstance(value,dict):return{k:remap(v)for k,v in value.items()}
@@ -53,13 +54,50 @@ class AlphaHostCases(unittest.TestCase):
                 'contract':'DIRECT_PRINCIPLED_CONSTANT_ALPHA_NO_REFRACTION_R01','alpha':.75,'alpha_linked':False,
                 'transmission_weight':0.,'volume':False,'displacement':False,'refractive_or_colored_transmission':False}}]}]}
         self._write_preflight()
+        from car_references.video01 import mall_appearance_refinement as mall
+        recipe=mall.finishing_recipe(204);module_sha=check.sha(mall.__file__)
+        self.plan['source_hashes']['car_references/video01/mall_appearance_refinement.py']=module_sha
+        self.record['builder_metadata']['mall_appearance_refinement']={
+            'applied':True,'frame':204,'shot':10,'module_sha256':module_sha,
+            'display_finishing_recipe':recipe,'display_finishing_applied_in_scene':False}
+        self.record['mall_display_finishing']={**recipe,'applied':True,'module_sha256':module_sha,
+            'pass_role':'main_beauty','width':2,'height':1,'mode':'RGB',
+            'input_sha256':self.native['composite_sha256'],'output_sha256':'a'*64,
+            'alpha_sha256_before':None,'alpha_sha256_after':None,'idempotent_existing_output':False,
+            'transmission_range':[.9,1.],'film_only_min_transmission':.99,
+            'status':'DISPLAY_FINISH_APPLIED_NATIVE_AND_MOTION_QA_PENDING'}
+        self.record['mall_display_finishing'].update(width=self.plan['request']['width'],height=self.plan['request']['height'])
+        self.record['display_fade_finishing']['input_sha256']='a'*64
+        self._replan()
 
-    def _file(self,name):return'receipts/display_split/F000204/'+name
+    def _file(self,name):return 'receipts/display_split/F%06d/'%self.frame+name
     def _write_preflight(self):
         dump(self.evidence/'preflight.json',self.preflight);self.native['occlusion_preflight_sha256']=check.sha(self.evidence/'preflight.json')
     def run_check(self):
         dump(self.evidence/'receipt.json',self.native)
-        return check.verify_artifacts(self.record,self.output,plan=self.plan,frame=204,run_id='UNIT_TEST_RUN',run_attempt='1')
+        return check.verify_artifacts(self.record,self.output,plan=self.plan,frame=self.frame,run_id='UNIT_TEST_RUN',run_attempt='1')
+
+    def _s22_fixture(self,frame=475):
+        def remap(value):
+            if isinstance(value,dict):return{k:remap(v)for k,v in value.items()}
+            if isinstance(value,list):return[remap(v)for v in value]
+            if isinstance(value,str):return value.replace('F000204','F%06d'%frame).replace('frame_000204','frame_%06d'%frame).replace('V01_S10','V01_S22')
+            return frame if type(value)is int and value==204 else value
+        new=self.evidence.with_name('F%06d'%frame);self.evidence.rename(new);self.evidence=new
+        (self.output/'frames/frame_000204.png').rename(self.output/'frames'/('frame_%06d.png'%frame))
+        self.frame=frame
+        for name in('state','declaration','native','record','preflight'):
+            setattr(self,name,remap(getattr(self,name)))
+        self.record['builder_metadata']['character_display_split']=self.declaration
+        self.record['builder_metadata']['character_display_split_native']=self.native
+        self.record['character_display_split_native']=self.native
+        for row in(self.declaration,self.native):row['native_optical_method']=alpha_check.S22_METHOD
+        self.record['builder_metadata'].pop('mall_appearance_refinement')
+        self.record.pop('mall_display_finishing')
+        self.record['display_fade_finishing']['input_sha256']=self.native['composite_sha256']
+        for name in('state.before.json','state.after.json'):dump(self.evidence/name,self.state)
+        self.native['state_before_sha256']=self.native['state_after_sha256']=check.canonical(self.state)
+        self._write_preflight()
 
     def test_s10_three_pass_host_fixture_preserves_nonacceptance(self):
         r=self.run_check();self.assertEqual(r['native_passes']['native_scene_renders'],3);self.assertFalse(r['native_image_visual_pass'])
@@ -85,6 +123,52 @@ class AlphaHostCases(unittest.TestCase):
         after=copy.deepcopy(self.state);after['native_alpha_render_controls']['cycles_denoising']=False;dump(self.evidence/'state.after.json',after)
         self.native['state_after_sha256']=check.canonical(after)
         with self.assertRaisesRegex(ValueError,'state restoration'):self.run_check()
+
+    def test_real_mall_step_is_verified_before_fade_without_quality_acceptance(self):
+        result=self.run_check()
+        self.assertTrue(result['mall_finishing_step']['source_bound_recipe_checked'])
+        self.assertFalse(result['mall_finishing_step']['pixel_regeneration_claimed'])
+        self.assertFalse(result['native_image_visual_pass'])
+
+    def test_missing_required_mall_step_cannot_be_omitted(self):
+        self.record.pop('mall_display_finishing')
+        with self.assertRaisesRegex(ValueError,'mall finishing source'):self.run_check()
+
+    def test_mall_recipe_cannot_change_between_source_and_finish(self):
+        self.record['mall_display_finishing']['tone_k']=.36
+        with self.assertRaisesRegex(ValueError,'mall finishing source'):self.run_check()
+
+    def test_mall_module_must_be_in_original_plan(self):
+        self.plan['source_hashes']['car_references/video01/mall_appearance_refinement.py']='0'*64;self._replan()
+        with self.assertRaisesRegex(ValueError,'mall finishing source'):self.run_check()
+
+    def test_mall_step_cannot_bypass_native_input_or_fade_output(self):
+        self.record['mall_display_finishing']['input_sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'mall finishing source'):self.run_check()
+        self.record['mall_display_finishing']['input_sha256']=self.native['composite_sha256']
+        self.record['display_fade_finishing']['input_sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'composite/fade/title'):self.run_check()
+
+    def test_s22_has_explicit_source_bound_method_and_no_mall_grade(self):
+        self._s22_fixture()
+        r=self.run_check()
+        self.assertEqual(r['native_passes']['native_optical_method'],alpha_check.S22_METHOD)
+        self.assertIsNone(r['mall_finishing_step'])
+        self.assertFalse(r['native_image_visual_pass'])
+
+    def test_s22_cannot_relabel_the_s10_method(self):
+        self._s22_fixture()
+        self.declaration['native_optical_method']=alpha_check.METHOD
+        with self.assertRaisesRegex(ValueError,'immutable source plan'):self.run_check()
+
+    def test_s22_cannot_enable_refracting_glass(self):
+        self._s22_fixture(489)
+        self.native['refraction_supported']=True
+        with self.assertRaisesRegex(ValueError,'refraction acceptance'):self.run_check()
+
+    def test_s22_does_not_expand_to_retained_later_frames(self):
+        self._s22_fixture(490)
+        with self.assertRaisesRegex(ValueError,'outside'):self.run_check()
 
 
 if __name__=='__main__':

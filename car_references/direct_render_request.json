@@ -1,14 +1,21 @@
 {
-  "request_id": "v01_co_native_optical_and_reviewed_s21_canaries",
-  "stage": "actor_canary",
+  "request_id": "v01_cp_s10_remaining13_s22_native_tint3",
+  "stage": "actor_motion",
   "frame_count": 623,
   "frames": [
-    204,
-    453,
-    454,
-    456,
-    466,
-    474,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
     475,
     482,
     489
@@ -17,10 +24,10 @@
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 9,
+  "max_parallel": 8,
   "save_blend": true,
-  "chunk_size": 1,
-  "render_timeout_minutes": 35,
+  "chunk_size": 3,
+  "render_timeout_minutes": 55,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -28,54 +35,61 @@
   "chunks": [
     {
       "frames": [
-        204
+        205,
+        206,
+        207
       ],
       "timeout_minutes": 55,
       "frame_reservation_seconds": [
-        1200
-      ]
-    },
-    {
-      "frames": [
-        453
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
+        650,
+        650,
         650
       ]
     },
     {
       "frames": [
-        454
+        208,
+        209,
+        210
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 55,
       "frame_reservation_seconds": [
+        650,
+        650,
         650
       ]
     },
     {
       "frames": [
-        456
+        211,
+        212,
+        213
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 55,
       "frame_reservation_seconds": [
+        650,
+        650,
         650
       ]
     },
     {
       "frames": [
-        466
+        214,
+        215,
+        216
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 55,
       "frame_reservation_seconds": [
+        650,
+        650,
         650
       ]
     },
     {
       "frames": [
-        474
+        217
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 55,
       "frame_reservation_seconds": [
         650
       ]
@@ -84,7 +98,7 @@
       "frames": [
         475
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 55,
       "frame_reservation_seconds": [
         650
       ]
@@ -93,7 +107,7 @@
       "frames": [
         482
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 55,
       "frame_reservation_seconds": [
         650
       ]
@@ -102,19 +116,19 @@
       "frames": [
         489
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 55,
       "frame_reservation_seconds": [
         650
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "One native S10 three-pass optical canary; three S22 strict projection recoveries; three S21 actor canaries after actual ENV review; two missing corrected S20 exposures.",
+    "purpose": "Thirteen missing S10 native frames after preserved204 method still; three explicit S22 native tinted-sheet canaries.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "Preserve every earlier valid producer and original failed-job status. S10 targets/tolerance0.75 unchanged; only constant alpha and original unrefracted native tinted Fresnel sheets supported. S22 keeps two passes and rejects actual foreground unsupported materials; only continuous near-clip/beam proof replaces the false negative-depth projection. S21 source contours/native car/contact clearance unchanged. S20 453 missing and454 obsolete ink are explicitly recovered.",
+  "scope_note": "Preserve originalCO204failed-host label and complete native output; no beauty rerender to repair receipt accounting. S10 remaining205\u2013217 keep source palette0.75 and actual three-pass method. S22 only475/482/489 tests native tint transport through the original rear privacy graph; unknown foreground/refraction/volume and all original contact failures still reject. Existing490\u2013498 untouched.",
   "character_activation": {
     "mode": "V01_CHARACTER_PRODUCTION",
     "gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",

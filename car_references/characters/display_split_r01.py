@@ -6,7 +6,8 @@ retains AgX. The environment pass changes only actor camera-ray visibility.
 The actor pass uses the same camera/geometry with native opaque holdouts.
 The production builder retains its existing environment gate. This module
 cannot create that gate, activate an environment job, or accept visual QA.
-No transmission contract is supplied.
+S10 and the explicit fifteen S22 frames use the separately checked native
+unrefracted thin-sheet method. All other scopes retain opaque-only transport.
 """
 from __future__ import annotations
 import hashlib
@@ -33,7 +34,7 @@ PRODUCTION_SHOTS = {frame: shot for shot, start, end in (
 PRODUCTION_FRAMES = frozenset(PRODUCTION_SHOTS)
 METHOD_SCOPE = 'EXACT_METHOD_STILL'
 PRODUCTION_SCOPE = 'VERIFIED_GATE_PRODUCTION_ACTOR'
-SCALAR_ALPHA_FRAMES = frozenset(range(204,218))
+SCALAR_ALPHA_FRAMES = frozenset((*range(204,218), *range(475,490)))
 PROPERTY = 'car_character_native_display_split_r01'
 SCHEMA = 'CAR_CHARACTER_NATIVE_DISPLAY_SPLIT_R01'
 RAY_FLAGS = ('visible_camera', 'visible_diffuse', 'visible_glossy',
@@ -173,7 +174,7 @@ def _build_under_standard(scene, result, frame, builder, scope):
     finishing = FINISHING
     if production and frame in SCALAR_ALPHA_FRAMES:
         from . import display_alpha_layers_r01 as alpha
-        declaration.update(native_optical_method=alpha.METHOD, transmission_supported=True,
+        declaration.update(native_optical_method=alpha.method_for_frame(frame), transmission_supported=True,
                            native_alpha_layer_helper_sha256=sha(alpha.__file__),
                            snapshot_finishing=alpha.FINISHING)
         finishing = alpha.FINISHING

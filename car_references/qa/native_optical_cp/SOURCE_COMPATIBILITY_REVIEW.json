@@ -1,0 +1,38 @@
+{
+  "schema": "CAR_CP_ORDINARY_ENVIRONMENT_HOST_ONLY_COMPATIBILITY_R01",
+  "previous_gate_file_sha256": "5efbf69744fc64e0cfa5493cb3707c0d752c4615640f67cdbfdbfb5d039937b9",
+  "changed_environment_dependencies": {
+    "car_references/infra/display_split_verification.py": {
+      "before": "fc3b6440bf80e361a087bc2a94122688eab1522971c0af06c11f83ae6da7ce17",
+      "after": "8c32b4164f2ebfddd09d82f02d9a650beec475fa5dc3aa683752e38523490cc9"
+    }
+  },
+  "dependency_count_before": 231,
+  "dependency_count_after": 231,
+  "all623_ordinary_environment_render_paths_unchanged": true,
+  "host_changed_functions": [
+    "verify_pass_files",
+    "verify_record"
+  ],
+  "host_added_functions": [
+    "verify_mall_finishing"
+  ],
+  "all_other_host_function_ASTs_unchanged": true,
+  "ordinary_environment_records_take_unchanged_expected_scope_none_return": true,
+  "builder_camera_geometry_materials_assets_source_palette_tolerances_unchanged": true,
+  "S22_native_transport_scope_extension_has_separate_actor_canary_and_preflight": true,
+  "existing_ENV_review_decisions_and_CN_S21_revision_limits_retained": true,
+  "source_scope_evidence": {
+    "file": "car_references/qa/native_optical_cp/S22_SCOPE_SOURCE_EVIDENCE.json",
+    "sha256": "6d59799860a75055a0d46809021dfc525043aff0f2308cb8d96470ed239c6149"
+  },
+  "actual_native_CO204_host_evidence": {
+    "file": "car_references/qa/native_optical_cp/CO204_INDEPENDENT_CORRECTED_HOST_CHECK.json",
+    "sha256": "52a6f54bd7cb134a35564d912fcb27191e9820a9dd804980604f64ce5ce87827"
+  },
+  "tests": {
+    "file": "car_references/qa/native_optical_cp/HOST_CHECK_RESULTS.json",
+    "sha256": "5f6f25fef0ef979e296c7e9e09e69be7fbdb93c738a10b22a4d02c5e0c925502"
+  },
+  "new_quality_or_motion_acceptance_granted": false
+}

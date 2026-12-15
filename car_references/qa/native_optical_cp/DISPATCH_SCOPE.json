@@ -1,0 +1,62 @@
+{
+  "schema": "CAR_CP_NATIVE_OPTICAL_RECOVERY_R01",
+  "activation": {
+    "mode": "V01_CHARACTER_PRODUCTION",
+    "environment_gate": "PASS",
+    "environment_gate_id": "V01_ENVIRONMENT_BASE_BN_REVIEWED_20261215",
+    "environment_gate_file": "car_references/qa/environment_base_bn/V01_ENVIRONMENT_GATE.json",
+    "environment_gate_sha256": "5f34ea2e1c367a6bc14bcc3549137839f02343c226efa45366b03a5740f3e3ed",
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "validated_environment_dependencies": 231,
+    "acceptance_origin": "RECORDED_ACTUAL_REVIEW_NOT_INFERRED_FROM_RENDER_SUCCESS"
+  },
+  "direct_frames": [
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    475,
+    482,
+    489
+  ],
+  "direct_jobs": 8,
+  "build_only_frames": [
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489
+  ],
+  "build_jobs": 3,
+  "source_modules": {
+    "car_references/infra/display_split_verification.py": "8c32b4164f2ebfddd09d82f02d9a650beec475fa5dc3aa683752e38523490cc9",
+    "car_references/characters/display_alpha_layers_r01.py": "0c8058e93b966f5418ff4ccc50df2f1aafe4ca87bcb0383afa90d67f24aa2c0f",
+    "car_references/characters/display_alpha_verification_r01.py": "231c3faa03a83161694d724f4ed992a800dc4dfca4380bbd421d843f4e05e514",
+    "car_references/characters/display_split_r01.py": "6d31b8383a0c3bf3eceb71a81a854eaa742860daf82ca9a02587d0f65a217a23",
+    "car_references/characters/test_display_alpha_verification_r01.py": "e6a28814f316fc785e1fe6fa116660ec767ee8e339191b7d9473a30b3d47c592"
+  },
+  "retained204_run": 49545596941,
+  "retained204_original_status": "FAILED_PARTIAL_OUTPUT_PRESERVED",
+  "source_palette_tolerance_8bit": 0.75,
+  "native_render_count_per_requested_frame": 3,
+  "image_motion_or_final_QA_pass": false
+}
