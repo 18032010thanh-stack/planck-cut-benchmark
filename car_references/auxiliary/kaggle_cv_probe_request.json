@@ -1,0 +1,32 @@
+{
+  "schema": "CAR_PRIVATE_KAGGLE_CV_PROBE_REQUEST_V1",
+  "action": "launch",
+  "launch_run_id": null,
+  "probe": {
+    "id": "car-cv-utility-r01",
+    "purpose": "PRIVATE_SYNTHETIC_CV_UTILITY_MICROBENCHMARK_NOT_PRODUCTION_RENDER",
+    "accelerator": "NvidiaTeslaT4",
+    "kernel_timeout_seconds": 120,
+    "cpu_threads": 2,
+    "warmups": 2,
+    "repeats": 5,
+    "absolute_error_limit": 0.0001,
+    "cases": [
+      {
+        "batch": 4,
+        "height": 640,
+        "width": 360
+      },
+      {
+        "batch": 2,
+        "height": 1280,
+        "width": 720
+      }
+    ],
+    "is_private": true,
+    "enable_internet": false,
+    "source_media_uploaded": false,
+    "ai_generation": false,
+    "production_speed_claim": false
+  }
+}

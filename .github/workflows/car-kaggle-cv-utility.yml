@@ -1,0 +1,67 @@
+name: Car private Kaggle CV utility
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Private utility action; collect never waits for completion
+        required: true
+        default: prepare
+        type: choice
+        options: [prepare, launch, collect]
+      launch_run_id:
+        description: Exact successful launch workflow run ID for collection
+        required: false
+        type: string
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths:
+      - car_references/auxiliary/kaggle_cv_probe_request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: car-kaggle-cv-utility-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  optional_private_utility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resolve one bounded action
+        id: scope
+        env:
+          CAR_KAGGLE_ACTION: ${{ inputs.action }}
+          CAR_KAGGLE_LAUNCH_RUN_ID: ${{ inputs.launch_run_id }}
+        run: >-
+          python3 car_references/auxiliary/kaggle_cv_probe.py resolve
+          --action "$CAR_KAGGLE_ACTION"
+          --launch-run-id "$CAR_KAGGLE_LAUNCH_RUN_ID"
+      - name: Fetch the exact prior launch receipt
+        if: steps.scope.outputs.action == 'collect'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: car-kaggle-cv-launch-${{ steps.scope.outputs.launch_run_id }}
+          path: kaggle_cv_launch
+          run-id: ${{ steps.scope.outputs.launch_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Execute private launch or single collection check
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          CAR_KAGGLE_ACTION: ${{ steps.scope.outputs.action }}
+          CAR_KAGGLE_LAUNCH_RUN_ID: ${{ steps.scope.outputs.launch_run_id }}
+        run: >-
+          python3 car_references/auxiliary/kaggle_cv_probe.py run
+          --action "$CAR_KAGGLE_ACTION"
+          --launch-run-id "$CAR_KAGGLE_LAUNCH_RUN_ID"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-kaggle-cv-${{ steps.scope.outputs.action || 'invalid' }}-${{ github.run_id }}
+          path: kaggle_cv_probe/evidence
+          if-no-files-found: warn
+          retention-days: 30
