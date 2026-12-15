@@ -118,8 +118,8 @@ EXPOSURES=[
 (321,'low',201,297,53),(324,'pull',92,267,-35),
 (326,'rear',114,260,27),(329,'pull',22,285,55),
 (331,'rear',291,412,198),(334,'pull',28,273,49),
-(337,'beam',101,163,59),(338,'low',112,126,49),
-(340,'beam',134,160,50),(342,'beam',105,161,42),
+(337,'beam',101,177,59),(338,'low',112,126,49),
+(340,'beam',134,175,50),(342,'beam',105,175,42),
 (345,'high',112,281,36),(348,'low',118,263,28),
 (351,'high',141,260,-29),(353,'low',88,272,33),
 (356,'pull',80,267,37),(358,'high',93,261,31),
@@ -134,7 +134,7 @@ def construction(f):
     if kind=='car': cut='M0 0 H270 V480 H44 L39 318 L31 285 L0 284Z'
     elif 284<=f<=285: cut='M0 0 H270 V250 L0 262Z'
     elif f in (294,295): cut='M0 0 H270 V250 L0 260Z'
-    elif kind=='beam': cut='M0 0 H270 V126 H0Z M0 145 H270 V480 H0Z'
+    elif kind=='beam': cut='M0 0 H270 V143 H0Z M0 159 H270 V480 H0Z'
     elif f in (310,311): cut='M0 0 H270 V262 H0Z'
     if cut:
         out.append(f'<defs><clipPath id="edge{f}"><path d="{cut}"/></clipPath></defs><g clip-path="url(#edge{f})">')
