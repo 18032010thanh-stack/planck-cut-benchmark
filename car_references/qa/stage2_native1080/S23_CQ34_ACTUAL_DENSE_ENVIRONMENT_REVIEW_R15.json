@@ -1,0 +1,81 @@
+{
+  "schema": "CAR_V01_S23_CQ34_ACTUAL_DENSE_ENVIRONMENT_REVIEW_R15",
+  "original_run_id": 49590435349,
+  "original_commit": "48dd9271c91ef6b5cff5e3c6a25925fe996f48df",
+  "plan_id": "67231eaf253984f4b3b9cf564e74c6e21e9db962c3bd5e7277d2cda05bc62b75",
+  "native_video_sha256": "3177f14b8b691b048890f4a32e244a0a08a7107d512228f505d6b77bd09235c5",
+  "comparison_video_sha256": "6cc526e6c5a20b307d50d76de822a172da33714250a38719d07d1bc91ccc012f",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "frames_actually_viewed_with_exact_source": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533
+  ],
+  "video_tool_fps": 24,
+  "all_cursor_pages_exhausted": true,
+  "native_profile": [
+    720,
+    1280,
+    32,
+    24
+  ],
+  "native_scope": "Environment only; actors intentionally notactivated",
+  "image_review": {
+    "status": "PASS_FOR_S23_ENVIRONMENT_SCOPE",
+    "findings": [
+      "Vehicle retains coherent body/wheel silhouette throughout the departure, turn and traffic pass. No disappearing environment component or new blocking ground-placement defect seen.",
+      "Retained P2 differences: car paint/reflections, facade andcurbdetails, smoke densityandforegroundextent, trafficprojection/occlusiontiming. No pixel-identityclaim."
+    ]
+  },
+  "motion_contact_review": {
+    "status": "PASS_FOR_S23_ENVIRONMENT_SCOPE",
+    "findings": [
+      "All34 adjacent frames viewed: vehicledeparture, yawchange, roadcrossing anddistantleftwardtravel follow the source actionsequence.",
+      "All6producerboundaries504/505,509/510,514/515,519/520,524/525,529/530 are visually continuous; no posejump, wheel disappearance ortrail reset seen.",
+      "Visible wheel/road relationship and evolving smoke remain coherent; thisisvisualreview and does notinvent a newall-meshcollisionproof."
+    ]
+  },
+  "complete_scoped_sequence_review": {
+    "status": "PASS_FOR_S23_ENVIRONMENT_SCOPE",
+    "findings": [
+      "Exact34/34 nativePNG hashes, sevenoriginaljobreceipts andimmutableplan verified; actual24fpsclipduration34/24seconds.",
+      "Firstthroughlastscope wasviewed withcorresponding reference. Actor integration, fullfilm continuity and audioremainopen."
+    ]
+  },
+  "decision": "ACTIVATE_S23_ACTOR_NATIVE1080_CANARIES",
+  "full_video_final_pass": false,
+  "new_actor_image_pass": false,
+  "new_actor_motion_pass": false,
+  "whole_video_QA_rounds": 0
+}

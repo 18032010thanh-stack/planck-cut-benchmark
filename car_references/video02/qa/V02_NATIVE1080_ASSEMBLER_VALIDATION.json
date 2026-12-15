@@ -1,0 +1,128 @@
+{
+  "schema": "CAR_V02_NATIVE1080_ASSEMBLER_BOUNDED_VALIDATION_R01",
+  "checks": [
+    {
+      "case": "REAL_NATIVE1080_F126",
+      "status": "PASS",
+      "record_sha256": "7ecc86718873d844360165af04608621d3544664e455708a8a9bba07cf2487e4",
+      "png_sha256": "7c94e7569e59b6d8d3601f1e10246159b5cb0af708507c7acf417a1ce852fd95",
+      "request_binding": {
+        "path": "car_references/video02/driver_canary_request.json",
+        "sha256": "868cdc2e61bc46c6b67e85e6063823965ef263ef6abf0b901c46b0d966515317",
+        "chunk_request_sha256": "3bb7c2211c6847a9a8d5659dab27f726ee483b5235afe74892d91b798a00d72b",
+        "binding": "EXACT_F126_HISTORICAL_RUNNER_SECOND_REQUEST"
+      },
+      "original_quality_flags": {
+        "source_registration_reviewed": false,
+        "environment_gate_pass": false,
+        "production_actors": false,
+        "visual_review_complete": false,
+        "motion_contact_review_complete": false,
+        "complete_sequence_review_complete": false,
+        "final_video_pass": false
+      },
+      "producer_run_attempt": null,
+      "constructed_roles": [
+        "driver_anime"
+      ]
+    },
+    {
+      "case": "REAL_NATIVE1080_F156",
+      "status": "PASS",
+      "record_sha256": "2b0d24b97b7e78ac435207b3a81f3216303503ef64ff102ad204b4adfbe4b010",
+      "png_sha256": "7c45516898117f7cf691b2e1de733a75f08acc21e249d0e9637a4b13f76bff56",
+      "request_binding": {
+        "path": "car_references/video02/passenger_s07_request_r01.json",
+        "sha256": "b6ab4953e7ac8e4457d463bd44f1e86f54aa7fac33dee3508ed3794422bfb379",
+        "chunk_request_sha256": "b6ab4953e7ac8e4457d463bd44f1e86f54aa7fac33dee3508ed3794422bfb379",
+        "binding": "EXACT_REQUEST_HASH"
+      },
+      "original_quality_flags": {
+        "source_registration_reviewed": false,
+        "environment_gate_pass": false,
+        "production_actors": false,
+        "visual_review_complete": false,
+        "motion_contact_review_complete": false,
+        "complete_sequence_review_complete": false,
+        "final_video_pass": false
+      },
+      "producer_run_attempt": null,
+      "constructed_roles": [
+        "passenger_red_hoodie"
+      ]
+    },
+    {
+      "case": "REAL_720_PRODUCER_REJECTED",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Only actual native1080 pinned Cycles/OIDN frames are admitted; no720 upscale"
+    },
+    {
+      "case": "DUPLICATE_SELECTED_FRAME",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Frame list is empty, duplicated or outside V02"
+    },
+    {
+      "case": "FULL1086_MISSING_LAST_FRAME",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Full V02 requires every exact frame0..1085"
+    },
+    {
+      "case": "SINGLE_DRIVER_CANNOT_SATISFY_TWO_ROLES",
+      "status": "EXPECTED_REJECTION",
+      "reason": "One native actor cannot satisfy other required shot roles"
+    },
+    {
+      "case": "CORRUPTED_ACTUAL_PNG_CRC",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Native PNG CRC differs"
+    },
+    {
+      "case": "WRONG_SOURCE_WITH_CONSISTENT_RECORD_HASHES",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Native source/executor/frame identity differs"
+    },
+    {
+      "case": "REAL_F126_DEDUPLICATED_SOURCE_BUNDLE_ROUNDTRIP",
+      "status": "PASS",
+      "scope": "LOCAL_CHAIN_TEST_NOT_GITHUB_ASSEMBLY",
+      "chain": {
+        "native_frames": 1,
+        "source_groups": 1,
+        "native_frame_set_sha256": "63959da46e8ab4cc0c6b40d51ac2f1951937a5aeef3dc2d7c94a1e8d21fa8e78",
+        "native_pngs_rechecked_locally": false,
+        "scope": "ORIGINAL_RECORD_AND_SOURCE_CHAIN_WITH_PRIOR_GITHUB_PNG_VERIFICATION"
+      }
+    },
+    {
+      "case": "SHOT_CANNOT_RECEIVE_FULL1086_PRIVATE_AUDIO",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Private full-film audio requires an exact complete native1086 technical intermediate"
+    },
+    {
+      "case": "ACTUAL_F126_ONE_FRAME_ENCODE_GRID",
+      "status": "PASS",
+      "native_dimensions": [
+        1080,
+        1920
+      ],
+      "frames": 1,
+      "fps": 24
+    },
+    {
+      "case": "ENCODED_TIMELINE_MISSING_SECOND_FRAME",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Encoded native1080 timeline differs"
+    }
+  ],
+  "all_checks_passed": true,
+  "new_blender_renders": 0,
+  "github_assembly_run_claimed": false,
+  "full1086_movie_created": false,
+  "private_audio_mux_run": false,
+  "final_video_pass": false,
+  "code_sha256": {
+    "assemble_native1080.py": "94f96a0788fe4ac9a4574de4fa33c2b8338f9857d3d9a32dea0265655a3490b2",
+    "finish_native1080_private_audio.py": "243bc4f3da41f7e331b74de1b454612730ca489a100cd92c6110ee744d166b83",
+    "native1080_legacy_f126_binding.json": "6c2f8c2c9213f6d20f99fb98513540f9a88a07b6e9dcf81f754f611c639f2085"
+  }
+}

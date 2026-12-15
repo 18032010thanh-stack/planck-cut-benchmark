@@ -72,6 +72,9 @@ def main(argv=None):
                      'art/v02_driver_pedal_r01.py','art/V02_DRIVER_PEDAL_TRACKS_R01.json']:
             relative='car_references/video02/'+name
             context['input_sha256'][relative]=sha256_file(args.project_root/relative)
+    if context['layout'].get('native_vehicle_action'):
+        relative='car_references/video02/native_vehicle_action_r01.py'
+        context['input_sha256'][relative]=sha256_file(args.project_root/relative)
     if context['layout'].get('native_typography'):
         for name in ['LuckiestGuy-Regular.ttf','LuckiestGuy-LICENSE.txt','Montserrat_700Bold.ttf','Montserrat-OFL.txt']:
             relative='car_references/video02/fonts/'+name
@@ -141,6 +144,9 @@ def main(argv=None):
         if gpu_devices:
             scene.cycles.device='GPU'
             receipt['actual_blender_cuda_devices']=gpu_devices
+        if scene.get('v02_native_action_receipt_json'):
+            receipt['native_action']=json.loads(scene['v02_native_action_receipt_json'])
+            receipt['purpose']='V02_NATIVE_VEHICLE_ACTION_CANARY'
         if scene.get('v02_native_actor_receipt_json'):
             receipt['purpose'] = ('V02_INTEGRATED_PEDAL_ACTION_CANARY' if context['layout'].get('native_pedal_action') else 'V02_INTEGRATED_PASSENGER_ENTRY_CANARY' if context['layout'].get('native_passenger_entry') else 'V02_INTEGRATED_PASSENGER_WEBBING_CANARY' if context['layout'].get('native_passenger_s07') else 'V02_INTEGRATED_DRIVER_PROP_CANARY' if (context['layout'].get('native_driver_phone_cup') or context['layout'].get('native_driver_s05')) else 'V02_INTEGRATED_OPENING_CALLER_CANARY')
             receipt['native_actor'] = json.loads(scene['v02_native_actor_receipt_json'])

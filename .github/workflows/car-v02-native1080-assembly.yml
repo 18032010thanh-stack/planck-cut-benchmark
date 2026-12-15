@@ -1,0 +1,62 @@
+name: Car V02 preserved native1080 shot assembly
+on:
+  workflow_dispatch:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/video02/qa/native1080_assembly_dispatch.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: car-v02-native1080-assembly-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - id: S05
+            selection: car_references/video02/qa/V02_S05_ALL25_NATIVE1080_SELECTION.json
+            sha256: dd81a2c67e9c4c11613c5fc4aab9c0486e7717fe1c9736edfb64895fd5443018
+          - id: S07
+            selection: car_references/video02/qa/V02_S07_ALL25_NATIVE1080_SELECTION.json
+            sha256: cde6cb26fad9ae90f5b0ca7ce10960e00782c3a8b8673199df004138fef945c4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Provide media tools if needed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Verify original native pixels and immutable producer evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m car_references.video02.qa.assemble_native1080 \
+            --selection "${{ matrix.selection }}" \
+            --expected-sha256 "${{ matrix.sha256 }}" \
+            --output "v02_native1080_delivery/${{ matrix.id }}" \
+            --work "${{ runner.temp }}/v02-native1080-${{ matrix.id }}" \
+            2>&1 | tee "v02_assembly_${{ matrix.id }}.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-v02-native1080-${{ github.run_id }}-${{ matrix.id }}
+          path: |
+            v02_native1080_delivery/${{ matrix.id }}/*
+            v02_assembly_${{ matrix.id }}.log
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0

@@ -1,0 +1,45 @@
+{
+  "schema": "V02_S08_INTEGRATION_R01",
+  "canary_frames": [
+    175,
+    184,
+    193
+  ],
+  "sequence_frames": [
+    175,
+    193
+  ],
+  "new_files": [
+    {
+      "path": "car_references/video02/native_vehicle_action_r01.py",
+      "bytes": 5693,
+      "sha256": "603acba197afe0db4f751e51494c12808d0766257a55cd81ee144848e6d3a81b"
+    },
+    {
+      "path": "car_references/video02/run_wheel_action_r01.py",
+      "bytes": 4721,
+      "sha256": "4ced6bf0480c854e96d009e5b4a94e4297e59354763e14ff22df485c8adcc5c6"
+    },
+    {
+      "path": "car_references/video02/wheel_action_layouts_r01.json",
+      "bytes": 82337,
+      "sha256": "dbd4839170e3be29e42c212b0dc1f87ed1a5495b7f5fc5c6486d462fdf27caf3"
+    },
+    {
+      "path": "car_references/video02/wheel_action_request_r01.json",
+      "bytes": 1029,
+      "sha256": "6cafa9dae1110251f2beb5d06b3754feff17e58b9944bb68ff0d1253f2e84b80"
+    },
+    {
+      "path": "car_references/video02/wheel_action_dispatch_r01.json",
+      "bytes": 473,
+      "sha256": "5e8f31092df567aa00a53c29d7e1d7e36660336e3a232596b69ea910ca83d89c"
+    }
+  ],
+  "hook_patch": "/tmp/car_v02/integration_s08/V02_WHEEL_INTEGRATION_R01.patch",
+  "workflow_template": "/tmp/car_v02/integration_s08/car-v02-wheel-native.yml",
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "geometry_probe_pending": false,
+  "geometry_proof": "/tmp/car_v02/integration_s08/S08_NATIVE_GEOMETRY_R01.json"
+}

@@ -1,0 +1,632 @@
+{
+  "schema": "V02_S08_NATIVE_GEOMETRY_PROBE_R01",
+  "actual_blender_version": "4.3.2",
+  "executor": "LOCAL_GEOMETRY_ONLY_UNPINNED_DEBIAN_BUILD",
+  "elapsed_seconds": 82.31595215400012,
+  "frames": [
+    {
+      "frame": 175,
+      "imported": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "instance": "V02 pink sedan",
+          "mesh_objects": 22,
+          "uniform_scale": 0.17620636191439934,
+          "original_bounds": [
+            [
+              -12.903882026672363,
+              -5.672781944274902,
+              -3.668037176132202
+            ],
+            [
+              14.109898567199707,
+              5.672781944274902,
+              4.240867614746094
+            ]
+          ],
+          "sha256": "3a07ba2144901fd0a4c7fd3bab9c93c10963e85c543ccaeef57ed7361a529f63",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "work_emotion_rim",
+          "instance": "V02 licensed rear wheel",
+          "mesh_objects": 6,
+          "uniform_scale": 1.0133503000176958,
+          "original_bounds": [
+            [
+              -0.23881179094314575,
+              -0.043092839419841766,
+              -0.23874497413635254
+            ],
+            [
+              0.23881180584430695,
+              0.19396057724952698,
+              0.23897533118724823
+            ]
+          ],
+          "sha256": "e93ea78e6f3bbb7746ed69d3367f711ce9b70d1870f3ca459d81b84f749bd84a",
+          "source_match_accepted": false
+        }
+      ],
+      "native_geometry": [
+        {
+          "adaptation": "MARK_II_NATIVE_WHEELS_AND_CABIN_R01",
+          "stock_wheels_and_seats_hidden": true,
+          "body_asset_preserved": true,
+          "cabin_created": false,
+          "accepted_visual_match": false
+        },
+        {
+          "instance": "V02 licensed rear wheel",
+          "licensed_asset_id": "work_emotion_rim",
+          "licensed_asset_sha256": "e93ea78e6f3bbb7746ed69d3367f711ce9b70d1870f3ca459d81b84f749bd84a",
+          "replaced_candidate_objects": [
+            "V02 rear -1 outer rim",
+            "V02 rear -1 inner rim",
+            "V02 rear -1 hub",
+            "V02 rear -1 sculpted spoke 0",
+            "V02 rear -1 sculpted spoke 1",
+            "V02 rear -1 sculpted spoke 2",
+            "V02 rear -1 sculpted spoke 3",
+            "V02 rear -1 sculpted spoke 4",
+            "V02 rear -1 sculpted spoke 5",
+            "V02 rear -1 sculpted spoke 6",
+            "V02 rear -1 sculpted spoke 7",
+            "V02 rear -1 sculpted spoke 8",
+            "V02 rear -1 sculpted spoke 9",
+            "V02 rear -1 lug 0",
+            "V02 rear -1 lug 1",
+            "V02 rear -1 lug 2",
+            "V02 rear -1 lug 3",
+            "V02 rear -1 lug 4"
+          ],
+          "tire_camera_light_unchanged": true,
+          "brake_depth_registered_behind_licensed_hub": true,
+          "native_meshes": 6,
+          "axial_scale": 0.68,
+          "replaced_stock_hub_surfaces": [
+            {
+              "object": "Object_3",
+              "vertices_before": 1344,
+              "removed_vertices": 121,
+              "complete_disconnected_component_bounds": [
+                [
+                  [
+                    -0.8182150721549988,
+                    -1.3694196939468384,
+                    0.1971600502729416
+                  ],
+                  [
+                    -0.8182149529457092,
+                    -1.115578293800354,
+                    0.4510013461112976
+                  ]
+                ],
+                [
+                  [
+                    -0.8182150721549988,
+                    -1.3694196939468384,
+                    0.1971600353717804
+                  ],
+                  [
+                    -0.7726604342460632,
+                    -1.115578293800354,
+                    0.4510013461112976
+                  ]
+                ],
+                [
+                  [
+                    -0.7726605534553528,
+                    -1.3694196939468384,
+                    0.1971600353717804
+                  ],
+                  [
+                    -0.7726604342460632,
+                    -1.115578293800354,
+                    0.4510013461112976
+                  ]
+                ]
+              ],
+              "reason": "Replaced stock hub/dust disc occludes licensed concave spokes"
+            },
+            {
+              "object": "Object_11",
+              "vertices_before": 340,
+              "removed_vertices": 25,
+              "complete_disconnected_component_bounds": [
+                [
+                  [
+                    -0.8576499223709106,
+                    -1.3117340803146362,
+                    0.25484564900398254
+                  ],
+                  [
+                    -0.8576498627662659,
+                    -1.173263669013977,
+                    0.39331597089767456
+                  ]
+                ]
+              ],
+              "reason": "Replaced stock hub/dust disc occludes licensed concave spokes"
+            }
+          ],
+          "outer_lip_x_m": -0.905,
+          "source_fit_accepted": false
+        }
+      ],
+      "native_action": {
+        "schema": "CAR_V02_NATIVE_VEHICLE_ACTION_R01",
+        "shot_id": "V02_S08",
+        "frame": 175,
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "car_root": "V02 physical pink sedan action root",
+        "actual_licensed_car_meshes": 22,
+        "actual_licensed_rim_meshes": 6,
+        "rotating_objects": [
+          "V02 licensed rear wheel",
+          "V02 rear -1 tire",
+          "V02 rear -1 brake rotor",
+          "V02 rear -1 rotor bore 0",
+          "V02 rear -1 rotor bore 1",
+          "V02 rear -1 rotor bore 2",
+          "V02 rear -1 rotor bore 3",
+          "V02 rear -1 rotor bore 4",
+          "V02 rear -1 rotor bore 5",
+          "V02 rear -1 rotor bore 6",
+          "V02 rear -1 rotor bore 7",
+          "V02 rear -1 rotor bore 8",
+          "V02 rear -1 rotor bore 9",
+          "V02 rear -1 rotor bore 10",
+          "V02 rear -1 rotor bore 11",
+          "V02 rear -1 rotor bore 12",
+          "V02 rear -1 rotor bore 13",
+          "V02 rear -1 rotor bore 14",
+          "V02 rear -1 rotor bore 15",
+          "V02 rear -1 rotor bore 16",
+          "V02 rear -1 rotor bore 17",
+          "V02 rear -1 rotor bore 18",
+          "V02 rear -1 rotor bore 19"
+        ],
+        "caliper_fixed_to_car": true,
+        "wheel_hub_before_car_motion_m": [
+          -0.83,
+          -1.265,
+          0.324
+        ],
+        "wheel_degrees": 0.0,
+        "forward_distance_m": 0.0,
+        "actual_tyre_bottom_z_m": 0.0,
+        "angular_velocity_is_reconstruction_from_aliased_source": true,
+        "native_transform_keys_for_shutter": [
+          174,
+          175,
+          176
+        ],
+        "actual_motion_blur": true,
+        "motion_blur_shutter_frames": 0.25,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "images_rendered": 0
+    },
+    {
+      "frame": 184,
+      "imported": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "instance": "V02 pink sedan",
+          "mesh_objects": 22,
+          "uniform_scale": 0.17620636191439934,
+          "original_bounds": [
+            [
+              -12.903882026672363,
+              -5.672781944274902,
+              -3.668037176132202
+            ],
+            [
+              14.109898567199707,
+              5.672781944274902,
+              4.240867614746094
+            ]
+          ],
+          "sha256": "3a07ba2144901fd0a4c7fd3bab9c93c10963e85c543ccaeef57ed7361a529f63",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "work_emotion_rim",
+          "instance": "V02 licensed rear wheel",
+          "mesh_objects": 6,
+          "uniform_scale": 1.0133503000176958,
+          "original_bounds": [
+            [
+              -0.23881179094314575,
+              -0.043092839419841766,
+              -0.23874497413635254
+            ],
+            [
+              0.23881180584430695,
+              0.19396057724952698,
+              0.23897533118724823
+            ]
+          ],
+          "sha256": "e93ea78e6f3bbb7746ed69d3367f711ce9b70d1870f3ca459d81b84f749bd84a",
+          "source_match_accepted": false
+        }
+      ],
+      "native_geometry": [
+        {
+          "adaptation": "MARK_II_NATIVE_WHEELS_AND_CABIN_R01",
+          "stock_wheels_and_seats_hidden": true,
+          "body_asset_preserved": true,
+          "cabin_created": false,
+          "accepted_visual_match": false
+        },
+        {
+          "instance": "V02 licensed rear wheel",
+          "licensed_asset_id": "work_emotion_rim",
+          "licensed_asset_sha256": "e93ea78e6f3bbb7746ed69d3367f711ce9b70d1870f3ca459d81b84f749bd84a",
+          "replaced_candidate_objects": [
+            "V02 rear -1 outer rim",
+            "V02 rear -1 inner rim",
+            "V02 rear -1 hub",
+            "V02 rear -1 sculpted spoke 0",
+            "V02 rear -1 sculpted spoke 1",
+            "V02 rear -1 sculpted spoke 2",
+            "V02 rear -1 sculpted spoke 3",
+            "V02 rear -1 sculpted spoke 4",
+            "V02 rear -1 sculpted spoke 5",
+            "V02 rear -1 sculpted spoke 6",
+            "V02 rear -1 sculpted spoke 7",
+            "V02 rear -1 sculpted spoke 8",
+            "V02 rear -1 sculpted spoke 9",
+            "V02 rear -1 lug 0",
+            "V02 rear -1 lug 1",
+            "V02 rear -1 lug 2",
+            "V02 rear -1 lug 3",
+            "V02 rear -1 lug 4"
+          ],
+          "tire_camera_light_unchanged": true,
+          "brake_depth_registered_behind_licensed_hub": true,
+          "native_meshes": 6,
+          "axial_scale": 0.68,
+          "replaced_stock_hub_surfaces": [
+            {
+              "object": "Object_3",
+              "vertices_before": 1344,
+              "removed_vertices": 121,
+              "complete_disconnected_component_bounds": [
+                [
+                  [
+                    -0.8182150721549988,
+                    -1.3694196939468384,
+                    0.1971600502729416
+                  ],
+                  [
+                    -0.8182149529457092,
+                    -1.115578293800354,
+                    0.4510013461112976
+                  ]
+                ],
+                [
+                  [
+                    -0.8182150721549988,
+                    -1.3694196939468384,
+                    0.1971600353717804
+                  ],
+                  [
+                    -0.7726604342460632,
+                    -1.115578293800354,
+                    0.4510013461112976
+                  ]
+                ],
+                [
+                  [
+                    -0.7726605534553528,
+                    -1.3694196939468384,
+                    0.1971600353717804
+                  ],
+                  [
+                    -0.7726604342460632,
+                    -1.115578293800354,
+                    0.4510013461112976
+                  ]
+                ]
+              ],
+              "reason": "Replaced stock hub/dust disc occludes licensed concave spokes"
+            },
+            {
+              "object": "Object_11",
+              "vertices_before": 340,
+              "removed_vertices": 25,
+              "complete_disconnected_component_bounds": [
+                [
+                  [
+                    -0.8576499223709106,
+                    -1.3117340803146362,
+                    0.25484564900398254
+                  ],
+                  [
+                    -0.8576498627662659,
+                    -1.173263669013977,
+                    0.39331597089767456
+                  ]
+                ]
+              ],
+              "reason": "Replaced stock hub/dust disc occludes licensed concave spokes"
+            }
+          ],
+          "outer_lip_x_m": -0.905,
+          "source_fit_accepted": false
+        }
+      ],
+      "native_action": {
+        "schema": "CAR_V02_NATIVE_VEHICLE_ACTION_R01",
+        "shot_id": "V02_S08",
+        "frame": 184,
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "car_root": "V02 physical pink sedan action root",
+        "actual_licensed_car_meshes": 22,
+        "actual_licensed_rim_meshes": 6,
+        "rotating_objects": [
+          "V02 licensed rear wheel",
+          "V02 rear -1 tire",
+          "V02 rear -1 brake rotor",
+          "V02 rear -1 rotor bore 0",
+          "V02 rear -1 rotor bore 1",
+          "V02 rear -1 rotor bore 2",
+          "V02 rear -1 rotor bore 3",
+          "V02 rear -1 rotor bore 4",
+          "V02 rear -1 rotor bore 5",
+          "V02 rear -1 rotor bore 6",
+          "V02 rear -1 rotor bore 7",
+          "V02 rear -1 rotor bore 8",
+          "V02 rear -1 rotor bore 9",
+          "V02 rear -1 rotor bore 10",
+          "V02 rear -1 rotor bore 11",
+          "V02 rear -1 rotor bore 12",
+          "V02 rear -1 rotor bore 13",
+          "V02 rear -1 rotor bore 14",
+          "V02 rear -1 rotor bore 15",
+          "V02 rear -1 rotor bore 16",
+          "V02 rear -1 rotor bore 17",
+          "V02 rear -1 rotor bore 18",
+          "V02 rear -1 rotor bore 19"
+        ],
+        "caliper_fixed_to_car": true,
+        "wheel_hub_before_car_motion_m": [
+          -0.83,
+          -1.265,
+          0.324
+        ],
+        "wheel_degrees": 330.0,
+        "forward_distance_m": 0.022,
+        "actual_tyre_bottom_z_m": 0.0001734718680381775,
+        "angular_velocity_is_reconstruction_from_aliased_source": true,
+        "native_transform_keys_for_shutter": [
+          183,
+          184,
+          185
+        ],
+        "actual_motion_blur": true,
+        "motion_blur_shutter_frames": 0.25,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "images_rendered": 0
+    },
+    {
+      "frame": 193,
+      "imported": [
+        {
+          "asset_id": "mark_ii_jzx100",
+          "instance": "V02 pink sedan",
+          "mesh_objects": 22,
+          "uniform_scale": 0.17620636191439934,
+          "original_bounds": [
+            [
+              -12.903882026672363,
+              -5.672781944274902,
+              -3.668037176132202
+            ],
+            [
+              14.109898567199707,
+              5.672781944274902,
+              4.240867614746094
+            ]
+          ],
+          "sha256": "3a07ba2144901fd0a4c7fd3bab9c93c10963e85c543ccaeef57ed7361a529f63",
+          "source_match_accepted": false
+        },
+        {
+          "asset_id": "work_emotion_rim",
+          "instance": "V02 licensed rear wheel",
+          "mesh_objects": 6,
+          "uniform_scale": 1.0133503000176958,
+          "original_bounds": [
+            [
+              -0.23881179094314575,
+              -0.043092839419841766,
+              -0.23874497413635254
+            ],
+            [
+              0.23881180584430695,
+              0.19396057724952698,
+              0.23897533118724823
+            ]
+          ],
+          "sha256": "e93ea78e6f3bbb7746ed69d3367f711ce9b70d1870f3ca459d81b84f749bd84a",
+          "source_match_accepted": false
+        }
+      ],
+      "native_geometry": [
+        {
+          "adaptation": "MARK_II_NATIVE_WHEELS_AND_CABIN_R01",
+          "stock_wheels_and_seats_hidden": true,
+          "body_asset_preserved": true,
+          "cabin_created": false,
+          "accepted_visual_match": false
+        },
+        {
+          "instance": "V02 licensed rear wheel",
+          "licensed_asset_id": "work_emotion_rim",
+          "licensed_asset_sha256": "e93ea78e6f3bbb7746ed69d3367f711ce9b70d1870f3ca459d81b84f749bd84a",
+          "replaced_candidate_objects": [
+            "V02 rear -1 outer rim",
+            "V02 rear -1 inner rim",
+            "V02 rear -1 hub",
+            "V02 rear -1 sculpted spoke 0",
+            "V02 rear -1 sculpted spoke 1",
+            "V02 rear -1 sculpted spoke 2",
+            "V02 rear -1 sculpted spoke 3",
+            "V02 rear -1 sculpted spoke 4",
+            "V02 rear -1 sculpted spoke 5",
+            "V02 rear -1 sculpted spoke 6",
+            "V02 rear -1 sculpted spoke 7",
+            "V02 rear -1 sculpted spoke 8",
+            "V02 rear -1 sculpted spoke 9",
+            "V02 rear -1 lug 0",
+            "V02 rear -1 lug 1",
+            "V02 rear -1 lug 2",
+            "V02 rear -1 lug 3",
+            "V02 rear -1 lug 4"
+          ],
+          "tire_camera_light_unchanged": true,
+          "brake_depth_registered_behind_licensed_hub": true,
+          "native_meshes": 6,
+          "axial_scale": 0.68,
+          "replaced_stock_hub_surfaces": [
+            {
+              "object": "Object_3",
+              "vertices_before": 1344,
+              "removed_vertices": 121,
+              "complete_disconnected_component_bounds": [
+                [
+                  [
+                    -0.8182150721549988,
+                    -1.3694196939468384,
+                    0.1971600502729416
+                  ],
+                  [
+                    -0.8182149529457092,
+                    -1.115578293800354,
+                    0.4510013461112976
+                  ]
+                ],
+                [
+                  [
+                    -0.8182150721549988,
+                    -1.3694196939468384,
+                    0.1971600353717804
+                  ],
+                  [
+                    -0.7726604342460632,
+                    -1.115578293800354,
+                    0.4510013461112976
+                  ]
+                ],
+                [
+                  [
+                    -0.7726605534553528,
+                    -1.3694196939468384,
+                    0.1971600353717804
+                  ],
+                  [
+                    -0.7726604342460632,
+                    -1.115578293800354,
+                    0.4510013461112976
+                  ]
+                ]
+              ],
+              "reason": "Replaced stock hub/dust disc occludes licensed concave spokes"
+            },
+            {
+              "object": "Object_11",
+              "vertices_before": 340,
+              "removed_vertices": 25,
+              "complete_disconnected_component_bounds": [
+                [
+                  [
+                    -0.8576499223709106,
+                    -1.3117340803146362,
+                    0.25484564900398254
+                  ],
+                  [
+                    -0.8576498627662659,
+                    -1.173263669013977,
+                    0.39331597089767456
+                  ]
+                ]
+              ],
+              "reason": "Replaced stock hub/dust disc occludes licensed concave spokes"
+            }
+          ],
+          "outer_lip_x_m": -0.905,
+          "source_fit_accepted": false
+        }
+      ],
+      "native_action": {
+        "schema": "CAR_V02_NATIVE_VEHICLE_ACTION_R01",
+        "shot_id": "V02_S08",
+        "frame": 193,
+        "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "car_root": "V02 physical pink sedan action root",
+        "actual_licensed_car_meshes": 22,
+        "actual_licensed_rim_meshes": 6,
+        "rotating_objects": [
+          "V02 licensed rear wheel",
+          "V02 rear -1 tire",
+          "V02 rear -1 brake rotor",
+          "V02 rear -1 rotor bore 0",
+          "V02 rear -1 rotor bore 1",
+          "V02 rear -1 rotor bore 2",
+          "V02 rear -1 rotor bore 3",
+          "V02 rear -1 rotor bore 4",
+          "V02 rear -1 rotor bore 5",
+          "V02 rear -1 rotor bore 6",
+          "V02 rear -1 rotor bore 7",
+          "V02 rear -1 rotor bore 8",
+          "V02 rear -1 rotor bore 9",
+          "V02 rear -1 rotor bore 10",
+          "V02 rear -1 rotor bore 11",
+          "V02 rear -1 rotor bore 12",
+          "V02 rear -1 rotor bore 13",
+          "V02 rear -1 rotor bore 14",
+          "V02 rear -1 rotor bore 15",
+          "V02 rear -1 rotor bore 16",
+          "V02 rear -1 rotor bore 17",
+          "V02 rear -1 rotor bore 18",
+          "V02 rear -1 rotor bore 19"
+        ],
+        "caliper_fixed_to_car": true,
+        "wheel_hub_before_car_motion_m": [
+          -0.83,
+          -1.265,
+          0.324
+        ],
+        "wheel_degrees": 1110.0,
+        "forward_distance_m": 0.082,
+        "actual_tyre_bottom_z_m": 0.00017347931861877441,
+        "angular_velocity_is_reconstruction_from_aliased_source": true,
+        "native_transform_keys_for_shutter": [
+          192,
+          193,
+          194
+        ],
+        "actual_motion_blur": true,
+        "motion_blur_shutter_frames": 0.25,
+        "source_images_in_scene": false,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "final_pass": false
+      },
+      "images_rendered": 0
+    }
+  ],
+  "images_rendered": 0,
+  "native_visual_pass": false,
+  "native_motion_pass": false
+}

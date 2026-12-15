@@ -416,6 +416,10 @@ def build_scene(context):
         from native_pedal_action_r01 import build_pedal_action
         build_pedal_action(scene,context)
         scene['v02_scene_status']='INTEGRATED_PEDAL_ACTION_CANARY_UNREVIEWED'
+    if layout.get('native_vehicle_action'):
+        from native_vehicle_action_r01 import build_vehicle_action
+        build_vehicle_action(scene,context)
+        scene['v02_scene_status']='NATIVE_VEHICLE_ACTION_CANARY_UNREVIEWED'
     if layout.get('native_typography'):
         from native_typography_r01 import build_typography
         scene['v02_native_typography_receipt_json']=json.dumps(build_typography(scene,context),sort_keys=True)
