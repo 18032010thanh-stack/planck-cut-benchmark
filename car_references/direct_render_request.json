@@ -1,11 +1,14 @@
 {
-  "request_id": "v01_be_missing_deadline_frames543_552_553",
+  "request_id": "v01_bf_recover_missing_ordinary568_573",
   "stage": "env_motion",
   "frame_count": 623,
   "frames": [
-    543,
-    552,
-    553
+    568,
+    569,
+    570,
+    571,
+    572,
+    573
   ],
   "width": 720,
   "height": 1280,
@@ -13,8 +16,8 @@
   "threads": 4,
   "max_parallel": 3,
   "save_blend": true,
-  "chunk_size": 1,
-  "render_timeout_minutes": 30,
+  "chunk_size": 2,
+  "render_timeout_minutes": 35,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -22,44 +25,62 @@
   "chunks": [
     {
       "frames": [
-        543
+        568,
+        569
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
+        650,
         650
       ]
     },
     {
       "frames": [
-        552
+        570,
+        571
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
+        650,
         650
       ]
     },
     {
       "frames": [
-        553
+        572,
+        573
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
+        650,
         650
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Render only three absent native frames after BA wrapper deadlines. Original17 completed frame records remain preserved with failed job status, pending independent recovery provenance verification. No visual/contact/motion acceptance implied.",
+    "purpose": "Recover only six ordinary frames absent after BA's rigid door registration failure. BD's successful ordinary F567 is preserved separately with its original native receipts. This request collects missing continuous evidence; it grants no visual, contact, motion or final acceptance.",
     "production_actors": false,
     "ordinary_frames": [
-      543,
-      552,
-      553
+      568,
+      569,
+      570,
+      571,
+      572,
+      573
     ],
+    "preserved_ordinary_frame567": {
+      "run_id": 49387271108,
+      "commit": "ca6c264dac2ad4f7382d529b49b3cec3908c8308",
+      "frame_artifact_id": 16808470019,
+      "receipt_artifact_id": 16806709796,
+      "png_sha256": "2ae9db81338ff1723d0df411b1c9b250b2d92a65c7cfd2152ee418be25d80ee9"
+    },
+    "source_preflight": "Original F560-F579 and native BD F567 inspected. Observed plate first visible F569, top-right red fragment F571-F574, airborne wheel entry F574-F578. Native onset, fragment identity and continuous motion remain pending.",
+    "concrete_timing_basis": "Successful BD F567 total244.691s/render139.752s; successful BA F574-F583 ten frames in1996.544s. Reserve650s per frame; two frames plus600s setup/upload reserve=1900s within35min job.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": false,
-    "whole_video_QA_rounds": 0,
-    "concrete_timing_basis": "BA first two jobs preserved9/8frames in2358.398/2351.366 seconds; allocate650sec per frame with30minute job and retained cleanup/upload margin."
+    "whole_video_QA_rounds": 0
   }
 }
+
