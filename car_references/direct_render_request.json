@@ -1,20 +1,51 @@
 {
-  "request_id": "v01_stage2_s22_native1080_bounded_canary",
-  "stage": "final",
+  "request_id": "v01_stage2_cq_s23_dense_environment_500_533",
+  "stage": "env_motion",
   "frame_count": 623,
   "frames": [
-    475,
-    482,
-    489
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533
   ],
-  "width": 1080,
-  "height": 1920,
+  "width": 720,
+  "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 3,
-  "save_blend": true,
-  "chunk_size": 1,
-  "render_timeout_minutes": 35,
+  "max_parallel": 7,
+  "save_blend": false,
+  "chunk_size": 5,
+  "render_timeout_minutes": 60,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -22,43 +53,139 @@
   "chunks": [
     {
       "frames": [
-        475
+        500,
+        501,
+        502,
+        503,
+        504
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        900
+        600,
+        600,
+        600,
+        600,
+        600
       ]
     },
     {
       "frames": [
-        482
+        505,
+        506,
+        507,
+        508,
+        509
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        900
+        600,
+        600,
+        600,
+        600,
+        600
       ]
     },
     {
       "frames": [
-        489
+        510,
+        511,
+        512,
+        513,
+        514
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        900
+        600,
+        600,
+        600,
+        600,
+        600
+      ]
+    },
+    {
+      "frames": [
+        515,
+        516,
+        517,
+        518,
+        519
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        600,
+        600,
+        600,
+        600,
+        600
+      ]
+    },
+    {
+      "frames": [
+        520,
+        521,
+        522,
+        523,
+        524
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        600,
+        600,
+        600,
+        600,
+        600
+      ]
+    },
+    {
+      "frames": [
+        525,
+        526,
+        527,
+        528,
+        529
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        600,
+        600,
+        600,
+        600,
+        600
+      ]
+    },
+    {
+      "frames": [
+        530,
+        531,
+        532,
+        533
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        600,
+        600,
+        600,
+        600
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Bounded native1080 candidate frames F475/F482/F489 for actual image review; final render profile permits later reuse only if review accepts these exact frames. Source contours, palette, pose/exposure, rim contacts and unchanged environment are retained.",
+    "purpose": "Actual adjacent-frame CQ S23 environment motion review across F500\u2013533, including unchanged500/501 and modified502\u2013533. Actors remain absent in this environment request. Existing seven CQ stills are image evidence only; no new environment pass is declared.",
+    "prior_cq_canary_run_id": 49548447023,
+    "prior_cq_canary_frames": [
+      502,
+      503,
+      506,
+      507,
+      508,
+      510,
+      512
+    ],
+    "ordered_dense_review_required": true,
+    "retained_renderer_profile": "720x1280, 32 samples, four CPU threads, existing Cycles profile",
     "native_visual_pass": false,
     "native_motion_pass": false,
-    "whole_video_QA_rounds": 0,
-    "quality_acceptance_implied_by_stage": false
-  },
-  "scope_note": "Bounded native1080 candidate frames F475/F482/F489 for actual image review; final render profile permits later reuse only if review accepts these exact frames. Source contours, palette, pose/exposure, rim contacts and unchanged environment are retained.",
-  "character_activation": {
-    "mode": "V01_CHARACTER_PRODUCTION",
-    "gate_file": "car_references/qa/stage2_native1080/S22_ENVIRONMENT_GATE.json",
-    "gate_id": "V01_S22_REUSE_NATIVE1080_STAGE2_20261215"
+    "environment_gate_pass": false,
+    "full_current_video_qa_rounds": 0
   }
 }
