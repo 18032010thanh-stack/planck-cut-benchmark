@@ -1,4 +1,17 @@
-# CAR REFERENCES — BO current production checkpoint
+# CAR REFERENCES — BP current production checkpoint
+
+## BP isolated native palette and wrist recovery
+
+The fully native623-frame environment assembly succeeded in GitHub run49510460526 at BN8ee4c000d7f5b1ea2e186e1738140de4ee67aeaf. The small review archive was downloaded and its SHA/CRC verified; a separate visual review is underway. It is not an environment gate or final actor film.
+
+BN102 and BO395 produced actual method PNGs. BO241 now passes contact preparation but fails original AgX palette convergence. BP requests only226/285/309: the first two preserve the original palette and.75/255 tolerance through separately rendered AgX environment/Standard actor passes with native opaque holdouts;309 tests the real closed palm heel and terminal sleeve repair. The actual multi-material/shared-mesh Cloud fixture preserves state, material indices, shadows, partial alpha and original saved scene, and rejects unproved foreground glass. F241 adoption awaits the two exact-frame results. No production gate or broad motion render is enabled.
+
+Three Agents continue: S19 cash and buyer depth plus steering/wave recovery; full native environment visual review; native display pipeline audit. V02 advances independently with a licensed F82 and10-spoke rim replacing rejected candidates. Kaggle auxiliary CV is authenticated; no account setup is needed and Blender rendering remains GitHub/Cloud.
+
+Current gates: V01_ENV_OPEN; complete film QA rounds0; accepted finals0/2. No auditory listening pass is claimed. Source media remain private.
+
+## Preserved BO and earlier checkpoint context
+
 
 ## Current authorization and scope — 15 December2026, Asia/Bangkok
 

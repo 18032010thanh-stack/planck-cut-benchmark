@@ -385,6 +385,271 @@ def _method_contact_placement_r06(policy,frame,diagnostic):
     return option if frame==309 else None
 
 
+def _method_heel_support_r07(policy,frame,diagnostic):
+    """The finite heel-volume research option cannot activate production."""
+    option=policy.get('method_heel_support_r07')
+    if option is None or not diagnostic:return None
+    if option.get('diagnostic_frames')!=[309]:
+        raise ValueError('R07 heel support is admitted only for the F309 method still')
+    return option if frame==309 else None
+
+
+def _readability_r07(scene,drawing,hand,placement,records,rigid,option):
+    from .native_candidate import _point
+    skin=next(r for r in records if r['object'].get('shape_label')=='S16 open panel palm rounded fingers'
+              and r['object'].get('shape_role')=='flat authored fill')
+    def area(points):
+        uv=[_canvas(scene,p) for p in points];total=0.
+        for a,b,c in skin['triangles']:
+            p,q,r=uv[a],uv[b],uv[c]
+            total+=abs((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]))*.5
+        return total
+    reference=area(skin['vertices']);actual=area([rigid@p for p in skin['vertices']])
+    source={k:_source_world(drawing,_point(v,placement),hand,30.)
+            for k,v in option['readability_landmarks_canvas'].items()}
+    def widths(points):
+        uv={k:_canvas(scene,v) for k,v in points.items()}
+        x=uv['middle'][0]-uv['heel_axis'][0];y=uv['middle'][1]-uv['heel_axis'][1]
+        length=math.hypot(x,y)
+        if length<1e-6:raise RuntimeError('R07 palm longitudinal axis collapsed')
+        axis=(-y/length,x/length)
+        return {name:sum((uv[b][i]-uv[a][i])*axis[i] for i in (0,1))
+                for name,a,b in [('palm','thumb','little'),('index_middle','index','middle')]}
+    before=widths(source);after=widths({k:rigid@p for k,p in source.items()})
+    fractions={k:after[k]/before[k] for k in before}
+    if actual/reference<option['minimum_projected_area_fraction'] or any(
+            v<option['minimum_transverse_width_fraction'] for v in fractions.values()):
+        raise RuntimeError('R07 hand loses its required projected palm area or signed transverse finger spacing')
+    return {'source_front_area_canvas_px2':reference,'actual_front_area_canvas_px2':actual,
+            'projected_area_fraction':actual/reference,'signed_transverse_width_fractions':fractions,
+            'source_transverse_widths_canvas':before,'actual_transverse_widths_canvas':after,
+            'front_contour_and_finger_paths_changed':False,'native_visual_acceptance':False}
+
+
+def _inside_front_margin_r07(scene,point,front_vertices,front_triangles):
+    """Signed screen margin against the retained front skin's native tessellation."""
+    p=_canvas(scene,point);uv=[_canvas(scene,v) for v in front_vertices];inside=False;edges={}
+    for a,b,c in front_triangles:
+        v0=(uv[b][0]-uv[a][0],uv[b][1]-uv[a][1]);v1=(uv[c][0]-uv[a][0],uv[c][1]-uv[a][1])
+        v2=(p[0]-uv[a][0],p[1]-uv[a][1]);det=v0[0]*v1[1]-v0[1]*v1[0]
+        if abs(det)>1e-12:
+            u=(v2[0]*v1[1]-v2[1]*v1[0])/det;v=(v0[0]*v2[1]-v0[1]*v2[0])/det
+            inside|=u>=-1e-8 and v>=-1e-8 and u+v<=1.+1e-8
+        for x,y in ((a,b),(b,c),(c,a)):
+            key=tuple(sorted((x,y)));edges[key]=edges.get(key,0)+1
+    distances=[]
+    for (a,b),count in edges.items():
+        if count!=1:continue
+        e=(uv[b][0]-uv[a][0],uv[b][1]-uv[a][1]);den=e[0]**2+e[1]**2
+        if den<1e-16:continue
+        t=min(1.,max(0.,((p[0]-uv[a][0])*e[0]+(p[1]-uv[a][1])*e[1])/den))
+        distances.append(math.hypot(p[0]-uv[a][0]-t*e[0],p[1]-uv[a][1]-t*e[1]))
+    distance=min(distances)
+    return distance if inside else -distance
+
+
+def _heel_volume_r07(scene,drawing,hand,panel,placement,option):
+    """Add one closed native underside while retaining the exact front surface.
+
+    The roof retains the authored skin contour and plane. No fingertip or ink
+    point moves. A 1.5 mm heel disk meets the real panel; its underside tapers
+    to a 0.2 mm sheet away from that disk. This is actual continuous geometry,
+    not a floating pressure helper or a relabelled visible-skin landmark.
+    """
+    import bpy,bmesh
+    from mathutils import Matrix,Vector
+    from mathutils.bvhtree import BVHTree
+    from .native_candidate import _point
+    records=_readable_hand_geometry(scene,drawing,hand)
+    skin=next(r for r in records if r['object'].get('shape_label')=='S16 open panel palm rounded fingers'
+              and r['object'].get('shape_role')=='flat authored fill')
+    original=skin['object'];front=list(skin['vertices']);triangles=list(skin['triangles'])
+    origin=scene.camera.matrix_world.translation
+    roof_bvh=BVHTree.FromPolygons(front,triangles,all_triangles=True)
+    target=_source_world(drawing,_point(option['heel_canvas'],placement),hand,30.)
+    centre,_,_,_=roof_bvh.ray_cast(origin,(target-origin).normalized())
+    if centre is None:raise RuntimeError('R07 declared heel misses the actual retained front skin')
+    surface,normal,polygon,distance=_nearest(scene,panel.name,centre)
+    if (centre-surface).dot(normal)<=0:raise RuntimeError('R07 heel roof is inside the car')
+    # Constrained local triangulation preserves every authored boundary vertex.
+    # Concentric rings resolve only the 7 mm deforming underside; repeatedly
+    # splitting long skinny source triangles would recreate long diagonals.
+    from mathutils.geometry import delaunay_2d_cdt
+    counts={}
+    for f in triangles:
+        for a,b in zip(f,f[1:]+f[:1]):
+            key=tuple(sorted((a,b)));counts[key]=counts.get(key,0)+1
+    boundary=[e for e,count in counts.items() if count==1];neighbors={}
+    for a,b in boundary:neighbors.setdefault(a,[]).append(b);neighbors.setdefault(b,[]).append(a)
+    if any(len(v)!=2 for v in neighbors.values()):raise RuntimeError('R07 source skin boundary is not one simple contour')
+    loop=[min(neighbors)];previous=None;current=loop[0]
+    while True:
+        choices=[v for v in neighbors[current] if v!=previous];following=choices[0]
+        if following==loop[0]:break
+        if following in loop:raise RuntimeError('R07 source contour closes on the wrong vertex')
+        loop.append(following);previous,current=current,following
+    if len(loop)!=len(boundary):raise RuntimeError('R07 source skin has multiple boundary loops')
+    face=max(triangles,key=lambda f:(front[f[1]]-front[f[0]]).cross(front[f[2]]-front[f[0]]).length)
+    plane_normal=(front[face[1]]-front[face[0]]).cross(front[face[2]]-front[face[0]]).normalized()
+    axis=(front[face[1]]-front[face[0]]).normalized();up=plane_normal.cross(axis).normalized()
+    coords=[Vector(((p-centre).dot(axis),(p-centre).dot(up))) for p in front]
+    edges=list(boundary);coords.append(Vector((0.,0.)))
+    radial_steps=math.ceil(option['taper_radius_m']/(option['maximum_heel_mesh_edge_m']*.4))
+    angular_steps=math.ceil(2.*math.pi*option['taper_radius_m']/(option['maximum_heel_mesh_edge_m']*.65))
+    for step in range(1,radial_steps+1):
+        radius=option['taper_radius_m']*step/radial_steps;start=len(coords)
+        for i in range(angular_steps):
+            angle=2.*math.pi*i/angular_steps;coords.append(Vector((radius*math.cos(angle),radius*math.sin(angle))))
+        edges.extend((start+i,start+(i+1)%angular_steps) for i in range(angular_steps))
+    result=delaunay_2d_cdt(coords,edges,[loop],1,1e-9,True)
+    roof=[]
+    for p,original_indices in zip(result[0],result[3]):
+        existing=next((i for i in original_indices if i<len(front)),None)
+        roof.append(front[existing].copy() if existing is not None else centre+axis*p.x+up*p.y)
+    faces=[tuple(f) for f in result[2]]
+    if any(len(f)!=3 for f in faces):raise RuntimeError('R07 constrained skin mesh is not triangular')
+    for f in faces:
+        if any((roof[i]-centre).length<option['taper_radius_m']-1e-6 for i in f):
+            if max((roof[a]-roof[b]).length for a,b in zip(f,f[1:]+f[:1]))>option['maximum_heel_mesh_edge_m']*1.001:
+                raise RuntimeError('R07 deforming heel mesh exceeds its finite edge-length bound')
+    # Face orientations are explicit; the final mesh must be a closed manifold.
+    faces=[f if (roof[f[1]]-roof[f[0]]).cross(roof[f[2]]-roof[f[0]]).dot(origin-roof[f[0]])>0
+           else tuple(reversed(f)) for f in faces]
+    lower=[];thicknesses=[];contact_indices=[];margins=[];radius_by_vertex=[]
+    for index,p in enumerate(roof):
+        radius=(p-centre).length;radius_by_vertex.append(radius)
+        t=min(1.,max(0.,(option['taper_radius_m']-radius)/(option['taper_radius_m']-option['contact_radius_m'])))
+        weight=t*t*(3.-2.*t)
+        base=p+(p-origin).normalized()*option['baseline_thickness_m']
+        if weight:
+            q,n,face,d=_nearest(scene,panel.name,p)
+            if abs((p-q).dot(n)-d)>1e-5:raise RuntimeError('R07 heel taper left the interior panel patch')
+            bottom=base.lerp(q+n*option['heel_clearance_m'],weight)
+            margins.append(_inside_front_margin_r07(scene,bottom,front,triangles))
+        else:bottom=base
+        lower.append(bottom);thicknesses.append((bottom-p).length)
+        if radius<=option['contact_radius_m']:contact_indices.append(index)
+    if max(thicknesses)>option['maximum_heel_thickness_m']:
+        raise RuntimeError('R07 continuous heel exceeds its explicit thickness bound')
+    if not margins or min(margins)<option['minimum_heel_inside_front_margin_canvas']:
+        raise RuntimeError('R07 underside changes the retained visible palm contour')
+    if len(contact_indices)<3:raise RuntimeError('R07 heel has no finite tessellated contact patch')
+    counts={};directed={}
+    for f in faces:
+        for a,b in zip(f,f[1:]+f[:1]):
+            key=tuple(sorted((a,b)));counts[key]=counts.get(key,0)+1;directed[key]=(a,b)
+    size=len(roof);volume_faces=list(faces)+[tuple(size+i for i in reversed(f)) for f in faces]
+    for edge,count in counts.items():
+        if count==1:
+            a,b=directed[edge];volume_faces.extend([(b,a,a+size),(b,a+size,b+size)])
+    mesh=bpy.data.meshes.new('S16 R07 continuous source-front skin with heel underside')
+    inverse=drawing.groups[hand].matrix_world.inverted()
+    mesh.from_pydata([inverse@p for p in roof+lower],[],volume_faces);mesh.update()
+    check=bmesh.new();check.from_mesh(mesh)
+    try:
+        if any(not e.is_manifold for e in check.edges):raise RuntimeError('R07 native heel volume is not closed manifold geometry')
+    finally:check.free()
+    obj=bpy.data.objects.new('S16 R07 continuous native palm heel',mesh);scene.collection.objects.link(obj)
+    obj.parent=drawing.groups[hand];obj.matrix_parent_inverse=Matrix.Identity(4);obj.matrix_basis=Matrix.Identity(4)
+    _copy_flags(original,obj)
+    for material in original.data.materials:obj.data.materials.append(material)
+    obj['native_continuous_heel_volume_r07']=True;obj['retained_native_curve_source']=original.name
+    obj['source_front_vertex_count']=size;obj['source_front_triangle_count']=len(faces)
+    obj['original_front_contour_unchanged']=True;original.hide_render=True;original.hide_set(True)
+    drawing.layers.append(obj);bpy.context.view_layer.update()
+    actual=[obj.matrix_world@v.co for v in obj.data.vertices]
+    contact_set=set(contact_indices);contact_faces=[f for f in faces if all(i in contact_set for i in f)]
+    contact_area=sum((actual[size+f[1]]-actual[size+f[0]]).cross(actual[size+f[2]]-actual[size+f[0]]).length*.5 for f in contact_faces)
+    if contact_area<option['minimum_contact_patch_area_m2']:
+        raise RuntimeError('R07 heel contact area collapses to a point or edge')
+    actual_bvh=BVHTree.FromPolygons(actual,volume_faces,all_triangles=True)
+    hit,_,triangle,ray_distance=actual_bvh.ray_cast(surface+normal*.00001,normal,.02)
+    if hit is None:raise RuntimeError('R07 real panel normal does not hit the native heel underside')
+    q,n,face,gap=_nearest(scene,panel.name,hit)
+    if not .0002<=gap<=.0015:raise RuntimeError('R07 actual heel underside is not in bounded native contact')
+    receipt={'kind':'CLOSED_NATIVE_SKIN_VOLUME_WITH_UNCHANGED_SOURCE_FRONT','object':obj.name,
+        'retained_editable_front_curve':original.name,'source_heel_canvas':_point(option['heel_canvas'],placement),
+        'front_vertices':size,'closed_volume_triangles':len(volume_faces),'closed_manifold':True,
+        'contact_radius_m':option['contact_radius_m'],'taper_radius_m':option['taper_radius_m'],
+        'maximum_added_thickness_m':max(thicknesses),'minimum_heel_inside_front_margin_canvas':min(margins),
+        'finite_contact_patch_area_m2':contact_area,'actual_underside_contact_world_m':list(hit),
+        'actual_underside_contact_triangle':int(triangle),'native_panel_surface_world_m':list(q),
+        'native_panel_polygon':int(face),'actual_underside_clearance_m':gap,
+        'actual_front_heel_world_m':list(centre),'actual_front_heel_canvas':_canvas(scene,centre),
+        'underside_camera_canvas':_canvas(scene,hit),'pressure_verified_by_panel_normal_ray':True,
+        'underside_is_not_the_camera_visible_roof':True,'front_paths_or_fingertips_redrawn':False,
+        'contact_visual_pass':False}
+    camera_samples=front+[sum((front[i] for i in f),Vector())/3. for f in triangles]+[centre,hit]
+    return receipt,camera_samples
+
+
+def _whole_scene_hand_r07(scene,drawing,hand,owner,records,camera_samples):
+    """Check all licensed car meshes and visible native geometry, not one door."""
+    import bpy
+    from mathutils.bvhtree import BVHTree
+    deps=bpy.context.evaluated_depsgraph_get();origin=scene.camera.matrix_world.translation
+    vertices=[];faces=[]
+    for row in records:
+        base=len(vertices);vertices.extend(row['vertices']);faces.extend(tuple(base+i for i in t) for t in row['triangles'])
+    hand_bvh=BVHTree.FromPolygons(vertices,faces,all_triangles=True)
+    scene_vertices=[];scene_faces=[];face_owners=[];checked=[];cars=[]
+    def under(obj,root):
+        while obj:
+            if obj==root:return True
+            obj=obj.parent
+        return False
+    for obj in scene.objects:
+        if obj.hide_render or not getattr(obj,'visible_camera',True) or under(obj,drawing.groups[hand]):continue
+        if obj.type not in ('MESH','CURVE','FONT','SURFACE','META'):continue
+        if any(m.show_render!=m.show_viewport for m in obj.modifiers):
+            raise RuntimeError('R07 visibility proof cannot use mismatched render/viewport modifiers: '+obj.name)
+        evaluated=obj.evaluated_get(deps);mesh=evaluated.to_mesh()
+        if mesh is None:continue
+        try:
+            mesh.calc_loop_triangles();v=[evaluated.matrix_world@p.co for p in mesh.vertices]
+            t=[tuple(f.vertices) for f in mesh.loop_triangles]
+            if not t:continue
+            checked.append(obj.name)
+            if under(obj,owner):
+                cars.append(obj.name)
+                if hand_bvh.overlap(BVHTree.FromPolygons(v,t,all_triangles=True)):
+                    raise RuntimeError('R07 actual hand intersects licensed car object: '+obj.name)
+            base=len(scene_vertices);scene_vertices.extend(v)
+            scene_faces.extend(tuple(base+i for i in f) for f in t);face_owners.extend([obj.name]*len(t))
+        finally:evaluated.to_mesh_clear()
+    if not cars:raise RuntimeError('R07 whole-car check found no licensed vehicle geometry')
+    others=BVHTree.FromPolygons(scene_vertices,scene_faces,all_triangles=True)
+    inverse_hand=_matrix(list(drawing.groups[hand]['rigid_source_art_transform'])).inverted()
+    cuff=next(r for r in records if r['object'].get('shape_label')=='S16 narrow cuff at panel palm'
+              and r['object'].get('shape_role')=='flat authored fill')
+    source_cuff=BVHTree.FromPolygons([inverse_hand@v for v in cuff['vertices']],cuff['triangles'],all_triangles=True)
+    covered_wrist=[]
+    for p in camera_samples:
+        direction=p-origin;distance=direction.length;direction.normalize()
+        hit,_,face,depth=others.ray_cast(origin,direction,distance+.01)
+        if hit is not None and depth<distance-.00005:
+            other=scene.objects[face_owners[face]];source=inverse_hand@p
+            direction_source=source-origin;source_distance=direction_source.length;direction_source.normalize()
+            cuff_hit,_,_,cuff_distance=source_cuff.ray_cast(origin,direction_source)
+            # Only source skin already covered by the exact original native
+            # cuff may be covered by its own forearm at the new rigid seam.
+            # A car, finger, exposed palm or any new cuff overlap still fails.
+            if (other.parent==drawing.groups['raised_forearm'] and cuff_hit is not None
+                    and cuff_distance<=source_distance+.0001):
+                covered_wrist.append({'occluder':other.name,'source_canvas':_canvas(scene,source),
+                    'actual_canvas':_canvas(scene,p),'already_covered_by_original_native_cuff':True})
+            else:
+                raise RuntimeError('R07 native hand occlusion: '+json.dumps({'object':other.name,
+                    'label':other.get('shape_label'),'actual_hand_canvas':_canvas(scene,p),
+                    'source_hand_canvas':_canvas(scene,source),'depth_gap_m':distance-depth}))
+    return {'all_render_visible_geometry_objects_checked':len(checked),'licensed_car_objects_checked':len(cars),
+        'licensed_car_objects':cars,'native_hand_all_car_triangle_intersections':0,
+        'camera_samples_checked':len(camera_samples),'unexplained_or_car_occlusions':0,
+        'source_cuff_region_covered_by_own_forearm':covered_wrist,
+        'actual_rearticulated_sleeve_and_cloth_included':True,
+        'geometry_ordering_only_native_material_and_contact_appearance_review_pending':True}
+
+
 def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     """Retain a readable rigid hand; only its real outer edge presses the car.
 
@@ -421,14 +686,16 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     axis=(owner.matrix_world.to_3x3()@Vector((0.,0.,1.))).normalized()
     outward=(owner.matrix_world.to_3x3()@Vector((1.,0.,0.))).normalized()
     rotation=Matrix.Rotation(math.radians(policy['rotation_about_car_up_degrees']),4,axis)
-    contact_placement=_method_contact_placement_r06(
+    heel_support=_method_heel_support_r07(
+        policy,spec['placement_evidence']['frame'],drawing.root.get('pose_diagnostic_only') is True)
+    contact_placement=heel_support or _method_contact_placement_r06(
         policy,spec['placement_evidence']['frame'],drawing.root.get('pose_diagnostic_only') is True)
     if contact_placement:
         from mathutils import Euler
         values=contact_placement['translation_car_local_m']+contact_placement['rotation_euler_car_xyz_degrees']
         if len(values)!=6 or any(not math.isfinite(v) for v in values):
             raise ValueError('Rigid contact placement requires six finite translation/rotation values')
-        if set(contact_placement['pressure_pads_canvas'])!={'palm_heel','middle_pad','little_pad'}:
+        if not heel_support and set(contact_placement['pressure_pads_canvas'])!={'palm_heel','middle_pad','little_pad'}:
             raise ValueError('Rigid contact placement requires its three explicit actual skin pads')
         local_offset=Vector(contact_placement['translation_car_local_m'])
         if local_offset.length>contact_placement['maximum_translation_m']:
@@ -460,6 +727,8 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     rigid=Matrix.Translation(outward*shift)@initial
     if abs(rigid.to_3x3().determinant()-1.)>1e-5:
         raise RuntimeError('Readable hand transform is not a proper rigid motion')
+    readability=(_readability_r07(scene,drawing,hand,placement,records,rigid,heel_support)
+                 if heel_support else None)
     adapted={name:rigid@p for name,p in source_samples.items()}
     observed={name:_canvas(scene,p) for name,p in adapted.items()}
     original={name:_canvas(scene,p) for name,p in source_samples.items()}
@@ -477,6 +746,10 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
             or wrist_deviation>configuration['maximum_wrist_displacement_canvas']
             or maximum_deviation>configuration['maximum_required_hand_displacement_canvas']):
         raise RuntimeError('Readable native hand exceeds bounded source placement')
+    if heel_support and (wrist_deviation>heel_support['maximum_wrist_displacement_canvas']
+            or elbow_deviation>heel_support['maximum_elbow_displacement_canvas']
+            or maximum_deviation>heel_support['maximum_required_hand_displacement_canvas']):
+        raise RuntimeError('R07 heel support exceeds its stricter source pose displacement bounds')
     protected={name:_flat(group.matrix_world) for name,group in drawing.groups.items()
                if name not in (upper,forearm,hand)}
     upper_rotation=(source_e-source_s).rotation_difference(elbow-source_s).to_matrix().to_4x4()
@@ -486,6 +759,9 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     _rigid_group(drawing,hand,rigid)
     drawing.groups[hand]['rigid_source_art_transform_kind']='SOURCE_READABLE_RIGID_OPEN_HAND'
     bpy.context.view_layer.update()
+    heel_volume=None;heel_camera_samples=[]
+    if heel_support:
+        heel_volume,heel_camera_samples=_heel_volume_r07(scene,drawing,hand,panel,placement,heel_support)
     evaluated=_readable_hand_geometry(scene,drawing,hand)
     _,body_bvh,body_world,body_inverse=_surface(scene,panel.name)
     geometry=[];pressure_candidates=[];all_vertices=[];all_faces=[]
@@ -518,7 +794,7 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     if overlap:raise RuntimeError('Actual readable hand triangles intersect the native vehicle')
     if not pressure_candidates:raise RuntimeError('Readable hand has no actual little-side pressure-edge geometry')
     pressure=min(pressure_candidates,key=lambda row:row['nearest_distance_m'])
-    if not policy['minimum_geometry_clearance_m']<=pressure['nearest_distance_m']<=policy['maximum_pressure_edge_gap_m']:
+    if not heel_support and not policy['minimum_geometry_clearance_m']<=pressure['nearest_distance_m']<=policy['maximum_pressure_edge_gap_m']:
         raise RuntimeError('Actual readable hand edge does not meet the rear corner')
     try:
         ray_hit=_surface_hit(scene,configuration['surface'],pressure['actual_canvas'])
@@ -529,7 +805,7 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
         # ray across its finite positive gap. Never relabel that as a hit.
         pressure['camera_ray_has_panel_backing']=False
     pressure_pads=[]
-    if contact_placement:
+    if contact_placement and not heel_support:
         from .contact_planes_r02 import _canvas_ray
         skin=next((r for r in evaluated if r['object'].get('shape_label')=='S16 open panel palm rounded fingers'
                    and r['object'].get('shape_role')=='flat authored fill'),None)
@@ -564,7 +840,14 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     if any(_flat(drawing.groups[name].matrix_world)!=matrix for name,matrix in protected.items()):
         raise RuntimeError('Readable hand adaptation moved a protected source group')
     rigid_arm=_verify_rigid_arm(drawing,configuration,placement,source_joints,adapted['wrist'])
-    receipt={'schema':('CAR_S16_HEEL_AND_FINGER_CONTACT_PLACEMENT_R06' if contact_placement else 'CAR_S16_SOURCE_READABLE_RIGID_HAND_R05'),
+    wrist_cloth_finish=None
+    if heel_support:
+        from .seated_wrist_cloth_r07 import finish_wrist
+        wrist_cloth_finish=finish_wrist(scene,drawing,configuration,placement)
+    full_scene=(_whole_scene_hand_r07(scene,drawing,hand,owner,evaluated,heel_camera_samples)
+                if heel_support else None)
+    receipt={'schema':('CAR_S16_CONTINUOUS_HEEL_SUPPORT_R07' if heel_support else
+                       'CAR_S16_HEEL_AND_FINGER_CONTACT_PLACEMENT_R06' if contact_placement else 'CAR_S16_SOURCE_READABLE_RIGID_HAND_R05'),
         'handled_contact_groups':[hand],'source_frame':spec['placement_evidence']['frame'],
         'source_reference_frame':spec['reference_frame'],'licensed_panel':panel.name,
         'two_link_solution':solve,'actual_rigid_arm_joint_witness':rigid_arm,
@@ -586,9 +869,20 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
         'native_visual_pass':False,'native_motion_pass':False}
     if contact_placement:
         receipt['declared_rigid_contact_placement']=contact_placement
-        receipt['actual_heel_and_finger_pressure_pads']=pressure_pads
+        if not heel_support:receipt['actual_heel_and_finger_pressure_pads']=pressure_pads
         receipt['diagnostic_research_only']=True
         receipt['production_activation_implied']=False
+    if heel_support:
+        receipt['actual_outer_edge_proximity_not_claimed_contact']=receipt.pop('actual_pressure_edge_contact')
+        receipt['actual_pressure_edge_contact_count']=0
+        receipt['actual_palm_heel_contact_count']=1
+        receipt['continuous_native_heel_support']=heel_volume
+        receipt['projected_readability']=readability
+        receipt['full_scene_geometry_witness']=full_scene
+        receipt['continuous_native_wrist_cloth']=wrist_cloth_finish
+        receipt['hand_stretch_or_vertex_surface_projection_applied']=True
+        receipt['source_front_hand_stretch_or_projection_applied']=False
+        receipt['new_native_heel_underside_conformed']=True
     drawing.root['seated_panel_articulation_json']=json.dumps(receipt,sort_keys=True)
     return receipt
 

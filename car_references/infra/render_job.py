@@ -958,7 +958,11 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                 or config['builder_module'] != 'car_references.video01.environment'
                 or request.get('save_blend') is not True):
             raise RuntimeError('Character method research cannot replace production or motion frames')
-        apply_method_canary(scene, result, frame)
+        from car_references.characters.display_split_r01 import FRAMES as DISPLAY_SPLIT_FRAMES, build_method_under_standard
+        if frame in DISPLAY_SPLIT_FRAMES:
+            build_method_under_standard(scene, result, frame, apply_method_canary)
+        else:
+            apply_method_canary(scene, result, frame)
         if result.get('pose_diagnostic_only') is not True:
             raise RuntimeError('Character method canary must retain its explicit assembly exclusion')
         scene['quality_gate'] = 'CHARACTER_METHOD_DIAGNOSTIC_NOT_PRODUCTION_ACCEPTANCE'
@@ -1090,12 +1094,16 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         # prepare_title records its own finishing dependency; preserve the
         # wider two-shot dependency in the actual packed component as well.
         scene['native_snapshot_finishing'] = 'Title-free native transition component; combine same-frame counterpart, then native title overlay once'
+    if metadata.get('character_display_split'):
+        scene['native_snapshot_finishing'] = metadata['character_display_split']['snapshot_finishing']
     blend_record = None
     # A method actor changes the serialized scene even when an ordinary
     # environment frame of the same shot was already saved in this chunk.
     # Keep both variants independently reopenable when batching nearby work.
     snapshot_key = shot + ('__character_method' if metadata.get('character_method_canary')
                            else '__actors' if metadata.get('actor_stage_processed') else '')
+    if metadata.get('character_display_split'):
+        snapshot_key += '__native_display_split__f%06d' % frame
     if metric_r17:
         # Every calibrated/holdout frame requires its own actual reopen,
         # including a second ordinary S24 frame in the same chunk.
@@ -1297,7 +1305,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                         'bundled_volume_sidecars': volume_sidecars,
                         'status': ('PACKED_AND_BUNDLED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'
                                    if volume_sidecars else 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'),
-                        'finishing': ('Native mall display appearance, declared display fade, then independent native title; each finishing stage has a SHA receipt'
+                        'finishing': (metadata['character_display_split']['snapshot_finishing']
+                                      if metadata.get('character_display_split') else 'Native mall display appearance, declared display fade, then independent native title; each finishing stage has a SHA receipt'
                                       if mall_appearance.get('applied') else 'Same-frame native counterpart, declared RGB crossfade, then native title overlay once'
                                       if transition else 'Unchanged native FX chain plus same-render base/display-FX white finishing, then RGB-whitened native title with original note mask; exact SHA chain required'
                                       if currency_white_setup and currency_white_setup['enabled'] else 'Packed linear currency FX, separate native note-only Cryptomatte and title alpha composition required'
@@ -1367,13 +1376,26 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         )
         paint_probe = prepare_clean_paint_component_probe(frame, output)
     render_start = time.monotonic()
+    display_split_record = None
     try:
-        bpy.ops.render.render(write_still=True)
+        if metadata.get('character_display_split'):
+            if (frame not in request.get('character_method_diagnostic_frames', [])
+                    or transition or shot_override is not None or paint_probe is not None
+                    or currency_record is not None or currency_white_setup is not None
+                    or (occlusion_setup and occlusion_setup.get('enabled'))):
+                raise RuntimeError('Native actor display split is restricted to its standalone method stills')
+            from car_references.characters.display_split_r01 import render_native_split
+            display_split_record = render_native_split(scene, frame, png, output, blend_record)
+        else:
+            bpy.ops.render.render(write_still=True)
     except Exception:
         if paint_probe is not None:
             cancel_clean_paint_component_probe(paint_probe, 'RENDER_FAILED_NO_COMPONENT_CAPTURE')
         raise
-    beauty_render_seconds = time.monotonic()-render_start
+    beauty_render_seconds = (display_split_record['render_seconds'] if display_split_record
+                             else time.monotonic()-render_start)
+    if display_split_record:
+        metadata['character_display_split_native'] = display_split_record
     if paint_probe is not None:
         paint_probe_record = finish_clean_paint_component_probe(paint_probe)
     if not png.is_file() or not png.stat().st_size:
@@ -1391,6 +1413,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
               'width': scene.render.resolution_x, 'height': scene.render.resolution_y,
               'samples': scene.cycles.samples, 'engine': scene.render.engine, 'device': scene.cycles.device,
               'builder_metadata': metadata, 'scene_snapshot': blend_record,
+              'character_display_split_native': display_split_record,
               'auxiliary': auxiliary_record,
               'native_transition_semantics': native_transition_semantics,
               'auxiliary_render_seconds': auxiliary_record['render_seconds'] if auxiliary_record else 0,
