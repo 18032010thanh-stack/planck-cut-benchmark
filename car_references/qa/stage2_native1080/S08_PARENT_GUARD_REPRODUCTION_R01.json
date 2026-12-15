@@ -1,0 +1,733 @@
+{
+  "schema": "S08_PRODUCTION_PARENT_GUARD_REPRODUCTION_R01",
+  "execution": "CLOUD_NATIVE_GEOMETRY_ONLY",
+  "github_environment_spoofed": false,
+  "production_builder_called": false,
+  "original_actor_parent_missing_from_earlier_fixture": true,
+  "fixed_module_sha256": "6a055f9a3627d9c65a2d4b0ebc5a0e65a993f9f22de8142318614fc8eec36278",
+  "image_round_pass": false,
+  "motion_round_pass": false,
+  "records": [
+    {
+      "frame": 153,
+      "variant": "original",
+      "actor_parent": "V01_E46_ROOT",
+      "native_contacts": [
+        {
+          "method": "AUTHORED_BEZIER_CONTROL_POINTS_PROJECTED_TO_NATIVE_PHONE_PLANE",
+          "group": "wheel_hand",
+          "native_surface_world_m": [
+            0.0005649030208587646,
+            2.291964292526245,
+            1.0153355598449707
+          ],
+          "native_surface_normal_world": [
+            -0.28976625204086304,
+            -0.38818150758743286,
+            -0.874843180179596
+          ],
+          "plane_origin_world_m": [
+            0.000130253640236333,
+            2.291382074356079,
+            1.0140233039855957
+          ],
+          "normal_clearance_m": 0.0015,
+          "base_layer": 36.0,
+          "converted_native_curve_points": 32,
+          "max_control_projection_error_canvas": 5.7220458984375e-05,
+          "interpolated_curve_projection_requires_visual_review": true,
+          "wrist_and_anatomical_arm_validated": false,
+          "whole_hand_collision_pass": false,
+          "contact_pass": false
+        }
+      ],
+      "result": "RUNTIME_ERROR",
+      "error": "S08 source registration moved the native car or camera"
+    },
+    {
+      "frame": 144,
+      "variant": "fixed",
+      "actor_parent": "V01_E46_ROOT",
+      "native_contacts": [
+        {
+          "method": "AUTHORED_BEZIER_CONTROL_POINTS_PROJECTED_TO_NATIVE_PHONE_PLANE",
+          "group": "wheel_hand",
+          "native_surface_world_m": [
+            -0.32860711216926575,
+            5.747885704040527,
+            0.8952504396438599
+          ],
+          "native_surface_normal_world": [
+            0.2812690734863281,
+            -0.9300794005393982,
+            0.2363051176071167
+          ],
+          "plane_origin_world_m": [
+            -0.32818520069122314,
+            5.746490478515625,
+            0.8956049084663391
+          ],
+          "normal_clearance_m": 0.0015,
+          "base_layer": 36.0,
+          "converted_native_curve_points": 32,
+          "max_control_projection_error_canvas": 6.56517496729582e-05,
+          "interpolated_curve_projection_requires_visual_review": true,
+          "wrist_and_anatomical_arm_validated": false,
+          "whole_hand_collision_pass": false,
+          "contact_pass": false
+        }
+      ],
+      "geometry": {
+        "schema": "S08_SOURCE_EXPRESSION_APERTURE_REGISTRATION_R16",
+        "frame": 144,
+        "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_face_body_hand_paths_palette_and_expression_unchanged": true,
+        "source_head_projection_changed": true,
+        "head_uniform_scale": 0.95,
+        "vertical_canvas_correction_px": 0.0,
+        "pivot_world_m": [
+          -0.6500372290611267,
+          6.19344425201416,
+          0.9976819753646851
+        ],
+        "native_camera_vehicle_body_neck_cuff_and_hand_contact_unchanged": true,
+        "unchanged_transform_guard_scope": "Vehicle root and all descendants except the verified intentionally transformed head subtree",
+        "unchanged_transform_guard_object_count": 128,
+        "registered_head_subtree_object_count": 14,
+        "evaluated_after_real_native_hand_contact": true,
+        "essential_face_samples": 2244,
+        "essential_face_occluded_samples": 1728,
+        "essential_features": [
+          {
+            "label": "S08 near road gaze brow",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far road gaze brow",
+            "samples": 142,
+            "occluded_samples": {
+              "Object_186": 58
+            }
+          },
+          {
+            "label": "S08 near weighted eye",
+            "samples": 190,
+            "occluded_samples": {
+              "Object_186": 62
+            }
+          },
+          {
+            "label": "S08 far weighted eye",
+            "samples": 190,
+            "occluded_samples": {
+              "Object_186": 122,
+              "Object_10": 10
+            }
+          },
+          {
+            "label": "S08 nose bridge",
+            "samples": 766,
+            "occluded_samples": {
+              "Object_10": 507,
+              "Object_186": 203
+            }
+          },
+          {
+            "label": "S08 small source closed smile",
+            "samples": 766,
+            "occluded_samples": {
+              "Object_10": 766
+            }
+          }
+        ],
+        "incoming_component_alpha": 0.1,
+        "face_geometry_scope": "INCOMING_COMPOSITE_REVIEW_REQUIRED",
+        "crop_only_under_original_native_roof": [],
+        "original_crown_protrusion_m": -0.13697218894958496,
+        "roof_crop_ceiling_world_m": null,
+        "roof_clearance_target_m": 0.002,
+        "new_crown_boundary_native_roof_witnesses": 0,
+        "new_crown_boundary_occluders": [],
+        "intentional_hidden_upper_crown_not_required_visible": true,
+        "no_new_occluder_or_image_mask": true,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "whole_shot_acceptance": false
+      },
+      "result": "GEOMETRY_COMPLETED"
+    },
+    {
+      "frame": 148,
+      "variant": "fixed",
+      "actor_parent": "V01_E46_ROOT",
+      "native_contacts": [
+        {
+          "method": "AUTHORED_BEZIER_CONTROL_POINTS_PROJECTED_TO_NATIVE_PHONE_PLANE",
+          "group": "wheel_hand",
+          "native_surface_world_m": [
+            -0.14677338302135468,
+            4.212922096252441,
+            1.0327917337417603
+          ],
+          "native_surface_normal_world": [
+            0.4363890290260315,
+            -0.21756914258003235,
+            0.8730568885803223
+          ],
+          "plane_origin_world_m": [
+            -0.14611880481243134,
+            4.2125959396362305,
+            1.0341013669967651
+          ],
+          "normal_clearance_m": 0.0015,
+          "base_layer": 36.0,
+          "converted_native_curve_points": 32,
+          "max_control_projection_error_canvas": 6.56517496729582e-05,
+          "interpolated_curve_projection_requires_visual_review": true,
+          "wrist_and_anatomical_arm_validated": false,
+          "whole_hand_collision_pass": false,
+          "contact_pass": false
+        }
+      ],
+      "geometry": {
+        "schema": "S08_SOURCE_EXPRESSION_APERTURE_REGISTRATION_R16",
+        "frame": 148,
+        "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_face_body_hand_paths_palette_and_expression_unchanged": true,
+        "source_head_projection_changed": true,
+        "head_uniform_scale": 0.95,
+        "vertical_canvas_correction_px": -6.0,
+        "pivot_world_m": [
+          -0.5038674473762512,
+          4.670605182647705,
+          1.061515212059021
+        ],
+        "native_camera_vehicle_body_neck_cuff_and_hand_contact_unchanged": true,
+        "unchanged_transform_guard_scope": "Vehicle root and all descendants except the verified intentionally transformed head subtree",
+        "unchanged_transform_guard_object_count": 128,
+        "registered_head_subtree_object_count": 14,
+        "evaluated_after_real_native_hand_contact": true,
+        "essential_face_samples": 2244,
+        "essential_face_occluded_samples": 105,
+        "essential_features": [
+          {
+            "label": "S08 near road gaze brow",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far road gaze brow",
+            "samples": 142,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 near weighted eye",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far weighted eye",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 nose bridge",
+            "samples": 766,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 small source closed smile",
+            "samples": 766,
+            "occluded_samples": {
+              "Object_186": 105
+            }
+          }
+        ],
+        "incoming_component_alpha": 0.8,
+        "face_geometry_scope": "INCOMING_COMPOSITE_REVIEW_REQUIRED",
+        "crop_only_under_original_native_roof": [],
+        "original_crown_protrusion_m": -0.017306089401245117,
+        "roof_crop_ceiling_world_m": null,
+        "roof_clearance_target_m": 0.002,
+        "new_crown_boundary_native_roof_witnesses": 0,
+        "new_crown_boundary_occluders": [],
+        "intentional_hidden_upper_crown_not_required_visible": true,
+        "no_new_occluder_or_image_mask": true,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "whole_shot_acceptance": false
+      },
+      "result": "GEOMETRY_COMPLETED"
+    },
+    {
+      "frame": 149,
+      "variant": "fixed",
+      "actor_parent": "V01_E46_ROOT",
+      "native_contacts": [
+        {
+          "method": "AUTHORED_BEZIER_CONTROL_POINTS_PROJECTED_TO_NATIVE_PHONE_PLANE",
+          "group": "wheel_hand",
+          "native_surface_world_m": [
+            -0.11315090954303741,
+            3.8303542137145996,
+            1.032791256904602
+          ],
+          "native_surface_normal_world": [
+            0.43699365854263306,
+            -0.2163521945476532,
+            0.8730568885803223
+          ],
+          "plane_origin_world_m": [
+            -0.11249542236328125,
+            3.8300297260284424,
+            1.034100890159607
+          ],
+          "normal_clearance_m": 0.0015,
+          "base_layer": 36.0,
+          "converted_native_curve_points": 32,
+          "max_control_projection_error_canvas": 5.7220458984375e-05,
+          "interpolated_curve_projection_requires_visual_review": true,
+          "wrist_and_anatomical_arm_validated": false,
+          "whole_hand_collision_pass": false,
+          "contact_pass": false
+        }
+      ],
+      "geometry": {
+        "schema": "S08_SOURCE_EXPRESSION_APERTURE_REGISTRATION_R16",
+        "frame": 149,
+        "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_face_body_hand_paths_palette_and_expression_unchanged": true,
+        "source_head_projection_changed": true,
+        "head_uniform_scale": 0.95,
+        "vertical_canvas_correction_px": -6.0,
+        "pivot_world_m": [
+          -0.476489782333374,
+          4.2849602699279785,
+          1.0789821147918701
+        ],
+        "native_camera_vehicle_body_neck_cuff_and_hand_contact_unchanged": true,
+        "unchanged_transform_guard_scope": "Vehicle root and all descendants except the verified intentionally transformed head subtree",
+        "unchanged_transform_guard_object_count": 128,
+        "registered_head_subtree_object_count": 14,
+        "evaluated_after_real_native_hand_contact": true,
+        "essential_face_samples": 2244,
+        "essential_face_occluded_samples": 0,
+        "essential_features": [
+          {
+            "label": "S08 near road gaze brow",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far road gaze brow",
+            "samples": 142,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 near weighted eye",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far weighted eye",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 nose bridge",
+            "samples": 766,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 small source closed smile",
+            "samples": 766,
+            "occluded_samples": {}
+          }
+        ],
+        "incoming_component_alpha": 0.9,
+        "face_geometry_scope": "ESSENTIAL_FACE_GEOMETRY_CLEAR",
+        "crop_only_under_original_native_roof": [],
+        "original_crown_protrusion_m": -0.010031938552856445,
+        "roof_crop_ceiling_world_m": null,
+        "roof_clearance_target_m": 0.002,
+        "new_crown_boundary_native_roof_witnesses": 0,
+        "new_crown_boundary_occluders": [],
+        "intentional_hidden_upper_crown_not_required_visible": true,
+        "no_new_occluder_or_image_mask": true,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "whole_shot_acceptance": false
+      },
+      "result": "GEOMETRY_COMPLETED"
+    },
+    {
+      "frame": 153,
+      "variant": "fixed",
+      "actor_parent": "V01_E46_ROOT",
+      "native_contacts": [
+        {
+          "method": "AUTHORED_BEZIER_CONTROL_POINTS_PROJECTED_TO_NATIVE_PHONE_PLANE",
+          "group": "wheel_hand",
+          "native_surface_world_m": [
+            0.0005649030208587646,
+            2.291964292526245,
+            1.0153355598449707
+          ],
+          "native_surface_normal_world": [
+            -0.28976625204086304,
+            -0.38818150758743286,
+            -0.874843180179596
+          ],
+          "plane_origin_world_m": [
+            0.000130253640236333,
+            2.291382074356079,
+            1.0140233039855957
+          ],
+          "normal_clearance_m": 0.0015,
+          "base_layer": 36.0,
+          "converted_native_curve_points": 32,
+          "max_control_projection_error_canvas": 5.7220458984375e-05,
+          "interpolated_curve_projection_requires_visual_review": true,
+          "wrist_and_anatomical_arm_validated": false,
+          "whole_hand_collision_pass": false,
+          "contact_pass": false
+        }
+      ],
+      "geometry": {
+        "schema": "S08_SOURCE_EXPRESSION_APERTURE_REGISTRATION_R16",
+        "frame": 153,
+        "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_face_body_hand_paths_palette_and_expression_unchanged": true,
+        "source_head_projection_changed": true,
+        "head_uniform_scale": 0.95,
+        "vertical_canvas_correction_px": -2.0,
+        "pivot_world_m": [
+          -0.3257935643196106,
+          2.7609872817993164,
+          1.1176310777664185
+        ],
+        "native_camera_vehicle_body_neck_cuff_and_hand_contact_unchanged": true,
+        "unchanged_transform_guard_scope": "Vehicle root and all descendants except the verified intentionally transformed head subtree",
+        "unchanged_transform_guard_object_count": 128,
+        "registered_head_subtree_object_count": 14,
+        "evaluated_after_real_native_hand_contact": true,
+        "essential_face_samples": 2244,
+        "essential_face_occluded_samples": 0,
+        "essential_features": [
+          {
+            "label": "S08 near road gaze brow",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far road gaze brow",
+            "samples": 142,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 near weighted eye",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far weighted eye",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 nose bridge",
+            "samples": 766,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 small source closed smile",
+            "samples": 766,
+            "occluded_samples": {}
+          }
+        ],
+        "incoming_component_alpha": 1.0,
+        "face_geometry_scope": "ESSENTIAL_FACE_GEOMETRY_CLEAR",
+        "crop_only_under_original_native_roof": [
+          {
+            "label": "S08 cropped crown behind roof",
+            "role": "flat authored fill",
+            "original_vertices": 13,
+            "final_vertices": 13
+          },
+          {
+            "label": "S08 cropped crown behind roof",
+            "role": "ink stroke",
+            "original_vertices": 13,
+            "final_vertices": 13
+          },
+          {
+            "label": "S08 cropped crown side tone",
+            "role": "flat authored fill",
+            "original_vertices": 6,
+            "final_vertices": 6
+          }
+        ],
+        "original_crown_protrusion_m": 0.0025725364685058594,
+        "roof_crop_ceiling_world_m": 1.3453164882848878,
+        "roof_clearance_target_m": 0.002,
+        "new_crown_boundary_native_roof_witnesses": 34,
+        "new_crown_boundary_occluders": [
+          "Object_12"
+        ],
+        "intentional_hidden_upper_crown_not_required_visible": true,
+        "no_new_occluder_or_image_mask": true,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "whole_shot_acceptance": false
+      },
+      "result": "GEOMETRY_COMPLETED"
+    },
+    {
+      "frame": 178,
+      "variant": "fixed",
+      "actor_parent": "V01_E46_ROOT",
+      "native_contacts": [
+        {
+          "method": "AUTHORED_BEZIER_CONTROL_POINTS_PROJECTED_TO_NATIVE_PHONE_PLANE",
+          "group": "wheel_hand",
+          "native_surface_world_m": [
+            1.419723391532898,
+            -6.965483665466309,
+            1.0327918529510498
+          ],
+          "native_surface_normal_world": [
+            0.4578636884689331,
+            -0.16772764921188354,
+            0.8730568885803223
+          ],
+          "plane_origin_world_m": [
+            1.42041015625,
+            -6.96573543548584,
+            1.0341014862060547
+          ],
+          "normal_clearance_m": 0.0015,
+          "base_layer": 36.0,
+          "converted_native_curve_points": 32,
+          "max_control_projection_error_canvas": 6.437301635742188e-05,
+          "interpolated_curve_projection_requires_visual_review": true,
+          "wrist_and_anatomical_arm_validated": false,
+          "whole_hand_collision_pass": false,
+          "contact_pass": false
+        }
+      ],
+      "geometry": {
+        "schema": "S08_SOURCE_EXPRESSION_APERTURE_REGISTRATION_R16",
+        "frame": 178,
+        "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_face_body_hand_paths_palette_and_expression_unchanged": true,
+        "source_head_projection_changed": true,
+        "head_uniform_scale": 0.95,
+        "vertical_canvas_correction_px": 0.0,
+        "pivot_world_m": [
+          1.1511656045913696,
+          -6.506182670593262,
+          1.2245738506317139
+        ],
+        "native_camera_vehicle_body_neck_cuff_and_hand_contact_unchanged": true,
+        "unchanged_transform_guard_scope": "Vehicle root and all descendants except the verified intentionally transformed head subtree",
+        "unchanged_transform_guard_object_count": 128,
+        "registered_head_subtree_object_count": 14,
+        "evaluated_after_real_native_hand_contact": true,
+        "essential_face_samples": 2244,
+        "essential_face_occluded_samples": 0,
+        "essential_features": [
+          {
+            "label": "S08 near road gaze brow",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far road gaze brow",
+            "samples": 142,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 near weighted eye",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far weighted eye",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 nose bridge",
+            "samples": 766,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 small source closed smile",
+            "samples": 766,
+            "occluded_samples": {}
+          }
+        ],
+        "incoming_component_alpha": 1.0,
+        "face_geometry_scope": "ESSENTIAL_FACE_GEOMETRY_CLEAR",
+        "crop_only_under_original_native_roof": [
+          {
+            "label": "S08 cropped crown behind roof",
+            "role": "flat authored fill",
+            "original_vertices": 13,
+            "final_vertices": 11
+          },
+          {
+            "label": "S08 cropped crown behind roof",
+            "role": "ink stroke",
+            "original_vertices": 13,
+            "final_vertices": 11
+          },
+          {
+            "label": "S08 cropped crown side tone",
+            "role": "flat authored fill",
+            "original_vertices": 6,
+            "final_vertices": 5
+          }
+        ],
+        "original_crown_protrusion_m": 0.09113883972167969,
+        "roof_crop_ceiling_world_m": 1.3400768377709866,
+        "roof_clearance_target_m": 0.002,
+        "new_crown_boundary_native_roof_witnesses": 51,
+        "new_crown_boundary_occluders": [
+          "Object_12"
+        ],
+        "intentional_hidden_upper_crown_not_required_visible": true,
+        "no_new_occluder_or_image_mask": true,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "whole_shot_acceptance": false
+      },
+      "result": "GEOMETRY_COMPLETED"
+    },
+    {
+      "frame": 185,
+      "variant": "fixed",
+      "actor_parent": "V01_E46_ROOT",
+      "native_contacts": [
+        {
+          "method": "AUTHORED_BEZIER_CONTROL_POINTS_PROJECTED_TO_NATIVE_PHONE_PLANE",
+          "group": "wheel_hand",
+          "native_surface_world_m": [
+            1.9855313301086426,
+            -9.471489906311035,
+            1.0327917337417603
+          ],
+          "native_surface_normal_world": [
+            0.4629606604576111,
+            -0.1530984342098236,
+            0.8730568885803223
+          ],
+          "plane_origin_world_m": [
+            1.9862257242202759,
+            -9.471719741821289,
+            1.0341013669967651
+          ],
+          "normal_clearance_m": 0.0015,
+          "base_layer": 36.0,
+          "converted_native_curve_points": 32,
+          "max_control_projection_error_canvas": 6.56517496729582e-05,
+          "interpolated_curve_projection_requires_visual_review": true,
+          "wrist_and_anatomical_arm_validated": false,
+          "whole_hand_collision_pass": false,
+          "contact_pass": false
+        }
+      ],
+      "geometry": {
+        "schema": "S08_SOURCE_EXPRESSION_APERTURE_REGISTRATION_R16",
+        "frame": 185,
+        "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "source_face_body_hand_paths_palette_and_expression_unchanged": true,
+        "source_head_projection_changed": true,
+        "head_uniform_scale": 0.95,
+        "vertical_canvas_correction_px": 6.0,
+        "pivot_world_m": [
+          1.7399111986160278,
+          -9.013188362121582,
+          1.267274022102356
+        ],
+        "native_camera_vehicle_body_neck_cuff_and_hand_contact_unchanged": true,
+        "unchanged_transform_guard_scope": "Vehicle root and all descendants except the verified intentionally transformed head subtree",
+        "unchanged_transform_guard_object_count": 128,
+        "registered_head_subtree_object_count": 14,
+        "evaluated_after_real_native_hand_contact": true,
+        "essential_face_samples": 2244,
+        "essential_face_occluded_samples": 0,
+        "essential_features": [
+          {
+            "label": "S08 near road gaze brow",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far road gaze brow",
+            "samples": 142,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 near weighted eye",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 far weighted eye",
+            "samples": 190,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 nose bridge",
+            "samples": 766,
+            "occluded_samples": {}
+          },
+          {
+            "label": "S08 small source closed smile",
+            "samples": 766,
+            "occluded_samples": {}
+          }
+        ],
+        "incoming_component_alpha": 1.0,
+        "face_geometry_scope": "ESSENTIAL_FACE_GEOMETRY_CLEAR",
+        "crop_only_under_original_native_roof": [
+          {
+            "label": "S08 cropped crown behind roof",
+            "role": "flat authored fill",
+            "original_vertices": 13,
+            "final_vertices": 11
+          },
+          {
+            "label": "S08 cropped crown behind roof",
+            "role": "ink stroke",
+            "original_vertices": 13,
+            "final_vertices": 11
+          },
+          {
+            "label": "S08 cropped crown side tone",
+            "role": "flat authored fill",
+            "original_vertices": 6,
+            "final_vertices": 5
+          }
+        ],
+        "original_crown_protrusion_m": 0.08479952812194824,
+        "roof_crop_ceiling_world_m": 1.3347623558720307,
+        "roof_clearance_target_m": 0.002,
+        "new_crown_boundary_native_roof_witnesses": 51,
+        "new_crown_boundary_occluders": [
+          "Object_12"
+        ],
+        "intentional_hidden_upper_crown_not_required_visible": true,
+        "no_new_occluder_or_image_mask": true,
+        "native_visual_pass": false,
+        "native_motion_pass": false,
+        "whole_shot_acceptance": false
+      },
+      "result": "GEOMETRY_COMPLETED"
+    }
+  ],
+  "original_failure_reproduced": true,
+  "all_six_actual_parent_geometries_completed": true
+}

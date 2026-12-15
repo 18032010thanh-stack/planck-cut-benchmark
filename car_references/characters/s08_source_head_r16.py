@@ -78,7 +78,15 @@ def fit_geometry(scene, drawing, spec):
     deps=bpy.context.evaluated_depsgraph_get()
     origin=scene.camera.matrix_world.translation.copy()
     camera_before=scene.camera.matrix_world.copy()
-    native_before={ob.name:ob.matrix_world.copy() for ob in vehicle.children_recursive}
+    # The production library parents the actor to the native vehicle so its
+    # shutter motion follows the cabin. Only this deliberately changed head
+    # subtree is excluded; the vehicle root, all actual car objects, actor
+    # root and every body/contact group remain protected by the same guard.
+    changed_head_subtree={drawing.groups['head'],*drawing.groups['head'].children_recursive}
+    if drawing.groups['face'] not in changed_head_subtree:
+        raise RuntimeError('S08 face is outside its verified rigid head subtree')
+    native_before={ob.name:ob.matrix_world.copy() for ob in [vehicle,*vehicle.children_recursive]
+                   if ob not in changed_head_subtree}
     unaffected={key:ob.matrix_world.copy() for key,ob in drawing.groups.items() if key not in {'head','face'}}
     original_head=drawing.groups['head'].matrix_world.copy()
     # Derive a stable centre from the actual render-resolution facial marks.
@@ -210,6 +218,9 @@ def fit_geometry(scene, drawing, spec):
         'source_face_body_hand_paths_palette_and_expression_unchanged':True,'source_head_projection_changed':True,
         'head_uniform_scale':HEAD_SCALE,'vertical_canvas_correction_px':dy,'pivot_world_m':list(centre),
         'native_camera_vehicle_body_neck_cuff_and_hand_contact_unchanged':True,
+        'unchanged_transform_guard_scope':'Vehicle root and all descendants except the verified intentionally transformed head subtree',
+        'unchanged_transform_guard_object_count':len(native_before),
+        'registered_head_subtree_object_count':len(changed_head_subtree),
         'evaluated_after_real_native_hand_contact':True,'essential_face_samples':total,'essential_face_occluded_samples':total_blocked,
         'essential_features':features,'incoming_component_alpha':INCOMING_ALPHA.get(frame,1.),
         'face_geometry_scope':'INCOMING_COMPOSITE_REVIEW_REQUIRED' if frame<=148 else 'ESSENTIAL_FACE_GEOMETRY_CLEAR',
