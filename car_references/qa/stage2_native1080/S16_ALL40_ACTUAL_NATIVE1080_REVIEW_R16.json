@@ -1,0 +1,56 @@
+{
+  "schema": "V01_S16_ALL40_ACTUAL_NATIVE1080_REVIEW_R16",
+  "reviewed_at_utc": "2026-12-15T17:35:00Z",
+  "status": "SHOT_NATIVE1080_IMAGE_MOTION_SEQUENCE_ACCEPTED_WITH_RETAINED_P2",
+  "frames": [
+    293,
+    332
+  ],
+  "frame_count": 40,
+  "fps": 24,
+  "native_dimensions": [
+    1080,
+    1920
+  ],
+  "assembly_run_id": 49601221523,
+  "assembly_commit": "9d106e6f64b0fa0a3aead9105054f633b43c63f0",
+  "native_clip_sha256": "34f805eeb116a6f03867b20131bf0629fe24781cbbc1752894612374fa4cee14",
+  "strict_assembly_receipt_sha256": "92a636ec5d9946e4c6461511031aeebb58a55a61a053a2c860d2cd7d1d12b5b7",
+  "provenance_sha256": "7b972af71a0bc4eaa6b666152cb473a44762d314c8eebd1ffbd88b35438261fd",
+  "actual_visual_coverage": {
+    "prior_agent_full_rate": [
+      293,
+      322
+    ],
+    "root_full_rate": [
+      318,
+      332
+    ],
+    "combined_unique_frames": 40,
+    "source_and_native_viewed_together": true,
+    "root_video_tool_source": "sediment://file_000000008b908209a6eace63d7c8b5b2",
+    "root_window_seconds": [
+      1.0416666666666667,
+      1.6666666666666667
+    ],
+    "cursor_exhausted": true
+  },
+  "findings": [
+    "Recovered five frames323..327 connect continuously at322/323 and327/328; no actor/car contact jump is visible.",
+    "The seated rear-view actor keeps the intended hand-to-car relationship through the sunset and closing fade.",
+    "Car, title, horizon and actor placement remain coherent; no temporal reset occurs at the recovery boundaries."
+  ],
+  "retained_P2": [
+    "Native car is brighter/glossier and sky less hazy than source during the earlier sunset.",
+    "Source becomes cooler blue-purple at331..332; native keeps a stronger orange-magenta horizon.",
+    "Asset silhouette, exact hand shape and background texture differ; no pixel-identity claim."
+  ],
+  "actual_review_scopes": [
+    "image",
+    "motion_contact",
+    "complete_shot_sequence"
+  ],
+  "audio_listening": "NOT_LISTENED",
+  "whole_film_qa_complete": false,
+  "final_video_pass": false
+}

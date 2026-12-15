@@ -1,0 +1,42 @@
+{
+  "schema": "V01_LATE_SCOPES_SOURCE_COMPATIBILITY_R16",
+  "scoped_ranges": [
+    [
+      358,
+      422
+    ],
+    [
+      456,
+      474
+    ],
+    [
+      490,
+      499
+    ],
+    [
+      534,
+      622
+    ]
+  ],
+  "source_delta": {
+    "car_references/video01/environment.py": {
+      "before": "3a4c40f4a2ef48c42ab8f58d32270ffc1e775c590e575f0d168c23f8ef913a28",
+      "after": "3536e8eafaef27e3ac42f3751cb75dc5533882b4f7ce95e7025e0dd115e86bd8"
+    },
+    "car_references/video01/s08_roof_lining_r16.py": {
+      "before": null,
+      "after": "62b97cf9f11cfe7ecb1995ff123398499cf8cd910bfbb761921696ac9436c04a"
+    },
+    "car_references/video01/s08_source_header_r15.py": {
+      "before": null,
+      "after": "8d23b9a50cecb9d44b2132d39c9e575840341239e1beaabee09d01a8ffb5a3f5"
+    }
+  },
+  "exact_removal_of_four_shot8_only_lines_recovers_original_environment_sha256": "3a4c40f4a2ef48c42ab8f58d32270ffc1e775c590e575f0d168c23f8ef913a28",
+  "all_other_environment_dependencies_identical": true,
+  "S08_excluded": true,
+  "actor_source_scope_proof": "car_references/qa/stage2_native1080/S08_R16_SOURCE_SCOPE_PROOF.json",
+  "historical_environment_QA_retained": true,
+  "new_actor_canaries_review": "car_references/qa/stage2_native1080/LATE12_ACTUAL_NATIVE1080_CANARY_REVIEW_R16.json",
+  "dense_actor_motion_still_pending": true
+}
