@@ -1,0 +1,11 @@
+CAR REFERENCES — STAGE 2 ACTIVE
+Baseline source396e1e640dbf40ccea302f57766978c3b4cf02e9. Final0/2.
+V01 previously reviewed environment623 and actor request coverage546 are not final1080 QA counts.
+S16 F293–332: preserve R07 artwork/contact and CJ dense40 review; promote directly to native1080, no unnecessary new720 revision. See qa/actor_s16_review/CJ_S16_NATIVE40_ACTUAL_DENSE_MOTION_REVIEW_R01.json.
+Current CQ departure source edits affect S23; new qa/stage2_native1080/S16_ENVIRONMENT_GATE.json explicitly restricts actor requests to reviewed293–332. Original global gate retained.
+V01 S22 CP15 native builds passed, but actual475/482/489 image review reveals foreground arm clipped by door; build success does not prove visual acceptance. Fix bounded native depth/layer and recheck gesture.
+V02 existing S01 30preview720, S05 25native1080, S07 25native1080 preserved. Recover existing authored S02/S04 pose families and candidate cabin integration before any new drawings.
+Local Cloud Blender4.3.2 exists but has a different build from pinned official GitHub binary; never spoof runtime provenance. Workspace disk nearly full; use bounded scratch intermediates and remote artifacts.
+Kaggle auth49501176346 and CV collect49504536987 succeeded. No request to recreate KAGGLE_API_TOKEN. Kaggle may perform CV, never Blender farm.
+Existing direct workflow already runs multiple frames per Blender process; keep validated container/cache/receipt chain. Partial final-resolution batches need strict frame-scoped assembly across immutable producers to avoid rerendering all623.
+Keep native PNGs/scenes/receipts with original run+commit+attempt. Final three actual QA passes remain mandatory; do not promote workflow success.

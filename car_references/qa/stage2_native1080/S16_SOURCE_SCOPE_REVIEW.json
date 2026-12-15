@@ -1,0 +1,35 @@
+{
+  "schema": "CAR_STAGE2_S16_SOURCE_SCOPE_REVIEW_V1",
+  "baseline_commit": "396e1e640dbf40ccea302f57766978c3b4cf02e9",
+  "reviewed_frame_ranges": [
+    [
+      293,
+      332
+    ]
+  ],
+  "excluded_unreviewed_S23_frames": [
+    500,
+    533
+  ],
+  "changed_dependencies": {
+    "car_references/infra/character_activation.py": {
+      "accepted_sha256": "e5643e7568b8947058fc89d8968b096ba1951bc79189520291d133c12fc4b8d7",
+      "current_sha256": "9e5014d9aebddda86031f1e36d7fdec1f0f2bb518af5fa6a5d42bcd97f0fa7c7"
+    },
+    "car_references/video01/departure_source_registration_r15.py": {
+      "accepted_sha256": null,
+      "current_sha256": "a8be493b32ed30f505d7091477536ce7d6f950a3885d9e50c21bfc32d8991012"
+    },
+    "car_references/video01/departure_trajectory_r13.py": {
+      "accepted_sha256": "5738d448eea09964d63e41ba0627713f5b79b65c24921d8477b0b912c5a444bf",
+      "current_sha256": "80e06c075f5ac7ef52e8fafcea89c3bc7a2fbc60efaa6270d74aecc2de9c51af"
+    }
+  },
+  "reason": "S16 environment selects beach_camera_refinement and fixed beach vehicle position in the shot16 branch. The two departure modules are consumed by shot22 launch/shot23 trajectory, tire and smoke paths; no such component executes for S16. character_activation adds only a stricter explicit scope guard and changes no scene geometry, material, motion, camera or render configuration.",
+  "prior_actor_dense_motion_review": "car_references/qa/actor_s16_review/CJ_S16_NATIVE40_ACTUAL_DENSE_MOTION_REVIEW_R01.json",
+  "prior_actor_dense_motion_review_sha256": "e672548c85259e0a2cae33382bd1923b1a5be9c094582a3b561ad618cb6fa457",
+  "pre_render_actual_source_native_board": "S16_FULL_COMPOSITION_05.jpg F309-F312 source/native pairs viewed; retained pose, palm-panel contact and composition, existing bounded residuals remain.",
+  "acceptance": "S16 source reuse only; new native1080 frames remain pending image/motion/final QA. No S23 source acceptance and no full-film pass.",
+  "native1080_quality_pass": false,
+  "whole_video_QA_rounds": 0
+}

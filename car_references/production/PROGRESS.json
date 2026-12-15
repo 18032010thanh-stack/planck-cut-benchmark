@@ -1,0 +1,89 @@
+{
+  "schema": "CAR_STAGE2_PRODUCTION_PROGRESS_V1",
+  "updated_utc": "2026-12-15T16:18:05.826146+00:00",
+  "baseline_commit": "396e1e640dbf40ccea302f57766978c3b4cf02e9",
+  "active_stage": 2,
+  "final_videos": 0,
+  "required_final_videos": 2,
+  "V01": {
+    "required_frames": 623,
+    "fps": 24,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "historical_environment_preview_frames": 623,
+    "current_native1080_verified_frames": 0,
+    "currently_prepared_native1080_frames": [
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332
+    ],
+    "qa_passed_final_seconds": 0,
+    "next_action": "DISPATCH_S16_NATIVE1080_40",
+    "blocking_scope": [
+      "S22 gesture foreground/door occlusion under actual image review",
+      "S23 revised continuous motion and actor registration pending"
+    ]
+  },
+  "V02": {
+    "required_frames": 1086,
+    "fps": 24,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "historical_native1080_frames": 50,
+    "historical_preview720_frames": 30,
+    "next_action": "RECOVER_AND_INTEGRATE_EXISTING_S04_19_FRAME_ENTRY_ACTOR_PREPARATION"
+  },
+  "usage": {
+    "tokens": null,
+    "credits": null,
+    "reason": "No authoritative usage telemetry available"
+  },
+  "policies": {
+    "no_ai_image_or_video": true,
+    "no_source_raster_as_native": true,
+    "no_preview_upscale": true,
+    "kaggle": "CV only; existing authenticated GPU evidence reused",
+    "qa_rounds_required_per_video": 3
+  }
+}

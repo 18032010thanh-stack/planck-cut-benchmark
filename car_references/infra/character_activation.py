@@ -84,6 +84,25 @@ def load_verified_activation(root, request):
             or {r.get('scope') for r in reviews if isinstance(r, dict)} != expected
             or any(r.get('status') != 'PASS' or not r.get('evidence') for r in reviews)):
         raise ValueError('Environment gate lacks the three recorded actual review scopes')
+    # A source revision may be reviewed for only part of the timeline.  Such
+    # a record must never activate actors in another, still-open scene.
+    # Legacy full-timeline records retain their existing semantics.
+    ranges = gate.get('reviewed_frame_ranges')
+    if ranges is not None:
+        allowed = set()
+        previous_end = -1
+        if not isinstance(ranges, list) or not ranges:
+            raise ValueError('Scoped environment acceptance needs explicit frame ranges')
+        for interval in ranges:
+            if (not isinstance(interval, list) or len(interval) != 2
+                    or any(type(v) is not int for v in interval)
+                    or not 0 <= interval[0] <= interval[1] <= 622
+                    or interval[0] <= previous_end):
+                raise ValueError('Environment review ranges must be ordered and disjoint')
+            allowed.update(range(interval[0], interval[1] + 1))
+            previous_end = interval[1]
+        if not set(request['frames']).issubset(allowed):
+            raise ValueError('Requested actor frames exceed the actually reviewed environment scope')
     actual = {str(p.relative_to(root)): digest(p) for p in environment_dependency_paths(root)}
     if gate.get('environment_source_hashes') != actual:
         raise ValueError('Environment changed after its recorded acceptance; review the affected scope')

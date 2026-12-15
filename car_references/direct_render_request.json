@@ -1,24 +1,57 @@
 {
-  "request_id": "v01_cq_s23_coherent_r15_environment7",
-  "stage": "env_canary",
+  "request_id": "v01_stage2_s16_native1080_40",
+  "stage": "final",
   "frame_count": 623,
   "frames": [
-    502,
-    503,
-    506,
-    507,
-    508,
-    510,
-    512
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332
   ],
-  "width": 720,
-  "height": 1280,
+  "width": 1080,
+  "height": 1920,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 7,
+  "max_parallel": 8,
   "save_blend": true,
-  "chunk_size": 1,
-  "render_timeout_minutes": 35,
+  "chunk_size": 5,
+  "render_timeout_minutes": 60,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -26,73 +59,151 @@
   "chunks": [
     {
       "frames": [
-        502
+        293,
+        294,
+        295,
+        296,
+        297
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        650
+        550,
+        550,
+        550,
+        550,
+        550
       ]
     },
     {
       "frames": [
-        503
+        298,
+        299,
+        300,
+        301,
+        302
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        650
+        550,
+        550,
+        550,
+        550,
+        550
       ]
     },
     {
       "frames": [
-        506
+        303,
+        304,
+        305,
+        306,
+        307
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        650
+        550,
+        550,
+        550,
+        550,
+        550
       ]
     },
     {
       "frames": [
-        507
+        308,
+        309,
+        310,
+        311,
+        312
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        650
+        550,
+        550,
+        550,
+        550,
+        550
       ]
     },
     {
       "frames": [
-        508
+        313,
+        314,
+        315,
+        316,
+        317
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        650
+        550,
+        550,
+        550,
+        550,
+        550
       ]
     },
     {
       "frames": [
-        510
+        318,
+        319,
+        320,
+        321,
+        322
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        650
+        550,
+        550,
+        550,
+        550,
+        550
       ]
     },
     {
       "frames": [
-        512
+        323,
+        324,
+        325,
+        326,
+        327
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 60,
       "frame_reservation_seconds": [
-        650
+        550,
+        550,
+        550,
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        328,
+        329,
+        330,
+        331,
+        332
+      ],
+      "timeout_minutes": 60,
+      "frame_reservation_seconds": [
+        550,
+        550,
+        550,
+        550,
+        550
       ]
     }
   ],
+  "character_activation": {
+    "mode": "V01_CHARACTER_PRODUCTION",
+    "gate_file": "car_references/qa/stage2_native1080/S16_ENVIRONMENT_GATE.json",
+    "gate_id": "V01_S16_REUSE_NATIVE1080_STAGE2_20261215"
+  },
   "quality_scope": {
-    "purpose": "Seven native environment images for source-constrained coherent S23 joint car/camera registration.",
+    "purpose": "Native1080 promotion of the complete previously reviewed S16 actor sequence; preserve original source, motion and native color split.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0
   },
-  "scope_note": "R15 shares40%XYcorrection with vehicle path and opposite60%with camera/target; fullsourceyaw, coherent motion history and wheel/smoke consumers. Ordinaryimage changes502\u2013533 including downstream wheel/smoke history. Priorproducerframes remain retained, not silently admitted as current equivalents. ExistingENVgate intentionally stays at prior accepted source until actual canary/adjacent motion review. No actor activation in this request."
+  "scope_note": "Explicit40frame shot subset of V01, not whole-film final acceptance. No upscale/interpolation/source image planes. Save original native outputs, scenes and immutable receipts for later frame-scoped integration."
 }
