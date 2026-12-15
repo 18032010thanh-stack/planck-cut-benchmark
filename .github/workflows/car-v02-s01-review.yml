@@ -28,6 +28,11 @@ jobs:
           run-id: 49531963580
           pattern: car-v02-native-records-49531963580-*
           path: s01_inputs/records
+      - name: Install native video assembly dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          ffmpeg -version
       - name: Verify original producers and assemble30 native frames
         run: python3 car_references/video02/qa/assemble_s01.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
