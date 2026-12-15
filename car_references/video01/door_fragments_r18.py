@@ -11,7 +11,7 @@ import hashlib
 import json
 import math
 
-REVISION = 'S24_R18_SIMULTANEOUS_RIGID_FRAGMENTS'
+REVISION = 'S24_R18_RIGID_FRAGMENTS_WITH_BOUNDED_ONSET_R24'
 DATA_PATH = Path(__file__).with_name('data') / 'door_fragments_r18.json'
 
 
@@ -50,7 +50,7 @@ def _hermite(keys,frame):
     raise RuntimeError('R18 fragment key interval missing')
 
 
-def pose_override(key,frame,*,origin=(2.1,3.2,.14),baseline_poses=None):
+def _legacy_pose_override(key,frame,*,origin=(2.1,3.2,.14),baseline_poses=None):
     if key not in ('door_overhead','door_panel'):
         return None
     d=data();frame=float(frame)
@@ -151,3 +151,96 @@ def prepare_native(pieces,root):
             'late_exact_body_part_identity':'INFERRED_NOT_MEASURED',
             'hidden_late_trajectory':'C1 authored inference; actual actor occlusion still required',
             'source_pixels_in_production':False,'native_visual_pass':False,'motion_pass':False}
+
+
+# R24: rigid onset inference from source564–566; fixed native meshes/scale.
+_ONSET_UPPER_KEYS = ((563, [2.939537952017375, 1.0, 3.5650061617784967], [15.0, 60.0, -50.0]), (564, [3.0096204801935533, 1.0, 3.349987359064667], [25.0, 50.0, -50.0]), (565, [3.4114663596435926, 1.0, 3.021867368824864], [35.0, 40.0, -50.0]), (566, [3.760496308420555, 1.0, 2.737412557551088], [45.0, 30.0, -50.0]))
+_ONSET_LOWER_KEYS = ((563, [1.236178429246634, -1.8, 0.5401332352476147], [-172.0, -115.0, -257.0]), (564, [1.2151707916888916, -1.5, 0.49373157331556994], [-172.0, -115.0, -257.0]), (565, [1.1656996669019053, -0.5, 0.40707571820637983], [-172.0, -115.0, -257.0]), (566, [1.9683246303469455, 0.8, 0.7774824681334295], [-237.31390677032127, -158.23366512351046, -206.32096751485855]), (567, [1.9730275759729101, 1.0, 1.1584338726264956], [-180.0, -180.0, -180.0]), (568, [3.155299626738301, 0.4, 1.044576739846056], [-180.0, -180.0, -180.0]))
+_RAIL_ENTRY_SHIFT_WORLD = (-0.25178592882630646, 0.0, 0.022715928664968743)
+
+
+def _cross(a,b):
+    return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+
+
+def _onset_end_tangent(key,frame):
+    """Exact derivatives of the retained endpoint, in meters/degrees per frame."""
+    d=data()
+    if key=='door_panel':
+        a,b=d['late_panel_keys'][:2];dt=b['frame']-a['frame']
+        return ([ (y-x)/dt for x,y in zip(a['location_local_m'],b['location_local_m']) ],
+                [ (y-x)/dt for x,y in zip(a['rotation_xyz_degrees'],b['rotation_xyz_degrees']) ])
+    a,b=d['early_keys'][:2];dt=b['frame']-a['frame']
+    va=[(y-x)/dt for x,y in zip(a['native_euler_xyz_degrees'],b['native_euler_xyz_degrees'])]
+    e=[x+(frame-a['frame'])*v for x,v in zip(a['native_euler_xyz_degrees'],va)]
+    x,y,z=[math.radians(v) for v in e];vx,vy,vz=[math.radians(v) for v in va]
+    # Angular velocity for the retained Rz(z) @ Ry(y) @ Rx(x) convention.
+    omega=[vx*math.cos(z)*math.cos(y)-vy*math.sin(z),
+           vx*math.sin(z)*math.cos(y)+vy*math.cos(z),vz-vx*math.sin(y)]
+    delta=[p-c for p,c in zip(d['pivot_car_local'],d['early_centroid_car_local'])]
+    rotated=_rotate(_mat(e),delta);spin=_cross(omega,rotated)
+    velocity=[(v-u)/dt+s for u,v,s in zip(a['centroid_world'],b['centroid_world'],spin)]
+    return velocity,va
+
+
+def _onset_path(key,frame,rows,end,origin,baseline_poses):
+    legacy=_legacy_pose_override(key,end,origin=origin,baseline_poses=baseline_poses)
+    terminal=(end,[x+y for x,y in zip(legacy['location_local_m'],origin)],legacy['rotation_xyz_degrees'])
+    keys=[*rows,terminal]
+    velocities=[]
+    for i,row in enumerate(keys):
+        if i==len(keys)-1:
+            vp,va=_onset_end_tangent(key,end)
+        else:
+            lo=keys[max(0,i-1)];hi=keys[i+1];dt=hi[0]-lo[0]
+            vp=[(y-x)/dt for x,y in zip(lo[1],hi[1])]
+            va=[(y-x)/dt for x,y in zip(lo[2],hi[2])]
+        velocities.append((vp,va))
+    for i,(a,b) in enumerate(zip(keys,keys[1:])):
+        if a[0]<=frame<=b[0]:
+            dt=b[0]-a[0];t=(frame-a[0])/dt
+            h00=2*t**3-3*t*t+1;h10=t**3-2*t*t+t
+            h01=-2*t**3+3*t*t;h11=t**3-t*t
+            values=[]
+            for channel in (1,2):
+                values.append([h00*x+h10*dt*u+h01*y+h11*dt*v
+                               for x,y,u,v in zip(a[channel],b[channel],
+                                    velocities[i][channel-1],velocities[i+1][channel-1])])
+            return values
+    raise RuntimeError('Bounded onset trajectory interval missing')
+
+
+def pose_override(key,frame,*,origin=(2.1,3.2,.14),baseline_poses=None):
+    """Add only bounded onset/entry rigid poses; retained outputs resume by573.
+
+    F563 paths are outside the image before the existing F564 creation gate.
+    Native geometry, original scale/materials, camera, haze, visibility gates,
+    and the existing floor guard are unchanged. These are authored trajectories,
+    not a rigid-body simulation or proof of the source fragment's exact identity.
+    """
+    legacy=_legacy_pose_override(key,frame,origin=origin,baseline_poses=baseline_poses)
+    f=float(frame)
+    if legacy is None or not 563.<=f<573.:
+        return legacy
+    changed=False
+    if key=='door_overhead' and f<568.:
+        world,euler=_onset_path(key,f,_ONSET_UPPER_KEYS,568.,origin,baseline_poses)
+        legacy['location_local_m']=[x-y for x,y in zip(world,origin)]
+        legacy['rotation_xyz_degrees']=euler;changed=True
+    elif key=='door_panel' and f<570.:
+        world,euler=_onset_path(key,f,_ONSET_LOWER_KEYS,570.,origin,baseline_poses)
+        legacy['location_local_m']=[x-y for x,y in zip(world,origin)]
+        legacy['rotation_xyz_degrees']=euler;changed=True
+    if key=='door_overhead' and 569.<f<573.:
+        u=(f-571.)/2.;weight=(1.-u*u)**2
+        legacy['location_local_m']=[x+weight*d for x,d in zip(legacy['location_local_m'],_RAIL_ENTRY_SHIFT_WORLD)]
+        changed=True
+    if changed:
+        legacy['bounded_onset_r24']={
+            'source_frames':[564,565,566,571],
+            'rigid_fixed_geometry_and_scale':True,
+            'original_visibility_and_floor_guards_unchanged':True,
+            'retained_pose_outputs_exact_from_frame':573,
+            'early_lower_fragment_identity_and_hidden_travel':'INFERRED',
+            'native_visual_pass':False,'native_motion_pass':False}
+    return legacy

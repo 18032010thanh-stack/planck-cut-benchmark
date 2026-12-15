@@ -259,6 +259,7 @@ records_path = output / 'receipts' / 'frame_records.json'
 records = []
 saved_keys = set()
 title_cache = {}
+caption_cache = {}
 
 def sha(path):
     h = hashlib.sha256()
@@ -1532,11 +1533,18 @@ for frame_index, frame in enumerate(config['frames']):
     title_record['render_seconds_this_frame'] = round(sum(value['title_overlay_render_seconds'] for value in native_records), 3)
     title_record = composite_title(png, title_record, native['title_occlusion'],
         currency_white_finish, native.get('currency_display_wipe_native'))
+    caption_record = None
+    if config.get('character_activation'):
+        from car_references.finishing.captions_v01 import finish_frame as finish_dialogue
+        caption_record = finish_dialogue(png, frame=frame, stage=request['stage'], output=output,
+            width=request['width'], height=request['height'], cache=caption_cache,
+            occlusion=native['title_occlusion'], threads=request['threads'])
     record = {**native, 'file': png.name, 'sha256': sha(png), 'bytes': png.stat().st_size,
               'render_seconds': round(sum(value['render_seconds'] for value in native_records), 3),
               'total_seconds': round(time.monotonic()-start, 3),
               'auxiliary_render_seconds': round(sum(value['auxiliary_render_seconds'] for value in native_records), 3),
               'title_overlay': title_record, 'title_composited': title_record['visible'],
+              'caption_overlay': caption_record,
               'title_overlay_render_seconds': title_record['render_seconds_this_frame'],
               'title_composite_seconds': title_record['composite_seconds'],
               'transition': transition_record,
@@ -1729,7 +1737,11 @@ def main() -> None:
                     title_info = png_info(title_path)
                     if (title_info["width"], title_info["height"], title_info["channels"]) != (request["width"], request["height"], 4):
                         raise ValueError("Title overlay is not a matching transparent RGBA image")
-                    if title_info["sha256"] != title["sha256"] or title["final_png_sha256"] != info["sha256"]:
+                    title_output_sha = ((record.get('caption_overlay') or {}).get('input_sha256')
+                                        if plan.get('character_activation') else info['sha256'])
+                    if title_output_sha is None:
+                        title_output_sha = info['sha256']
+                    if title_info["sha256"] != title["sha256"] or title["final_png_sha256"] != title_output_sha:
                         raise ValueError("Native title overlay or composited frame identity changed")
                     existing = {value["file"] for value in receipt.get("title_overlay_files", [])}
                     if title["file"] not in existing:
@@ -1883,14 +1895,22 @@ def main() -> None:
                         "packed_file_sha256": auxiliary["packed_file_sha256"],
                         "preview": {"file": preview["file"], **preview_info, "texture_input": False}})
                 actor_receipt = record.get('builder_metadata', {}).get('character_production')
+                caption_summary = None
                 if plan.get('character_activation'):
+                    from car_references.finishing.captions_v01 import verify_record as verify_dialogue
+                    caption_summary = verify_dialogue(record.get('caption_overlay'), frame=frame,
+                        stage=request['stage'], output=output, title_final_sha=title['final_png_sha256'],
+                        final_sha=info['sha256'], png_inspector=png_info,
+                        width=request['width'], height=request['height'], expected_occlusion=occlusion)
+                    if caption_summary is not None:
+                        receipt.setdefault('caption_overlay_files', []).append(caption_summary)
                     from car_references.infra.character_activation import verify_frame_actor_record
                     verify_frame_actor_record(actor_receipt, plan['character_activation'], frame)
                     for component in (record.get('transition') or {}).get('components', []):
                         verify_frame_actor_record(component.get('builder_metadata', {}).get('character_production'),
                                                   plan['character_activation'], frame)
-                elif actor_receipt is not None:
-                    raise ValueError('Environment receipt unexpectedly contains production actors')
+                elif actor_receipt is not None or record.get('caption_overlay') is not None:
+                    raise ValueError('Environment receipt unexpectedly contains production actors or dialogue')
                 # A frame enters the valid set only after all native inputs
                 # and finishing evidence have passed identity/PNG checks.
                 receipt["frames"].append({"frame_zero_based": frame, "file": path.name, **info,
@@ -1899,6 +1919,7 @@ def main() -> None:
                                           "character_production": actor_receipt,
                                           "actor_stage_processed": bool(actor_receipt),
                                           "actor_content_included": bool(actor_receipt and actor_receipt.get('actors')),
+                                          "caption_overlay": caption_summary,
                                           "auxiliary_render_seconds": record.get("auxiliary_render_seconds", 0),
                                           "currency_fx_render_seconds": record.get("currency_fx_render_seconds", 0),
                                           "currency_fx_additional_scene_renders": record.get("currency_fx_additional_scene_renders", 0),

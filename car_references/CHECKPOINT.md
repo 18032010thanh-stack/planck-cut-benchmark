@@ -1,3 +1,23 @@
+# CAR REFERENCES — BJ current production checkpoint
+
+## Current authorization and scope — 15 December2026, Asia/Bangkok
+
+The latest user explicitly permits Kaggle where it improves quality or elapsed production time. Setup must never block GitHub/Cloud work. V02 preparation may now proceed in parallel with completing V01. This supersedes the historical “No Kaggle” and strictly sequential preparation wording below. No restart, no AI imagery, no rerendering of unaffected accepted outputs, no reduction of quality. Both videos and all QA remain the end goal. Private source media/audio stay out of this public repository.
+
+The existing repository KAGGLE_API_TOKEN authenticated successfully in read-only probe run49501176346, commitd8f32d068c222bcb06471c41028167c456e7424f. No user setup is currently required. GPU capability/performance has not yet been tested and no private reference media has been uploaded.
+
+BH run49497872177 has published all35 ordinary dust PNGs577–613 excluding existingBG583/592. Nine artifact archives passed exact digest/CRC checks; final receipt integration and dense572–622 continuity review are finishing. The three failed BH method jobs remain recorded as failures and are not reused as ordinary frames. BI run49498697148 successfully completed method317/332;293 stopped at red palette convergence before geometry. These are method results, not production actor acceptance.
+
+BJ requests four independent native720×1280/32sample/4thread canaries, each with actual saved/reopened scene: ordinary565 and571 for the bounded rigid fragment onset/entry; method293 for an exact-color warm-start recovery; method309 for the diagnostic-only R06 heel/finger contact option. The F293 red target and0.75-level tolerance are unchanged. F309 R06 uses the actual licensed car surface and rigid hand/arm, with a measured pose/readability tradeoff still awaiting an actual image. R06 never activates in ordinary production or other method frames.
+
+The fragment change only affects integer564–572; original poses from573 onward are exactly retained. Same licensed meshes, scales, camera, atmosphere and floor guards. The onset P1 remains open until native canaries and the affected short sequence are reviewed. Do not label old564–572 equivalent to the new path.
+
+Native dialogue finishing is prepared only for future verified actor_canary/actor_motion/final stages. Environment and method frames remain caption-free. Exact observable transitions for12 visually read cues were inspected; the hidden onset under money remains unknown and395 is only the first partially visible source frame. The existing licensed CarReferenceUI-Bold derivative avoids known Blender glyph fill defects. Native caption alpha uses the original native bill coverage; all source/code/font/input/output hashes stay linked. This does not certify auditory review.
+
+Gate remains **V01_ENV_OPEN**, whole-current-video QA rounds **0**, accepted final videos **0**. The full native environment integration is assembled only after actual source applicability is established. Next: bounded onset canaries/remaining affected frames, native623 environment assembly and actual image/motion/sequence review; then15 gated production actor stills including395 for caption/bill overlap, actor motion/full native1080 delivery. Preserve all valid recovered results. V02 has its exact1086-frame reference locally and is preparing vehicle/cabin registration and first canaries separately.
+
+## Earlier checkpoints (historical, superseded where noted)
+
 # CAR REFERENCES — BI current production checkpoint
 
 ## Current handoff — 15 December 2026, Asia/Bangkok

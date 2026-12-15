@@ -376,6 +376,15 @@ def _readable_hand_geometry(scene,drawing,hand):
     return records
 
 
+def _method_contact_placement_r06(policy,frame,diagnostic):
+    """One explicitly scoped research pose; ordinary production stays R05."""
+    option=policy.get('method_contact_placement_r06')
+    if option is None or not diagnostic:return None
+    if option.get('diagnostic_frames')!=[309]:
+        raise ValueError('R06 heel/finger placement is admitted only for the F309 method still')
+    return option if frame==309 else None
+
+
 def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     """Retain a readable rigid hand; only its real outer edge presses the car.
 
@@ -412,7 +421,24 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
     axis=(owner.matrix_world.to_3x3()@Vector((0.,0.,1.))).normalized()
     outward=(owner.matrix_world.to_3x3()@Vector((1.,0.,0.))).normalized()
     rotation=Matrix.Rotation(math.radians(policy['rotation_about_car_up_degrees']),4,axis)
-    initial=Matrix.Translation(source_p)@rotation@Matrix.Translation(-source_p)
+    contact_placement=_method_contact_placement_r06(
+        policy,spec['placement_evidence']['frame'],drawing.root.get('pose_diagnostic_only') is True)
+    if contact_placement:
+        from mathutils import Euler
+        values=contact_placement['translation_car_local_m']+contact_placement['rotation_euler_car_xyz_degrees']
+        if len(values)!=6 or any(not math.isfinite(v) for v in values):
+            raise ValueError('Rigid contact placement requires six finite translation/rotation values')
+        if set(contact_placement['pressure_pads_canvas'])!={'palm_heel','middle_pad','little_pad'}:
+            raise ValueError('Rigid contact placement requires its three explicit actual skin pads')
+        local_offset=Vector(contact_placement['translation_car_local_m'])
+        if local_offset.length>contact_placement['maximum_translation_m']:
+            raise RuntimeError('Source contact placement exceeds its explicit rigid offset bound')
+        car_basis=owner.matrix_world.to_3x3().normalized()
+        local_rotation=Euler(tuple(math.radians(v) for v in contact_placement['rotation_euler_car_xyz_degrees']),'XYZ').to_matrix()
+        rotation=(car_basis@local_rotation@car_basis.transposed()).to_4x4()
+        initial=Matrix.Translation(source_p+car_basis@local_offset)@rotation@Matrix.Translation(-source_p)
+    else:
+        initial=Matrix.Translation(source_p)@rotation@Matrix.Translation(-source_p)
     records=_readable_hand_geometry(scene,drawing,hand)
     pool=[initial@p for row in records for p in row['vertices']+row['centres']]
     shift=0.;fit_steps=0
@@ -429,6 +455,8 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
         if abs(shift)>policy['maximum_outward_translation_m']:
             raise RuntimeError('Readable hand collision correction exceeds the bounded placement')
     else:raise RuntimeError('Readable hand did not converge to a positive native clearance')
+    if contact_placement and (car_basis@local_offset+outward*shift).length>contact_placement['maximum_translation_m']:
+        raise RuntimeError('Fitted rigid contact placement exceeds its total translation bound')
     rigid=Matrix.Translation(outward*shift)@initial
     if abs(rigid.to_3x3().determinant()-1.)>1e-5:
         raise RuntimeError('Readable hand transform is not a proper rigid motion')
@@ -500,12 +528,43 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
         # An actual contact at the silhouette can have an uncovered camera
         # ray across its finite positive gap. Never relabel that as a hit.
         pressure['camera_ray_has_panel_backing']=False
+    pressure_pads=[]
+    if contact_placement:
+        from .contact_planes_r02 import _canvas_ray
+        skin=next((r for r in evaluated if r['object'].get('shape_label')=='S16 open panel palm rounded fingers'
+                   and r['object'].get('shape_role')=='flat authored fill'),None)
+        if skin is None:raise RuntimeError('Declared heel and finger contacts require actual evaluated skin')
+        skin_bvh=BVHTree.FromPolygons(skin['vertices'],skin['triangles'],all_triangles=True)
+        camera_origin=scene.camera.matrix_world.translation
+        for name,source_canvas in contact_placement['pressure_pads_canvas'].items():
+            # The bound source point already includes its retained rigid
+            # group transform; applying the matrix again would move it twice.
+            placed_pad=_source_world(drawing,_point(source_canvas,placement),hand,30.)
+            pad_canvas=_canvas(scene,placed_pad)
+            ray=_canvas_ray(scene,pad_canvas).normalized()
+            actual,_,hand_triangle,hand_distance=skin_bvh.ray_cast(camera_origin,ray)
+            if actual is None:raise RuntimeError('Declared pressure pad misses the evaluated native skin: '+name)
+            hit,normal,polygon,distance=_nearest(scene,panel.name,actual)
+            gap=float((actual-hit).dot(normal))
+            if (gap<policy['minimum_geometry_clearance_m']
+                    or distance>policy['maximum_pressure_edge_gap_m']):
+                raise RuntimeError('Declared actual heel/finger pad is not in bounded contact: '+name+' '+str(distance))
+            backing=_surface_hit(scene,configuration['surface'],pad_canvas)
+            if (backing['point']-camera_origin).length<=hand_distance:
+                raise RuntimeError('Declared pressure skin is hidden behind the native panel: '+name)
+            pressure_pads.append({'name':name,'source_canvas':_point(source_canvas,placement),
+                'actual_canvas':pad_canvas,'actual_hand_world_m':list(actual),
+                'native_hand_object':skin['object'].name,'actual_skin_triangle':int(hand_triangle),
+                'surface_world_m':list(hit),'surface_normal_world':list(normal),
+                'surface_polygon':polygon,'nearest_distance_m':distance,'signed_clearance_m':gap,
+                'camera_ray_has_panel_backing':True,'camera_ray_panel_polygon':backing['polygon'],
+                'contact_visual_pass':False})
     bridge=_elbow_cloth_bridge(scene,drawing,configuration,placement)
     bpy.context.view_layer.update()
     if any(_flat(drawing.groups[name].matrix_world)!=matrix for name,matrix in protected.items()):
         raise RuntimeError('Readable hand adaptation moved a protected source group')
     rigid_arm=_verify_rigid_arm(drawing,configuration,placement,source_joints,adapted['wrist'])
-    receipt={'schema':'CAR_S16_SOURCE_READABLE_RIGID_HAND_R05',
+    receipt={'schema':('CAR_S16_HEEL_AND_FINGER_CONTACT_PLACEMENT_R06' if contact_placement else 'CAR_S16_SOURCE_READABLE_RIGID_HAND_R05'),
         'handled_contact_groups':[hand],'source_frame':spec['placement_evidence']['frame'],
         'source_reference_frame':spec['reference_frame'],'licensed_panel':panel.name,
         'two_link_solution':solve,'actual_rigid_arm_joint_witness':rigid_arm,
@@ -525,6 +584,11 @@ def _adapt_readable_panel_contact(scene,drawing,spec,binding):
         'environment_camera_and_geometry_changed':False,'source_palette_changed':False,
         'source_metric_anatomy_recovered':False,'contact_visual_pass':False,
         'native_visual_pass':False,'native_motion_pass':False}
+    if contact_placement:
+        receipt['declared_rigid_contact_placement']=contact_placement
+        receipt['actual_heel_and_finger_pressure_pads']=pressure_pads
+        receipt['diagnostic_research_only']=True
+        receipt['production_activation_implied']=False
     drawing.root['seated_panel_articulation_json']=json.dumps(receipt,sort_keys=True)
     return receipt
 

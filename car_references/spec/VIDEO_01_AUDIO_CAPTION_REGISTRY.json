@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "VISIBLE_CAPTION_REGISTRY_WITH_BOUNDED_TIMING_AUDIO_PERCEPTION_BLOCKED",
+  "status": "VISIBLE_CAPTIONS_EXACT_OBSERVABLE_BOUNDARIES_AUDIO_PERCEPTION_BLOCKED",
   "scope": "Video 1 Selling Your First Car only. Complements the existing environment/shot spec and existing audio stream audit. No final characters, voice generation or Video 2 work.",
   "source": {
     "source_ref": "sediment://file_000000009ab8820bb0dbb42ddb67a945",
@@ -40,7 +40,7 @@
     "primary_tool": "video_understanding.video_view",
     "media": "same uploaded source_ref",
     "frame_sampling": "Adaptive samples at caption changes, normally 480 pixels wide; native 1080 sample F405 to disambiguate yooooo! spelling.",
-    "boundary_semantics": "Each inclusive bracket [a,b] contains the unknown first present or first absent frame. It is not an exact cue. Bounds follow immediately neighboring observed old/new captions or observed blank samples. Single contiguous caption display is an explicit temporal inference between inspected frames.",
+    "boundary_semantics": "Adjacent source frames directly inspected at every observable change. C09 hidden edit onset remains unknown; only earliest partially visible395 is stated.",
     "audio_request": {
       "start_seconds": 0,
       "end_seconds": 26.006349206349206,
@@ -63,7 +63,15 @@
       ],
       "perception_message": "<audio content omitted because you do not support audio input>"
     },
-    "audio_request_not_retried": "Missing perception capability cannot be solved by repeated audio pagination."
+    "audio_request_not_retried": "Missing perception capability cannot be solved by repeated audio pagination.",
+    "latest_boundary_review_source_ref": "sediment://file_00000000117482128e9b602042aac08c",
+    "latest_boundary_review_date_local": "2026-12-15 Asia/Bangkok",
+    "latest_blank_frames_confirmed": [
+      103,
+      104,
+      470,
+      494
+    ]
   },
   "audio": {
     "auditory_review": "BLOCKED_MODEL_AUDIO_INPUT_UNSUPPORTED",
@@ -90,7 +98,14 @@
     "title_observation": "Black irregular heavy uppercase letters on a yellow horizontal panel near upper frame; persistent across ordinary cuts and black dips, partly absent during the white money wipe per existing shot spec.",
     "dialogue_observation": "White bold text with black outline, one centered line around normalized y=0.67. Text stays in screen space across scene cuts.",
     "font_family": "UNIDENTIFIED_FROM_RASTER_REFERENCE",
-    "caption_anchor": "approximate; no unmeasured font metrics are claimed"
+    "caption_anchor": "approximate; no unmeasured font metrics are claimed",
+    "production_font": "Existing CarReferenceUI-Bold.ttf native outline repair of Montserrat Bold, SIL-OFL-1.1; source font family remains unidentified",
+    "measured_F0_white_ink_bbox_xyxy_exclusive": [
+      443,
+      1264,
+      634,
+      1312
+    ]
   },
   "visible_captions": [
     {
@@ -100,7 +115,8 @@
       "observed_frames_zero_based": [
         0,
         6,
-        9
+        9,
+        10
       ],
       "observed_first_last_seconds": [
         0.0,
@@ -111,61 +127,76 @@
         0
       ],
       "first_absent_frame_bracket_inclusive": [
-        10,
-        12
+        11,
+        11
       ],
       "speaker_visual_association": "owner_red_hoodie",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
       "shot_ids": [
         "V01_S01"
-      ]
+      ],
+      "production_visible_interval_inclusive": [
+        0,
+        10
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C02",
       "visible_text": "this is the",
       "text_evidence": "DIRECT_VISUAL_READING_NOT_HEARD_TRANSCRIPT",
       "observed_frames_zero_based": [
+        11,
         12,
         18,
-        21
+        21,
+        22
       ],
       "observed_first_last_seconds": [
         0.5,
         0.875
       ],
       "first_present_frame_bracket_inclusive": [
-        10,
-        12
+        11,
+        11
       ],
       "first_absent_frame_bracket_inclusive": [
-        22,
-        24
+        23,
+        23
       ],
       "speaker_visual_association": "owner_red_hoodie",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
       "shot_ids": [
         "V01_S01",
         "V01_S02"
-      ]
+      ],
+      "production_visible_interval_inclusive": [
+        11,
+        22
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C03",
       "visible_text": "perfect spot",
       "text_evidence": "DIRECT_VISUAL_READING_NOT_HEARD_TRANSCRIPT",
       "observed_frames_zero_based": [
+        23,
         24,
-        36
+        36,
+        37,
+        38
       ],
       "observed_first_last_seconds": [
         1.0,
         1.5
       ],
       "first_present_frame_bracket_inclusive": [
-        22,
-        24
+        23,
+        23
       ],
       "first_absent_frame_bracket_inclusive": [
-        37,
+        39,
         39
       ],
       "speaker_visual_association": "owner_red_hoodie",
@@ -173,7 +204,12 @@
       "shot_ids": [
         "V01_S02",
         "V01_S03"
-      ]
+      ],
+      "production_visible_interval_inclusive": [
+        23,
+        38
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C04",
@@ -183,60 +219,74 @@
         39,
         42,
         48,
-        54
+        54,
+        55
       ],
       "observed_first_last_seconds": [
         1.625,
         2.25
       ],
       "first_present_frame_bracket_inclusive": [
-        37,
+        39,
         39
       ],
       "first_absent_frame_bracket_inclusive": [
-        55,
-        57
+        56,
+        56
       ],
       "speaker_visual_association": "owner_red_hoodie",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
       "shot_ids": [
         "V01_S03"
       ],
-      "text_note": "Apostrophe represented as U+2019; words and capitalization are directly legible, font code point is not recoverable from raster footage."
+      "text_note": "Apostrophe represented as U+2019; words and capitalization are directly legible, font code point is not recoverable from raster footage.",
+      "production_visible_interval_inclusive": [
+        39,
+        55
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C05",
       "visible_text": "some pictures",
       "text_evidence": "DIRECT_VISUAL_READING_NOT_HEARD_TRANSCRIPT",
       "observed_frames_zero_based": [
+        56,
         57,
         60,
-        72
+        72,
+        73
       ],
       "observed_first_last_seconds": [
         2.375,
         3.0
       ],
       "first_present_frame_bracket_inclusive": [
-        55,
-        57
+        56,
+        56
       ],
       "first_absent_frame_bracket_inclusive": [
-        73,
-        75
+        74,
+        74
       ],
       "speaker_visual_association": "owner_red_hoodie",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
       "shot_ids": [
         "V01_S03",
         "V01_S04"
-      ]
+      ],
+      "production_visible_interval_inclusive": [
+        56,
+        73
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C06",
       "visible_text": "and",
       "text_evidence": "DIRECT_VISUAL_READING_NOT_HEARD_TRANSCRIPT",
       "observed_frames_zero_based": [
+        74,
         75,
         78,
         81
@@ -246,26 +296,35 @@
         3.375
       ],
       "first_present_frame_bracket_inclusive": [
-        73,
-        75
+        74,
+        74
       ],
       "first_absent_frame_bracket_inclusive": [
         82,
-        84
+        82
       ],
       "speaker_visual_association": "owner_red_hoodie",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
       "shot_ids": [
         "V01_S04"
-      ]
+      ],
+      "production_visible_interval_inclusive": [
+        74,
+        81
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C07",
       "visible_text": "sell this",
       "text_evidence": "DIRECT_VISUAL_READING_NOT_HEARD_TRANSCRIPT",
       "observed_frames_zero_based": [
+        82,
+        83,
         84,
-        90
+        90,
+        91,
+        92
       ],
       "observed_first_last_seconds": [
         3.5,
@@ -273,17 +332,22 @@
       ],
       "first_present_frame_bracket_inclusive": [
         82,
-        84
+        82
       ],
       "first_absent_frame_bracket_inclusive": [
-        91,
+        93,
         93
       ],
       "speaker_visual_association": "owner_red_hoodie",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
       "shot_ids": [
         "V01_S04"
-      ]
+      ],
+      "production_visible_interval_inclusive": [
+        82,
+        92
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C08",
@@ -299,29 +363,40 @@
         4.25
       ],
       "first_present_frame_bracket_inclusive": [
-        91,
+        93,
         93
       ],
       "first_absent_frame_bracket_inclusive": [
         103,
-        105
+        103
       ],
       "speaker_visual_association": "owner_red_hoodie",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
       "shot_ids": [
         "V01_S04",
         "V01_S05"
-      ]
+      ],
+      "production_visible_interval_inclusive": [
+        93,
+        102
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C09",
       "visible_text": "yooooo!",
       "text_evidence": "DIRECT_VISUAL_READING_NOT_HEARD_TRANSCRIPT",
       "observed_frames_zero_based": [
+        395,
+        396,
+        397,
+        398,
+        399,
         400,
         405,
         411,
-        414
+        414,
+        415
       ],
       "observed_first_last_seconds": [
         16.666666666666668,
@@ -329,8 +404,8 @@
       ],
       "first_present_frame_bracket_inclusive": null,
       "first_absent_frame_bracket_inclusive": [
-        415,
-        417
+        416,
+        416
       ],
       "speaker_visual_association": "buyer_cap_glasses",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
@@ -343,13 +418,21 @@
         393,
         397
       ],
-      "onset_note": "F397 has a small caption fragment partly hidden by foreground bills. F393 is also covered. These samples do not establish absence or an exact onset. Native F405 resolves five o letters in yooooo!."
+      "onset_note": "F397 has a small caption fragment partly hidden by foreground bills. F393 is also covered. These samples do not establish absence or an exact onset. Native F405 resolves five o letters in yooooo!.",
+      "production_visible_interval_inclusive": [
+        395,
+        415
+      ],
+      "first_partially_visible_frame": 395,
+      "hidden_edit_onset_status": "UNKNOWN_DUE_TO_CURRENCY_OCCLUSION; first observed partly readable source frame395",
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C10",
       "visible_text": "gang just blessed me",
       "text_evidence": "DIRECT_VISUAL_READING_NOT_HEARD_TRANSCRIPT",
       "observed_frames_zero_based": [
+        416,
         417,
         429,
         441,
@@ -360,29 +443,37 @@
         18.5
       ],
       "first_present_frame_bracket_inclusive": [
-        415,
-        417
+        416,
+        416
       ],
       "first_absent_frame_bracket_inclusive": [
         445,
-        447
+        445
       ],
       "speaker_visual_association": "buyer_cap_glasses",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
       "shot_ids": [
         "V01_S19",
         "V01_S20"
-      ]
+      ],
+      "production_visible_interval_inclusive": [
+        416,
+        444
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C11",
       "visible_text": "with the whip!",
       "text_evidence": "DIRECT_VISUAL_READING_NOT_HEARD_TRANSCRIPT",
       "observed_frames_zero_based": [
+        445,
+        446,
         447,
         453,
         465,
-        468
+        468,
+        469
       ],
       "observed_first_last_seconds": [
         18.625,
@@ -390,28 +481,36 @@
       ],
       "first_present_frame_bracket_inclusive": [
         445,
-        447
+        445
       ],
       "first_absent_frame_bracket_inclusive": [
-        469,
-        471
+        470,
+        470
       ],
       "speaker_visual_association": "buyer_cap_glasses",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
       "shot_ids": [
         "V01_S20",
         "V01_S21"
-      ]
+      ],
+      "production_visible_interval_inclusive": [
+        445,
+        469
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     },
     {
       "id": "C12",
       "visible_text": "peace out!",
       "text_evidence": "DIRECT_VISUAL_READING_NOT_HEARD_TRANSCRIPT",
       "observed_frames_zero_based": [
+        478,
+        479,
         480,
         483,
         489,
-        492
+        492,
+        493
       ],
       "observed_first_last_seconds": [
         20.0,
@@ -419,17 +518,22 @@
       ],
       "first_present_frame_bracket_inclusive": [
         478,
-        480
+        478
       ],
       "first_absent_frame_bracket_inclusive": [
-        493,
-        495
+        494,
+        494
       ],
       "speaker_visual_association": "buyer_cap_glasses",
       "speaker_association_status": "INFERRED_FROM_VISIBLE_CHARACTER_AND_CONTEXT_NOT_AUDIO_IDENTIFICATION",
       "shot_ids": [
         "V01_S22"
-      ]
+      ],
+      "production_visible_interval_inclusive": [
+        478,
+        493
+      ],
+      "production_finishing": "Native Blender licensed font curves; original native money mask for395..400"
     }
   ],
   "inspected_blank_dialogue_caption_frames": [
@@ -499,14 +603,15 @@
   ],
   "new_findings": [
     "Previously omitted visible captions: I’m just going to take; and.",
-    "Twelve observed caption strings now have directly inspected frame evidence and bounded change windows.",
+    "Twelve observed caption strings now have directly inspected frame evidence and exact observable transition frames.",
     "The long yooooo! has five o letters; its earliest presence remains obscured by foreground bills.",
     "No exact spoken transcript, music transition or SFX timing can be certified with the current audio-input limitation."
   ],
   "remaining_work": [
     "Auditory review of the source and final mix by an audio-capable reviewer; retain unresolved status until actually heard.",
-    "Resolve the 2–3-frame caption transition brackets and money-occluded onset when generating final subtitle cues; do not silently substitute bracket midpoints as observed timestamps.",
-    "After final mux, compare original AAC packet fields/payload hash and verify the complete 26.006349206s audio tail plus audiovisual sync."
+    "After final mux, compare original AAC packet fields/payload hash and verify the complete 26.006349206s audio tail plus audiovisual sync.",
+    "Review actual actor+caption+native bill-mask composition at395; the source edit onset hidden before395 remains unknowable from fully occluded pixels."
   ],
-  "no_new_render_or_final_audio_generated": true
+  "no_new_render_or_final_audio_generated": true,
+  "progress_without_invented_percentage": []
 }

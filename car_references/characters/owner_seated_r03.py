@@ -88,6 +88,7 @@ def get_pose_spec(shot_id,frame):
             "kind":"BOUNDED_NATIVE_TWO_LINK_WITH_READABLE_RIGID_PALM_AND_EDGE_CONTACT",
             "readable_rigid_hand":{
                 "kind":"SOURCE_READABLE_RIGID_PALM_WITH_ACTUAL_OUTER_EDGE_CONTACT",
+                "method_contact_placement_r06":{'diagnostic_frames': [309], 'rotation_euler_car_xyz_degrees': [17.499828617349163, 40.27341097360937, -75.00145469654666], 'translation_car_local_m': [-0.010593584128361056, -0.03310478850281287, -0.04538827777734478], 'maximum_translation_m': 0.075, 'pressure_pads_canvas': {'palm_heel': [274.0, 533.0], 'middle_pad': [287.0, 507.0], 'little_pad': [293.0, 523.0]}, 'scope': 'BOUND_CANDIDATE_FOR_F309_NATIVE_REVIEW_NO_POSE_OR_MOTION_ACCEPTANCE'},
                 "rotation_about_car_up_degrees":-50.,
                 "maximum_outward_translation_m":.06,
                 "minimum_geometry_clearance_m":.0002,

@@ -1,17 +1,18 @@
 {
-  "request_id": "v01_bi_s16_endpoint_runtime_recovery",
+  "request_id": "v01_bj_bounded_fragment_onset_and_contact_canaries",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
     293,
-    317,
-    332
+    309,
+    565,
+    571
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 3,
+  "max_parallel": 4,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 35,
@@ -31,7 +32,7 @@
     },
     {
       "frames": [
-        317
+        309
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -40,7 +41,16 @@
     },
     {
       "frames": [
-        332
+        565
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        571
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -49,15 +59,17 @@
     }
   ],
   "quality_scope": {
-    "purpose": "Recover only the three BH S16 endpoints that stopped before native building at a duplicated generated-driver allowlist. Planner and driver now share the explicit method admission set.",
+    "purpose": "Actual native canaries for bounded rigid fragment onset565/entry571, palette-only recovery293, and explicitly diagnostic heel/finger contact309.",
     "production_actors": false,
     "method_diagnostic_frames": [
       293,
-      317,
-      332
+      309
     ],
-    "ordinary_environment_candidate_frames": [],
-    "source_preflight": "Exact source293/317/332 placement/palette inspected and real generated-driver validation branch exercised. Geometry and visual acceptance remain pending actual renders.",
+    "ordinary_environment_candidate_frames": [
+      565,
+      571
+    ],
+    "source_preflight": "Actual source565/571 and retained licensed geometry inspected. Bounded fixed-mesh trajectories change only564..572, retain573+ poses exactly. F309 R06 is diagnostic only with actual skin/body contacts;293 keepsR05 with unchanged color tolerance.",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": false,
@@ -65,8 +77,7 @@
   },
   "character_method_diagnostic_frames": [
     293,
-    317,
-    332
+    309
   ],
-  "scope_note": "No image or geometry change. Recover only BH method293/317/332; keep all nine independent BH dust jobs running. Shared explicit admission replaces a stale duplicated frame whitelist; no provenance or quality guard is disabled."
+  "scope_note": "Preserve successful BI317/332 and all BH dust jobs. No frame duplication, no source pixels, no widened color tolerance. F309 R06 is not activated in ordinary production. Captions are prepared only for later verified actor stages; these environment/method outputs remain caption-free."
 }
