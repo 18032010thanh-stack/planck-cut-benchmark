@@ -15,6 +15,11 @@ from .owner_standing_phone_components_r04 import body78,body84,body92,body93
 from .owner_standing_phone_tracks_r04 import row_at,placement_at,receipt_at
 
 SOURCE_SHA256="f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92"
+# Actual source skin pixels that also strike the unchanged native prop.
+# Original outer-finger landmarks miss at these exact source exposures.
+# This changes pressure witnesses only; it does not move or redraw the hand.
+_SUPPORTED_CONTACT_PADS_R11 = {70: [270.25, 529.5], 72: [273.25, 533.0], 73: [276.75, 534.5], 76: [296.5, 541.0]}
+
 AVAILABLE_CANONICAL_FRAMES=[73,78,84,92,93]
 _BODIES={73:standing_phone_body73,78:body78,84:body84,92:body92,93:body93}
 _GRIPS={73:([270.,531.],[251.,532.],18),78:([298.,541.],[277.,546.],18),
@@ -141,8 +146,9 @@ def get_pose_spec(shot_id,frame):
     frame=int(frame);row=row_at(frame);can=row["body_reference_frame"]
     body=placement_at(frame);head=relative_head_transform(body,row["head_placement"])
     state=expression_at(frame);grip,wrist,cuff_layer=_GRIPS[can]
+    grip = _SUPPORTED_CONTACT_PADS_R11.get(frame, grip)
     p=lambda x:_point(x,head)
-    return {
+    spec = {
         "factory":lambda:drawing_at(frame),"drawing_id":f"owner_s04_body{can}_{state['eyes']}_{state['mouth']}_component_f{frame}",
         "reference_frame":can,"frames":row["observed_body_hold_interval"],"intended_shot_frames":[70,94],
         "source_sha256":SOURCE_SHA256,"view":"source_front_standing_phone_with_observed_body_lean",
@@ -165,3 +171,10 @@ def get_pose_spec(shot_id,frame):
         "native_visual_pass":False,"native_motion_pass":False,"native_contact_binding_checked":False,
         "warning":"Five source body states and measured component placements are authored candidates. Native forearm/wrist continuity, actual phone wrap, car occlusion, skin/cloth appearance and full motion are unreviewed. Hidden feet are not claimed.",
     }
+    if frame in _SUPPORTED_CONTACT_PADS_R11:
+        spec['contact_pad_evidence_r11'] = {
+            'kind': 'SOURCE_SKIN_INTERIOR_PRESSURE_WITNESS_ON_ACTUAL_PHONE',
+            'frame': frame, 'source_sha256': SOURCE_SHA256,
+            'source_artwork_and_placement_unchanged': True,
+            'native_visual_or_motion_pass': False}
+    return spec

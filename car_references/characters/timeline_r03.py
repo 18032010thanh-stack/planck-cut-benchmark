@@ -103,6 +103,20 @@ def resolve_visible_roles(frame, shot_id=None):
                 "intentional_actor_absence":True,
                 "absence_reason":"SOURCE_EMPTY_CAR_ESTABLISHING" if number==9 else "SOURCE_OWNER_NOT_YET_IN_FRAME" if number==10 else "SOURCE_PHONE_HAND_OUTSIDE_FRAME",
                 "transition_alpha_owner":"EXISTING_NATIVE_DRIVER"}
+    if number==18 and 388<=frame<=392:
+        # Every exact source frame is a fully opaque white currency edit.
+        # The native environment intentionally contains no phone in this
+        # interval. Latent hand drawings remain available in the pose library;
+        # a visible-role resolver must not demand their absent hidden prop.
+        return {"frame":frame,"shot_id":shot_id,"roles":[],
+                "intentional_actor_absence":True,
+                "absence_reason":"SOURCE_HAND_FULLY_OCCLUDED_BY_OPAQUE_CURRENCY_WHITE_EDIT",
+                "physical_actor_absence_inferred":False,
+                "source_occlusion_evidence":{"source_sha256":"f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+                    "exact_source_frames_actually_viewed":[388,389,390,391,392],
+                    "visible_content":"native currency and SOLD graphic over an opaque white field; no visible hand or phone",
+                    "evidence_path":"car_references/qa/hidden_actor_and_wheel_depth_r11/SOURCE_REVIEW.json"},
+                "transition_alpha_owner":"EXISTING_NATIVE_DRIVER"}
     layers = deepcopy(shot["layers"])
     if number==8:
         # The source sheet records both transition layers, but the native

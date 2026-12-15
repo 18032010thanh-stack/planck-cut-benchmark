@@ -19,8 +19,8 @@ env:
   CAR_OPENVDB_PYTHON: /usr/bin/python3
   CAR_CONTAINER_IMAGE: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
-  CAR_PREFLIGHT_REQUEST_SHA256: 'b5069541abf1e950b03bb827d0c9e95d86a394ac5c5e568b6ac597cca86938fb'
-  CAR_PREFLIGHT_MATRIX_JSON: '{"include":[{"id":"v01-000-000204-000208","timeout_minutes":35},{"id":"v01-001-000209-000213","timeout_minutes":35},{"id":"v01-002-000214-000298","timeout_minutes":35},{"id":"v01-003-000303-000326","timeout_minutes":35}]}'
+  CAR_PREFLIGHT_REQUEST_SHA256: '98916cc522676cafdca1ae03834b60a4ff9991077359d1ac2886d2622a639fa5'
+  CAR_PREFLIGHT_MATRIX_JSON: '{"include":[{"id":"v01-000-000067-000072","timeout_minutes":35},{"id":"v01-001-000073-000147","timeout_minutes":35},{"id":"v01-002-000150-000154","timeout_minutes":35},{"id":"v01-003-000155-000234","timeout_minutes":35},{"id":"v01-004-000235-000391","timeout_minutes":35},{"id":"v01-005-000392-000392","timeout_minutes":35}]}'
 
 jobs:
   render:
@@ -33,8 +33,8 @@ jobs:
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
       fail-fast: false
-      max-parallel: 4
-      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000204-000208","timeout_minutes":35},{"id":"v01-001-000209-000213","timeout_minutes":35},{"id":"v01-002-000214-000298","timeout_minutes":35},{"id":"v01-003-000303-000326","timeout_minutes":35}]}') }}
+      max-parallel: 6
+      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000067-000072","timeout_minutes":35},{"id":"v01-001-000073-000147","timeout_minutes":35},{"id":"v01-002-000150-000154","timeout_minutes":35},{"id":"v01-003-000155-000234","timeout_minutes":35},{"id":"v01-004-000235-000391","timeout_minutes":35},{"id":"v01-005-000392-000392","timeout_minutes":35}]}') }}
     steps:
       - name: Start the render job deadline clock
         run: echo "CAR_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"

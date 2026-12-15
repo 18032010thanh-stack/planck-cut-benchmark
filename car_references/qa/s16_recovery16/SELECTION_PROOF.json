@@ -1,0 +1,145 @@
+{
+  "schema": "BX_EXACT_MISSING_NATIVE_BEAUTY_SELECTION_R01",
+  "source_run_id": 49522291699,
+  "source_partition_path": "scratch/qa/r07_production_admission/BX_S16_FINAL40_PRODUCER_PARTITION.json",
+  "source_partition_sha256": "053d2874ddef64e4d2e599ec822263732d4ee72f9600f18e84c10f10724ab2e0",
+  "retained_success21": [
+    293,
+    294,
+    295,
+    296,
+    297,
+    301,
+    302,
+    305,
+    309,
+    310,
+    311,
+    312,
+    317,
+    318,
+    319,
+    320,
+    325,
+    329,
+    330,
+    331,
+    332
+  ],
+  "original_missing19": [
+    298,
+    299,
+    300,
+    303,
+    304,
+    306,
+    307,
+    308,
+    313,
+    314,
+    315,
+    316,
+    321,
+    322,
+    323,
+    324,
+    326,
+    327,
+    328
+  ],
+  "pending_CB_excluded": [
+    298,
+    321,
+    326
+  ],
+  "selected_recovery16": [
+    299,
+    300,
+    303,
+    304,
+    306,
+    307,
+    308,
+    313,
+    314,
+    315,
+    316,
+    322,
+    323,
+    324,
+    327,
+    328
+  ],
+  "request_sha256": "db1cac3f147c58bbbf8bffff58898e475a008bb01f4e51f487e2b202816dc9e8",
+  "planner_validation": "PASS",
+  "jobs": [
+    {
+      "id": "v01-000-000299-000304",
+      "frames": [
+        299,
+        300,
+        303,
+        304
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "id": "v01-001-000306-000313",
+      "frames": [
+        306,
+        307,
+        308,
+        313
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "id": "v01-002-000314-000322",
+      "frames": [
+        314,
+        315,
+        316,
+        322
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "id": "v01-003-000323-000328",
+      "frames": [
+        323,
+        324,
+        327,
+        328
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    }
+  ],
+  "new_native_success_inferred": false,
+  "native_visual_pass": false,
+  "motion_pass": false,
+  "final_pass": false
+}

@@ -1,3 +1,7 @@
+## CD — Supported contact witnesses and missing S16 beauty
+
+Nineteen failedphone/rim frames have actual interior source-skin witnesses on the unchanged nativeprops; source artwork and prior passing states remain intact. Dispatch68/73/147/150/172 representativeimages and234/235 croppedwheeldepth canaries, plus16 remainingS16beautyframes excluding21 successfulBX and3 pendingCB. A separate26-state nativepreflight verifiesall19 supportedwitnesses,2 earlywheelstates and5 fullysource-occludedcurrencyframes388–392. Thosefive sourceframes were allactuallyviewed and contain no visiblehand/phone; latentdrawings remain preserved. Genuinepropregistration gaps phone74/75 and early/lateS08 remain separately open. Whole actor-film QA0; finals0/2.
+
 ## CC — First broad native actor beauty wave
 
 Dispatch205 actualBV-passed actor states in41 five-frame chunks with16parallel runners,300s/frame reservation and600s setup headroom inside35min. Each selected state retains its original build record/hash, including successes preserved inside failed jobs. Exclude active/reviewedopening9–14, BZ248–271, allS16, S20seam interval423–455, F496 and split39intervals. This is newbeauty from verifiedbuilds, not inferred image acceptance. CB color/ink canaries and19 failedstatebuild preflight, CA496, BZ24 continue at immutable commits. Full actor-film QA0; finals0/2.

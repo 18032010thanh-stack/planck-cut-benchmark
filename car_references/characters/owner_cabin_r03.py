@@ -11,6 +11,11 @@ from __future__ import annotations
 from .artwork_r01 import shape,stroke
 
 SOURCE_SHA256 = "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92"
+# Actual source skin pixels that also strike the unchanged native prop.
+# Original outer-finger landmarks miss at these exact source exposures.
+# This changes pressure witnesses only; it does not move or redraw the hand.
+_SUPPORTED_CONTACT_PADS_R11 = {145: [337.0, 456.5], 146: [337.75, 458.25], 147: [338.25, 460.25], 150: [331.75, 451.25], 151: [335.25, 452.5], 152: [336.25, 453.25], 153: [337.5, 454.25], 154: [337.5, 455.0], 155: [337.25, 455.5], 170: [336.5, 457.0], 171: [336.0, 458.25], 172: [335.25, 459.0]}
+
 AVAILABLE_CANONICAL_FRAMES=[162,273]
 
 
@@ -102,4 +107,11 @@ def get_pose_spec(shot_id,frame):
         source_sha256=SOURCE_SHA256,native_dependencies=["driver_seat","windshield","roof","dashboard","steering_wheel"],
         native_visual_pass=False,native_motion_pass=False,
         warning="Native vehicle parenting is required for shutter-time motion. Source registration is not an anatomy, glass, roof, wheel contact or native visual acceptance. Hidden body continuations and dissolved early placement remain limited evidence.")
+    if shot_id == "V01_S08" and frame in _SUPPORTED_CONTACT_PADS_R11:
+        spec["contact_landmarks_canvas"]["visible_wheel_grip"] = list(_SUPPORTED_CONTACT_PADS_R11[frame])
+        spec["contact_pad_evidence_r11"] = {
+            "kind": "SOURCE_SKIN_INTERIOR_PRESSURE_WITNESS_ON_ACTUAL_STEERING_RIM",
+            "frame": frame, "source_sha256": SOURCE_SHA256,
+            "source_artwork_and_placement_unchanged": True,
+            "native_visual_or_motion_pass": False}
     return spec

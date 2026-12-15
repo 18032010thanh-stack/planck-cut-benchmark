@@ -1,0 +1,25 @@
+{
+  "schema": "CAR_SOURCE_OCCLUSION_AND_CROPPED_DEPTH_REVIEW_R11",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "exact_source_frames_actually_viewed": [
+    234,
+    235,
+    388,
+    389,
+    390,
+    391,
+    392
+  ],
+  "source_observations": {
+    "234_235": "Owner head/upper torso and two hands at detached wheel appear at the cropped right edge. Both feet are outside the picture. Existing wheel_work_bend native anchor is deliberately only defined from241. Use existing wheel_axis only as drawing depth reference; preserve both hand-surface guards.",
+    "388_392": "All five exact source images show banknotes and red SOLD stamp over fully opaque white. No hand, phone or original scene is visible. Existing native environment omits phone during this exact interval; visible-role requirement incorrectly demanded a hidden latent hand."
+  },
+  "changes": {
+    "234_235": "Existing native wheel_axis replaces absent foot guide as cropped2D body depth. No new geometry/locator/foot support.",
+    "388_392": "Return explicit source-occluded empty visible-role set. Underlying pose library and other frames preserved."
+  },
+  "existing_environment_source_or_pixels_changed": false,
+  "source_art_paths_changed": false,
+  "native_visual_or_motion_pass": false,
+  "whole_film_qa_added": 0
+}

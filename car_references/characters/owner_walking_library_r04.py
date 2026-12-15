@@ -14,6 +14,11 @@ from .owner_walking_components_r04 import body40,body47,body52,body56,body60,bod
 from .owner_walking_expressions_r04 import expression_at,face
 from .owner_walking_tracks_r04 import row_at,placement_at,receipt_at,SOURCE_SHA256
 
+# Actual source skin pixels that also strike the unchanged native prop.
+# Original outer-finger landmarks miss at these exact source exposures.
+# This changes pressure witnesses only; it does not move or redraw the hand.
+_SUPPORTED_CONTACT_PADS_R11 = {67: [257.5, 542.5], 68: [254.75, 549.5], 69: [254.75, 549.5]}
+
 AVAILABLE_CANONICAL_FRAMES=[40,47,52,56,60,66,67]
 _BODIES={40:body40,47:body47,52:body52,56:body56,60:body60,66:walk66_body,67:body67}
 _HEADS={40:head40,47:head47,66:front_head66,67:head67}
@@ -80,4 +85,11 @@ def get_pose_spec(shot_id,frame):
                                    'mesh_name':'V01 HANDHELD PHONE body'}],
             support_status='ONE_SOURCE_VISIBLE_LOWERED_NEAR_SOLE_OTHER_FOOT_OCCLUDED_NATIVE_SUPPORT_PENDING')
         spec['native_dependencies']+=['handheld_phone','S03 context finite parking terrace']
+    if frame in _SUPPORTED_CONTACT_PADS_R11:
+        spec['contact_landmarks_canvas']['phone_finger_back'] = list(_SUPPORTED_CONTACT_PADS_R11[frame])
+        spec['contact_pad_evidence_r11'] = {
+            'kind': 'SOURCE_SKIN_INTERIOR_PRESSURE_WITNESS_ON_ACTUAL_PHONE',
+            'frame': frame, 'source_sha256': SOURCE_SHA256,
+            'source_artwork_and_placement_unchanged': True,
+            'native_visual_or_motion_pass': False}
     return spec

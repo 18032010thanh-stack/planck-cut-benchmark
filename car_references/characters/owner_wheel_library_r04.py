@@ -96,4 +96,17 @@ def get_pose_spec(shot_id,frame):
                 'far_leg':{'outside_crop':True,'support_contact_claimed':False}})
     else:
         spec['ground_source_evidence']={'both_feet':{'outside_crop':True,'support_contact_claimed':False}}
+    if frame in (234,235):
+        # Feet are outside the actual source crop. The retained wheel axle
+        # provides a drawing-depth reference, not an invented floor contact.
+        # Both hands still resolve their independent actual tire surfaces.
+        spec['depth_anchor']='wheel_axis'
+        spec['native_dependencies']=['wheel_axis','wheel_grip_L','wheel_grip_R','detached_wheel_top']
+        spec['native_depth_reference_evidence']={
+            'kind':'EXISTING_NATIVE_WHEEL_CENTER_FOR_CROPPED_2D_BODY_DEPTH',
+            'source_frames_actually_viewed':[234,235],
+            'source_paths_or_placement_changed':False,
+            'foot_or_ground_support_claimed':False,
+            'both_actual_hand_surface_contacts_still_required':True,
+            'native_image_and_contact_review_pending':True}
     return spec
