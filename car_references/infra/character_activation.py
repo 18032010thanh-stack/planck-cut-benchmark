@@ -124,9 +124,13 @@ def verify_frame_actor_record(record, activation, frame):
     # observed visibility declaration, not an inference that the driver left.
     absent_frames = (set(range(15,36))
                      | {186,187,201,202,203,218,233,247,248,262,263,277,278,291,292,333,334}
-                     | set(range(188,201)) | set(range(335,358)))
+                     | set(range(188,201)) | set(range(335,358)) | set(range(388,393)))
     if record.get('intentional_actor_absence') and (frame not in absent_frames or not record.get('absence_reason')):
         raise ValueError('Actor absence is not in the observed source intervals')
+    if record.get('intentional_actor_absence') and 388 <= frame <= 392:
+        if (record.get('shot_id') != 'V01_S18'
+                or record.get('absence_reason') != 'SOURCE_HAND_FULLY_OCCLUDED_BY_OPAQUE_CURRENCY_WHITE_EDIT'):
+            raise ValueError('The observed white-edit absence needs its exact source scope')
     return record
 
 

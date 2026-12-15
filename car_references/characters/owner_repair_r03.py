@@ -11,6 +11,10 @@ import math
 from .artwork_r01 import shape,stroke
 
 SOURCE_SHA256='f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
+# Source-interior pressure pads on the unchanged actual drill handle.
+# All four witnesses hit native polygon1156; artwork/props remain unchanged.
+_S11_SOURCE_PRESSURE_PADS_R12 = {229: [290.0, 547.75], 230: [290.0, 547.5], 231: [290.0, 547.25], 232: [290.0, 547.25]}
+
 AVAILABLE_CANONICAL_FRAMES=[226,241]
 S11_PALETTE={'ink':'0D0602','skin':'E79871','skin_shade':'E89777',
     'hair':'2B170E','hair_shade':'291710','red':'B60000','red_shade':'9A0000',
@@ -131,4 +135,13 @@ def get_pose_spec(shot_id,frame):
         placement_evidence=receipt_at(shot_id,frame),
         native_visibility_flags={'visible_shadow':True},native_visual_pass=False,native_motion_pass=False,
         warning='Combined ground and hand bindings are mandatory. S11 floor outlines are not anatomical joints; source title hides part of S12 crown. The source-complete S12 library routes neighbouring frames to independently authored head/arm/hand states; this module retains its F241 foundation.')
+    if shot_id == 'V01_S11' and frame in _S11_SOURCE_PRESSURE_PADS_R12:
+        spec['contact_landmarks_canvas']['drill_grip'] = list(_S11_SOURCE_PRESSURE_PADS_R12[frame])
+        spec['contact_pad_evidence_r12'] = {
+            'kind': 'SOURCE_SKIN_INTERIOR_PRESSURE_WITNESS_ON_ACTUAL_DRILL_HANDLE',
+            'frame': int(frame), 'source_sha256': SOURCE_SHA256,
+            'original_outer_marker_canvas': [291., 548.],
+            'native_surface_polygon': 1156,
+            'source_artwork_placement_and_native_prop_unchanged': True,
+            'native_visual_or_motion_pass': False}
     return spec

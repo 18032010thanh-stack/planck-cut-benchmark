@@ -89,6 +89,12 @@ def native_worker(config_path):
     if activation != plan['character_activation'] or plan['plan_id'] != config['plan_id']:
         raise ValueError('Preflight source or environment acceptance changed')
     output = ROOT/'car_actor_preflight'
+    # Native volume sidecars use the same explicit scene-directory contract
+    # as the render driver. Build-only scenes and their sidecars share this
+    # owned directory, so the actual save/reopen check resolves identical
+    # relative resources without claiming a packed-scene delivery.
+    output.mkdir(parents=True, exist_ok=True)
+    os.environ['CAR_NATIVE_SCENE_DIR'] = str(output.resolve())
     for frame in job['frames']:
         if time.time() + 45 > config['deadline_epoch']:
             print('CAR_PREFLIGHT_DEADLINE ' + str(frame), flush=True)

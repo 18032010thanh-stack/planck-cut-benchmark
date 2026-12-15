@@ -10,8 +10,8 @@
   "fps": 24,
   "blocking_issues": [],
   "decision": "Accept the retained native623 environment base for production actor integration, with recorded bounded reconstruction differences. No whole-film final acceptance is implied.",
-  "native_frame_manifest_sha256": "f4cd9665361e6ef2bd0edb40659eb2bb748c0c8cf343bbd67453c01d4787b7ad",
-  "native_frame_manifest_file": "car_references/qa/environment_base_bn/NATIVE623_FRAME_PROVENANCE.json",
+  "native_frame_manifest_sha256": "fbc3a868ab0c5ecfa3cd74d806eb459141fe0847bc5eb5a5c898158bf0162be1",
+  "native_frame_manifest_file": "car_references/qa/ce_phone_accepted_environment/ACCEPTED_NATIVE623_ENVIRONMENT_FRAME_SELECTION_CE.json",
   "native_video_sha256": "b269087a29a97a4fdb8db0d29f0ccc112d95a27097206d0fdb4f298d0bc05e12",
   "assembly_run_id": "49510460526",
   "assembly_git_sha": "8ee4c000d7f5b1ea2e186e1738140de4ee67aeaf",
@@ -28,6 +28,10 @@
         {
           "file": "car_references/qa/environment_base_bn/BN_ENVIRONMENT_BASE_ADMISSION_RECOMMENDATION.json",
           "sha256": "b424fc3283c42b1c5c4d0113dea9548ccff185a045d54e75d116e84082da33dd"
+        },
+        {
+          "file": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339"
         }
       ]
     },
@@ -59,6 +63,10 @@
         {
           "file": "car_references/qa/environment_base_bn/BH50_EXACT_REUSE_PROOF.json",
           "sha256": "83a5dce6f86ff78eff37c5f301587e5387bdadebe55c3d59df6e4de1dced08e3"
+        },
+        {
+          "file": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339"
         }
       ]
     },
@@ -78,6 +86,10 @@
         {
           "file": "car_references/qa/environment_base_bn/NATIVE623_FRAME_PROVENANCE.json",
           "sha256": "93fe9a35ca22be01bb669eaa71b7ec15cfa56c021140111b4eb49fc6283711fa"
+        },
+        {
+          "file": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
+          "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339"
         }
       ]
     }
@@ -91,7 +103,7 @@
     "car_references/infra/assemble_replay_motion_diagnostic.py": "3c626a281fdb5341a2613fb75ae829a2a4e633d25a02756f7c2a4cbf4792b58e",
     "car_references/infra/assemble_video.py": "03dd24549313815d9be68a939ba36d0c11074b1d8319c8edec9713ea0a26ad3e",
     "car_references/infra/audit_received_canary.py": "c1c87bd6d7af4d7262d326556c3098cccd59fb3a9c42cf2e40930060623724b9",
-    "car_references/infra/character_activation.py": "a9d94125e772556a9fb2e58f38213d85db9eebf9bfcfdd74e2ef687d1ee0ac56",
+    "car_references/infra/character_activation.py": "e5643e7568b8947058fc89d8968b096ba1951bc79189520291d133c12fc4b8d7",
     "car_references/infra/compare_frames.py": "d821bdd0ffb294a746c2ec671bc46101a4d0a3cfe95bb891be2198759d07912b",
     "car_references/infra/currency_display_wipe.py": "f01b23014ea99a51345ebaec75803e6512115753303fc6545cf17cd46f708c2a",
     "car_references/infra/currency_optical_verification.py": "3174bf46e7f32771d35bbab3a66c4329577bc5f0bb45f9a083839e39c83c9fa3",
@@ -242,7 +254,7 @@
     "car_references/video01/location_rear_lookout.py": "b40b1b446bcf5bfc1a639c4944bd6f9f9faa22fa65fd75986d80f96091c4626d",
     "car_references/video01/location_sunset_context.py": "715754c075f5dbbc19a856d8521ebe41966e56acd1636a9d05239a84d78f002a",
     "car_references/video01/lookout_material.py": "9b18a32843d62a87aaeff39bbd13157c2675b645c8d0a553c4f115f4e1b4a710",
-    "car_references/video01/lookout_phone_bundle.py": "bce749356fedc2e48e79cabd7a12311e6a419e196eed895ccfb6014d6d90abaf",
+    "car_references/video01/lookout_phone_bundle.py": "e9310242219c5f2a8ca46ec054c024a2fbe877a7f6f66c135686f41b85e81b3f",
     "car_references/video01/lookout_portrait.py": "db358cdb8864655458e42429fb97260f90cfaea361d91c2d707eae73f418fc75",
     "car_references/video01/lookout_sky_refinement.py": "827e284f77980ef44b93dad5dc4ad4bf91d68ceb0156ae3807acac0dc0a73fd0",
     "car_references/video01/lookout_surface_details.py": "228c295d000c22818a7de1757f929446810b35c95c9dae4d0d60b99f202ad532",
@@ -465,6 +477,11 @@
       ],
       "finding": "Smoother road/center lines and skyline, cooler lamps, weaker road/background blur and less camera vibration; stable licensed car shape differences. Continuous approach and closing fade are coherent.",
       "blocks_environment_base": false
+    },
+    {
+      "scope": "CE phone73\u201376",
+      "issue": "Native case color shifts from darker brown73 to muted gray-bronze74/75 and brighter gold76 more visibly than the source. The case logo/specular detail is also more explicit. This is a remaining appearance difference at the small on-screen prop scale; it does not undo the corrected silhouette hold.",
+      "severity": "P2"
     }
   ],
   "actual_visual_coverage": {
@@ -484,6 +501,19 @@
       "path": "car_references/qa/display_split_production39/SOURCE_COMPATIBILITY_REVIEW.json",
       "sha256": "9068c345e8ab7ebb6322daed99b52c9e17d33ae5ce5d38cc30f0495bcad98a80",
       "previous_gate_file_sha256": "3f20271156b7d25b3dd5dfd4755ad86abf3b6bdbd16284f126dd95aa54edabaf"
+    },
+    {
+      "path": "car_references/qa/ce_phone_accepted_environment/SOURCE_COMPATIBILITY_REVIEW.json",
+      "sha256": "b2abc4fd7a7b5cbb7b485d38b171fe8c64e664afad84e973fe1f22dfde8df339",
+      "previous_gate_file_sha256": "13937982706059640b51a6503d39846181b8054aecf568371467e276bdc80293"
     }
-  ]
+  ],
+  "base_native_frame_manifest_file": "car_references/qa/environment_base_bn/NATIVE623_FRAME_PROVENANCE.json",
+  "base_native_frame_manifest_sha256": "f4cd9665361e6ef2bd0edb40659eb2bb748c0c8cf343bbd67453c01d4787b7ad",
+  "native_video_represents_base_before_scoped_replacements": true,
+  "accepted_scoped_replacements": [
+    74,
+    75
+  ],
+  "current_selection_encoded_full_video": false
 }

@@ -31,6 +31,40 @@ PALETTE = {
 }
 
 
+# Pressure centres lie inside the unchanged visible skin, rather than in the
+# open space inside a drawn hook. Exact native rim witnesses were measured at
+# the source frame; source art, camera, prop, and contact clearance are unchanged.
+_SUPPORTED_RIM_PRESSURE_PADS_R13 = {405: {'wheel_hand_near': [331.0, 626.0]},
+ 406: {'wheel_hand_near': [331.0, 625.5]},
+ 407: {'wheel_hand_near': [331.0, 625.5]},
+ 408: {'wheel_hand_near': [331.0, 625.0]},
+ 409: {'wheel_hand_near': [331.0, 625.0]},
+ 421: {'wheel_hand_near': [346.5, 604.5]},
+ 422: {'wheel_hand_near': [346.5, 606.0]},
+ 475: {'wheel_hand_far': [115.0, 488.0]},
+ 476: {'wheel_hand_far': [115.0, 488.5]},
+ 477: {'wheel_hand_far': [115.0, 488.0]},
+ 478: {'wheel_hand_far': [115.0, 488.0]},
+ 479: {'wheel_hand_far': [115.5, 488.5]},
+ 480: {'wheel_hand_far': [115.5, 488.0]},
+ 481: {'wheel_hand_far': [115.5, 488.0]},
+ 482: {'wheel_hand_far': [115.5, 488.0]},
+ 483: {'wheel_hand_far': [115.0, 488.0]},
+ 484: {'wheel_hand_far': [115.0, 488.0]},
+ 485: {'wheel_hand_far': [114.5, 488.5]},
+ 486: {'wheel_hand_far': [114.5, 488.0]},
+ 487: {'wheel_hand_far': [114.5, 488.0]},
+ 488: {'wheel_hand_far': [114.5, 488.0]},
+ 489: {'wheel_hand_far': [114.0, 488.5]},
+ 490: {'wheel_hand_far': [115.0, 488.0]},
+ 491: {'wheel_hand_far': [115.0, 488.0]},
+ 492: {'wheel_hand_far': [115.0, 488.0]},
+ 493: {'wheel_hand_far': [115.0, 488.0]},
+ 494: {'wheel_hand_far': [115.0, 488.0]},
+ 495: {'wheel_hand_far': [120.5, 488.0]},
+ 498: {'wheel_hand_near': [20.0, 556.0]}}
+
+
 def _line(name, path, color, layer, group="head", width=1.0):
     row = stroke(name, path, layer, group, width)
     row["color"] = color
@@ -373,20 +407,26 @@ def _s20_mouth(frame):
 
 
 def _s20_open_elbow_ink_r10(rows, frame):
-    """Two explicit source canaries: keep skin, remove the closed elbow loop.
+    """Retain the source inner fold across the two reviewed body exposures.
 
-    The upper arm already supplies the outside elbow contour. The second
-    closed forearm outline drew a parallel loop inside it. Retain only its
-    original inward-facing fold segment; all skin/control paths stay exact.
-    Wider exposure activation waits for the actual435/439 image review.
+    Actual CB435/439 native/source review accepted removal of the redundant
+    closed forearm outline. The same source forearms are held at435--436
+    and437--451. All skin/control paths and the two accepted canary recipes
+    remain exact. The two terminal source poses452/454 use their own
+    original inner fold segments and still need actual native canary review;
+    wider motion is reviewed in the assembled sequence.
     """
     folds = {
         435: ("S20 initial down point forearm", "M 242 522 L 258 529 L 282 548 L 309 568"),
         439: ("S20 buyer connected pointing forearm", "M 256 521 L 270 527 L 289 550 L 310 568"),
+        452: ("S20 turning point forearm", "M 244 519 L 260 525 L 281 542 L 308 563"),
+        454: ("S20 final pointing forearm", "M 234 526 L 254 531 L 285 550 L 309 564"),
     }
-    if frame not in folds:
-        raise ValueError("S20 open elbow ink is scoped to source435/439 canaries")
-    label, path = folds[frame]
+    reference = (435 if 435 <= frame <= 436 else 439 if 437 <= frame <= 451
+                 else 452 if 452 <= frame <= 453 else 454 if 454 <= frame <= 455 else None)
+    if reference is None:
+        raise ValueError("S20 open elbow ink is scoped to source435--455")
+    label, path = folds[reference]
     matches = [r for r in rows if r["name"] == label]
     if len(matches) != 1 or matches[0]["group"] != "gesture_forearm" or matches[0]["stroke"]:
         raise ValueError("S20 open ink lost its original forearm fill")
@@ -428,7 +468,7 @@ def _s20_state(frame):
         body = lambda: variants.s20_turn_point_body(final=True)
         joints = {"gesture_shoulder": [273, 512], "gesture_elbow": [303, 571],
                   "gesture_wrist": [245, 542], "index_tip": [197, 546]}
-    if frame in (435, 439):
+    if 435 <= frame <= 455:
         original_body = body
         body = lambda: _s20_open_elbow_ink_r10(original_body(), frame)
     data.update(frame=reference, range=interval, track=track, body=body,
@@ -583,7 +623,7 @@ def get_pose_spec(shot_id, frame):
         placement = {"scale": 1.0, "rotation_degrees": 0.0,
                      "translation_canvas": [0.0, 0.0], "pivot_canvas": list(data["head_pivot"])}
         evidence = None
-    return {
+    spec = {
         "entity_id": "buyer", "drawing_id": "buyer_"+shot.lower()+"_f"+str(reference)+"_"+data["expression"],
         "factory": lambda: data["body"]()+data["head"]()+data["face"](),
         "palette": dict(PALETTE), "reference_frame": reference,
@@ -628,3 +668,18 @@ def get_pose_spec(shot_id, frame):
         "native_visual_pass": False, "native_motion_pass": False,
         "warning": data["warning"]+" Source exposure is not a native anatomy, contact or motion pass. Glass transmission, real cabin occlusion and cap cloth finish remain unvalidated.",
     }
+
+    if frame in _SUPPORTED_RIM_PRESSURE_PADS_R13:
+        pads = _SUPPORTED_RIM_PRESSURE_PADS_R13[frame]
+        spec["contact_landmarks_canvas"].update({name: list(point) for name, point in pads.items()})
+        for contact in spec["native_plane_contacts"]:
+            if contact["landmark"] in pads:
+                contact["provenance"] = "SOURCE_SKIN_INTERIOR_NATIVE_RIM_PRESSURE_PAD_R13_PENDING_IMAGE_REVIEW"
+        spec["contact_pad_evidence_r13"] = {
+            "kind": "SOURCE_SKIN_INTERIOR_PRESSURE_WITNESS_ON_ORIGINAL_LICENSED_RIM",
+            "frame": frame, "source_sha256": SOURCE_SHA256,
+            "changed_landmarks": sorted(pads),
+            "source_artwork_placement_and_native_prop_unchanged": True,
+            "full_hand_surface_contact_claimed": False,
+            "native_visual_or_motion_pass": False}
+    return spec

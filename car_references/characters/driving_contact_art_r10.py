@@ -1,6 +1,7 @@
 """F496 source-preserving layered art with two real native rim witnesses.
 
-The near hand and body retain their source projections on separate art planes.
+The near fingers use corrected F496 source curves with open wrist ink; the
+body retains its original source projection on separate art planes.
 The far hook uses three rigid source pieces and bounded native joint caps.
 This is 2.5D source artwork, not a reconstructed volumetric skeleton. Only
 the observed F496 camera/vehicle registration is admitted until image review.
@@ -23,13 +24,56 @@ ORIGINAL = "M 267 501 L 218 496 L 158 485 L 115 476 L 89 472 C 75 472 66 479 63 
 FAR_GROUPS = {"far_steering_upper", "far_steering_forearm", "far_steering_hand"}
 
 
+
+def _source_near_hand_ink_r13(rows):
+    """F496 only: source-curved fingers and an open, continuous wrist outline.
+
+    The original source image shows folded fingers joined across the palm;
+    the old polygon cut deep empty wedges between them. The native CA496
+    image also exposed both closed wrist outlines. Keep the arm fill, wrist
+    registration, body, far hook, and all native pressure/occlusion guards.
+    """
+    from .artwork_r01 import stroke
+    hand_name = "S22 driving near wheel grip"
+    arm_name = "S22 driving continuous near arm"
+    crease_name = "S22 driving grip creases"
+    old_hand = "M 137 575 L 122 563 L 107 555 L 94 552 L 83 555 L 76 564 L 81 568 L 91 564 L 106 568 L 94 568 L 82 574 L 80 580 L 89 582 L 105 577 L 94 585 L 87 596 L 94 598 L 103 590 L 114 587 L 129 594 L 142 588 Z"
+    old_arm = "M 301 559 C 312 550 327 557 330 569 L 328 592 L 317 625 L 304 653 C 299 664 293 665 285 660 L 236 638 L 183 614 L 137 598 L 116 589 L 120 572 L 137 573 L 190 589 L 239 609 L 280 624 L 284 598 L 289 574 Z"
+    hand = next((r for r in rows if r["name"] == hand_name), None)
+    arm = next((r for r in rows if r["name"] == arm_name), None)
+    if hand is None or arm is None or hand["path"] != old_hand or arm["path"] != old_arm:
+        raise ValueError("F496 source wrist correction requires its exact original near hand and arm")
+    # These are manually authored source observations on the existing 540x960
+    # canvas, never a source-image texture, trace mask, or generated image.
+    outer = "M 137 575 C 128 570 123 560 115 554 C 109 550 104 548 100 548 L 98 549 L 103 552 C 97 550 92 550 88 552 C 83 555 79 560 76.5 565 L 80.5 569 L 83 567 C 81 570 80 573 80 576 L 82 575 C 79 580 78.5 585 78.5 590 L 78.5 593 L 82 594 C 83 588 88 583 92 583 C 99 584 107 589 114 588 L 129 594"
+    hand_fill = outer + " L 142 588 Z"
+    arm_outer = "M 137 573 L 190 589 L 239 609 L 280 624 L 284 598 L 289 574 L 301 559 C 312 550 327 557 330 569 L 328 592 L 317 625 L 304 653 C 299 664 293 665 285 660 L 236 638 L 183 614 L 137 598 L 129 594"
+    result = []
+    for row in rows:
+        if row["name"] == crease_name:
+            continue
+        if row is hand:
+            result.append(dict(row, path=hand_fill, outline_width=0.))
+        elif row is arm:
+            result.append(dict(row, outline_width=0.))
+        else:
+            result.append(row)
+    result.extend([
+        stroke("S22 F496 source open hand contour R13", outer, hand["layer"]+.05, hand["group"], hand["outline_width"]),
+        stroke("S22 F496 source continuous arm outside ink R13", arm_outer, arm["layer"]+.05, arm["group"], arm["outline_width"]),
+        stroke("S22 F496 source curved folded finger creases R13",
+               "M 100 550 C 106 552 111 555 115 558 M 82 570 C 88 561 99 560 109 563 M 81 577 C 86 572 96 571 104 574",
+               16., "near_steering_hand", .8),
+    ])
+    return result
+
 def driving_rows(rows):
     """Retain the far outer commands; add only internal section cuts."""
     from .artwork_r01 import shape, stroke
     original = [r for r in rows if r["group"] == "far_steering_arm"]
     if len(original) != 1 or original[0]["path"] != ORIGINAL:
         raise ValueError("F496 rigid sections require the exact observed original contour")
-    result = [r for r in rows if r["group"] != "far_steering_arm"]
+    result = _source_near_hand_ink_r13([r for r in rows if r["group"] != "far_steering_arm"])
     for name, path, group in (("upper", UPPER, "far_steering_upper"),
                               ("forearm", FOREARM, "far_steering_forearm"),
                               ("hook", HAND, "far_steering_hand")):
@@ -221,7 +265,7 @@ def bind_geometry(scene, drawing, spec, binding):
         return valid, conversion
     low, high = 0., .03
     if not evaluate(high)[0]:
-        raise RuntimeError("F496 unchanged near hand has no bounded clear support plane")
+        raise RuntimeError("F496 source near hand has no bounded clear support plane")
     for _ in range(11):
         middle = (low+high)/2.
         if evaluate(middle)[0]:
@@ -282,7 +326,9 @@ def bind_geometry(scene, drawing, spec, binding):
             "far_rigid_link_lengths_m": far["actual_arm_link_lengths_m"],
             "far_original_link_lengths_m": far["fixed_arm_link_lengths_m"],
             "two_dimensional_depth_layering_used": True, "whole_metric_skeleton_recovered": False,
-            "hidden_wrist_depth_continuity_claimed": False, "source_near_hand_head_body_contours_changed": False,
+            "hidden_wrist_depth_continuity_claimed": False, "source_near_hand_head_body_contours_changed": True,
+            "source_near_hand_ink_revision": "F496_SOURCE_CURVED_FINGERS_OPEN_WRIST_R13",
+            "source_head_body_contours_changed": False, "source_near_arm_fill_changed": False,
             "native_environment_changed": False, "native_visual_pass": False, "native_motion_pass": False,
             "contact_visual_pass": False}
 

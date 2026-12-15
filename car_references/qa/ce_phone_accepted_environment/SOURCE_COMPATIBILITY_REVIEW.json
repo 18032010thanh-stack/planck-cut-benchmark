@@ -1,0 +1,89 @@
+{
+  "schema": "CAR_V01_CE_PHONE_AND_ACTOR_ABSENCE_SOURCE_COMPATIBILITY_R01",
+  "previous_gate_sha256": "13937982706059640b51a6503d39846181b8054aecf568371467e276bdc80293",
+  "reviewed_candidate_environment_commit": "cbfa9c2744d86f73173dd10847789202fc4e6520",
+  "dependency_count_before": 230,
+  "dependency_count_after": 230,
+  "changed_dependencies": {
+    "car_references/infra/character_activation.py": {
+      "before": "a9d94125e772556a9fb2e58f38213d85db9eebf9bfcfdd74e2ef687d1ee0ac56",
+      "after": "e5643e7568b8947058fc89d8968b096ba1951bc79189520291d133c12fc4b8d7"
+    },
+    "car_references/video01/lookout_phone_bundle.py": {
+      "before": "bce749356fedc2e48e79cabd7a12311e6a419e196eed895ccfb6014d6d90abaf",
+      "after": "e9310242219c5f2a8ca46ec054c024a2fbe877a7f6f66c135686f41b85e81b3f"
+    }
+  },
+  "image_affecting_environment_frames": [
+    74,
+    75
+  ],
+  "all_other621_environment_frames_preserved": true,
+  "phone_preservation_record": {
+    "file": "car_references/qa/ce_phone_accepted_environment/PHONE_NATIVE_PRESERVATION_AND_PADS_R11.json",
+    "sha256": "0f3ce1481ae967933c9b7385fb630f2a458044e63897fcd28695ec858d26d80a"
+  },
+  "actual_changed_frame_and_adjacent_join_review": {
+    "file": "car_references/qa/ce_phone_accepted_environment/CE_PHONE_F74_F75_ACTUAL_NATIVE_JOIN_REVIEW.json",
+    "sha256": "30764995aea6960e0c9b9c16e83540f0d5f398402fead7bb4e7ea7bebbfe6f35"
+  },
+  "actor_only_guard_change": {
+    "function": "verify_frame_actor_record",
+    "observed_interval": [
+      388,
+      392
+    ],
+    "reason": "SOURCE_HAND_FULLY_OCCLUDED_BY_OPAQUE_CURRENCY_WHITE_EDIT",
+    "unchanged_all_other_function_asts": true,
+    "ordinary_environment_has_no_activated_actor_record_and_cannot_enter_changed_branch": true,
+    "exact_source_observation_file": "car_references/qa/hidden_actor_and_wheel_depth_r11/SOURCE_REVIEW.json",
+    "valid_white_absence_frames": [
+      388,
+      389,
+      390,
+      391,
+      392
+    ],
+    "rejected_neighbor_or_wrong_scope_cases": [
+      {
+        "frame": 387,
+        "invalid_override": {}
+      },
+      {
+        "frame": 393,
+        "invalid_override": {}
+      },
+      {
+        "frame": 388,
+        "invalid_override": {
+          "absence_reason": "unobserved"
+        }
+      },
+      {
+        "frame": 388,
+        "invalid_override": {
+          "shot_id": "V01_S17"
+        }
+      }
+    ],
+    "geometry_camera_materials_render_calls_and_existing_actor_guards_unchanged": true
+  },
+  "accepted_current_native623_selection": {
+    "file": "car_references/qa/ce_phone_accepted_environment/ACCEPTED_NATIVE623_ENVIRONMENT_FRAME_SELECTION_CE.json",
+    "sha256": "fbc3a868ab0c5ecfa3cd74d806eb459141fe0847bc5eb5a5c898158bf0162be1"
+  },
+  "base_native_video_reencoded_after_two_frame_change": false,
+  "whole_environment_review_repeated": false,
+  "actor_motion_or_final_qa_granted": false,
+  "remaining_phone_appearance_residual": {
+    "severity": "P2_RETAINED_OR_APPEARANCE_RESIDUAL",
+    "frames": [
+      73,
+      74,
+      75,
+      76
+    ],
+    "finding": "Native case color shifts from darker brown73 to muted gray-bronze74/75 and brighter gold76 more visibly than the source. The case logo/specular detail is also more explicit. This is a remaining appearance difference at the small on-screen prop scale; it does not undo the corrected silhouette hold."
+  },
+  "decision": "ACCEPT_PRECISE_TWO_FRAME_ENVIRONMENT_UPDATE_AND_ORDINARY_NOOP_ACTOR_GUARD_FIX"
+}

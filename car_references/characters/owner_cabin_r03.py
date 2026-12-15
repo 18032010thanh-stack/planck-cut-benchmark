@@ -114,4 +114,18 @@ def get_pose_spec(shot_id,frame):
             "frame": frame, "source_sha256": SOURCE_SHA256,
             "source_artwork_and_placement_unchanged": True,
             "native_visual_or_motion_pass": False}
+    if shot_id == "V01_S08" and frame in (148, 149):
+        from .s08_entry_grip_art_r11 import articulate, placement, evidence
+        grip_pose = placement(frame)
+        spec["factory"] = lambda: articulate(driver162(), frame)
+        spec["drawing_id"] += "_native_entry_rim_r11_f"+str(int(frame))
+        spec["contact_landmarks_canvas"]["visible_wheel_grip"] = grip_pose["pressure_marker_canvas"]
+        spec["native_grip_articulation_r11"] = evidence(frame)
+    if shot_id == "V01_S08" and 173 <= frame <= 185:
+        from .s08_late_grip_art_r11 import articulate, placement, evidence
+        grip_pose = placement(frame)
+        spec["factory"] = lambda: articulate(driver162(), frame)
+        spec["drawing_id"] += "_native_rim_r11_f"+str(int(frame))
+        spec["contact_landmarks_canvas"]["visible_wheel_grip"] = grip_pose["pressure_marker_canvas"]
+        spec["native_grip_articulation_r11"] = evidence(frame)
     return spec

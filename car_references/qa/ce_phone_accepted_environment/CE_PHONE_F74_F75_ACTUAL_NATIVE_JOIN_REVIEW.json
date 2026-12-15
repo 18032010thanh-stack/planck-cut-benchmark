@@ -1,0 +1,137 @@
+{
+  "schema": "V01_CE_S04_PHONE_F74_F75_ACTUAL_NATIVE_IMAGE_AND_JOIN_REVIEW_R01",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "candidate_run_id": 49528131147,
+  "candidate_commit": "cbfa9c2744d86f73173dd10847789202fc4e6520",
+  "scope_changed": [
+    74,
+    75
+  ],
+  "scope_retained_joins": [
+    73,
+    76
+  ],
+  "all_frames_actually_viewed": [
+    73,
+    74,
+    75,
+    76
+  ],
+  "actual_review_scopes": [
+    "Full source/native pairs for each of73,74,75,76",
+    "Fixed-scale phone crop comparing all four consecutive frames",
+    "Exact4-frame source/native private clip through VideoTool at24fps and allfour returned timestamps"
+  ],
+  "native_evidence": [
+    {
+      "frame": 74,
+      "png_path": "artifacts/ce/CAR_CE_F074_FRAME/frame_000074.png",
+      "png_sha256": "5611c80062df77a1e41c5ac9b1a634f2bdd642f5fe62c8b70844a84fd99048d1",
+      "png_bytes": 1089790,
+      "frame_records_path": "artifacts/ce/CAR_CE_F074_RECEIPTS/frame_records.json",
+      "frame_records_sha256": "4c0ddb3736695188470e4810bcd246520ceebd0759efbaaaaa90d50b4ae8f2f6",
+      "shot": "V01_S04",
+      "render": {
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "engine": "CYCLES",
+        "device": "CPU"
+      },
+      "native_phone_module_sha256": "e9310242219c5f2a8ca46ec054c024a2fbe877a7f6f66c135686f41b85e81b3f",
+      "characters_included": false
+    },
+    {
+      "frame": 75,
+      "png_path": "artifacts/ce/CAR_CE_F075_FRAME/frame_000075.png",
+      "png_sha256": "c66d8ecfffdbc6d20bd0928418e31b24adf70ac2f98fab16d135c1c28ab88db3",
+      "png_bytes": 1092085,
+      "frame_records_path": "artifacts/ce/CAR_CE_F075_RECEIPTS/frame_records.json",
+      "frame_records_sha256": "5981b9694559c7973932f47ae0e59ff121a006162f6a11e28b72c4681ef585ba",
+      "shot": "V01_S04",
+      "render": {
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "engine": "CYCLES",
+        "device": "CPU"
+      },
+      "native_phone_module_sha256": "e9310242219c5f2a8ca46ec054c024a2fbe877a7f6f66c135686f41b85e81b3f",
+      "characters_included": false
+    }
+  ],
+  "retained_native_evidence": [
+    {
+      "frame": 73,
+      "native_path": "scratch/qa/ce_phone_join/RETAINED_AF_frame_000073.png",
+      "native_sha256": "8a3b0aeb4b3e7ee992df168acde1fffff538bee6d9e21ede304b95fb6d6e13f3",
+      "origin": "retained_AF"
+    },
+    {
+      "frame": 76,
+      "native_path": "scratch/qa/ce_phone_join/RETAINED_AF_frame_000076.png",
+      "native_sha256": "bde9ed92dfcd7ebaefe0cbd2e5c3af50110808521b8589be21df649f8324b688",
+      "origin": "retained_AF"
+    }
+  ],
+  "bound_supporting_evidence": [
+    {
+      "path": "scratch/qa/ce_phone_join/CE_NATIVE_TRANSFER_VERIFIED.json",
+      "sha256": "b8b6fed13f4f34cd1c75596b8eadd59c29fe0bea9e9784246ec731a868ca17d8"
+    },
+    {
+      "path": "scratch/qa/ce_phone_join/AF_RETAINED_JOIN_NATIVE_TRANSFER_VERIFIED.json",
+      "sha256": "f7889e1ed1940904bbde100a2b196869786a1c3212fe10df2d15c21e2e4f30c0"
+    },
+    {
+      "path": "scratch/qa/ce_phone_join/CE_JOIN_REVIEW_MANIFEST.json",
+      "sha256": "a688610f90950c7d940fdd16d9d1e012d2d2d7ef7deab4625a37b3caec56d786"
+    },
+    {
+      "path": "scratch/qa/ce_phone_join/CE_VIDEO_TOOL_EXACT4_RECEIPT.json",
+      "sha256": "b4a50df6c326d5055843a0a50ec23349952628ad9f3ad08e6b02a407a2104aa4"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "PASS_SCOPED_PHONE_GEOMETRY",
+      "frames": [
+        74,
+        75
+      ],
+      "finding": "The actual bronze back and three-camera cluster face the viewer in the observed source hold. Case silhouette, tilt and placement follow the source; no collapsed or edge-on sliver is visible."
+    },
+    {
+      "severity": "PASS_SCOPED_JOIN",
+      "frames": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "finding": "The corrected74/75 continue the small rising and leftward source hold. The larger down/right change at76 coincides with the actual source actor/phone pose change. No new full-view camera, car or context jump is visible in thesefour consecutive native frames."
+    },
+    {
+      "severity": "P2_RETAINED_OR_APPEARANCE_RESIDUAL",
+      "frames": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "finding": "Native case color shifts from darker brown73 to muted gray-bronze74/75 and brighter gold76 more visibly than the source. The case logo/specular detail is also more explicit. This is a remaining appearance difference at the small on-screen prop scale; it does not undo the corrected silhouette hold."
+    }
+  ],
+  "new_environment_P1_in_review_scope": [],
+  "decision": "ACCEPT_F74_F75_ENVIRONMENT_PHONE_CORRECTION_WITH_P2_APPEARANCE_RESIDUAL",
+  "scoped_gate_addendum_recommended": true,
+  "source_applicability_of_unchanged_other_frames_owned_by_pipeline": true,
+  "actor_contact_accepted": false,
+  "anatomical_grip_accepted": false,
+  "actor_occlusion_accepted": false,
+  "whole_environment_rereview_claimed": false,
+  "whole_film_pass": false,
+  "audio_reviewed": false,
+  "qa_rasters_or_private_clip_are_production_assets": false,
+  "next_required_work": "Pipeline may bind this explicit2-frame environment addendum with its unchanged-source proof. Actual character74/75 contact and composite occlusion remain separate production requirements."
+}

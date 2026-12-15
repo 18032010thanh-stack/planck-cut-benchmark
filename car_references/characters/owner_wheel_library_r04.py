@@ -45,7 +45,8 @@ def drawing_at(frame):
     elif body==244:
         rows=c._pick({'near_shoe','near_leg'})+c.raised_body244()+c.raised_arms244()
     else:raise RuntimeError('Missing exact S12 body state')
-    return rows+_HEADS[head]()
+    from .wheel_contact_art_r12 import articulate
+    return articulate(rows+_HEADS[head](), frame)
 
 def get_pose_spec(shot_id,frame):
     if (shot_id!='V01_S12' or isinstance(frame,bool) or not isinstance(frame,(int,float))
@@ -109,4 +110,9 @@ def get_pose_spec(shot_id,frame):
             'foot_or_ground_support_claimed':False,
             'both_actual_hand_surface_contacts_still_required':True,
             'native_image_and_contact_review_pending':True}
+    if frame != 241:
+        from .wheel_contact_art_r12 import contact_pads, evidence
+        spec['contact_landmarks_canvas'].update(contact_pads(frame))
+        spec['native_contact_registration_r12'] = evidence(frame)
+        spec['drawing_id'] += '_source_tire_contact_r12'
     return spec
