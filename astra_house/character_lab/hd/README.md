@@ -1,0 +1,3 @@
+R03 • ffmpeg -i INPUT.mp4 -vf "select='eq(n,40)+eq(n,44)'" -fps_mode vfr hd%d.png
+Đổi hd1.png thành ref41.png, hd2.png thành ref45.png. Chạy python audit.py từ hd/ sau khi chạy R02. Cần scipy và font DejaVu Sans. SHA256 video edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4. Không đăng video gốc lên GitHub.
+Mặt nạ là đa giác ước lượng thủ công trên khung HD, F041 lấy điểm từ crop hiển thị 50%. IoU theo dải ngang, không đo chi tiết nội bộ. Cam thiếu, xanh thừa. Hai mẫu đều dùng để chỉnh. first.json trước chỉnh dịch ngang. Bản xanh là thử nghiệm. Tiếp theo kiểm tra F043 độc lập, so cổ tay, nếp áo và khoảng âm trước khi áp dụng toàn cảnh.
